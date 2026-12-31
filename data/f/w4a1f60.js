@@ -1,0 +1,1 @@
+FN("w4a1f60",{"w": "int __thiscall FUN_004a1f60(int param_1,int param_2)\n\n{\n  return param_2 * 0x20 + *(int *)(param_1 + 4);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

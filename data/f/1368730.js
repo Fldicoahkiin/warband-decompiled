@@ -1,0 +1,1 @@
+FN("1368730",{"l": "void FUN_01368730(void)\n\n{\n  hkRootLevelContainer::NamedVariant::NamedVariant();\n  return;\n}", "m": "void hkRootLevelContainer::NamedVariant::NamedVariant(long param_1,undefined4 param_2)\n\n{\n  hkStringPtr::hkStringPtr();\n  hkStringPtr::hkStringPtr(param_1 + 8,param_2);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

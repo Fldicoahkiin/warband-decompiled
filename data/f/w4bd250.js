@@ -1,0 +1,1 @@
+FN("w4bd250",{"w": "void FUN_004bd250(undefined4 param_1)\n\n{\n  undefined4 local_4;\n  \n  local_4 = 1;\n  Agent::set_next_action_client(&local_4,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

@@ -1,0 +1,1 @@
+FN("e43120",{"l": "/* rglIO_Stream::get_auto_flush() */\n\nrglIO_Stream __thiscall rglIO_Stream::get_auto_flush(rglIO_Stream *this)\n\n{\n  return this[0xa4];\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

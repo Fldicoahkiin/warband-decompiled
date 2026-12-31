@@ -1,0 +1,1 @@
+FN("ece7f0",{"l": "/* Game_window::check(float) */\n\nvoid Game_window::check(float param_1)\n\n{\n  return;\n}", "m": "void Game_window::check(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

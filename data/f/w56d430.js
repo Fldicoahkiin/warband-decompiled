@@ -1,0 +1,1 @@
+FN("w56d430",{"w": "void FUN_0056d430(void)\n\n{\n  ShellExecuteA((HWND)0x0,\"open\",\".\\\\mb_warband.exe\",(LPCSTR)0x0,(LPCSTR)0x0,5);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "note": {"en": "Starts the game again through Windows.", "zh": "通过 Windows 重新启动游戏。"}, "only": ["ShellExecuteA", ".\\mb_warband.exe"], "n": [0, 0, 8]})

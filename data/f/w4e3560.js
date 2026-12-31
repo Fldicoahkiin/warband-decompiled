@@ -1,0 +1,1 @@
+FN("w4e3560",{"w": "void FUN_004e3560(int param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  float local_8 [2];\n  \n  local_8[0] = (float)_DAT_00a6f23c;\n  local_8[1] = 9.80909e-45;\n  Mission::add_mission_object(local_8 + 1,param_1,param_1 + 4,param_2,param_3,local_8);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 19]})

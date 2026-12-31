@@ -1,0 +1,1 @@
+FN("w47c050",{"w": "void __fastcall FUN_0047c050(int param_1)\n\n{\n  int local_4;\n  \n  local_4 = param_1;\n  Server_info::Server_info(&local_4,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

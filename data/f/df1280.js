@@ -1,0 +1,1 @@
+FN("df1280",{"l": "/* rglCapsule::body_type() const */\n\nundefined8 rglCapsule::body_type(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

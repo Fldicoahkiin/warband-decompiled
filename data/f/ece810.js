@@ -1,0 +1,1 @@
+FN("ece810",{"l": "/* Game_window::save_state(rglIO_Stream&) const */\n\nvoid Game_window::save_state(rglIO_Stream *param_1)\n\n{\n  return;\n}", "m": "void Game_window::save_state(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

@@ -1,0 +1,1 @@
+FN("eba7c0",{"l": "void FUN_00eba7c0(void)\n\n{\n  rglString *this;\n  rglString *prVar1;\n  \n  this = (rglString *)(module_dirs + 0x1268);\n  do {\n    prVar1 = this + -0x98;\n    rglString::~rglString(this);\n    this = prVar1;\n  } while (prVar1 != (rglString *)(basic_game + 0x8248));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

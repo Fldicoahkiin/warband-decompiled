@@ -1,0 +1,1 @@
+FN("eceb50",{"l": "/* CCallback<Achievement_manager, UserStatsStored_t, false>::GetCallbackSizeBytes() */\n\nundefined8 CCallback<Achievement_manager,UserStatsStored_t,false>::GetCallbackSizeBytes(void)\n\n{\n  return 0xc;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

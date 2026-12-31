@@ -1,0 +1,1 @@
+FN("w488170",{"w": "undefined4 FUN_00488170(char *param_1)\n\n{\n  undefined4 local_4;\n  \n  FID_conflict__sscanf(param_1,\"%I32d\",&local_4);\n  return local_4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

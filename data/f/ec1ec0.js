@@ -1,0 +1,1 @@
+FN("ec1ec0",{"l": "/* refresh_video_memory_Imp() */\n\nvoid refresh_video_memory_Imp(void)\n\n{\n  CMyD3DApplication::InvalidateDeviceObjects_Imp();\n  CMyD3DApplication::RestoreDeviceObjects_Imp((CMyD3DApplication *)application);\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

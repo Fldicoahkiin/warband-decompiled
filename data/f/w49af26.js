@@ -1,0 +1,1 @@
+FN("w49af26",{"w": "undefined4 FUN_0049af26(void)\n\n{\n  undefined4 uVar1;\n  int unaff_EBP;\n  \n  uVar1 = *(undefined4 *)(unaff_EBP + -0x14);\n  **(uint **)(unaff_EBP + 0xc) = ~**(uint **)(unaff_EBP + 0xc);\n  ExceptionList = *(void **)(unaff_EBP + -0xc);\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

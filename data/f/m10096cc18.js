@@ -1,0 +1,1 @@
+FN("m10096cc18",{"m": "void FUN_10096cc18(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_1012c2740;\n  if ((undefined8 *)param_1[0x17] != param_1 + 0x19) {\n    _free((undefined8 *)param_1[0x17]);\n  }\n  if ((undefined8 *)param_1[2] == param_1 + 4) {\n    return;\n  }\n  _free((undefined8 *)param_1[2]);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 22, 0]})

@@ -1,0 +1,1 @@
+FN("w411630",{"w": "undefined4 * __fastcall FUN_00411630(undefined4 *param_1)\n\n{\n  FUN_00410da0();\n  *param_1 = rglQuad::vftable;\n  param_1[0x45] = 0;\n  param_1[0x46] = 0xffffffff;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

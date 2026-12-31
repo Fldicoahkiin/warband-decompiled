@@ -1,0 +1,1 @@
+FN("w46ed70",{"w": "void FUN_0046ed70(void *param_1,void *param_2,void *param_3)\n\n{\n  for (; param_1 != param_2; param_1 = (void *)((int)param_1 + 0x10b8)) {\n    _memcpy(param_1,param_3,0x10b8);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 20]})

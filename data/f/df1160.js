@@ -1,0 +1,1 @@
+FN("df1160",{"l": "/* rglSphere::body_type() const */\n\nundefined8 rglSphere::body_type(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

@@ -1,0 +1,1 @@
+FN("w540e40",{"w": "void FUN_00540e40(void)\n\n{\n  int iVar1;\n  int iVar2;\n  \n  iVar2 = 0;\n  if (0 < num_item_kinds) {\n    iVar1 = 0;\n    do {\n      *(undefined4 *)(iVar1 + 0xc20 + item_kinds) = 0x3f800000;\n      iVar2 = iVar2 + 1;\n      iVar1 = iVar1 + 0xc38;\n    } while (iVar2 < num_item_kinds);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

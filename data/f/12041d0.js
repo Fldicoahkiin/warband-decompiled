@@ -1,0 +1,1 @@
+FN("12041d0",{"l": "void FUN_012041d0(void)\n\n{\n  hkpConvexVerticesShape::hkpConvexVerticesShape();\n  return;\n}", "m": "void hkpConvexVerticesShape::hkpConvexVerticesShape(void)\n\n{\n  hkpConvexVerticesShape::hkpConvexVerticesShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

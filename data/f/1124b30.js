@@ -1,0 +1,1 @@
+FN("1124b30",{"l": "void FUN_01124b30(void)\n\n{\n  hkcdPlanarSolid::hkcdPlanarSolid();\n  return;\n}", "m": "void hkcdPlanarSolid::hkcdPlanarSolid(void)\n\n{\n  hkcdPlanarSolid::hkcdPlanarSolid();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

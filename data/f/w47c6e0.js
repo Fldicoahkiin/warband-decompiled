@@ -1,0 +1,1 @@
+FN("w47c6e0",{"w": "void FUN_0047c6e0(int param_1,undefined4 param_2)\n\n{\n  if (param_1 != 0) {\n    FUN_0047c2d0(param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

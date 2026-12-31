@@ -1,0 +1,1 @@
+FN("ec1e80",{"l": "/* CMyD3DApplication::update_graphic_settings() */\n\nvoid __thiscall CMyD3DApplication::update_graphic_settings(CMyD3DApplication *this)\n\n{\n  CD3DApplication::Cleanup3DEnvironment((CD3DApplication *)this);\n  CD3DApplication::Initialize3DEnvironment();\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

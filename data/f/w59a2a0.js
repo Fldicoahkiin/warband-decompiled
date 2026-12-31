@@ -1,0 +1,1 @@
+FN("w59a2a0",{"w": "int FUN_0059a2a0(int param_1,int param_2,int param_3)\n\n{\n  if (param_1 == param_2) {\n    return param_3;\n  }\n  do {\n    FUN_00599ed0(param_1);\n    param_1 = param_1 + 0x10c;\n    param_3 = param_3 + 0x10c;\n  } while (param_1 != param_2);\n  return param_3;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

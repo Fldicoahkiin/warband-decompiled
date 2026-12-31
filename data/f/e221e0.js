@@ -1,0 +1,1 @@
+FN("e221e0",{"l": "/* d3d_comp_func_to_gl_comp_func(_D3DCMPFUNC) */\n\nundefined4 d3d_comp_func_to_gl_comp_func(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = 0x203;\n  if (param_1 - 1U < 8) {\n    uVar1 = *(undefined4 *)(&DAT_0141a940 + (ulong)(param_1 - 1U) * 4);\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

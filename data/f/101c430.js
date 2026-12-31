@@ -1,0 +1,1 @@
+FN("101c430",{"l": "/* Network_manager::get_damage_done_event(MPL_event&) */\n\nvoid __thiscall Network_manager::get_damage_done_event(Network_manager *this,MPL_event *param_1)\n\n{\n  *(undefined2 *)(param_1 + 8) = 0x31;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

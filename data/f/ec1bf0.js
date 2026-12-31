@@ -1,0 +1,1 @@
+FN("ec1bf0",{"l": "/* change_fullscreen_size() */\n\nvoid change_fullscreen_size(void)\n\n{\n  change_fullscreen_size_requested = 0;\n  rgl_need_to_reset_device = 1;\n  return;\n}", "w": "undefined1 change_fullscreen_size(void)\n\n{\n  return DAT_008b84b0;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [3, 0, 2]})

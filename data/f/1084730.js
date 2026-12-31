@@ -1,0 +1,1 @@
+FN("1084730",{"l": "/* move_speed_map(float, float) */\n\nfloat move_speed_map(float param_1,float param_2)\n\n{\n  return (param_1 * (1.5 - (1.0 - param_2) * param_1)) / 1.5;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

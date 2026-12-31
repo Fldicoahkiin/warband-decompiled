@@ -1,0 +1,1 @@
+FN("m1009c5b10",{"m": "void FUN_1009c5b10(long *param_1)\n\n{\n                    /* WARNING: Could not recover jumptable at 0x0001009c5b18. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  (**(code **)(*param_1 + 0x20))();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 5, 0]})

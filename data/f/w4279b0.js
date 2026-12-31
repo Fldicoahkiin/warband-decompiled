@@ -1,0 +1,1 @@
+FN("w4279b0",{"w": "void __fastcall FUN_004279b0(int param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n  \n  iVar1 = *(int *)(param_1 + 0x44);\n  if (*(int *)(param_1 + 0x40) != iVar1) {\n    uVar2 = FUN_00415390(iVar1,iVar1,*(int *)(param_1 + 0x40));\n    *(undefined4 *)(param_1 + 0x44) = uVar2;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

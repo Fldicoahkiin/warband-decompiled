@@ -1,0 +1,1 @@
+FN("w43aa70",{"w": "undefined4 * __fastcall FUN_0043aa70(undefined4 *param_1)\n\n{\n  *param_1 = rglResource::vftable;\n  rglString::rglString();\n  param_1[0x25] = 0;\n  param_1[0x27] = 0;\n  param_1[0x28] = 0;\n  param_1[0x26] = 0xffffffff;\n  *param_1 = rglBody::vftable;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

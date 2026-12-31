@@ -1,0 +1,1 @@
+FN("eecab0",{"l": "/* Game_header::Game_header() */\n\nvoid __thiscall Game_header::Game_header(Game_header *this)\n\n{\n  rglString::rglString((rglString *)this);\n  rglString::rglString((rglString *)(this + 0x98));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [16, 0, 0]})

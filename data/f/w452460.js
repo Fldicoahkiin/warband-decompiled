@@ -1,0 +1,1 @@
+FN("w452460",{"w": "undefined4 FUN_00452460(int *param_1)\n\n{\n  if (*param_1 < 2) {\n    return 0;\n  }\n  DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;\n  return (int)((longlong)(ulonglong)(DAT_0085f3a0 >> 0x10 & 0x7fff) % (longlong)*param_1);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

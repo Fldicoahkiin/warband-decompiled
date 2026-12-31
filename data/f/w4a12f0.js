@@ -1,0 +1,1 @@
+FN("w4a12f0",{"w": "int __fastcall FUN_004a12f0(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = Item::max_ammo();\n  return iVar1 - (*(uint *)(param_1 + 4) & 0xff);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

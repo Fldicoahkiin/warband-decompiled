@@ -1,0 +1,1 @@
+FN("dd8580",{"l": "/* rglText_box_simple::get_type() */\n\nundefined8 rglText_box_simple::get_type(void)\n\n{\n  return 7;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

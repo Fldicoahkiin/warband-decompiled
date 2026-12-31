@@ -1,0 +1,1 @@
+FN("1340c90",{"l": "void FUN_01340c90(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkxAnimatedQuaternion_019d40d0;\n  return;\n}", "m": "void FUN_100021930(undefined8 *param_1)\n\n{\n  *param_1 = PTR_vtable_100c103b0 + 0x10;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 4, 0]})

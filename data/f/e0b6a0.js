@@ -1,0 +1,1 @@
+FN("e0b6a0",{"l": "/* rglEntity::plot_individual_body_parts() const */\n\nundefined8 rglEntity::plot_individual_body_parts(void)\n\n{\n  return 0;\n}", "m": "undefined8 rglEntity::plot_individual_body_parts(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

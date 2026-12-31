@@ -1,0 +1,1 @@
+FN("11cc450",{"l": "void FUN_011cc450(void)\n\n{\n  hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer();\n  return;\n}", "m": "void hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer(void)\n\n{\n  hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

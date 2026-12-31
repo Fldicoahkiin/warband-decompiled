@@ -1,0 +1,1 @@
+FN("e0b680",{"l": "/* rglEntity::entity_type() const */\n\nundefined8 rglEntity::entity_type(void)\n\n{\n  return 0;\n}", "m": "undefined8 rglEntity::entity_type(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

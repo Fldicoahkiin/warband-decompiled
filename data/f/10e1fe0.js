@@ -1,0 +1,1 @@
+FN("10e1fe0",{"l": "/* CD3DApplication::OneTimeSceneInit() */\n\nundefined8 CD3DApplication::OneTimeSceneInit(void)\n\n{\n  return 0;\n}", "w": "undefined4 CD3DApplication::OneTimeSceneInit(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": ["vtable", "too short to tell apart"], "n": [2, 0, 2]})

@@ -1,0 +1,1 @@
+FN("ecec40",{"l": "/* rglIO_text_stream::~rglIO_text_stream() */\n\nvoid __thiscall rglIO_text_stream::~rglIO_text_stream(rglIO_text_stream *this)\n\n{\n  *(undefined ***)this = &PTR_clear_0141bc48;\n  rglString::~rglString((rglString *)(this + 0xb0));\n  rglString::~rglString((rglString *)(this + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [8, 0, 0]})

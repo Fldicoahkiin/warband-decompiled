@@ -1,0 +1,1 @@
+FN("w46b5f0",{"w": "void FUN_0046b5f0(HANDLE param_1)\n\n{\n  WaitForSingleObject(param_1,2000);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

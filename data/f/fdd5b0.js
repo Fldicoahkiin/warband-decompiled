@@ -1,0 +1,1 @@
+FN("fdd5b0",{"l": "void * FUN_00fdd5b0(ulong param_1)\n\n{\n  void *pvVar1;\n  \n  if (param_1 == 0) {\n    return (void *)0x0;\n  }\n  if (0x1fffffffffffffff < param_1) {\n                    /* WARNING: Subroutine does not return */\n    std::__throw_bad_alloc();\n  }\n  pvVar1 = operator_new(param_1 << 3);\n  return pvVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [11, 0, 0]})

@@ -1,0 +1,1 @@
+FN("ece9a0",{"l": "/* Load_save_window::full_screen() */\n\nundefined8 Load_save_window::full_screen(void)\n\n{\n  return 1;\n}", "m": "undefined1 Load_save_window::full_screen(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

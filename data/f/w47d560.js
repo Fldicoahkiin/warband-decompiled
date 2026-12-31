@@ -1,0 +1,1 @@
+FN("w47d560",{"w": "int FUN_0047d560(uint param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = 0;\n  for (; param_1 != 0; param_1 = param_1 >> 1) {\n    iVar1 = iVar1 + 1;\n  }\n  return iVar1 + 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

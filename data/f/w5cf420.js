@@ -1,0 +1,1 @@
+FN("w5cf420",{"w": "void FUN_005cf420(int param_1,int param_2)\n\n{\n  if (param_1 != 0) {\n    FUN_004536e0(param_2);\n    FUN_005bd990(param_2 + 0x90);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 16]})

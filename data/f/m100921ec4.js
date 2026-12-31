@@ -1,0 +1,1 @@
+FN("m100921ec4",{"m": "void FUN_100921ec4(long param_1)\n\n{\n  *(undefined4 *)(param_1 + 0xc4) = 0;\n  if (*(undefined1 **)(param_1 + 0xb8) != (undefined1 *)0x0) {\n    **(undefined1 **)(param_1 + 0xb8) = 0;\n  }\n  *(undefined4 *)(param_1 + 0xb0) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 10, 0]})

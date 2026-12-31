@@ -1,0 +1,1 @@
+FN("1323200",{"l": "void FUN_01323200(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpPhysicsData_019d16f0;\n  return;\n}", "m": "void FUN_100829670(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_thunk_FUN_1008239b0_100dc04d0;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

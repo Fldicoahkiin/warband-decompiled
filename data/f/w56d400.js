@@ -1,0 +1,1 @@
+FN("w56d400",{"w": "void FUN_0056d400(void)\n\n{\n  int *piVar1;\n  \n  piVar1 = &game_screen;\n  do {\n    if ((undefined4 *)*piVar1 != (undefined4 *)0x0) {\n      (*(code *)**(undefined4 **)*piVar1)(1);\n      *piVar1 = 0;\n    }\n    piVar1 = piVar1 + 1;\n  } while ((int)piVar1 < 0xdd9b70);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

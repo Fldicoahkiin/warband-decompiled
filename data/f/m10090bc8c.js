@@ -1,0 +1,1 @@
+FN("m10090bc8c",{"m": "void * FUN_10090bc8c(undefined8 param_1)\n\n{\n  void *pvVar1;\n  \n  pvVar1 = operator_new(0x128);\n  FUN_10090b7f0(pvVar1,param_1);\n  return pvVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 21, 0]})

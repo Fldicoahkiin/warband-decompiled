@@ -1,0 +1,1 @@
+FN("e690d0",{"l": "/* rglSimple_game_object::_rgl_construct_obj() */\n\nvoid rglSimple_game_object::_rgl_construct_obj(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

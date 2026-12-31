@@ -1,0 +1,1 @@
+FN("13342c0",{"l": "void FUN_013342c0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpTyremarksWheel_019d1db0;\n  return;\n}", "m": "void FUN_100031560(undefined8 *param_1)\n\n{\n  *param_1 = PTR_vtable_100c10318 + 0x10;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 4, 0]})

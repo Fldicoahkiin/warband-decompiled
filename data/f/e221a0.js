@@ -1,0 +1,1 @@
+FN("e221a0",{"l": "/* d3d_blend_to_gl_blend(_D3DBLEND) */\n\nundefined4 d3d_blend_to_gl_blend(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = 1;\n  if (param_1 - 1U < 0xf) {\n    uVar1 = *(undefined4 *)(&DAT_0141a980 + (ulong)(param_1 - 1U) * 4);\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

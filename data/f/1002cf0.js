@@ -1,0 +1,1 @@
+FN("1002cf0",{"l": "/* Fading_out_entity::~Fading_out_entity() */\n\nvoid __thiscall Fading_out_entity::~Fading_out_entity(Fading_out_entity *this)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

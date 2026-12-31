@@ -1,0 +1,1 @@
+FN("m100a5b022",{"m": "void FUN_100a5b022(undefined8 *param_1)\n\n{\n  if ((void *)*param_1 != (void *)0x0) {\n    operator_delete__((void *)*param_1);\n  }\n  if ((void *)param_1[1] == (void *)0x0) {\n    return;\n  }\n  operator_delete__((void *)param_1[1]);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 19, 0]})

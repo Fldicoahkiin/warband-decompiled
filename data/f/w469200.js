@@ -1,0 +1,1 @@
+FN("w469200",{"w": "void FUN_00469200(char *param_1)\n\n{\n  char cVar1;\n  char *pcVar2;\n  \n  pcVar2 = param_1;\n  do {\n    cVar1 = *pcVar2;\n    pcVar2 = pcVar2 + 1;\n  } while (cVar1 != '\\0');\n  TiXmlString::assign(param_1,(int)pcVar2 - (int)(param_1 + 1));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

@@ -1,0 +1,1 @@
+FN("w474d10",{"w": "void FUN_00474d10(void *param_1,void *param_2)\n\n{\n  if (param_1 != (void *)0x0) {\n    _memcpy(param_1,param_2,0x10b8);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

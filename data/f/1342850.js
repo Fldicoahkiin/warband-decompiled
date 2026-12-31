@@ -1,0 +1,1 @@
+FN("1342850",{"l": "void FUN_01342850(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkxSkinBinding_019d4d90;\n  return;\n}", "m": "void FUN_10001ac60(undefined8 *param_1)\n\n{\n  *param_1 = PTR_vtable_100c10228 + 0x10;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 4, 0]})

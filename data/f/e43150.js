@@ -1,0 +1,1 @@
+FN("e43150",{"l": "/* rglIO_Stream::seek_forward_string() */\n\nvoid rglIO_Stream::seek_forward_string(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

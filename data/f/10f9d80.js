@@ -1,0 +1,1 @@
+FN("10f9d80",{"l": "void __thiscall hkStringPtr::~hkStringPtr(hkStringPtr *this)\n\n{\n  ~hkStringPtr(this);\n  return;\n}", "m": "void hkStringPtr::~hkStringPtr(void)\n\n{\n  hkStringPtr::~hkStringPtr();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [1, 1, 0]})

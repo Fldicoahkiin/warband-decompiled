@@ -1,0 +1,1 @@
+FN("w4697f0",{"w": "int FUN_004697f0(byte param_1)\n\n{\n  int iVar1;\n  \n  if (param_1 < 0x7f) {\n    iVar1 = _isalpha((uint)param_1);\n    return iVar1;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

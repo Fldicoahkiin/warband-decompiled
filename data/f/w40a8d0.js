@@ -1,0 +1,1 @@
+FN("w40a8d0",{"w": "undefined4 FUN_0040a8d0(void)\n\n{\n  undefined4 in_EAX;\n  \n  switch(in_EAX) {\n  default:\n    return 0;\n  case 0x49:\n    return 1;\n  case 0x4b:\n    return 8;\n  case 0x4f:\n    return 4;\n  }\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 33]})

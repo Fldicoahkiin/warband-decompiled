@@ -1,0 +1,1 @@
+FN("m10095b986",{"m": "undefined8 FUN_10095b986(void)\n\n{\n  return 6;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 5, 0]})

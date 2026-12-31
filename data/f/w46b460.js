@@ -1,0 +1,1 @@
+FN("w46b460",{"w": "undefined4 FUN_0046b460(byte param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = _isspace((uint)param_1);\n  if (((iVar1 == 0) && (param_1 != 10)) && (param_1 != 0xd)) {\n    return 0;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

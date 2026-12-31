@@ -1,0 +1,1 @@
+FN("1111670",{"l": "undefined8 FUN_01111670(ulong *param_1,ulong *param_2)\n\n{\n  if ((*param_1 < *param_2) || ((*param_1 == *param_2 && ((int)param_2[1] < (int)param_1[1])))) {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [11, 0, 0]})

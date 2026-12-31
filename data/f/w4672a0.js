@@ -1,0 +1,1 @@
+FN("w4672a0",{"w": "byte __thiscall FUN_004672a0(int param_1,undefined4 param_2)\n\n{\n  int iVar1;\n  \n  iVar1 = FID_conflict__sscanf((char *)(*(int *)(param_1 + 0x18) + 8),\"%d\",param_2);\n  return -(iVar1 != 1) & 2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

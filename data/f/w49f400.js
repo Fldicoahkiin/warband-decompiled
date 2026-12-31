@@ -1,0 +1,1 @@
+FN("w49f400",{"w": "undefined4 __fastcall FUN_0049f400(float *param_1)\n\n{\n  if ((*param_1 == 0.0) && (param_1[1] == 0.0)) {\n    return 0;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

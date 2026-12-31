@@ -1,0 +1,1 @@
+FN("m100a672a0",{"m": "void FUN_100a672a0(void)\n\n{\n  rglStrategic_entity::~rglStrategic_entity();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 4, 0]})

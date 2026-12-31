@@ -1,0 +1,1 @@
+FN("w452490",{"w": "void __fastcall FUN_00452490(int *param_1)\n\n{\n  param_1[2] = (&DAT_008b84c8)[*param_1 * 2];\n  param_1[3] = (&DAT_008b84cc)[*param_1 * 2];\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

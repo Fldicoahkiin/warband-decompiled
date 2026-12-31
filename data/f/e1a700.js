@@ -1,0 +1,1 @@
+FN("e1a700",{"l": "/* rglLight::~rglLight() */\n\nvoid __thiscall rglLight::~rglLight(rglLight *this)\n\n{\n  return;\n}", "w": "void rglLight::~rglLight(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [1, 0, 1]})

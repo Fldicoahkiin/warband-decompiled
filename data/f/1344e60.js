@@ -1,0 +1,1 @@
+FN("1344e60",{"l": "void FUN_01344e60(void)\n\n{\n  hkxVertexBuffer::hkxVertexBuffer();\n  return;\n}", "m": "void hkxVertexBuffer::hkxVertexBuffer(void)\n\n{\n  hkxVertexBuffer::hkxVertexBuffer();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

@@ -1,0 +1,1 @@
+FN("e22220",{"l": "/* get_time() */\n\nvoid get_time(void)\n\n{\n  SDL_GetTicks();\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

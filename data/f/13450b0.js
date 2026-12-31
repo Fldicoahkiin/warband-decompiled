@@ -1,0 +1,1 @@
+FN("13450b0",{"l": "void FUN_013450b0(long param_1)\n\n{\n  hkStringPtr::hkStringPtr((hkStringPtr *)(param_1 + 0x10));\n  return;\n}", "m": "void FUN_1000210d0(long param_1)\n\n{\n  hkStringPtr::hkStringPtr(param_1 + 0x10);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [5, 2, 0]})

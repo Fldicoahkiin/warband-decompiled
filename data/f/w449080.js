@@ -1,0 +1,1 @@
+FN("w449080",{"w": "void __thiscall FUN_00449080(int param_1,undefined4 param_2)\n\n{\n  *(uint *)(param_1 + 0xe8) = *(uint *)(param_1 + 0xe8) & 0xfffffffe;\n  *(undefined4 *)(param_1 + 0x1a4) = 0;\n  *(undefined4 *)(param_1 + 0x1a0) = param_2;\n  *(undefined4 *)(param_1 + 0x19c) = param_2;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

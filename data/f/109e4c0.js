@@ -1,0 +1,1 @@
+FN("109e4c0",{"l": "/* Agent::set_group_no_client(int const&) */\n\nvoid __thiscall Agent::set_group_no_client(Agent *this,int *param_1)\n\n{\n  *(int *)(this + 0x984) = *param_1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

@@ -1,0 +1,1 @@
+FN("9dd50a",{"l": "float FUN_009dd50a(rglString *param_1)\n\n{\n  char *__nptr;\n  double dVar1;\n  \n  __nptr = (char *)rglString::char_p(param_1);\n  dVar1 = strtod(__nptr,(char **)0x0);\n  return (float)dVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [8, 0, 0]})

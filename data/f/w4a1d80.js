@@ -1,0 +1,1 @@
+FN("w4a1d80",{"w": "bool FUN_004a1d80(void)\n\n{\n  char cVar1;\n  \n  cVar1 = FUN_004a1d20();\n  return cVar1 == '\\0';\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

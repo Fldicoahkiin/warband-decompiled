@@ -1,0 +1,1 @@
+FN("w501c30",{"w": "undefined4 __thiscall FUN_00501c30(int param_1,float *param_2)\n\n{\n  if ((((*(float *)(param_1 + 0xc5d4) <= *param_2) && (*param_2 < *(float *)(param_1 + 0xc5dc))) &&\n      (*(float *)(param_1 + 0xc5d8) <= param_2[1])) && (param_2[1] < *(float *)(param_1 + 0xc5e0)))\n  {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 29]})

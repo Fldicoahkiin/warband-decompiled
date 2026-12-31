@@ -1,0 +1,1 @@
+FN("ecebd0",{"l": "/* rglTable_cell::get_value_text() const */\n\nrglTable_cell * __thiscall rglTable_cell::get_value_text(rglTable_cell *this)\n\n{\n  rglString::rglString((rglString *)this,\"\");\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [7, 0, 0]})

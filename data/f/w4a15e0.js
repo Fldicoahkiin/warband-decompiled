@@ -1,0 +1,1 @@
+FN("w4a15e0",{"w": "undefined4 FUN_004a15e0(int *param_1)\n\n{\n  if ((*param_1 < 0x14) || (0x18 < *param_1)) {\n    return 0;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

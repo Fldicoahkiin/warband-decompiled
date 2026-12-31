@@ -1,0 +1,1 @@
+FN("w49b31c",{"w": "undefined4 FUN_0049b31c(void)\n\n{\n  int unaff_EBP;\n  HANDLE unaff_ESI;\n  \n  if (unaff_ESI != (HANDLE)0x0) {\n    CloseHandle(unaff_ESI);\n  }\n  **(uint **)(unaff_EBP + 0xc) = ~**(uint **)(unaff_EBP + 0xc);\n  ExceptionList = *(void **)(unaff_EBP + -0xc);\n  return *(undefined4 *)(unaff_EBP + -0x18);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

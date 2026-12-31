@@ -1,0 +1,1 @@
+FN("w5417e0",{"w": "float10 __thiscall FUN_005417e0(int *param_1,undefined4 *param_2)\n\n{\n  float local_4;\n  \n  local_4 = 0.0;\n  if ((*param_1 != 0) && (*(int *)(*param_1 + 100) != 0)) {\n    rglTerrain_map::get_height_at(*param_2,param_2[1],&local_4,&param_2);\n  }\n  return (float10)local_4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 23]})

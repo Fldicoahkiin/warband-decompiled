@@ -1,0 +1,1 @@
+FN("w49f5b0",{"w": "void __fastcall FUN_0049f5b0(float *param_1)\n\n{\n  *param_1 = param_1[5] * param_1[10] - param_1[6] * param_1[9];\n  param_1[1] = param_1[6] * param_1[8] - param_1[10] * param_1[4];\n  param_1[2] = param_1[9] * param_1[4] - param_1[5] * param_1[8];\n  rglVec3::normalize();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 21]})

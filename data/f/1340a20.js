@@ -1,0 +1,1 @@
+FN("1340a20",{"l": "void FUN_01340a20(void)\n\n{\n  hkAlignSceneToNodeOptions::hkAlignSceneToNodeOptions();\n  return;\n}", "m": "void hkAlignSceneToNodeOptions::hkAlignSceneToNodeOptions(void)\n\n{\n  hkAlignSceneToNodeOptions::hkAlignSceneToNodeOptions();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

@@ -1,0 +1,1 @@
+FN("w5bbf60",{"w": "int __thiscall FUN_005bbf60(uint param_1,int param_2,int param_3,undefined4 param_4)\n\n{\n  uint local_4;\n  \n  local_4 = param_1 & 0xffffff00;\n  FUN_005b5720(param_2,param_3,param_4,param_1,param_4,local_4);\n  return param_3 * 0x10c + param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

@@ -1,0 +1,1 @@
+FN("w608b10",{"w": "void FUN_00608b10(undefined4 param_1)\n\n{\n  char cVar1;\n  \n  cVar1 = directx_thread_step_inner(param_1);\n  if ((cVar1 == '\\0') && (DAT_008613dd != '\\0')) {\n    SetEvent(DAT_008b8258);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

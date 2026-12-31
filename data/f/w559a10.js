@@ -1,0 +1,1 @@
+FN("w559a10",{"w": "float10 __fastcall FUN_00559a10(int param_1)\n\n{\n  float local_4;\n  \n  local_4 = 0.0;\n  if ((*(uint *)(param_1 + 500) & 0x100) != 0) {\n    local_4 = 1.0;\n  }\n  return (float10)local_4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

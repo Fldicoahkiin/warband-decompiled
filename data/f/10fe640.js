@@ -1,0 +1,1 @@
+FN("10fe640",{"l": "void FUN_010fe640(char *param_1,hkOstream *param_2)\n\n{\n  hkOstream::operator<<(param_2,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

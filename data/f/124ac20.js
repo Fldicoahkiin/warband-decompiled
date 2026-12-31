@@ -1,0 +1,1 @@
+FN("124ac20",{"l": "void FUN_0124ac20(void)\n\n{\n  hkpBreakableMultiMaterial::InverseMapping::InverseMapping();\n  return;\n}", "m": "void hkpBreakableMultiMaterial::InverseMapping::InverseMapping(void)\n\n{\n  hkpBreakableMultiMaterial::InverseMapping::InverseMapping();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

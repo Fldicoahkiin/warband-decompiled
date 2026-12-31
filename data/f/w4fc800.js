@@ -1,0 +1,1 @@
+FN("w4fc800",{"w": "void FUN_004fc800(float *param_1)\n\n{\n  if (0.0 < *param_1) {\n    FUN_006256b0((double)*param_1);\n    FUN_00624870();\n    return;\n  }\n  FUN_006256b0((double)*param_1);\n  FUN_00624870();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 23]})

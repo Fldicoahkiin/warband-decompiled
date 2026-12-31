@@ -1,0 +1,1 @@
+FN("w475220",{"w": "void FUN_00475220(int param_1)\n\n{\n  if (*(int *)(param_1 + 0x5e4) != 0) {\n    FUN_00624159(*(int *)(param_1 + 0x5e4));\n    *(undefined4 *)(param_1 + 0x5e4) = 0;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

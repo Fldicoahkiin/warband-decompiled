@@ -1,0 +1,1 @@
+FN("11a8040",{"l": "void FUN_011a8040(long param_1)\n\n{\n  FUN_011a7de0(param_1 + 0x58);\n  return;\n}", "m": "void FUN_10062d920(long param_1)\n\n{\n  FUN_10062d660(param_1 + 0x58);\n  return;\n}"},{"d": {}, "mk": ["callees"], "wk": [], "n": [4, 3, 0]})

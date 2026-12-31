@@ -1,0 +1,1 @@
+FN("m100900a00",{"m": "long * FUN_100900a00(undefined8 param_1,long param_2,long *param_3)\n\n{\n  long lVar1;\n  \n  lVar1 = (**(code **)(*param_3 + 0x68))();\n  param_3[6] = lVar1;\n  param_3[7] = param_2;\n  return param_3 + 6;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 14, 0]})

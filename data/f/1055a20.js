@@ -1,0 +1,1 @@
+FN("1055a20",{"l": "/* rglImage_widget::get_type() */\n\nundefined8 rglImage_widget::get_type(void)\n\n{\n  return 4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

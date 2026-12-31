@@ -1,0 +1,1 @@
+FN("w47c8a0",{"w": "void __thiscall FUN_0047c8a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  FUN_0047c580(param_2,param_3,param_1,param_3);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

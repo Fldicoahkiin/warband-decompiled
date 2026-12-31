@@ -1,0 +1,1 @@
+FN("1334e40",{"l": "void FUN_01334e40(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpVehicleRayCastBatchingManager_019d3db0;\n  return;\n}", "m": "void FUN_100030ed0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_thunk_FUN_100024a30_100c17010;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

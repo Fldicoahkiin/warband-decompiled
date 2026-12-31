@@ -1,0 +1,1 @@
+FN("10d9380",{"l": "/* Basic_game::subprocess_text_for_ru(rglString&) */\n\nvoid Basic_game::subprocess_text_for_ru(rglString *param_1)\n\n{\n  return;\n}", "w": "void Basic_game::subprocess_text_for_ru(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [1, 0, 1]})

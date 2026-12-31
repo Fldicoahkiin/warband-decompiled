@@ -1,0 +1,1 @@
+FN("ec1f00",{"l": "/* application_set_aa_settings(bool, bool, _D3DMULTISAMPLE_TYPE) */\n\nundefined8 application_set_aa_settings(void)\n\n{\n  return 0;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

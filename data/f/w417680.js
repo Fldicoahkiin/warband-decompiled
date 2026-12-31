@@ -1,0 +1,1 @@
+FN("w417680",{"w": "void FUN_00417680(void)\n\n{\n  int iVar1;\n  \n  iVar1 = 0xfff;\n  do {\n    rglString::~rglString();\n    rglString::~rglString();\n    iVar1 = iVar1 + -1;\n  } while (-1 < iVar1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

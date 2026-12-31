@@ -1,0 +1,1 @@
+FN("w4a6030",{"w": "void __fastcall FUN_004a6030(undefined4 *param_1)\n\n{\n  *param_1 = Fading_out_entity::vftable;\n  param_1[6] = 2;\n  param_1[8] = DAT_008b84d8;\n  param_1[9] = DAT_008b84dc;\n  param_1[10] = 0x40400000;\n  *(undefined1 *)(param_1 + 0xb) = 1;\n  *(undefined1 *)((int)param_1 + 0x2d) = 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

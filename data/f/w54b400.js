@@ -1,0 +1,1 @@
+FN("w54b400",{"w": "bool FUN_0054b400(int param_1,int param_2)\n\n{\n  int iVar1;\n  \n  if (*(uint *)(param_2 + 0x18) < 0x10) {\n    iVar1 = param_2 + 4;\n  }\n  else {\n    iVar1 = *(int *)(param_2 + 4);\n  }\n  iVar1 = FUN_00546b80(0,*(undefined4 *)(param_1 + 0x14),iVar1,*(undefined4 *)(param_2 + 0x14));\n  return iVar1 < 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 19]})

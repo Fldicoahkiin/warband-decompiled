@@ -1,0 +1,1 @@
+FN("df13d0",{"l": "/* rglQuad::~rglQuad() */\n\nvoid __thiscall rglQuad::~rglQuad(rglQuad *this)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

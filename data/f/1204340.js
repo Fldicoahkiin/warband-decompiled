@@ -1,0 +1,1 @@
+FN("1204340",{"l": "void FUN_01204340(void)\n\n{\n  hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart();\n  return;\n}", "m": "void hkpExtendedMeshShape::ShapesSubpart::~ShapesSubpart(void)\n\n{\n  hkpExtendedMeshShape::ShapesSubpart::~ShapesSubpart();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 1, 0]})

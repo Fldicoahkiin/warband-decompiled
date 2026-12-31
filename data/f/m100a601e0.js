@@ -1,0 +1,1 @@
+FN("m100a601e0",{"m": "void FUN_100a601e0(long param_1,int *param_2)\n\n{\n  undefined1 local_14 [4];\n  \n  if (*(int *)(param_1 + 0xa04) != *param_2) {\n    Agent::set_wielded_item(param_1,local_14,param_2);\n    if (*(long *)(param_1 + 0xa38) != 0) {\n      Agent::update_weapons(param_1);\n    }\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 22, 0]})

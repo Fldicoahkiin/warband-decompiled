@@ -1,0 +1,1 @@
+FN("e59a70",{"l": "/* rglComposite_body::body_type() const */\n\nundefined8 rglComposite_body::body_type(void)\n\n{\n  return 3;\n}", "m": "undefined8 rglComposite_body::body_type(void)\n\n{\n  return 3;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

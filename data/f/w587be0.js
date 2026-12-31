@@ -1,0 +1,1 @@
+FN("w587be0",{"w": "LONG FUN_00587be0(int *param_1)\n\n{\n  LONG LVar1;\n  \n  LVar1 = InterlockedDecrement(param_1 + 2);\n  if (LVar1 != 0) {\n    return param_1[2];\n  }\n  if (param_1 != (int *)0x0) {\n    (**(code **)(*param_1 + 0x54))(1);\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 23]})

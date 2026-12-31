@@ -1,0 +1,1 @@
+FN("ece820",{"l": "/* Game_window::load_state(rglIO_Stream&) */\n\nvoid Game_window::load_state(rglIO_Stream *param_1)\n\n{\n  return;\n}", "m": "void Game_window::load_state(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

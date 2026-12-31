@@ -1,0 +1,1 @@
+FN("124b130",{"l": "void FUN_0124b130(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_contactPointCallback_019c8910;\n  operator_delete(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

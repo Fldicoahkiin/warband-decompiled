@@ -1,0 +1,1 @@
+FN("10d9390",{"l": "/* Basic_game::subprocess_text_for_ru(char*) */\n\nvoid Basic_game::subprocess_text_for_ru(char *param_1)\n\n{\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

@@ -1,0 +1,1 @@
+FN("ece580",{"l": "/* rglListbox::get_type() */\n\nundefined8 rglListbox::get_type(void)\n\n{\n  return 0xc;\n}", "w": "undefined4 rglListbox::get_type(void)\n\n{\n  return 0xc;\n}"},{"d": {}, "mk": [], "wk": ["vtable", "too short to tell apart"], "n": [2, 0, 2]})

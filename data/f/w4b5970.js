@@ -1,0 +1,1 @@
+FN("w4b5970",{"w": "void FUN_004b5970(int param_1,undefined4 *param_2,undefined4 param_3)\n\n{\n  int iVar1;\n  \n  iVar1 = ((int)param_2 - param_1) / 0x14;\n  if (0 < iVar1) {\n    FUN_004ad580(param_1,iVar1,0,*param_2,param_2[1],param_2[2],param_2[3],param_2[4],param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 36]})

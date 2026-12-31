@@ -1,0 +1,1 @@
+FN("w4fd170",{"w": "float10 __fastcall FUN_004fd170(int param_1)\n\n{\n  if (*(int *)(param_1 + 0xc10) == 0) {\n    return (float10)1;\n  }\n  return (float10)((float)*(int *)(param_1 + 0xc10) * 0.01);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

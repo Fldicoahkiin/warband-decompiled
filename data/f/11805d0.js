@@ -1,0 +1,1 @@
+FN("11805d0",{"l": "void FUN_011805d0(hkVariant *param_1,hkVariant *param_2)\n\n{\n  hkVersionUtil::renameMember(param_1,\"maxNegForce\",param_2,\"minForce\");\n  hkVersionUtil::renameMember(param_1,\"maxPosForce\",param_2,\"maxForce\");\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [17, 0, 0]})

@@ -1,0 +1,1 @@
+FN("w584060",{"w": "void __fastcall FUN_00584060(undefined4 *param_1)\n\n{\n  rglString::~rglString();\n  rglString::~rglString();\n  rglString::~rglString();\n  rglString::~rglString();\n  *param_1 = Game_window::vftable;\n  rglString::~rglString();\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 19]})

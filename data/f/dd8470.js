@@ -1,0 +1,1 @@
+FN("dd8470",{"l": "/* rglScrollbar_widget::get_type() */\n\nundefined8 rglScrollbar_widget::get_type(void)\n\n{\n  return 0xf;\n}", "w": "undefined4 rglScrollbar_widget::get_type(void)\n\n{\n  return 0xf;\n}"},{"d": {}, "mk": [], "wk": ["vtable", "too short to tell apart"], "n": [2, 0, 2]})

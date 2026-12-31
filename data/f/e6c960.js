@@ -1,0 +1,1 @@
+FN("e6c960",{"l": "/* Party::get_visibility() const */\n\nundefined8 __thiscall Party::get_visibility(Party *this)\n\n{\n  undefined8 uVar1;\n  \n  if (*(int *)(this + 0x230) == -1) {\n    uVar1 = FUN_00e6b1f0();\n    return uVar1;\n  }\n  return 0x3f800000;\n}"},{"d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})

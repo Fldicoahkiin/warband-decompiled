@@ -1,0 +1,1 @@
+FN("w587bc0",{"w": "void FUN_00587bc0(int param_1)\n\n{\n                    /* WARNING: Could not recover jumptable at 0x00587bcb. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  InterlockedIncrement((LONG *)(param_1 + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

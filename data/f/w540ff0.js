@@ -1,0 +1,1 @@
+FN("w540ff0",{"w": "void __fastcall FUN_00540ff0(int *param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = *param_1;\n  if ((iVar1 != 0) && (*(int *)(iVar1 + 0x150) != 0)) {\n    *(undefined4 *)(*(int *)(iVar1 + 0x150) + 0xfc) = 0xffffffff;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

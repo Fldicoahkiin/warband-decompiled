@@ -1,0 +1,1 @@
+FN("e44370",{"l": "/* rglIO_binary_stream::TEMPNAMEPLACEHOLDERVALUE(unsigned long const&) */\n\nrglIO_binary_stream * __thiscall\nrglIO_binary_stream::operator<<(rglIO_binary_stream *this,ulong *param_1)\n\n{\n  rglString::push_back((rglString *)(this + 0xb0),param_1,4);\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [8, 0, 0]})

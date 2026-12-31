@@ -1,0 +1,1 @@
+FN("w547b20",{"w": "void __fastcall FUN_00547b20(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;\n  uVar1 = FUN_00624870();\n  Game::add_xp_to_troop(*(undefined4 *)(param_1 + 0x6e0),uVar1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 30]})

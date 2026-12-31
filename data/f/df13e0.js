@@ -1,0 +1,1 @@
+FN("df13e0",{"l": "/* rglQuad::body_type() const */\n\nundefined8 rglQuad::body_type(void)\n\n{\n  return 2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

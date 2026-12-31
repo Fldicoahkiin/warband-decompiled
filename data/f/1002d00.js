@@ -1,0 +1,1 @@
+FN("1002d00",{"l": "/* Missile::~Missile() */\n\nvoid __thiscall Missile::~Missile(Missile *this)\n\n{\n  return;\n}", "m": "void Missile::~Missile(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

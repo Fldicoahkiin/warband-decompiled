@@ -1,0 +1,1 @@
+FN("w4a1220",{"w": "undefined4 __thiscall FUN_004a1220(undefined4 param_1,undefined4 *param_2)\n\n{\n  Item::assign_item_kind(*param_2);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

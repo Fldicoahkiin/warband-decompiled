@@ -1,0 +1,1 @@
+FN("fdf830",{"l": "/* Mission::get_base_action(int) const */\n\nint __thiscall Mission::get_base_action(Mission *this,int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = -1;\n  if (param_1 - 0x136U < 0x4a) {\n    iVar1 = (int)*(short *)(&DAT_014343c0 + (ulong)(param_1 - 0x136U) * 2);\n  }\n  return iVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

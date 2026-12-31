@@ -1,0 +1,1 @@
+FN("w5dc1f0",{"w": "void FUN_005dc1f0(int param_1,int param_2,int param_3)\n\n{\n  if (param_1 != param_2) {\n    do {\n      rglString::operator=(param_3);\n      FUN_005c08b0(param_3 + 0x90);\n      param_1 = param_1 + 0xa0;\n    } while (param_1 != param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 25]})

@@ -1,0 +1,1 @@
+FN("w499270",{"w": "undefined4 FUN_00499270(undefined4 param_1)\n\n{\n  char cVar1;\n  \n  cVar1 = TurkceEkler::harfUnluInce(param_1);\n  if (cVar1 == '\\0') {\n    cVar1 = TurkceEkler::harfUnluKalin(param_1);\n    if (cVar1 == '\\0') {\n      return 0;\n    }\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

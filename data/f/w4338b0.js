@@ -1,0 +1,1 @@
+FN("w4338b0",{"w": "void __fastcall FUN_004338b0(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = rglTexture::get_cur_handle0();\n  if (*(int *)(param_1 + 0xc0) != iVar1) {\n    *(int *)(param_1 + 0xc0) = iVar1;\n    (**(code **)(*DAT_008b84b4 + 0xd0))(DAT_008b84b4,*(undefined4 *)(param_1 + 0x39c),iVar1);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

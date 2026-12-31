@@ -1,0 +1,1 @@
+FN("w46b5b0",{"w": "void FUN_0046b5b0(int *param_1)\n\n{\n  int *piVar1;\n  \n  piVar1 = (int *)*param_1;\n  if (piVar1 != (int *)0x0) {\n    (**(code **)(*piVar1 + 8))(piVar1);\n    *param_1 = 0;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

@@ -1,0 +1,1 @@
+FN("w40bc70",{"w": "float10 FUN_0040bc70(float param_1)\n\n{\n  float10 fVar1;\n  \n  fVar1 = (float10)FUN_006256b0((double)param_1);\n  return (float10)(float)fVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

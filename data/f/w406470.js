@@ -1,0 +1,1 @@
+FN("w406470",{"w": "exception * __thiscall FUN_00406470(exception *param_1,exception *param_2)\n\n{\n  std::exception::exception(param_1,param_2);\n  *(undefined ***)param_1 = std::bad_alloc::vftable;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

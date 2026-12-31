@@ -1,0 +1,1 @@
+FN("w545170",{"w": "void FUN_00545170(int *param_1)\n\n{\n  int iVar1;\n  \n  (**(code **)(*param_1 + 0x20))(&num_item_kinds);\n  iVar1 = 0;\n  if (0 < num_item_kinds) {\n    do {\n      FUN_00542030(param_1);\n      iVar1 = iVar1 + 1;\n    } while (iVar1 < num_item_kinds);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 25]})

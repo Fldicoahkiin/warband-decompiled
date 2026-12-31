@@ -1,0 +1,1 @@
+FN("m1009e0382",{"m": "void FUN_1009e0382(long param_1,long *param_2)\n\n{\n  (**(code **)(*param_2 + 0x88))(param_2,param_1 + 0x144);\n  (**(code **)(*param_2 + 0x88))(param_2,param_1 + 0x148);\n  (**(code **)(*param_2 + 0x88))(param_2,param_1 + 0x14c);\n  Custom_data::load_state(param_1 + 0x1b0,param_2);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 25, 0]})

@@ -1,0 +1,1 @@
+FN("e60bb0",{"l": "/* non-virtual thunk to MyRagdollCollisionListener::~MyRagdollCollisionListener() */\n\nvoid __thiscall\nMyRagdollCollisionListener::~MyRagdollCollisionListener(MyRagdollCollisionListener *this)\n\n{\n  ~MyRagdollCollisionListener(this + -0x10);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

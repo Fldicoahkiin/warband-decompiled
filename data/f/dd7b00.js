@@ -1,0 +1,1 @@
+FN("dd7b00",{"l": "/* rglResource::resource_type() */\n\nundefined8 rglResource::resource_type(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

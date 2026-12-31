@@ -1,0 +1,1 @@
+FN("10f91f0",{"l": "void FUN_010f91f0(void)\n\n{\n  if (DAT_044ea270 != (undefined8 *)0x0) {\n    (**(code **)*DAT_044ea270)();\n    DAT_044ea270 = (undefined8 *)0x0;\n  }\n  if (DAT_044ea260 != (undefined8 *)0x0) {\n    (**(code **)*DAT_044ea260)();\n    DAT_044ea260 = (undefined8 *)0x0;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [15, 0, 0]})

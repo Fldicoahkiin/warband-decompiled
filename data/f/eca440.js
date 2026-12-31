@@ -1,0 +1,1 @@
+FN("eca440",{"l": "/* CMyD3DApplication::OneTimeSceneInit() */\n\nundefined8 CMyD3DApplication::OneTimeSceneInit(void)\n\n{\n  Application::OneTimeSceneInit();\n  return 0;\n}", "w": "undefined4 CMyD3DApplication::OneTimeSceneInit(void)\n\n{\n  Application::OneTimeSceneInit();\n  return 0;\n}"},{"d": {}, "mk": [], "wk": ["globals", "callees"], "n": [6, 0, 4]})

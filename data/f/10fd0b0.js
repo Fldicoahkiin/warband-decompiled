@@ -1,0 +1,1 @@
+FN("10fd0b0",{"l": "void FUN_010fd0b0(void)\n\n{\n  hkRefCountedProperties::hkRefCountedProperties();\n  return;\n}", "m": "void hkRefCountedProperties::hkRefCountedProperties(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

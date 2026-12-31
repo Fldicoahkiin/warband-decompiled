@@ -1,0 +1,1 @@
+FN("w406770",{"w": "void FUN_00406770(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)\n\n{\n  for (; param_1 != param_2; param_1 = (undefined4 *)((int)param_1 + 6)) {\n    *param_1 = *param_3;\n    *(undefined2 *)(param_1 + 1) = *(undefined2 *)(param_3 + 1);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

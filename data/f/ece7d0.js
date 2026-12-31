@@ -1,0 +1,1 @@
+FN("ece7d0",{"l": "/* Game_window::activate(rglTab_widget*) */\n\nvoid Game_window::activate(rglTab_widget *param_1)\n\n{\n  return;\n}", "m": "void Game_window::activate(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

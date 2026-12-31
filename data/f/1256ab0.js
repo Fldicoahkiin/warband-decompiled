@@ -1,0 +1,1 @@
+FN("1256ab0",{"l": "void FUN_01256ab0(void)\n\n{\n  return;\n}", "m": "void FUN_1007c5100(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})

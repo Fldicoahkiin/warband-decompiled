@@ -1,0 +1,1 @@
+FN("ece8a0",{"l": "/* Map_window::full_screen() */\n\nundefined8 Map_window::full_screen(void)\n\n{\n  return 1;\n}", "m": "undefined1 Map_window::full_screen(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

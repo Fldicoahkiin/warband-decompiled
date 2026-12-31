@@ -1,0 +1,1 @@
+FN("1124d50",{"l": "uint FUN_01124d50(undefined8 param_1,uint param_2)\n\n{\n  return ~param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

@@ -1,0 +1,1 @@
+FN("m100981a62",{"m": "undefined8 FUN_100981a62(long *param_1,undefined8 param_2)\n\n{\n  char cVar1;\n  \n  cVar1 = (**(code **)(*param_1 + 0xf8))();\n  if (cVar1 == '\\0') {\n                    /* WARNING: Subroutine does not return */\n    rgl_error(\"Unable to open file: %s\\n\",param_2);\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 18, 0]})

@@ -1,0 +1,1 @@
+FN("12528e0",{"l": "void FUN_012528e0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpDefaultWorldMemoryWatchDog_019ccbf0;\n  return;\n}", "m": "void FUN_1007d5b80(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_100db9ae0;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

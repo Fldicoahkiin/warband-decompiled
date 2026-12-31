@@ -1,0 +1,1 @@
+FN("deb6b0",{"l": "/* rglSound::get_frequency() const */\n\nundefined4 __thiscall rglSound::get_frequency(rglSound *this)\n\n{\n  return *(undefined4 *)(this + 0xa8);\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

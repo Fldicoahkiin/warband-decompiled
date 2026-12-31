@@ -1,0 +1,1 @@
+FN("e43340",{"l": "/* rglInput_text_file_stream::TEMPNAMEPLACEHOLDERVALUE(int const&) */\n\nrglInput_text_file_stream * __thiscall\nrglInput_text_file_stream::operator<<(rglInput_text_file_stream *this,int *param_1)\n\n{\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

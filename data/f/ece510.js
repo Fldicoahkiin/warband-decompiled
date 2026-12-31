@@ -1,0 +1,1 @@
+FN("ece510",{"l": "/* rglGame_button_widget::get_type() */\n\nundefined8 rglGame_button_widget::get_type(void)\n\n{\n  return 10;\n}", "w": "undefined4 rglGame_button_widget::get_type(void)\n\n{\n  return 10;\n}"},{"d": {}, "mk": [], "wk": ["vtable", "too short to tell apart"], "n": [2, 0, 2]})

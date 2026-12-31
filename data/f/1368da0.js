@@ -1,0 +1,1 @@
+FN("1368da0",{"l": "void FUN_01368da0(long param_1,undefined2 param_2)\n\n{\n  *(undefined2 *)(param_1 + 0x1e) = param_2;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

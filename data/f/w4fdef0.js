@@ -1,0 +1,1 @@
+FN("w4fdef0",{"w": "void __thiscall FUN_004fdef0(int param_1,int *param_2)\n\n{\n  int iVar1;\n  \n  iVar1 = *param_2;\n  if ((iVar1 == -1) || ((-1 < iVar1 && (iVar1 < 8)))) {\n    *(int *)(param_1 + 0x7b4) = iVar1;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

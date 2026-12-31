@@ -1,0 +1,1 @@
+FN("m10098723a",{"m": "void FUN_10098723a(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_1012c2c48;\n  rglRender_context::~rglRender_context(param_1 + 0x7a);\n  FUN_100936370(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 14, 0]})

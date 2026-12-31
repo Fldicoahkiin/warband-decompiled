@@ -1,0 +1,1 @@
+FN("w503930",{"w": "undefined4 __thiscall FUN_00503930(int param_1,uint *param_2)\n\n{\n  if ((*param_2 < *(uint *)(param_1 + 0x28)) &&\n     ((*(uint *)(*param_2 * 0x2fc + 0x90 + *(int *)(param_1 + 0x1c)) & 7) * 10 != 0)) {\n    rglString::operator=(&DAT_007c1a2c);\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

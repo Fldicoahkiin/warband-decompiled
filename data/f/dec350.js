@@ -1,0 +1,1 @@
+FN("dec350",{"l": "/* rglString::reset_cursor() */\n\nvoid __thiscall rglString::reset_cursor(rglString *this)\n\n{\n  *(undefined4 *)this = 0;\n  return;\n}", "w": "void __fastcall rglString::reset_cursor(undefined4 *param_1)\n\n{\n  *param_1 = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [2, 0, 2]})

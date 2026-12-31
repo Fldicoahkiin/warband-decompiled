@@ -1,0 +1,1 @@
+FN("w4600a0",{"w": "void FUN_004600a0(undefined4 param_1,undefined4 param_2)\n\n{\n  rglMesh::add_mesh_aux(param_1,param_2,0xffffffff,0xffffffff,0);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

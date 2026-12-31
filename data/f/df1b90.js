@@ -1,0 +1,1 @@
+FN("df1b90",{"l": "/* rglSphere::~rglSphere() */\n\nvoid __thiscall rglSphere::~rglSphere(rglSphere *this)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

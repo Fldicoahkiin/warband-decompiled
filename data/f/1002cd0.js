@@ -1,0 +1,1 @@
+FN("1002cd0",{"l": "/* Fading_out_entity::_rgl_construct_obj() */\n\nvoid __thiscall Fading_out_entity::_rgl_construct_obj(Fading_out_entity *this)\n\n{\n  this[0x34] = (Fading_out_entity)0x1;\n  this[0x35] = (Fading_out_entity)0x1;\n  *(undefined8 *)(this + 0x28) = (&rgl_cur_msec)[*(int *)(this + 0x20)];\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

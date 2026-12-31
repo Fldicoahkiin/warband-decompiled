@@ -1,0 +1,1 @@
+FN("w4167b0",{"w": "undefined4 FUN_004167b0(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = 1;\n  if (*(int *)(param_1 + 0xc) != 0) {\n    uVar1 = rglString::char_p();\n    uVar1 = FUN_00626c10(uVar1);\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

@@ -1,0 +1,1 @@
+FN("w51aa10",{"w": "void FUN_0051aa10(void)\n\n{\n  LPCSTR in_EAX;\n  \n  CreateDirectoryA(in_EAX,(LPSECURITY_ATTRIBUTES)0x0);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

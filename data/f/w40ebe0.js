@@ -1,0 +1,1 @@
+FN("w40ebe0",{"w": "undefined4 FUN_0040ebe0(char *param_1,char *param_2,size_t param_3)\n\n{\n  if (((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) || ((int)param_3 < 1)) {\n    return 0x80070057;\n  }\n  _strncpy(param_1,param_2,param_3);\n  param_1[param_3 - 1] = '\\0';\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 25]})

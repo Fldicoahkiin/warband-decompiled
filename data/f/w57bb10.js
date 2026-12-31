@@ -1,0 +1,1 @@
+FN("w57bb10",{"w": "undefined4 __thiscall FUN_0057bb10(int param_1,int param_2)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = *(undefined4 *)(cur_game + 0x6e0);\n  if (param_2 != 0) {\n    uVar1 = *(undefined4 *)(param_1 + 0x14);\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

@@ -1,0 +1,1 @@
+FN("w433970",{"w": "void __thiscall FUN_00433970(int param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = rglTexture::get_cur_handle(param_3);\n  (**(code **)(*DAT_008b84b4 + 0xd0))(DAT_008b84b4,*(undefined4 *)(param_1 + 0x3ac),uVar1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

@@ -1,0 +1,1 @@
+FN("fdc140",{"l": "/* Achievement_manager::is_bool_array(int) */\n\nvoid __thiscall Achievement_manager::is_bool_array(Achievement_manager *this,int param_1)\n\n{\n  if (param_1 == 0x1a || param_1 == 7) {\n    return;\n  }\n  FUN_00fd58a0(param_1);\n  return;\n}"},{"x": {"m": {"no": "steam"}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

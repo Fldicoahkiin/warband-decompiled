@@ -1,0 +1,1 @@
+FN("w417430",{"w": "void __thiscall FUN_00417430(int param_1,int param_2)\n\n{\n  if ((-1 < param_2) && (param_2 < *(int *)(param_1 + 0x120000))) {\n    param_1 = param_2 * 0x120 + param_1;\n    rglString::operator=(param_1);\n    rglString::operator=(param_1 + 0x90);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

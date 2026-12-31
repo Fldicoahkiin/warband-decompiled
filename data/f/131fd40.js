@@ -1,0 +1,1 @@
+FN("131fd40",{"l": "void FUN_0131fd40(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__PhysicsSystem_019d0170;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

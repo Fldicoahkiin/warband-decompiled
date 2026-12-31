@@ -1,0 +1,1 @@
+FN("w497780",{"w": "undefined4 FUN_00497780(char *param_1)\n\n{\n  if (*param_1 == '\\x01') {\n    Ordinal_3(*(undefined4 *)(param_1 + 0x14));\n  }\n  *param_1 = '\\0';\n  param_1[0x11c] = -1;\n  param_1[0x11d] = -1;\n  param_1[0x11e] = -1;\n  param_1[0x11f] = -1;\n  DAT_0087d0f8 = DAT_0087d0f8 + -1;\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

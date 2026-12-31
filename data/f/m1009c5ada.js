@@ -1,0 +1,1 @@
+FN("m1009c5ada",{"m": "void FUN_1009c5ada(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_1012c4328;\n  FUN_1008eadc6(param_1 + 0x7b);\n  FUN_100936370(param_1);\n  operator_delete(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 16, 0]})

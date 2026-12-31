@@ -1,0 +1,1 @@
+FN("101e6c0",{"l": "/* Network_manager::get_drop_item_event(MPL_event&) */\n\nvoid __thiscall Network_manager::get_drop_item_event(Network_manager *this,MPL_event *param_1)\n\n{\n  *(undefined2 *)(param_1 + 8) = 3;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

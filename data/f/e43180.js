@@ -1,0 +1,1 @@
+FN("e43180",{"l": "/* rglIO_binary_stream::TEMPNAMEPLACEHOLDERVALUE(rglStream_manip const&) */\n\nrglIO_binary_stream * __thiscall\nrglIO_binary_stream::operator>>(rglIO_binary_stream *this,rglStream_manip *param_1)\n\n{\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

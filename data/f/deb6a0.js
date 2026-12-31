@@ -1,0 +1,1 @@
+FN("deb6a0",{"l": "/* rglSound::get_num_sample_points() const */\n\nundefined4 __thiscall rglSound::get_num_sample_points(rglSound *this)\n\n{\n  return *(undefined4 *)(this + 0xac);\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

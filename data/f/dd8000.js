@@ -1,0 +1,1 @@
+FN("dd8000",{"l": "/* rglSimple_button::get_type() */\n\nundefined8 rglSimple_button::get_type(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

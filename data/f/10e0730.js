@@ -1,0 +1,1 @@
+FN("10e0730",{"l": "/* CD3DApplication::Create1(void*) */\n\nundefined8 CD3DApplication::Create1(void *param_1)\n\n{\n  return 0;\n}", "m": "void CD3DApplication::Create1(undefined4 *param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  *param_1 = param_2;\n  param_1[1] = param_3;\n  return;\n}"},{"d": {}, "mk": ["callers", "too short to tell apart"], "wk": [], "n": [2, 3, 0]})

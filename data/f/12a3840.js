@@ -1,0 +1,1 @@
+FN("12a3840",{"l": "void FUN_012a3840(void)\n\n{\n  hkpBvCompressedMeshShape::hkpBvCompressedMeshShape();\n  return;\n}", "m": "void hkpBvCompressedMeshShape::hkpBvCompressedMeshShape(void)\n\n{\n  hkpBvCompressedMeshShape::hkpBvCompressedMeshShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

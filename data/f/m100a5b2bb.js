@@ -1,0 +1,1 @@
+FN("m100a5b2bb",{"m": "long * FUN_100a5b2bb(long *param_1,long param_2)\n\n{\n  (**(code **)(*param_1 + 0x88))(param_1,param_2 + 4);\n  (**(code **)(*param_1 + 0x78))(param_1,param_2 + 0x90);\n  (**(code **)(*param_1 + 0x98))(param_1,param_2 + 8);\n  FUN_10090b702(param_1,param_2 + 0xc);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 26, 0]})

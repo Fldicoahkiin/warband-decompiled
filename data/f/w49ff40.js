@@ -1,0 +1,1 @@
+FN("w49ff40",{"w": "bool FUN_0049ff40(void)\n\n{\n  int iVar1;\n  int iVar2;\n  \n  iVar1 = FUN_00624870();\n  iVar2 = FUN_00624870();\n  return iVar1 < iVar2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 22]})

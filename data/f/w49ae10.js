@@ -1,0 +1,1 @@
+FN("w49ae10",{"w": "void __fastcall FUN_0049ae10(undefined4 *param_1)\n\n{\n  *param_1 = CCrc32Static::vftable;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

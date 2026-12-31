@@ -1,0 +1,1 @@
+FN("w4a1650",{"w": "undefined4 FUN_004a1650(undefined4 param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = 0xffffffff;\n  switch(param_1) {\n  case 0:\n    return 9;\n  case 1:\n    return 10;\n  case 2:\n    return 0xb;\n  case 3:\n    return 0xc;\n  case 4:\n    uVar1 = 3;\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 27]})

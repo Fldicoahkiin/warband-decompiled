@@ -1,0 +1,1 @@
+FN("w4144c0",{"w": "undefined4 __fastcall FUN_004144c0(undefined4 param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n  \n  iVar1 = FUN_00624936(0x11c);\n  if (iVar1 == 0) {\n    return 0;\n  }\n  uVar2 = FUN_00413470(param_1);\n  return uVar2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

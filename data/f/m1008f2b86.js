@@ -1,0 +1,1 @@
+FN("m1008f2b86",{"m": "void FUN_1008f2b86(undefined8 *param_1)\n\n{\n  void *pvVar1;\n  \n  pvVar1 = (void *)*param_1;\n  if (pvVar1 == (void *)0x0) {\n    return;\n  }\n  param_1[1] = pvVar1;\n  operator_delete(pvVar1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 11, 0]})

@@ -1,0 +1,1 @@
+FN("w559980",{"w": "uint __fastcall FUN_00559980(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = *(int *)(param_1 + 0xa0);\n  if (iVar1 == 0) {\n    return (uint)(0 < *(int *)(param_1 + 0x214));\n  }\n  return CONCAT31((int3)((uint)iVar1 >> 8),0 < *(int *)(iVar1 + 0x214));\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

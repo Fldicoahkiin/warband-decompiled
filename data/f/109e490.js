@@ -1,0 +1,1 @@
+FN("109e490",{"l": "/* Agent::set_hit_points_client(int const&) */\n\nvoid __thiscall Agent::set_hit_points_client(Agent *this,int *param_1)\n\n{\n  int iVar1;\n  float fVar2;\n  \n  iVar1 = *param_1;\n  *(float *)(this + 0x92a8) = (float)iVar1;\n  fVar2 = ceilf((float)iVar1);\n  *(int *)(this + 0x92ac) = (int)fVar2;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [10, 0, 0]})

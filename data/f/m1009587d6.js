@@ -1,0 +1,1 @@
+FN("m1009587d6",{"m": "void FUN_1009587d6(long param_1)\n\n{\n  if (*(long *)(param_1 + 800) != 0) {\n    FUN_100958fde(&DAT_10383a160);\n  }\n  *(undefined8 *)(param_1 + 800) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 15, 0]})

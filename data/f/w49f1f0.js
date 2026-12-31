@@ -1,0 +1,1 @@
+FN("w49f1f0",{"w": "undefined4 FUN_0049f1f0(undefined4 *param_1)\n\n{\n  switch(*param_1) {\n  case 0:\n    return 0x1000;\n  case 1:\n    return 0x400;\n  case 2:\n    return 0x200;\n  case 3:\n    return 0x800;\n  default:\n    return 0xffffffff;\n  }\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

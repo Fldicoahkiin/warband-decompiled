@@ -1,0 +1,1 @@
+FN("m10093c674",{"m": "void FUN_10093c674(long param_1)\n\n{\n  if (*(FILE **)(param_1 + 0x148) != (FILE *)0x0) {\n    _fclose(*(FILE **)(param_1 + 0x148));\n  }\n  *(undefined1 *)(param_1 + 0x150) = 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 14, 0]})

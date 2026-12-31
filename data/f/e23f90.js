@@ -1,0 +1,1 @@
+FN("e23f90",{"l": "/* rglSound_manager::close() */\n\nvoid rglSound_manager::close(void)\n\n{\n  FMOD::System::close();\n  return;\n}", "w": "void rglSound_manager::close(void)\n\n{\n  FMOD::System::close();\n  return;\n}"},{"d": {}, "mk": [], "wk": ["system calls", "callers"], "n": [2, 0, 4]})

@@ -1,0 +1,1 @@
+FN("w51a7c0",{"w": "void FUN_0051a7c0(void)\n\n{\n  DAT_008b8018 = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

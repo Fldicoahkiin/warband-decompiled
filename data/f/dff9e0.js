@@ -1,0 +1,1 @@
+FN("dff9e0",{"l": "/* rglTexture::get_depth_stencil_handle() */\n\nundefined4 __thiscall rglTexture::get_depth_stencil_handle(rglTexture *this)\n\n{\n  return *(undefined4 *)(this + 0xe0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

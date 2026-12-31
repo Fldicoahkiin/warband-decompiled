@@ -1,0 +1,1 @@
+FN("w447260",{"w": "void __thiscall FUN_00447260(int param_1,undefined4 *param_2)\n\n{\n  int iVar1;\n  undefined4 *puVar2;\n  \n  puVar2 = (undefined4 *)(param_1 + 0x58);\n  for (iVar1 = 0x10; iVar1 != 0; iVar1 = iVar1 + -1) {\n    *puVar2 = *param_2;\n    param_2 = param_2 + 1;\n    puVar2 = puVar2 + 1;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

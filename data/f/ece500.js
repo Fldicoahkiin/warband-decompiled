@@ -1,0 +1,1 @@
+FN("ece500",{"l": "/* rglScene_widget::tick(float) */\n\nvoid rglScene_widget::tick(float param_1)\n\n{\n  return;\n}", "m": "void rglScene_widget::tick(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

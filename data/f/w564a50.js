@@ -1,0 +1,1 @@
+FN("w564a50",{"w": "undefined4 FUN_00564a50(char param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = _isalpha((int)param_1);\n  if (iVar1 == 0) {\n    iVar1 = _isdigit((int)param_1);\n    if ((((iVar1 == 0) && (param_1 != '-')) && (param_1 != '.')) && (param_1 != ':')) {\n      return 0;\n    }\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 27]})

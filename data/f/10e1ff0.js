@@ -1,0 +1,1 @@
+FN("10e1ff0",{"l": "/* CD3DApplication::InitDeviceObjects() */\n\nundefined8 CD3DApplication::InitDeviceObjects(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

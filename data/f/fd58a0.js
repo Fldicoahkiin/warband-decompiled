@@ -1,0 +1,1 @@
+FN("fd58a0",{"l": "uint FUN_00fd58a0(int param_1,undefined8 param_2,undefined4 param_3)\n\n{\n  undefined8 in_RAX;\n  \n  return (uint)CONCAT71((int7)((ulong)in_RAX >> 8),param_1 == 0x26) |\n         CONCAT31((int3)((uint)param_3 >> 8),param_1 == 0x2d);\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

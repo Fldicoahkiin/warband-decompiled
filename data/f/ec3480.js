@@ -1,0 +1,1 @@
+FN("ec3480",{"l": "/* application_get_settings(bool*, _D3DFORMAT*) */\n\nvoid application_get_settings(bool *param_1,_D3DFORMAT *param_2)\n\n{\n  *param_1 = true;\n  *(undefined4 *)param_2 = 0x4b;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

@@ -1,0 +1,1 @@
+FN("w490f40",{"w": "int __fastcall FUN_00490f40(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = *(int *)(param_1 + 0x7b8);\n  if (DAT_00dd8048 == 0) {\n    if ((iVar1 < 0) || (7 < iVar1)) {\n      return 7;\n    }\n  }\n  else if ((iVar1 < 0) || (0xfa < iVar1)) {\n    iVar1 = 0xfa;\n  }\n  return iVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

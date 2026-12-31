@@ -1,0 +1,1 @@
+FN("ece4e0",{"l": "/* rglOutput_binary_file_stream_auto_flush::TEMPNAMEPLACEHOLDERVALUE(rglIO_Stream const&) */\n\nrglOutput_binary_file_stream_auto_flush * __thiscall\nrglOutput_binary_file_stream_auto_flush::operator<<\n          (rglOutput_binary_file_stream_auto_flush *this,rglIO_Stream *param_1)\n\n{\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

@@ -1,1 +1,1 @@
-FN("w414740",{"w": "undefined4 * __thiscall FUN_00414740(undefined4 *param_1,undefined4 param_2)\n\n{\n  FUN_00410da0();\n  *param_1 = rglComposite_body::vftable;\n  rglComposite_body::operator=(param_2);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})
+FN("w414740",{"w": "undefined4 * __thiscall FUN_00414740(undefined4 *param_1,undefined4 param_2)\n\n{\n  FUN_00410da0();\n  *param_1 = rglComposite_body::vftable;\n  FUN_004147f0(param_2);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

@@ -1,1 +1,1 @@
-FN("w43cce0",{"w": "void __thiscall FUN_0043cce0(int param_1,undefined4 *param_2)\n\n{\n  *param_2 = *(undefined4 *)(param_1 + 4);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})
+FN("w43cce0",{"w": "undefined4 * __thiscall FUN_0043cce0(void *this,undefined4 *param_1)\n\n{\n  *param_1 = *(undefined4 *)((int)this + 4);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

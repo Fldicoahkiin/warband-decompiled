@@ -1,1 +1,1 @@
-FN("w419a60",{"w": "void __thiscall FUN_00419a60(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)\n\n{\n  *param_1 = *param_2;\n  param_1[1] = *param_3;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w419a60",{"w": "void * __thiscall FUN_00419a60(void *this,undefined4 *param_1,undefined4 *param_2)\n\n{\n  *(undefined4 *)this = *param_1;\n  *(undefined4 *)((int)this + 4) = *param_2;\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

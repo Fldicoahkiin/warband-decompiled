@@ -1,1 +1,1 @@
-FN("w43c5c0",{"w": "void FUN_0043c5c0(int param_1,int param_2,undefined4 param_3)\n\n{\n  for (; param_1 != param_2; param_1 = param_1 + 0x90) {\n    rglString::operator=(param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})
+FN("w43c5c0",{"w": "void FUN_0043c5c0(void *param_1,void *param_2,undefined4 *param_3)\n\n{\n  for (; param_1 != param_2; param_1 = (void *)((int)param_1 + 0x90)) {\n    rglString::operator=(param_1,param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

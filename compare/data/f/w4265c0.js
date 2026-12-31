@@ -1,0 +1,1 @@
+FN("w4265c0",{"w": "undefined4 * FUN_004265c0(undefined4 *param_1,undefined4 *param_2)\n\n{\n  *param_1 = *param_2;\n  param_1[1] = param_2[1];\n  param_1[2] = param_2[2];\n  param_1[3] = 0x3f800000;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

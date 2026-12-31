@@ -1,0 +1,1 @@
+FN("eba300",{"l": "/* CCallback<Steam_manager, GSPolicyResponse_t, true>::GetCallbackSizeBytes() */\n\nundefined8 CCallback<Steam_manager,GSPolicyResponse_t,true>::GetCallbackSizeBytes(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

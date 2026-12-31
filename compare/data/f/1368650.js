@@ -1,0 +1,1 @@
+FN("1368650",{"l": "void FUN_01368650(void)\n\n{\n  hkMemoryResourceHandle::hkMemoryResourceHandle();\n  return;\n}", "m": "void hkMemoryResourceHandle::hkMemoryResourceHandle(void)\n\n{\n  hkMemoryResourceHandle::hkMemoryResourceHandle();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

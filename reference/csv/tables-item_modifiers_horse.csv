@@ -1,0 +1,14 @@
+﻿Name 名字,Speed 速度,Maneuver 灵活,Charge 冲撞,Hit points 生命,Requirement 要求
+imod_lame,−10,−5,,,
+imod_swaybacked,−4,−2,,,
+imod_stubborn,,,,+5,+1
+imod_timid,timid_modifier_speed_bonus,,,,−1
+imod_meek,meek_modifier_speed_bonus,,,,
+imod_spirited,+2,+1,+1,,
+imod_champion,+4,+2,+2,,+2
+imod_heavy,,,+4,+10,
+imod_cracked,,,,−56,
+imod_battered,,,,−26,
+imod_thick,,,,+47,
+imod_reinforced,,,,+83,
+imod_lordly,,,,+155,

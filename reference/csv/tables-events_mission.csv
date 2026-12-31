@@ -1,0 +1,22 @@
+﻿Number 编号,Name 名字,When,什么时候,Parameters,参数,What the answer does,结果怎样用,Confidence 把握,Functions 函数
+-15,ti_server_player_joined,Server: a player has come in; also for the player of the server itself,服务器：有玩家加入，服务器自己的玩家也算,1 player,1 玩家,—,—,certain,"Tactical_window::check, Server_network::network_server_process_received_event, Network_manager::start_server"
+-16,ti_on_multiplayer_mission_end,A multiplayer mission ends,联机战斗结束,—,—,—,—,certain,Tactical_window::check
+-19,ti_before_mission_start,The scene is about to be built,将要建立场景,"1 terrain, see terrain types",1 地形，见地形,—,—,certain,Mission::setup_battle_scene
+-20,ti_after_mission_start,"The scene stands, before the first picture",场景已建好，第一帧之前,1 terrain,1 地形,—,—,certain,Mission::setup_battle_scene
+-21,ti_tab_pressed,The key for leaving is pressed,按下“离开”键,—,—,Other than 0: the mission ends.,不为 0 时离开战斗场景。,certain,Tactical_window::check
+-22,ti_inventory_key_pressed,The key for the inventory is pressed,按下“物品栏”键,—,—,Other than 0: the inventory opens.,不为 0 时打开物品栏。,certain,Tactical_window::check
+-23,ti_escape_pressed,"The escape key is pressed, not while the list of orders is open",按下 Esc 键，命令列表打开时除外,—,—,Other than 0: the mission ends.,不为 0 时离开战斗场景。,certain,Tactical_window::check
+-24,ti_battle_window_opened,"The scene is shown, also when the player comes back from another screen",显示场景画面，从其他界面回来时也触发,—,—,—,—,certain,Tactical_window::activate
+-25,ti_on_agent_spawn,A human or a horse has come in,一个人或一匹马进场,"1 agent; 2 entry point, −1 for a horse that comes in without a rider",1 场上单位；2 进场点，单独进场的马为 −1,—,—,certain,"Mission::add_agent_aux, Mission::add_agent, Mission::add_horse"
+-26,ti_on_agent_killed_or_wounded,An agent has fallen,一个单位倒下,"1 agent, 2 who struck it, 3: 0 killed, 1 wounded",1 场上单位，2 击倒它的单位，3：0 死亡，1 受伤,1: dies. Greater: is only wounded.,1 表示死亡，更大的数表示只受伤。,certain,Agent::become_dead
+-27,ti_on_agent_knocked_down,An agent with agent_set_no_death_knock_down_only falls and gets up again,设了 agent_set_no_death_knock_down_only 的单位倒下后再爬起,"1 agent, 2 who struck it, 3: 0",1 场上单位，2 击倒它的单位，3：0,—,—,certain,Agent::become_knocked_down
+-28,ti_on_agent_hit,"An agent is hit. reg0: weapon, pos0: place and direction of the blow.",单位受击。reg0 是武器，pos0 是命中的位置和方向。,"1 who is hit, 2 who strikes, 3 damage, 4 bone that was hit, 5 missile or −1",1 受击者，2 攻击者，3 伤害，4 命中的骨头，5 投射物，没有时为 −1,0 or more: takes the place of the damage.,大于等于 0 时取代伤害值。,certain,Agent::handle_blows
+-29,ti_on_player_exit,Server: a player leaves,服务器：玩家离开,1 player,1 玩家,—,—,certain,Server_network::disconnect_player_immediate
+-30,ti_on_leave_area,The player confirms leaving the area,玩家确认离开该区域,—,—,—,—,certain,Tactical_window::check
+-53,ti_on_item_picked_up,An item is picked up from the ground. In multiplayer only on the server.,从地上捡起物品。联机时只在服务器触发。,"1 agent, 2 item, 3 prop, which is deleted afterwards",1 场上单位，2 物品，3 物件实例，之后会被删除,—,—,certain,Server_network::process_pick_up_item_event
+-54,ti_on_item_dropped,An agent drops an item,单位丢下物品,"1 agent, 2 item, 3 prop",1 场上单位，2 物品，3 物件实例,—,—,certain,Agent::drop_item_aux
+-55,ti_on_agent_mount,A human mounts a horse,上马,"1 rider, 2 horse",1 骑手，2 马,—,—,certain,"Agent::handle_movement_actions, Agent::set_horse_agent_id_client"
+-56,ti_on_agent_dismount,"A human dismounts, or the horse falls",下马，或马倒下,"1 rider, 2 horse",1 骑手，2 马,—,—,certain,"Agent::handle_movement_actions, Agent::become_dead, Agent::set_horse_agent_id_client"
+-57,ti_on_item_wielded,An item is taken into a hand,把物品拿到手里,"1 agent, 2 item",1 场上单位，2 物品,—,—,certain,Agent::set_wielded_item
+-58,ti_on_item_unwielded,"An item is put away, before −57 for the one that takes its place",收起手里的物品，先于换上那件的 −57,"1 agent, 2 item",1 场上单位，2 物品,—,—,certain,Agent::set_wielded_item
+-71,ti_on_order_issued,An agent gives an order,单位发出命令,"1 order, 2 agent",1 命令，2 场上单位,—,—,certain,Agent::issue_order

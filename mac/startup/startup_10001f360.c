@@ -1,0 +1,117 @@
+// FUN_10001f360  macOS 0x10001f360
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_10001f360(void)
+
+{
+  _DAT_1012c4ee0 = "type";
+  _DAT_1012c4ee8 = 0;
+  _DAT_1012c4ef0 = PTR_PTR_100dd7678;
+  DAT_1012c4ef8 = 0x18;
+  DAT_1012c4ef9 = 3;
+  _DAT_1012c4efa = 0;
+  _DAT_1012c4efc = 0;
+  _DAT_1012c4efe = 0xc;
+  _DAT_1012c4f00 = 0;
+  _DAT_1012c4f08 = "position";
+  _DAT_1012c4f18 = 0;
+  _DAT_1012c4f10 = 0;
+  DAT_1012c4f20 = 0xc;
+  DAT_1012c4f21 = 0;
+  _DAT_1012c4f22 = 0;
+  _DAT_1012c4f24 = 0;
+  _DAT_1012c4f26 = 0x10;
+  _DAT_1012c4f28 = 0;
+  _DAT_1012c4f30 = "direction";
+  _DAT_1012c4f40 = 0;
+  _DAT_1012c4f38 = 0;
+  DAT_1012c4f48 = 0xc;
+  DAT_1012c4f49 = 0;
+  _DAT_1012c4f4a = 0;
+  _DAT_1012c4f4c = 0;
+  _DAT_1012c4f4e = 0x20;
+  _DAT_1012c4f50 = 0;
+  _DAT_1012c4f58 = "color";
+  _DAT_1012c4f68 = 0;
+  _DAT_1012c4f60 = 0;
+  DAT_1012c4f70 = 8;
+  DAT_1012c4f71 = 0;
+  _DAT_1012c4f72 = 0;
+  _DAT_1012c4f74 = 0;
+  _DAT_1012c4f76 = 0x30;
+  _DAT_1012c4f78 = 0;
+  _DAT_1012c4f80 = "angle";
+  _DAT_1012c4f90 = 0;
+  _DAT_1012c4f88 = 0;
+  DAT_1012c4f98 = 0xb;
+  DAT_1012c4f99 = 0;
+  _DAT_1012c4f9a = 0;
+  _DAT_1012c4f9c = 0;
+  _DAT_1012c4f9e = 0x34;
+  _DAT_1012c4fa0 = 0;
+  _DAT_1012c4fa8 = "range";
+  _DAT_1012c4fb8 = 0;
+  _DAT_1012c4fb0 = 0;
+  DAT_1012c4fc0 = 0xb;
+  DAT_1012c4fc1 = 0;
+  _DAT_1012c4fc2 = 0;
+  _DAT_1012c4fc4 = 0;
+  _DAT_1012c4fc6 = 0x38;
+  _DAT_1012c4fc8 = 0;
+  _DAT_1012c4fd0 = "fadeStart";
+  _DAT_1012c4fe0 = 0;
+  _DAT_1012c4fd8 = 0;
+  DAT_1012c4fe8 = 0xb;
+  DAT_1012c4fe9 = 0;
+  _DAT_1012c4fea = 0;
+  _DAT_1012c4fec = 0;
+  _DAT_1012c4fee = 0x3c;
+  _DAT_1012c4ff0 = 0;
+  _DAT_1012c4ff8 = "fadeEnd";
+  _DAT_1012c5008 = 0;
+  _DAT_1012c5000 = 0;
+  DAT_1012c5010 = 0xb;
+  DAT_1012c5011 = 0;
+  _DAT_1012c5012 = 0;
+  _DAT_1012c5014 = 0;
+  _DAT_1012c5016 = 0x40;
+  _DAT_1012c5018 = 0;
+  _DAT_1012c5020 = "decayRate";
+  _DAT_1012c5030 = 0;
+  _DAT_1012c5028 = 0;
+  DAT_1012c5038 = 5;
+  DAT_1012c5039 = 0;
+  _DAT_1012c503a = 0;
+  _DAT_1012c503c = 0;
+  _DAT_1012c503e = 0x44;
+  _DAT_1012c5040 = 0;
+  _DAT_1012c5048 = "intensity";
+  _DAT_1012c5058 = 0;
+  _DAT_1012c5050 = 0;
+  DAT_1012c5060 = 0xb;
+  DAT_1012c5061 = 0;
+  _DAT_1012c5062 = 0;
+  _DAT_1012c5064 = 0;
+  _DAT_1012c5066 = 0x48;
+  _DAT_1012c5068 = 0;
+  _DAT_1012c5070 = "shadowCaster";
+  _DAT_1012c5080 = 0;
+  _DAT_1012c5078 = 0;
+  DAT_1012c5088 = 1;
+  DAT_1012c5089 = 0;
+  _DAT_1012c508a = 0;
+  _DAT_1012c508c = 0;
+  _DAT_1012c508e = 0x4c;
+  _DAT_1012c5090 = 0;
+  FUN_10080e1c0(&DAT_103889e18,"hkxLight",&DAT_103b89270,0x50,0,0,&PTR_s_LightType_100c14790,1,
+                &DAT_1012c4ee0,0xb,0,0,0,3);
+  _DAT_103889e68 = "hkxLight";
+  _DAT_103889e70 = "!hkxLight";
+  _DAT_103889e78 = FUN_10001f2f0;
+  _DAT_103889e80 = FUN_10001f300;
+  _DAT_103889e88 = PTR_vtable_100c10570 + 0x10;
+  _DAT_103889e90 = 0x50;
+  return;
+}
+

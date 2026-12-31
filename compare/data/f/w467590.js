@@ -1,0 +1,1 @@
+FN("w467590",{"w": "int * __thiscall FUN_00467590(int *param_1,int *param_2)\n\n{\n  int iVar1;\n  \n  if ((*param_1 == 0) || (iVar1 = *(int *)(*param_1 + 0x18), iVar1 == 0)) {\n    *param_2 = 0;\n    return param_2;\n  }\n  *param_2 = iVar1;\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

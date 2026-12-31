@@ -1,0 +1,16 @@
+// _wcstombs  Windows 0x62aef7
+
+/* Library Function - Single Match
+    _wcstombs
+   
+   Library: Visual Studio 2008 Release */
+
+size_t __cdecl _wcstombs(char *_Dest,wchar_t *_Source,size_t _MaxCount)
+
+{
+  size_t sVar1;
+  
+  sVar1 = __wcstombs_l_helper(_Dest,_Source,_MaxCount,0);
+  return sVar1;
+}
+

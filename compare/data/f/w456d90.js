@@ -1,0 +1,1 @@
+FN("w456d90",{"w": "undefined4 __fastcall FUN_00456d90(int param_1)\n\n{\n  if ((*(char *)(param_1 + 0x4940) != '\\0') &&\n     ((*(char *)(param_1 + 0x4941) != '\\0' || (*(float *)(param_1 + 0xe7d8) <= _DAT_0085f76c)))) {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

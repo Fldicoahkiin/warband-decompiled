@@ -1,0 +1,105 @@
+// hkpConvexPenetrationUtil::convertResultToFeature(hkcdWingedEdge&, hkcdWingedEdge::Triangle*, hkpGskOut&)  Windows 0x732bc0
+
+void __thiscall FUN_00732bc0(int param_1,undefined4 param_2,float *param_3,float *param_4)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  int iVar11;
+  float fVar12;
+  float *pfVar13;
+  int iVar14;
+  float local_2c;
+  float local_28;
+  float local_24;
+  
+  iVar14 = 0;
+  do {
+    puVar9 = (undefined4 *)param_3[4];
+    puVar10 = *(undefined4 **)(param_1 + 0x68);
+    *puVar10 = *puVar9;
+    puVar10[1] = puVar9[1];
+    puVar10[2] = puVar9[2];
+    puVar10[3] = puVar9[3];
+    puVar9 = (undefined4 *)param_3[8];
+    iVar11 = *(int *)(param_1 + 0x68);
+    *(undefined4 *)(iVar11 + 0x10) = *puVar9;
+    *(undefined4 *)(iVar11 + 0x14) = puVar9[1];
+    *(undefined4 *)(iVar11 + 0x18) = puVar9[2];
+    *(undefined4 *)(iVar11 + 0x1c) = puVar9[3];
+    puVar9 = (undefined4 *)param_3[0xc];
+    iVar11 = *(int *)(param_1 + 0x68);
+    *(undefined4 *)(iVar11 + 0x20) = *puVar9;
+    *(undefined4 *)(iVar11 + 0x24) = puVar9[1];
+    *(undefined4 *)(iVar11 + 0x28) = puVar9[2];
+    *(undefined4 *)(iVar11 + 0x2c) = puVar9[3];
+    iVar11 = *(int *)(param_1 + 0x68);
+    FUN_0070bcc0(&DAT_02dad250,iVar11,iVar11 + 0x10,iVar11 + 0x20,&local_2c);
+    if (((0.0 <= local_2c) && (0.0 <= local_28)) && (0.0 <= local_24)) break;
+    param_3 = (float *)FUN_00734f90(param_3);
+    iVar14 = iVar14 + 1;
+  } while (iVar14 < 10);
+  fVar12 = param_3[4];
+  puVar9 = *(undefined4 **)(param_1 + 0x60);
+  *puVar9 = *(undefined4 *)((int)fVar12 + 0x10);
+  puVar9[1] = *(undefined4 *)((int)fVar12 + 0x14);
+  puVar9[2] = *(undefined4 *)((int)fVar12 + 0x18);
+  puVar9[3] = *(undefined4 *)((int)fVar12 + 0x1c);
+  puVar9 = *(undefined4 **)(param_1 + 100);
+  *puVar9 = *(undefined4 *)((int)fVar12 + 0x20);
+  puVar9[1] = *(undefined4 *)((int)fVar12 + 0x24);
+  puVar9[2] = *(undefined4 *)((int)fVar12 + 0x28);
+  puVar9[3] = *(undefined4 *)((int)fVar12 + 0x2c);
+  fVar12 = param_3[8];
+  iVar14 = *(int *)(param_1 + 0x60);
+  *(undefined4 *)(iVar14 + 0x10) = *(undefined4 *)((int)fVar12 + 0x10);
+  *(undefined4 *)(iVar14 + 0x14) = *(undefined4 *)((int)fVar12 + 0x14);
+  *(undefined4 *)(iVar14 + 0x18) = *(undefined4 *)((int)fVar12 + 0x18);
+  *(undefined4 *)(iVar14 + 0x1c) = *(undefined4 *)((int)fVar12 + 0x1c);
+  iVar14 = *(int *)(param_1 + 100);
+  *(undefined4 *)(iVar14 + 0x10) = *(undefined4 *)((int)fVar12 + 0x20);
+  *(undefined4 *)(iVar14 + 0x14) = *(undefined4 *)((int)fVar12 + 0x24);
+  *(undefined4 *)(iVar14 + 0x18) = *(undefined4 *)((int)fVar12 + 0x28);
+  *(undefined4 *)(iVar14 + 0x1c) = *(undefined4 *)((int)fVar12 + 0x2c);
+  fVar12 = param_3[0xc];
+  iVar14 = *(int *)(param_1 + 0x60);
+  *(undefined4 *)(iVar14 + 0x20) = *(undefined4 *)((int)fVar12 + 0x10);
+  *(undefined4 *)(iVar14 + 0x24) = *(undefined4 *)((int)fVar12 + 0x14);
+  *(undefined4 *)(iVar14 + 0x28) = *(undefined4 *)((int)fVar12 + 0x18);
+  *(undefined4 *)(iVar14 + 0x2c) = *(undefined4 *)((int)fVar12 + 0x1c);
+  iVar14 = *(int *)(param_1 + 100);
+  *(undefined4 *)(iVar14 + 0x20) = *(undefined4 *)((int)fVar12 + 0x20);
+  *(undefined4 *)(iVar14 + 0x24) = *(undefined4 *)((int)fVar12 + 0x24);
+  *(undefined4 *)(iVar14 + 0x28) = *(undefined4 *)((int)fVar12 + 0x28);
+  *(undefined4 *)(iVar14 + 0x2c) = *(undefined4 *)((int)fVar12 + 0x2c);
+  *(undefined4 *)(param_1 + 0x6c) = 3;
+  pfVar13 = *(float **)(param_1 + 0x60);
+  fVar12 = pfVar13[1];
+  fVar1 = pfVar13[2];
+  fVar2 = pfVar13[3];
+  fVar3 = pfVar13[5];
+  fVar4 = pfVar13[6];
+  fVar5 = pfVar13[7];
+  fVar6 = pfVar13[9];
+  fVar7 = pfVar13[10];
+  fVar8 = pfVar13[0xb];
+  param_4[4] = local_2c * *pfVar13 + local_28 * pfVar13[4] + local_24 * pfVar13[8];
+  param_4[5] = fVar6 * local_24 + fVar3 * local_28 + fVar12 * local_2c;
+  param_4[6] = fVar7 * local_24 + fVar4 * local_28 + fVar1 * local_2c;
+  param_4[7] = local_24 * fVar8 + local_28 * fVar5 + local_2c * fVar2;
+  param_4[8] = -param_3[0x10];
+  *param_4 = -*param_3;
+  param_4[1] = -param_3[1];
+  param_4[2] = -param_3[2];
+  param_4[3] = -param_3[3];
+  return;
+}
+

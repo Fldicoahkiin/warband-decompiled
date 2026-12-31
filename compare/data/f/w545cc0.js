@@ -1,0 +1,1 @@
+FN("w545cc0",{"w": "undefined4 FUN_00545cc0(undefined4 param_1,int param_2)\n\n{\n  rglString::operator=(&DAT_007c0dd8);\n  Game::run_game_script(0x13,param_2 / 0x18,param_2);\n  FUN_004536e0(&DAT_00dd10cc);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

@@ -1,0 +1,1 @@
+FN("11cc710",{"l": "void FUN_011cc710(void)\n\n{\n  hkStorageSkinnedMeshShape::hkStorageSkinnedMeshShape();\n  return;\n}", "m": "void hkStorageSkinnedMeshShape::hkStorageSkinnedMeshShape(void)\n\n{\n  hkStorageSkinnedMeshShape::hkStorageSkinnedMeshShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

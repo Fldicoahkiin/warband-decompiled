@@ -1,0 +1,1 @@
+FN("eba7b0",{"l": "/* CMyD3DApplication::FindBestFullscreenMode(bool, bool) */\n\nundefined8 CMyD3DApplication::FindBestFullscreenMode(bool param_1,bool param_2)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

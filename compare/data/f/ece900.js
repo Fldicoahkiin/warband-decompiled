@@ -1,0 +1,1 @@
+FN("ece900",{"l": "/* Group_window::full_screen() */\n\nundefined8 Group_window::full_screen(void)\n\n{\n  return 0;\n}", "m": "undefined8 Group_window::full_screen(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

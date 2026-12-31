@@ -1,0 +1,1 @@
+FN("w40f4f0",{"w": "void FUN_0040f4f0(int *param_1)\n\n{\n  *param_1 = *(int *)(*param_1 + 0x10);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

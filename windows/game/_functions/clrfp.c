@@ -1,0 +1,15 @@
+// __clrfp  Windows 0x63f91a
+
+/* Library Function - Single Match
+    __clrfp
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release */
+
+int __clrfp(void)
+
+{
+  short in_FPUStatusWord;
+  
+  return (int)in_FPUStatusWord;
+}
+

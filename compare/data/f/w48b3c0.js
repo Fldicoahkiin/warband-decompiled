@@ -1,0 +1,1 @@
+FN("w48b3c0",{"w": "uint __fastcall FUN_0048b3c0(int param_1)\n\n{\n  return *(uint *)(param_1 + 0xbd0) & 0xff;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 3]})

@@ -1,0 +1,1 @@
+FN("w552d40",{"w": "void FUN_00552d40(undefined4 param_1,int param_2)\n\n{\n  undefined4 local_8 [2];\n  \n  local_8[0] = param_1;\n  if (param_2 < 0x2b) {\n    Item::set_modifier(param_2);\n  }\n  Mission::add_horse(cur_game + 0x1620c,local_8,1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 22]})

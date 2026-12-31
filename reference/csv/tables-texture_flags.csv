@@ -1,0 +1,13 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,tf_no_mipmaps,"Always loaded in full size, whatever the setting for the detail of textures; never loaded on demand",不受贴图精度设置影响，总是按原尺寸载入；不按需载入,certain,"rglTexture::init_Imp, rglTexture::is_ondemand_texture_calc"
+0x00000002,tf_max_quality,The same; it is also kept when the settings change.,同上；更改设置时也保留在内存里。,certain,"rglTexture::init_Imp, rglResource_manager::delete_image_textures_for_newconfig"
+0x00000004,tf_is_normal_map,Loaded only when shaders are on ,只在打开着色器时载入,certain,rglTexture::init_Imp
+0x00000008,tf_is_multilanguage,Looked for in Textures/languages/<language> first,先在 Textures/languages/<语言> 里找,certain,rglTexture::init_Imp
+0x00000010,tf_no_hdr,Not loaded while HDR is on. The Linux version never loads it.,HDR 打开时不载入。Linux 版从不载入。,certain,rglTexture::init_Imp
+0x00000020,tf_hdr,Not loaded while HDR is off. Only the Windows version tests it.,HDR 关闭时不载入。只有 Windows 版检查。,certain,
+0x00000040,tf_is_cubemap,"Six pictures for a cube, for reflections. Loaded only when shaders are on; the Linux version does not load it at all.",六个面的立方体贴图，用于反射。只在打开着色器时载入，Linux 版完全不载入。,certain,"rglTexture::init_Imp, rglRenderer::process_render_record_main"
+0x00000080,tf_no_ondemand,"Loaded at the start, never on demand",启动时载入，不按需载入,certain,rglTexture::is_ondemand_texture_calc
+0x00300000,tf_uv_mode_mask,No function was found that tests it,没有找到检查它的函数,likely,
+0x0f000000,tf_num_frames_mask,"Animated: 4 × n pictures in the files <name>_0.dds, <name>_1.dds and so on",动态贴图：4 × n 张画面，文件名为 <名字>_0.dds、<名字>_1.dds，依次类推,certain,"rglTexture::init_Imp, rglTexture::get_cur_handle"
+0x10000000,tf_ondemand,Set by the program when the texture is loaded only while it is needed (use_ondemand_textures_),由程序设定：贴图只在需要时载入（use_ondemand_textures_）,certain,"rglTexture::is_ondemand_texture_calc, rglTexture::get_cur_handle"
+0x20000000,tf_restore_ondemand,Set by the program: a target for drawing that is made again when it is needed,由程序设定：用作绘制目标，需要时重新建立,likely,"rglRenderer::set_render_target, rglResource_manager::restore_resources"

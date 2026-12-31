@@ -1,0 +1,3 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,qf_show_progression,The list and the description of quests show the progress in percent,任务列表和说明里显示进度百分比,certain,"Quests_window::update_quest_description, Quests_window::activate"
+0x00000002,qf_random_quest,"Can be given more than once: start_quest announces it even when it was taken before, and complete_quest clears its state instead of marking it as finished.",可以重复发布：以前接过时 start_quest 仍会提示；结束时清空状态，不标记为已完成。,certain,"Game::start_quest, Game::finish_quest"

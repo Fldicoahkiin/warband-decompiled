@@ -1,0 +1,1 @@
+FN("m100a232a4",{"m": "void FUN_100a232a4(void)\n\n{\n  TiXmlElement::TiXmlElement();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 4, 0]})

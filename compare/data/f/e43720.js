@@ -1,0 +1,1 @@
+FN("e43720",{"l": "/* rglBody::resource_type() */\n\nundefined8 rglBody::resource_type(void)\n\n{\n  return 6;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

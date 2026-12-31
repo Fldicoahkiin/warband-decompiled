@@ -1,0 +1,1 @@
+FN("e22240",{"l": "/* rglKeys::shorts_to_int(short&, short&) */\n\nuint __thiscall rglKeys::shorts_to_int(rglKeys *this,short *param_1,short *param_2)\n\n{\n  return (int)*param_1 << 0x10 | (int)*param_2;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})

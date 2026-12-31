@@ -1,0 +1,1 @@
+FN("w432090",{"w": "undefined4 FUN_00432090(LPCSTR param_1)\n\n{\n  HANDLE hFindFile;\n  _WIN32_FIND_DATAA local_140;\n  \n  hFindFile = FindFirstFileA(param_1,&local_140);\n  if (hFindFile == (HANDLE)0xffffffff) {\n    return 0;\n  }\n  FindClose(hFindFile);\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 16]})

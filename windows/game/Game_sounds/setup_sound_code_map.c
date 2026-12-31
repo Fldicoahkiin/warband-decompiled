@@ -1,0 +1,42 @@
+// Game_sounds::setup_sound_code_map()  Windows 0x4e0bc0
+
+void __fastcall FUN_004e0bc0(int *param_1)
+
+{
+  char cVar1;
+  int *piVar2;
+  undefined **ppuVar3;
+  int iVar4;
+  int iVar5;
+  int *local_4;
+  
+  local_4 = param_1 + 2;
+  ppuVar3 = &PTR_s_snd_click_00860d08;
+  do {
+    iVar4 = 0;
+    iVar5 = -1;
+    do {
+      if (*param_1 <= iVar4) {
+        if (iVar5 == -1) {
+          piVar2 = (int *)(**(code **)(PTR_vftable_008617a0 + 0x28))
+                                    ("WARNING: UNABLE TO MAP SOUND CODE: ");
+          piVar2 = (int *)(**(code **)(*piVar2 + 0x28))(*ppuVar3);
+          (**(code **)(*piVar2 + 0x28))(&DAT_007bf1fc);
+        }
+        break;
+      }
+      cVar1 = FUN_00453050(*ppuVar3);
+      if (cVar1 != '\0') {
+        iVar5 = iVar4;
+      }
+      iVar4 = iVar4 + 1;
+    } while (iVar5 == -1);
+    *local_4 = iVar5;
+    ppuVar3 = ppuVar3 + 1;
+    local_4 = local_4 + 1;
+    if (0x860f0f < (int)ppuVar3) {
+      return;
+    }
+  } while( true );
+}
+

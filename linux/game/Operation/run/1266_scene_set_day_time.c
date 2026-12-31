@@ -1,0 +1,5 @@
+// 1266 scene_set_day_time  Linux
+  if (ctx.0x0 != -19) END
+  if (P0 < 0) END
+  mission.0xd8b0 = float((P0 % 24))
+  END

@@ -1,0 +1,1 @@
+FN("w49ffd0",{"w": "undefined4 __fastcall FUN_0049ffd0(int param_1)\n\n{\n  uint uVar1;\n  \n  uVar1 = *(uint *)(param_1 + 0xbd0) & 0xff;\n  if ((((uVar1 == 5) || (uVar1 == 6)) || (uVar1 == 0x12)) || (uVar1 == 10)) {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

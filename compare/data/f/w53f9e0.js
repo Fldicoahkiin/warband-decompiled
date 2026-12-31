@@ -1,0 +1,1 @@
+FN("w53f9e0",{"w": "undefined4 FUN_0053f9e0(uint param_1)\n\n{\n  if ((((param_1 & 7) < 2) || (6 < (param_1 & 7))) && (param_1 != 7)) {\n    return 0;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

@@ -1,0 +1,18 @@
+// FUN_10093b2b2  macOS 0x10093b2b2
+
+void FUN_10093b2b2(void)
+
+{
+  *(int *)(DAT_1018450c8 + 0xa6d0) = DAT_1018453a0;
+  DAT_1018453a0 = DAT_1018453a0 + 1;
+  FUN_100a25bdc();
+  DAT_101464739 = 0;
+  DAT_10383efa0 = 0x3f000000;
+  DAT_10383efa4 = 0x3f266666;
+  DAT_10383efa8._0_4_ = 0x3c8b4396;
+  DAT_10383efa8._4_4_ = 0x3c8b4396;
+  DAT_10383efb0 = 0;
+  FUN_1008d7392(&DAT_10383e800);
+  return;
+}
+

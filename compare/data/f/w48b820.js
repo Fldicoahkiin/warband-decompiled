@@ -1,0 +1,1 @@
+FN("w48b820",{"w": "void FUN_0048b820(int *param_1,int *param_2)\n\n{\n  (&DAT_00de9190)[*param_1 * 0x10210] = *param_2 != 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

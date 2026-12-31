@@ -1,0 +1,1 @@
+FN("m100a2328e",{"m": "void FUN_100a2328e(void)\n\n{\n  code *pcVar1;\n  \n                    /* WARNING: Does not return */\n  pcVar1 = (code *)invalidInstructionException();\n  (*pcVar1)();\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 3, 0]})

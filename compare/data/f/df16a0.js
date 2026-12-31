@@ -1,0 +1,1 @@
+FN("df16a0",{"l": "/* rglMesh_entity::entity_type() const */\n\nundefined8 rglMesh_entity::entity_type(void)\n\n{\n  return 1;\n}", "m": "undefined8 rglMesh_entity::entity_type(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

@@ -1,0 +1,5 @@
+﻿Name 名字,Value 值,Aggressiveness 进攻性,Courage 勇气,Bandit 匪徒
+soldier_personality,0x089,8,9,no / 否
+merchant_personality,0x007,0,7,no / 否
+escorted_merchant_personality,0x00b,0,11,no / 否
+bandit_personality,0x138,3,8,yes / 是

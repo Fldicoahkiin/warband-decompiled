@@ -1,0 +1,9 @@
+﻿Folder,文件夹,Content,内容
+Modules/<module>,Modules/<module>,"A module: its text files, module.ini and the folders below",一个模组：文本文件、module.ini 和下面这些文件夹
+Modules/<module>/SceneObj,Modules/<module>/SceneObj,Scene objects,场景物件文件
+"Modules/<module>/Resource, CommonRes","Modules/<module>/Resource, CommonRes",Resources of the module and of the game,模组和游戏的资源文件
+"Textures, TexturesHD, Modules/<module>/Textures","Textures, TexturesHD, Modules/<module>/Textures",Textures,贴图
+"Sounds, Music","Sounds, Music",Sounds and music,声音和音乐
+"languages/<language>, Modules/<module>/languages/<language>","languages/<language>, Modules/<module>/languages/<language>",Language files,语言文件
+"Data, Modules/<module>/Data","Data, Modules/<module>/Data","Modifiers, plants, ground, skies, font, ragdolls",物品修正、植被、地面、天空、字体、布娃娃
+"GLShaders, GLShadersOptimized","GLShaders, GLShadersOptimized",Shaders of the macOS and Linux versions,macOS 和 Linux 版的着色器

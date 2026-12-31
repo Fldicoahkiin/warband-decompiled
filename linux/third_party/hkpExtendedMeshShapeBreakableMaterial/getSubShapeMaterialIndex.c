@@ -1,0 +1,22 @@
+// hkpExtendedMeshShapeBreakableMaterial::getSubShapeMaterialIndex(hkcdShape const*, unsigned int) const  Linux 0x128e540
+
+/* hkpExtendedMeshShapeBreakableMaterial::getSubShapeMaterialIndex(hkcdShape const*, unsigned int)
+   const */
+
+undefined2 __thiscall
+hkpExtendedMeshShapeBreakableMaterial::getSubShapeMaterialIndex
+          (hkpExtendedMeshShapeBreakableMaterial *this,hkcdShape *param_1,uint param_2)
+
+{
+  ulong uVar1;
+  
+  if (param_1[0xc] == (hkcdShape)0x9) {
+    param_1 = *(hkcdShape **)(param_1 + 0x58);
+  }
+  uVar1 = (ulong)((param_2 & 0x7fffffff) >> (0x20U - (char)*(undefined4 *)(param_1 + 0xe8) & 0x1f));
+  if ((int)param_2 < 0) {
+    return *(undefined2 *)(uVar1 * 0x50 + *(long *)(param_1 + 0x100) + 2);
+  }
+  return *(undefined2 *)(uVar1 * 0x90 + *(long *)(param_1 + 0xf0) + 2);
+}
+

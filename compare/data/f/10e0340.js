@@ -1,0 +1,1 @@
+FN("10e0340",{"l": "/* CD3DFont::EndRendering() */\n\nvoid CD3DFont::EndRendering(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

@@ -1,0 +1,1 @@
+FN("w41e550",{"w": "uint FUN_0041e550(short *param_1,short *param_2)\n\n{\n  return (int)*param_1 << 0x10 | (int)*param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

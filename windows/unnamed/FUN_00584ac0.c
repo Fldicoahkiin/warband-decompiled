@@ -1,0 +1,21 @@
+// FUN_00584ac0  Windows 0x584ac0
+
+void __thiscall FUN_00584ac0(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  int iVar1;
+  
+  FUN_00452fb0(param_2);
+  FUN_00453000(&DAT_007c0dd8);
+  param_2 = 0;
+  *(undefined4 *)(param_1 + 0x1580 + *(int *)(param_1 + 0x37c) * 4) = *param_3;
+  *(undefined1 *)(param_1 + 0x15c0 + *(int *)(param_1 + 0x37c)) = 0;
+  iVar1 = *(int *)(param_1 + 0x37c);
+  if (0 < iVar1) {
+    param_2 = *(undefined4 *)(param_1 + 0x15cc + iVar1 * 4);
+  }
+  *(undefined4 *)(param_1 + 0x15d0 + iVar1 * 4) = param_2;
+  *(int *)(param_1 + 0x37c) = *(int *)(param_1 + 0x37c) + 1;
+  return;
+}
+

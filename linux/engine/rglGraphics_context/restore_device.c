@@ -1,0 +1,113 @@
+// rglGraphics_context::restore_device()  Linux 0xed5750
+
+/* rglGraphics_context::restore_device() */
+
+void __thiscall rglGraphics_context::restore_device(rglGraphics_context *this)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined1 *puVar3;
+  
+  invalidate_resources(this);
+  this[0xe8] = (rglGraphics_context)0x0;
+  this[0xe9] = (rglGraphics_context)0x1;
+  this[0xea] = (rglGraphics_context)0x1;
+  this[0xeb] = (rglGraphics_context)0x1;
+  glGetFloatv(0x84ff,this + 0xf0);
+  this[0xe8] = (rglGraphics_context)0x1;
+  this[0xec] = (rglGraphics_context)(2.0 < *(float *)(this + 0xf0));
+  restore_sampler_states(this);
+  puVar2 = ::operator_new(8);
+  *(undefined4 **)(this + 0x228) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 1;
+  *(undefined1 *)((long)puVar2 + 5) = 1;
+  *puVar2 = 4;
+  puVar2 = ::operator_new(8);
+  *(undefined4 **)(this + 0x230) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *(undefined1 *)((long)puVar2 + 5) = 1;
+  *puVar2 = 4;
+  puVar2 = ::operator_new(8);
+  *(undefined4 **)(this + 0x238) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 1;
+  *(undefined1 *)((long)puVar2 + 5) = 0;
+  *puVar2 = 4;
+  puVar2 = ::operator_new(8);
+  *(undefined4 *)(this + 0xfc) = 0x204;
+  *(undefined4 **)(this + 0x240) = puVar2;
+  *(undefined1 *)(puVar2 + 1) = 0;
+  *(undefined1 *)((long)puVar2 + 5) = 0;
+  *puVar2 = 4;
+  puVar3 = ::operator_new(0x10);
+  *(undefined1 **)(this + 0x200) = puVar3;
+  *puVar3 = 0;
+  *(undefined4 *)(puVar3 + 4) = 5;
+  *(undefined4 *)(puVar3 + 8) = 2;
+  *(undefined4 *)(puVar3 + 0xc) = 1;
+  puVar3 = ::operator_new(0x10);
+  *(undefined1 **)(this + 0x208) = puVar3;
+  *puVar3 = 1;
+  *(undefined4 *)(puVar3 + 4) = 5;
+  *(undefined4 *)(puVar3 + 8) = 6;
+  *(undefined4 *)(puVar3 + 0xc) = 1;
+  puVar3 = ::operator_new(0x10);
+  *(undefined1 **)(this + 0x210) = puVar3;
+  *puVar3 = 1;
+  *(undefined4 *)(puVar3 + 4) = 5;
+  *(undefined4 *)(puVar3 + 8) = 2;
+  *(undefined4 *)(puVar3 + 0xc) = 1;
+  puVar3 = ::operator_new(0x10);
+  *(undefined1 **)(this + 0x218) = puVar3;
+  *puVar3 = 1;
+  *(undefined4 *)(puVar3 + 4) = 1;
+  *(undefined4 *)(puVar3 + 8) = 3;
+  *(undefined4 *)(puVar3 + 0xc) = 1;
+  puVar3 = ::operator_new(0x10);
+  *(undefined1 **)(this + 0x220) = puVar3;
+  *puVar3 = 1;
+  *(undefined4 *)(puVar3 + 4) = 2;
+  *(undefined4 *)(puVar3 + 8) = 2;
+  *(undefined4 *)(puVar3 + 0xc) = 1;
+  puVar2 = ::operator_new(0xc);
+  *(undefined4 **)(this + 0x248) = puVar2;
+  *puVar2 = 2;
+  puVar2[1] = 3;
+  *(undefined1 *)(puVar2 + 2) = 0;
+  *(undefined1 *)((long)puVar2 + 9) = 0;
+  puVar2 = ::operator_new(0xc);
+  *(undefined4 **)(this + 0x250) = puVar2;
+  *puVar2 = 2;
+  puVar2[1] = 3;
+  *(undefined1 *)(puVar2 + 2) = 0;
+  *(undefined1 *)((long)puVar2 + 9) = 0;
+  puVar2 = ::operator_new(0xc);
+  *(undefined4 **)(this + 600) = puVar2;
+  *puVar2 = 2;
+  puVar2[1] = 3;
+  *(undefined1 *)(puVar2 + 2) = 0;
+  *(undefined1 *)((long)puVar2 + 9) = 1;
+  puVar2 = ::operator_new(0xc);
+  *(undefined4 **)(this + 0x260) = puVar2;
+  *puVar2 = 2;
+  puVar2[1] = 3;
+  *(undefined1 *)(puVar2 + 2) = 0;
+  *(undefined1 *)((long)puVar2 + 9) = 1;
+  puVar2 = ::operator_new(0xc);
+  *(undefined4 **)(this + 0x268) = puVar2;
+  *puVar2 = 2;
+  puVar2[1] = 2;
+  *(undefined1 *)(puVar2 + 2) = 0;
+  *(undefined1 *)((long)puVar2 + 9) = 0;
+  uVar1 = rgl_config._292_4_;
+  *(undefined8 *)(this + 0x270) = *(undefined8 *)(this + 0x228);
+  *(undefined8 *)(this + 0x278) = *(undefined8 *)(this + 0x200);
+  *(undefined8 *)(this + 0x280) = *(undefined8 *)(this + 0x248);
+  rgl_HDR_mode_selected = rgl_config._296_4_ != 0;
+  rgl_DOF_mode_selected = uVar1 != 0;
+  update_supported_postfx_msaa_array(this);
+  update_supported_pure_msaa_array(this);
+  this[0x6c] = (rglGraphics_context)0x0;
+  return;
+}
+

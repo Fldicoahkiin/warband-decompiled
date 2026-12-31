@@ -1,0 +1,1 @@
+FN("w566470",{"w": "void __fastcall FUN_00566470(int param_1)\n\n{\n                    /* WARNING: Could not recover jumptable at 0x00566478. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  (**(code **)(param_1 + 0x10))();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

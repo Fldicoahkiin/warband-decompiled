@@ -1,0 +1,123 @@
+// hkcdPlanarGeometryPredicates::sameOrientation(hkcdPlanarGeometryPrimitives::Plane const&, hkcdPlanarGeometryPrimitives::Plane const&)  Linux 0x1134d60
+
+/* hkcdPlanarGeometryPredicates::sameOrientation(hkcdPlanarGeometryPrimitives::Plane const&,
+   hkcdPlanarGeometryPrimitives::Plane const&) */
+
+bool hkcdPlanarGeometryPredicates::sameOrientation(Plane *param_1,Plane *param_2)
+
+{
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  ulong uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  undefined4 extraout_EDX;
+  long lVar7;
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  ulong uVar14;
+  undefined1 auVar15 [16];
+  uint uVar19;
+  undefined1 auVar16 [16];
+  uint uVar20;
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  undefined1 auVar30 [16];
+  int local_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  int local_28;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  hkcdPlanarGeometryPrimitives::Plane::getExactOffset(param_1,(hkSimdInt *)&local_38);
+  uVar5 = hkcdPlanarGeometryPrimitives::Plane::getExactOffset(param_2,(hkSimdInt *)&local_28);
+  auVar13._8_4_ = 0xffffffff;
+  auVar13._0_8_ = 0xffffffffffffffff;
+  auVar13._12_4_ = -(uint)(SUB164((undefined1  [16])0x0,0xc) == 0);
+  uVar14 = auVar13._8_8_;
+  auVar16._12_4_ = iStack_2c >> 0x1f;
+  auVar16._4_4_ = auVar16._12_4_;
+  auVar16._0_4_ = auVar16._12_4_;
+  auVar16._8_4_ = auVar16._12_4_;
+  auVar23._8_8_ = -(ulong)(*(double *)(param_1 + 0x28) < 0.0) & uVar14;
+  auVar23._0_8_ = -(ulong)(*(double *)(param_1 + 0x20) < 0.0);
+  auVar18._8_8_ = 0;
+  auVar18._0_8_ = ~uVar14 & auVar16._8_8_;
+  auVar23 = auVar23 | auVar18 << 0x40;
+  lVar7 = -(ulong)(*(double *)(param_1 + 0x30) < 0.0);
+  auVar10._8_8_ = -(ulong)(*(double *)(param_1 + 0x28) == 0.0) & uVar14;
+  auVar10._0_8_ = -(ulong)(*(double *)(param_1 + 0x20) == 0.0);
+  auVar27._0_8_ = CONCAT44(-(uint)(auVar23._4_4_ == 0),-(uint)(auVar23._0_4_ == 0));
+  auVar27._8_4_ = -(uint)(auVar23._8_4_ == 0);
+  auVar27._12_4_ = -(uint)(SUB164((undefined1  [16])0x0,0xc) == auVar23._12_4_);
+  uVar19 = -(uint)(local_38 == 0 && iStack_30 == 0);
+  uVar20 = -(uint)(iStack_34 == 0 && iStack_2c == 0);
+  uVar4 = CONCAT44(uVar19 & uVar20,uVar20 & uVar19);
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = ~uVar14 & uVar4;
+  auVar8._8_8_ = uVar4;
+  auVar8._0_8_ = -(ulong)(*(double *)(param_1 + 0x30) == 0.0);
+  auVar23 = auVar10 | auVar1 << 0x40 | auVar23;
+  auVar21._8_8_ = auVar16._8_8_;
+  auVar21._0_8_ = lVar7;
+  auVar26._12_4_ = iStack_1c >> 0x1f;
+  auVar26._4_4_ = auVar26._12_4_;
+  auVar26._0_4_ = auVar26._12_4_;
+  auVar26._8_4_ = auVar26._12_4_;
+  auVar29._0_8_ = CONCAT44(-(uint)((int)((ulong)lVar7 >> 0x20) == 0),-(uint)((int)lVar7 == 0));
+  auVar29._8_4_ = -(uint)(-1 < iStack_2c);
+  auVar29._12_4_ = -(uint)(SUB164((undefined1  [16])0x0,0xc) == auVar16._12_4_);
+  auVar24._8_8_ = -(ulong)(*(double *)(param_2 + 0x28) < 0.0) & uVar14;
+  auVar24._0_8_ = -(ulong)(*(double *)(param_2 + 0x20) < 0.0);
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = ~uVar14 & auVar26._8_8_;
+  auVar24 = auVar24 | auVar2 << 0x40;
+  lVar7 = -(ulong)(*(double *)(param_2 + 0x30) < 0.0);
+  uVar19 = -(uint)(local_28 == 0 && iStack_20 == 0);
+  uVar20 = -(uint)(iStack_24 == 0 && iStack_1c == 0);
+  uVar4 = CONCAT44(uVar19 & uVar20,uVar20 & uVar19);
+  auVar17._8_8_ = -(ulong)(*(double *)(param_2 + 0x28) == 0.0) & uVar14;
+  auVar17._0_8_ = -(ulong)(*(double *)(param_2 + 0x20) == 0.0);
+  auVar3._8_8_ = 0;
+  auVar3._0_8_ = ~uVar14 & uVar4;
+  auVar22._8_8_ = auVar26._8_8_;
+  auVar22._0_8_ = lVar7;
+  auVar18 = auVar17 | auVar3 << 0x40 | auVar24;
+  auVar25._0_8_ = CONCAT44(-(uint)(auVar24._4_4_ == 0),-(uint)(auVar24._0_4_ == 0));
+  auVar25._8_4_ = -(uint)(auVar24._8_4_ == 0);
+  auVar25._12_4_ = -(uint)(auVar24._12_4_ == 0);
+  auVar12._0_8_ = CONCAT44(-(uint)((int)((ulong)lVar7 >> 0x20) == 0),-(uint)((int)lVar7 == 0));
+  auVar12._8_4_ = -(uint)(-1 < iStack_1c);
+  auVar12._12_4_ = -(uint)(SUB164((undefined1  [16])0x0,0xc) == auVar26._12_4_);
+  auVar11._0_8_ = auVar23._0_8_ & auVar18._0_8_;
+  auVar11._8_8_ = auVar23._8_8_ & auVar18._8_8_;
+  auVar15._8_8_ = uVar4;
+  auVar15._0_8_ = -(ulong)(*(double *)(param_2 + 0x30) == 0.0);
+  auVar9._0_8_ = SUB168(auVar8 | auVar21,0) & SUB168(auVar15 | auVar22,0);
+  auVar9._8_8_ = SUB168(auVar8 | auVar21,8) & SUB168(auVar15 | auVar22,8);
+  auVar28._0_8_ = auVar27._0_8_ & auVar25._0_8_;
+  auVar28._8_8_ = auVar27._8_8_ & auVar25._8_8_;
+  auVar30._0_8_ = auVar29._0_8_ & auVar12._0_8_;
+  auVar30._8_8_ = auVar29._8_8_ & auVar12._8_8_;
+  iVar6 = movmskpd(uVar5,auVar9 | auVar30);
+  uVar19 = movmskpd(extraout_EDX,auVar11 | auVar28);
+  return (iVar6 << 2 | uVar19) == 0xf;
+}
+

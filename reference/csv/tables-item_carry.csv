@@ -1,0 +1,24 @@
+﻿Value 值,Name 名字,Bone 骨头,Group 组,Position 位置,"Turns, one after the other 依次转动",Back 后退
+0x10000000,itcf_carry_sword_left_hip,0 hips / 0 胯,1,"0.24, 0.10, 0.10","forward 1.539, up −2.2, right 0.12, forward −0.2 / 前 1.539，上 −2.2，右 0.12，前 −0.2",
+0x20000000,itcf_carry_axe_left_hip,0 hips / 0 胯,1,"0.21, 0.12, 0.14","forward 1.445, up 1.0, forward 3.342 / 前 1.445，上 1.0，前 3.342",L − 0.3
+0x30000000,itcf_carry_dagger_front_left,0 hips / 0 胯,7,"0.04, 0.25, 0.15","forward 0.157, up −2.5, forward −0.05 / 前 0.157，上 −2.5，前 −0.05",
+0x40000000,itcf_carry_dagger_front_right,0 hips / 0 胯,8,"−0.04, 0.25, 0.15","forward −3.299, up −2.5, forward 0.05 / 前 −3.299，上 −2.5，前 0.05",
+0x50000000,itcf_carry_quiver_front_right,0 hips / 0 胯,4,"−0.21, 0.15, 0","forward 1.445, up −2.5, forward −0.2 / 前 1.445，上 −2.5，前 −0.2",
+0x60000000,itcf_carry_quiver_back_right,0 hips / 0 胯,4,"−0.05, 0.03, −0.19","forward 0.157, up 1.1, forward 3.142 / 前 0.157，上 1.1，前 3.142",
+0x70000000,itcf_carry_quiver_right_vertical,0 hips / 0 胯,4,"−0.23, 0.05, 0","forward 1.445, up 0.5, forward −0.05, right 0.2 / 前 1.445，上 0.5，前 −0.05，右 0.2",
+0x80000000,itcf_carry_quiver_back,8 chest / 8 胸,5,"−0.05, 0.02, −0.17",up 0.377 / 上 0.377,
+0x90000000,itcf_carry_revolver_right,4 right thigh / 4 右大腿,9,"−0.10, 0, 0.05","forward −1.571, up 0.942, forward −0.1 / 前 −1.571，上 0.942，前 −0.1",
+0xa0000000,itcf_carry_pistol_front_left,0 hips / 0 胯,7,"−0.07, 0.25, 0.15","forward 0.157, up −1.5, forward −0.05 / 前 0.157，上 −1.5，前 −0.05",
+0xb0000000,itcf_carry_bowcase_left,0 hips / 0 胯,10,"0.26, 0.03, −0.10","forward −4.398, right −0.25, up −0.848 / 前 −4.398，右 −0.25，上 −0.848",
+0xc0000000,itcf_carry_mace_left_hip,0 hips / 0 胯,1,"0.21, 0.12, 0.14","forward 1.445, up 1.0, forward 3.342 / 前 1.445，上 1.0，前 3.342",L − 0.1
+0x100000000,itcf_carry_axe_back,8 chest / 8 胸,5,"−0.19, 0.29, −0.17","up 0.565, forward 3.142 / 上 0.565，前 3.142",L − 0.3
+0x110000000,itcf_carry_sword_back,8 chest / 8 胸,5,"−0.19, 0.29, −0.17",up −2.576 / 上 −2.576,
+0x120000000,itcf_carry_kite_shield,8 chest / 8 胸,0,"−0.19, 0.04, −0.18","forward 3.299, up 1.100 / 前 3.299，上 1.100",
+0x130000000,itcf_carry_round_shield,8 chest / 8 胸,0,"−0.22, −0.06, −0.20","forward 3.138, up 1.100 / 前 3.138，上 1.100",
+0x140000000,itcf_carry_buckler_left,0 hips / 0 胯,3,"0.18, −0.10, −0.10",forward 2.199 / 前 2.199,
+0x150000000,itcf_carry_crossbow_back,8 chest / 8 胸,6,"0.19, 0.34, −0.155","up −0.565, forward 1.414, up 0.1 / 上 −0.565，前 1.414，上 0.1",L + 0.5
+0x160000000,itcf_carry_bow_back,8 chest / 8 胸,6,"−0.05, 0, −0.19","up −0.565, forward −1.571 / 上 −0.565，前 −1.571",
+0x170000000,itcf_carry_spear,8 chest / 8 胸,5,"−0.19, 0.29, −0.17",up 0.565 / 上 0.565,0.67
+0x180000000,itcf_carry_board_shield,8 chest / 8 胸,0,"−0.06, 0.18, −0.20","forward −3.299, up 1.571 / 前 −3.299，上 1.571",
+0x210000000,itcf_carry_katana,0 hips / 0 胯,1,"0.23, 0.15, 0.23","forward −1.445, up 1.5, forward −0.2 / 前 −1.445，上 1.5，前 −0.2",
+0x220000000,itcf_carry_wakizashi,0 hips / 0 胯,2,"0.05, 0.19, 0.24","forward −2.199, up 1.8, forward −0.2 / 前 −2.199，上 1.8，前 −0.2",

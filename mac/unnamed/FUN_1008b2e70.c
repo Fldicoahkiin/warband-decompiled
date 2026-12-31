@@ -1,0 +1,59 @@
+// FUN_1008b2e70  macOS 0x1008b2e70
+
+void FUN_1008b2e70(long param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4,
+                  long param_5)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  void *pvVar3;
+  long *plVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  undefined8 local_258;
+  undefined4 local_250;
+  undefined8 local_248;
+  undefined8 *local_240;
+  undefined1 local_238 [512];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_100c10798;
+  pvVar3 = _pthread_getspecific(DAT_103b87b40);
+  puVar1 = *(undefined8 **)((long)pvVar3 + 8);
+  if (puVar1 < *(undefined8 **)((long)pvVar3 + 0x18)) {
+    *puVar1 = "TtShapeCollection";
+    uVar2 = rdtsc();
+    *(int *)(puVar1 + 1) = (int)uVar2;
+    *(undefined8 **)((long)pvVar3 + 8) = puVar1 + 2;
+  }
+  plVar4 = (long *)(**(code **)(*(long *)*param_2 + 0x80))();
+  local_248 = param_2[2];
+  iVar6 = *(int *)(param_1 + 0x20);
+  local_240 = param_2;
+  if (0 < iVar6) {
+    puVar5 = *(undefined4 **)(param_1 + 0x18);
+    do {
+      local_258 = (**(code **)(*plVar4 + 0x30))(plVar4,*puVar5,local_238);
+      local_250 = *puVar5;
+      (**(code **)(**(long **)(puVar5 + 2) + 0x28))
+                (*(long **)(puVar5 + 2),&local_258,param_3,param_4,param_5);
+      if (*(char *)(param_5 + 8) != '\0') break;
+      iVar6 = iVar6 + -1;
+      puVar5 = puVar5 + 4;
+    } while (0 < iVar6);
+  }
+  pvVar3 = _pthread_getspecific(DAT_103b87b40);
+  puVar1 = *(undefined8 **)((long)pvVar3 + 8);
+  if (puVar1 < *(undefined8 **)((long)pvVar3 + 0x18)) {
+    *puVar1 = "Et";
+    uVar2 = rdtsc();
+    *(int *)(puVar1 + 1) = (int)uVar2;
+    *(undefined8 **)((long)pvVar3 + 8) = puVar1 + 2;
+  }
+  if (*(long *)PTR____stack_chk_guard_100c10798 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+

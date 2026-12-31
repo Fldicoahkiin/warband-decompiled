@@ -1,0 +1,1 @@
+FN("e43580",{"l": "/* rglMaterial::resource_type() */\n\nundefined8 rglMaterial::resource_type(void)\n\n{\n  return 3;\n}", "m": "undefined8 rglMaterial::resource_type(void)\n\n{\n  return 3;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

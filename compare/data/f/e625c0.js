@@ -1,0 +1,1 @@
+FN("e625c0",{"l": "/* rgl_turbulance(float, rglVec3 const&, rglVec3&) */\n\nvoid rgl_turbulance(float param_1,rglVec3 *param_2,rglVec3 *param_3)\n\n{\n  *(undefined4 *)(param_3 + 8) = 0;\n  *(undefined4 *)(param_3 + 4) = 0;\n  *(undefined4 *)param_3 = 0;\n  if (param_1 == 0.0) {\n    return;\n  }\n  FUN_00e61f90();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

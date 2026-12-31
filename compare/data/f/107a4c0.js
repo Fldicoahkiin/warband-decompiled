@@ -1,0 +1,1 @@
+FN("107a4c0",{"l": "/* Combat_message::init_combat_message(int const&, int const&, int const&) */\n\nvoid __thiscall\nCombat_message::init_combat_message(Combat_message *this,int *param_1,int *param_2,int *param_3)\n\n{\n  *(int *)this = *param_1;\n  *(int *)(this + 4) = *param_2;\n  *(int *)(this + 8) = *param_3;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [7, 0, 0]})

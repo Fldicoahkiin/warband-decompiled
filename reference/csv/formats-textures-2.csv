@@ -1,0 +1,7 @@
+﻿Pixel format,像素格式,"macOS, Linux",macOS、Linux
+"DXT1, DXT3, DXT5","DXT1, DXT3, DXT5",yes,支持
+"32 bits per pixel, RGB or RGBA",每像素 32 位，RGB 或 RGBA,yes,支持
+"24 bits per pixel, RGB",每像素 24 位，RGB,yes,支持
+"16 bits per pixel, any masks",每像素 16 位，掩码不限,read as gray of 16 bits; used for the exponents of HDR skies,当作 16 位灰度，用于 HDR 天空的指数
+8 bits per pixel,每像素 8 位,"read as opacity without color, so a gray picture comes out black",当作只有透明度、没有颜色的图，灰度图会显示成黑色
+"ATI1, ATI2, DX10, floating point",ATI1、ATI2、DX10、浮点格式,not read; the texture is missing,不支持，贴图缺失

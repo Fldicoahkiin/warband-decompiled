@@ -1,0 +1,4 @@
+﻿Number 编号,Script 脚本,When it is called,什么时候叫,Parameters,参数,What the answer does,结果怎样用,Confidence 把握,Functions 函数
+42,game_get_use_string,The player looks at a prop that can be used,玩家对着可以使用的物件,instance of the prop,物件的实例编号,The text in s0 is shown. **Without an answer** it is the word of the game (ui_use).,显示 s0 的文字。**没有回答时**是游戏自己的文字（ui_use）。,certain,Tactical_window::update_focus_object
+51,game_missile_launch,A missile was launched. pos1 is where it begins.,发射了投射物。pos1 是出发的位置。,"shooter, weapon in the hand, weapon that launches it, missile",射手，手里的武器，发射它的武器，投射物,—,—,certain,Mission::add_missile_aux
+52,game_missile_dives_into_water,A missile passes the surface of the water. pos1 is the place.,投射物穿过水面。pos1 是位置。,"missile, weapon it was shot with, shooter",投射物，发射它的武器，射手,—,—,certain,Missile::tick

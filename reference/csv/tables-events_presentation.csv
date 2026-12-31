@@ -1,0 +1,6 @@
+﻿Number 编号,Name 名字,When,什么时候,Parameters,参数,What the answer does,结果怎样用,Confidence 把握,Functions 函数
+-60,ti_on_presentation_load,The presentation opens,界面打开,—,—,—,—,certain,"Presentation_window::activate, Presentation_container::init"
+-61,ti_on_presentation_run,In every picture,每帧,1 milliseconds since it was opened,1 打开以来的毫秒数,—,—,certain,Presentation_container::tick
+-62,ti_on_presentation_event_state_change,An overlay was clicked or its value changed. The text of a text box is in s0.,控件被点击或数值改变。文本框的内容在 s0。,"1 overlay, 2 value",1 控件，2 数值,—,—,certain,Presentation_container::tick
+-63,ti_on_presentation_mouse_enter_leave,The mouse goes onto an overlay or leaves it,鼠标移入或移出控件,"1 overlay, 2: 0 onto, 1 away",1 控件，2：0 移入，1 移出,—,—,certain,Presentation_container::tick
+-64,ti_on_presentation_mouse_press,A button of the mouse is pressed on an overlay,在控件上按下鼠标按键,"1 overlay, 2 button: 0 left, 1 right, 2 middle",1 控件，2 按键：0 左，1 右，2 中,—,—,certain,Presentation_container::tick

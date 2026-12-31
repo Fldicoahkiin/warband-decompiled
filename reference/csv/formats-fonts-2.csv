@@ -1,0 +1,8 @@
+﻿Attribute of character,character 的属性,Meaning,含义
+code,code,"Unicode number of the character, decimal. Numbers below 512 are kept in a table, the others in a hash table.",字符的 Unicode 编号，十进制。512 以下放在表里，其余放在散列表里。
+page,page,Number of the texture. The macOS and Linux versions do not read it: they use one texture.,贴图的编号。macOS 和 Linux 版不读这一项，只用一张贴图。
+"u, v","u, v","Left and upper edge in the picture, in pixels; the program moves them 4 pixels outwards",图上的左边和上边，单位像素，程序各往外放宽 4 像素
+"w, h","w, h",Right and lower edge; the program adds 6 and takes padding off,右边和下边，程序加 6 再减去 padding
+preshift,preshift,Pixels moved to the right before drawing; the program takes 4 off,画之前右移的像素，程序减 4
+yadjust,yadjust,Pixels moved down; the program adds 4,下移的像素，程序加 4
+postshift,postshift,Pixels to the next character; the program adds 4,到下一个字符的像素，程序加 4

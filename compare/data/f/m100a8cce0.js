@@ -1,0 +1,1 @@
+FN("m100a8cce0",{"m": "undefined8 FUN_100a8cce0(int param_1)\n\n{\n  undefined8 uVar1;\n  \n  if (((param_1 - 0x13fU < 0x3d) &&\n      ((0x1084210842108421U >> ((ulong)(param_1 - 0x13fU) & 0x3f) & 1) != 0)) ||\n     (uVar1 = 0, param_1 == 0x136)) {\n    uVar1 = 1;\n  }\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 15, 0]})

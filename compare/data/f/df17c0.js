@@ -1,0 +1,1 @@
+FN("df17c0",{"l": "/* rglStrategic_entity::re_plot_body() const */\n\nundefined8 rglStrategic_entity::re_plot_body(void)\n\n{\n  return 1;\n}", "m": "undefined1 rglStrategic_entity::re_plot_body(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

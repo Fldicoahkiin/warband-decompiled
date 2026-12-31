@@ -1,0 +1,9 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,sf_2d,Heard everywhere at the same volume. In the list of sound files it decides whether the file is loaded as a flat or a positioned sound.,不分位置，音量处处相同。写在声音文件那一栏时，决定按平面还是按有位置的声音载入。,certain,"rglSound::play_sound, rglSound_manager::read_sound, rglSound_manager::set_channel_properties_and_play"
+0x00000002,sf_looping,Repeats until it is stopped. Like sf_2d it is played however far away it begins.,循环播放，直到被停止。与 sf_2d 一样，不因为开始时离得远而被略过。,certain,rglSound::play_sound
+0x00000004,sf_start_at_random_pos,Starts at a random point of the recording,从录音的随机位置开始,certain,rglSound_manager::set_channel_properties_and_play
+0x00000008,sf_stream_from_hd,"Not loaded beforehand but read from the disk while it plays, for long files; its pitch is never varied.",不预先载入，边播放边从硬盘读，用于长文件；不会改变音高。,certain,"rglSound_manager::read_sound, rglSound_manager::set_channel_properties_and_play"
+0x000000f0,sf_priority_1 … sf_priority_15,"Priority n ÷ 16; 0 counts as 5 ÷ 16. When 100 or more sounds play, distant ones of low priority are left out.",优先级 n ÷ 16，0 按 5 ÷ 16 算。同时播放的声音达到 100 个时，略过远处优先级低的。,certain,"rglSound::get_priority, rglSound::play_sound"
+0x00000f00,sf_vol_1 … sf_vol_15,Volume n ÷ 15; 0 counts as 2 ÷ 3.,音量 n ÷ 15，0 按 2 ÷ 3 算。,certain,rglSound::get_volume
+0x000ff000,—,"Read by rglSound::get_culture, which no function calls. The culture of a recording stands in a column of its own, see sounds.txt.",由 rglSound::get_culture 读取，但没有函数调用它。录音所属的文化另有一栏，见 sounds.txt。,certain,rglSound::get_culture
+0x00100000,sf_always_send_via_network,The server sends the sound of an agent to all players; without it only to those near enough to hear it.,服务器把单位发出的声音发给所有玩家；没有它时只发给离得够近的。,certain,Agent::play_sound

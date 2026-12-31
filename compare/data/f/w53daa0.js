@@ -1,0 +1,1 @@
+FN("w53daa0",{"w": "void __fastcall FUN_0053daa0(int param_1)\n\n{\n  if (*(FILE **)(param_1 + 0x134) != (FILE *)0x0) {\n    _fclose(*(FILE **)(param_1 + 0x134));\n  }\n  *(undefined1 *)(param_1 + 0x138) = 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

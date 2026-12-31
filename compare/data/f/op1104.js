@@ -1,0 +1,1 @@
+FN("op1104",{"l": "END\n", "m": "END\n", "w": "END\n"},{"raw": {"l": "", "m": "", "w": ""}, "d": {}, "op": 1104, "note": {"zh": "三个平台都认得这个编号，但都直接跳到下一条，不做任何事。", "en": "All three recognize this number and go straight to the next statement without doing anything."}, "n": [0, 0, 0], "pseudo": "  END", "shared": [16, 12, 5]})

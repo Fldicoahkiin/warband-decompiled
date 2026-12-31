@@ -1,0 +1,53 @@
+﻿Number 编号,Name 名字,Text in the settings,设置里的文字,Standard key 默认按键,Name of the key 按键的名字,"Second key, gamepad 第二个按键，手柄"
+0,gk_move_forward,Move Forward,前进,key_w,W,
+1,gk_move_backward,Move Backward,后退,key_s,S,
+2,gk_move_left,Move Left,左移,key_a,A,
+3,gk_move_right,Move Right,右移,key_d,D,
+4,gk_action,Action,动作,key_f,F,Gamepad Y
+5,gk_jump,Jump,跳跃,key_space,Space,Gamepad A
+6,gk_attack,Attack,攻击,key_left_mouse_button,Left Mouse Btn,Right Trigger
+7,gk_defend,Defend,防守,key_right_mouse_button,Right Mouse Btn,Left Trigger
+8,gk_kick,Kick,脚踢,key_e,E,Gamepad X
+9,gk_toggle_weapon_mode,Toggle Weapon Mode,切换武器使用模式,key_x,X,D-pad Down
+10,gk_equip_weapon_1,Equip Item 1,装备物品 1,key_numpad_1,Numpad 1,
+11,gk_equip_weapon_2,Equip Item 2,装备物品 2,key_numpad_2,Numpad 2,
+12,gk_equip_weapon_3,Equip Item 3,装备物品 3,key_numpad_3,Numpad 3,
+13,gk_equip_weapon_4,Equip Item 4,装备物品 4,key_numpad_4,Numpad 4,
+14,gk_equip_primary_weapon,Equip Next Weapon,装备下一件武器,key_mouse_scroll_up,Scroll Up,Right Bumper
+15,gk_equip_secondary_weapon,Equip Next Shield,装备下一面盾牌,key_mouse_scroll_down,Scroll Down,Left Bumper
+16,gk_drop_weapon,Drop Weapon,丢掉武器,key_g,G,Gamepad B
+17,gk_sheath_weapon,Sheath Weapon,收起武器,key_back_slash,\,
+18,gk_leave,Leave Location/Retreat,离开 /撤退,key_tab,Tab,Gamepad Back
+19,gk_zoom,Zoom,缩放,key_left_shift,Shift (left),Right Stick
+20,gk_view_char,View Outfit,查看全身,key_tilde,~,
+21,gk_cam_toggle,Toggle First Person View,切换第一人称视角,key_r,R,Left Stick
+22,gk_view_orders,View Orders,查看命令,key_back_space,Back Space,
+23,gk_order_1,Select Order 1,选择命令 1,key_f1,F1,
+24,gk_order_2,Select Order 2,选择命令 2,key_f2,F2,
+25,gk_order_3,Select Order 3,选择命令 3,key_f3,F3,
+26,gk_order_4,Select Order 4,选择命令 4,key_f4,F4,
+27,gk_order_5,Select Order 5,选择命令 5,key_f5,F5,
+28,gk_order_6,Select Order 6,选择命令 6,key_f6,F6,
+29,gk_everyone_hear,Everyone!,所有人听令！,key_0,0,
+30,gk_infantry_hear,Group 1!,第 1组！,key_1,1,
+31,gk_archers_hear,Group 2!,第 2组！,key_2,2,
+32,gk_cavalry_hear,Group 3!,第 3组！,key_3,3,
+33,gk_group3_hear,Group 4!,第 4组！,key_4,4,
+34,gk_group4_hear,Group 5!,第 5组！,key_5,5,
+35,gk_group5_hear,Group 6!,第 6组！,key_6,6,
+36,gk_group6_hear,Group 7!,第 7组！,key_7,7,
+37,gk_group7_hear,Group 8!,第 8组！,key_8,8,
+38,gk_group8_hear,Group 9!,第 9组！,key_9,9,
+39,gk_reverse_order_group,Others!,其他人听令！,key_equals,=,
+40,gk_everyone_around_hear,Nearby Soldiers!,附近兵士听令！,key_minus,-,
+41,gk_mp_message_all,Send Message to Everyone,发言至全体,key_t,T,
+42,gk_mp_message_team,Send Message to Team,发言至队内,key_y,Y,
+43,gk_character_window,Character Window,角色窗口,key_c,C,
+44,gk_inventory_window,Inventory Window,物品窗口,key_i,I,
+45,gk_party_window,Party Window,队伍窗口,key_p,P,
+46,gk_quests_window,Quests Window,任务窗口,key_q,Q,D-pad Up
+47,gk_game_log_window,Game Log Window,日志窗口,key_l,L,
+48,gk_quick_save,Quick Save,快速保存,key_f12,F12,
+49,gk_crouch,Crouch,下蹲,key_z,Z,
+50,gk_order_7,Select Order 7,选择命令 7,key_f7,F7,
+51,gk_order_8,Select Order 8,选择命令 8,key_f8,F8,

@@ -1,0 +1,1 @@
+FN("m1008ee1fa",{"m": "undefined8 FUN_1008ee1fa(long param_1)\n\n{\n  if (*(char *)(param_1 + 0x340) == '\\0') {\n    Site::load_scene_objects(param_1);\n  }\n  return *(undefined8 *)(param_1 + 0x20);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 18, 0]})

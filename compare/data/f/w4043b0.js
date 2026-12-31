@@ -1,0 +1,1 @@
+FN("w4043b0",{"w": "uint FUN_004043b0(void)\n\n{\n  DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;\n  return (DAT_0085f3a0 >> 0x10 & 0x7fff) / 0x3dc9;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

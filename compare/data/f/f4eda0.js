@@ -1,0 +1,1 @@
+FN("f4eda0",{"l": "/* Face_texture::~Face_texture() */\n\nvoid __thiscall Face_texture::~Face_texture(Face_texture *this)\n\n{\n  if (*(void **)(this + 0xb0) != (void *)0x0) {\n    ::operator_delete(*(void **)(this + 0xb0));\n  }\n  rglString::~rglString((rglString *)this);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

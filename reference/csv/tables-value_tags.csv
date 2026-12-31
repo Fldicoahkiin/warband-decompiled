@@ -1,0 +1,27 @@
+﻿Number 编号,Name 名字,What the lower bits are,低位是什么,What the program does with it,程序怎样处理,Functions 函数
+0,—,A plain number,普通的数,Taken as it is. Where a string is expected it is the number of a string register: s0 to s127.,直接使用。需要字符串的地方，它是字符串寄存器的编号：s0 到 s127。,Operation::evaluate_param
+1,tag_register,"Register, reg0 to reg127",寄存器，reg0 到 reg127,Replaced by the content of the register,换成寄存器里的值,"Operation::evaluate_param, Operation::set_param"
+2,tag_variable,"Global variable, $name",全局变量，$名字,Replaced by the value; a variable that was never written counts as 0.,换成变量的值，从未写过的变量为 0。,"Operation::evaluate_param, Operation::set_param"
+3,tag_string,"String, str_…",字符串，str_…,The number is used; every kind but 0 and 22 means a string of strings.txt where a string is expected.,使用低位的编号；需要字符串的地方，除 0 和 22 以外的都当作 strings.txt 里的字符串。,Operation::evaluate_param
+4,tag_item,"Item kind, itm_…",物品种类，itm_…,The number is used,使用低位的编号,Operation::evaluate_param
+5,tag_troop,"Troop, trp_…",兵种，trp_…,The number is used,使用低位的编号,Operation::evaluate_param
+6,tag_faction,"Faction, fac_…",阵营，fac_…,The number is used,使用低位的编号,Operation::evaluate_param
+7,tag_quest,"Quest, qst_…",任务，qst_…,The number is used,使用低位的编号,Operation::evaluate_param
+8,tag_party_tpl,"Party template, pt_…",部队模板，pt_…,The number is used,使用低位的编号,Operation::evaluate_param
+9,tag_party,"Party, p_…",部队，p_…,The number is used,使用低位的编号,Operation::evaluate_param
+10,tag_scene,"Scene, scn_…",场景，scn_…,The number is used,使用低位的编号,Operation::evaluate_param
+11,tag_mission_tpl,"Mission template, mt_…",战斗模板，mt_…,The number is used,使用低位的编号,Operation::evaluate_param
+12,tag_menu,"Game menu, mnu_…",游戏菜单，mnu_…,The number is used,使用低位的编号,Operation::evaluate_param
+13,tag_script,"Script, script_…",脚本，script_…,The number is used,使用低位的编号,Operation::evaluate_param
+14,tag_particle_sys,"Particle system, psys_…",粒子系统，psys_…,The number is used,使用低位的编号,Operation::evaluate_param
+15,tag_scene_prop,"Kind of scene prop, spr_…",场景物件的种类，spr_…,The number is used,使用低位的编号,Operation::evaluate_param
+16,tag_sound,"Sound, snd_…",声音，snd_…,The number is used,使用低位的编号,Operation::evaluate_param
+17,tag_local_variable,"Local variable, :name",局部变量，:名字,Replaced by the value,换成变量的值,"Operation::evaluate_param, Operation::set_param"
+18,tag_map_icon,"Map icon, icon_…",地图图标，icon_…,The number is used,使用低位的编号,Operation::evaluate_param
+19,tag_skill,"Skill, skl_…",技能，skl_…,The number is used,使用低位的编号,Operation::evaluate_param
+20,tag_mesh,"Mesh, mesh_…",模型，mesh_…,The number is used,使用低位的编号,Operation::evaluate_param
+21,tag_presentation,"Presentation, prsnt_…",界面，prsnt_…,The number is used,使用低位的编号,Operation::evaluate_param
+22,tag_quick_string,"Quick string, @text",快捷字符串，@文字,The number is used; where a string is expected it is one of quick_strings.txt.,使用低位的编号；需要字符串的地方是 quick_strings.txt 里的一条。,"Operation::evaluate_param, String_manager::get_string"
+23,tag_track,"Track, track_…",曲目，track_…,The number is used,使用低位的编号,Operation::evaluate_param
+24,tag_tableau,"Tableau, tableau_…",Tableau，tableau_…,The number is used,使用低位的编号,Operation::evaluate_param
+25,tag_animation,"Action, anim_…",动作，anim_…,The number is used,使用低位的编号,Operation::evaluate_param

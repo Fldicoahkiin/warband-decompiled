@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《战团》1.174 三平台函数对照</title>
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f6f4,#17181a);--panel:light-dark(#fff,#1e2023);--line:light-dark(#dcdcd8,#33363b);--text:light-dark(#1c1d1f,#e4e5e7);--dim:light-dark(#62656a,#a0a4ab);
+ --accent:light-dark(#0b62b8,#6db3ff);--sel:light-dark(#e4eefa,#26384c);
+ --str:light-dark(#7a4a00,#e2b877);--num:light-dark(#0b6b45,#7fd0a6);--key:light-dark(#6b3fa0,#c3a4ee);--com:light-dark(#6c6f75,#8b9098);--fn:light-dark(#0b57a4,#8cc2ff);
+ --diff:light-dark(#ffd9a8,#5c3d12);--diffline:light-dark(#fff4e4,#2a241b);
+ --ok:light-dark(#1c7a4a,#6fd09a);--warn:light-dark(#a85a00,#f0b060);--mute:light-dark(#8a8d92,#7d8189);
+ --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ui:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 var(--ui);color:var(--text);background:var(--bg);display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--sel);border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+.filters{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.filters input,.filters select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{padding:1px 9px;font-size:12.5px;border-radius:12px}
+#count{color:var(--dim);font-size:12.5px}
+#list{flex:1;overflow-y:auto;position:relative;contain:strict}
+#rows{position:relative}
+#rows .row{position:absolute;left:0;right:0;height:40px;padding:3px 12px;border:0;border-radius:0;background:none;text-align:left;display:block;width:100%}
+#rows .row:hover{background:color-mix(in srgb,var(--sel) 55%,transparent)}
+#rows .row[aria-current=true]{background:var(--sel)}
+.row b{font:500 13px/18px var(--mono);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row span{font-size:11.5px;line-height:15px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:13px}
+.row em{font:600 10.5px/15px var(--mono);font-style:normal;letter-spacing:.12em;float:right;color:var(--dim)}.row em i{font-style:normal;opacity:.28}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--mute)}
+.dot.same,.dot.same2{background:var(--ok)}
+.dot.diff{background:var(--warn)}
+.dot.form{background:color-mix(in srgb,var(--warn) 50%,var(--bg))}
+.dot.only{background:var(--accent)}
+.lnk{all:unset;color:var(--accent);cursor:pointer;text-decoration:underline;overflow-wrap:anywhere}
+.lnk:focus-visible{outline:2px solid var(--accent)}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+header{padding:10px 16px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+h1{font:600 16px/1.4 var(--mono);margin:0;overflow-wrap:anywhere}
+.tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:60%}
+#which{display:flex;gap:4px}
+#facts{margin:6px 0 0;font-size:13px;color:var(--dim);display:flex;gap:4px 18px;flex-wrap:wrap}
+#facts strong{color:var(--text);font-weight:500}
+#delta{margin-top:7px;font-size:13px;max-height:34vh;overflow:auto}
+#delta div{margin:2px 0}
+#delta code{font:12px var(--mono);background:var(--diff);border-radius:3px;padding:0 4px;margin:0 3px 2px 0;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#delta pre{font:12px/17px var(--mono);margin:4px 0;white-space:pre-wrap}
+#delta summary{cursor:pointer;color:var(--accent)}
+#delta button{border:0;padding:0;background:none}
+#panes{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-height:0}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.pane:last-child{border:0}
+.pane h2{margin:0;font:600 13px/1.4 var(--ui);padding:5px 12px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:10px;align-items:baseline}
+.pane h2 span{font:400 12px var(--mono);color:var(--dim)}
+.code{flex:1;overflow:auto;margin:0;font:12px/18px var(--mono);tab-size:2;padding:6px 0 60px;background:var(--bg)}
+.code div{white-space:pre;padding:0 12px 0 0;min-width:max-content;min-height:18px}
+.code div::before{content:attr(data-n);display:inline-block;width:44px;text-align:right;margin-right:12px;color:var(--mute);user-select:none}
+.code .h{background:var(--diffline)}
+.code .fold{color:var(--dim);cursor:pointer}.code .fold:hover{color:var(--accent)}
+.code .flash{outline:2px solid var(--accent);outline-offset:-2px}
+.s{color:var(--str)}.n{color:var(--num)}.k{color:var(--key)}.c{color:var(--com)}.f{color:var(--fn)}
+mark{background:var(--diff);color:inherit;border-radius:2px}
+.empty{padding:28px 20px;color:var(--dim);max-width:46ch}
+#intro{padding:34px 40px 60px;overflow:auto;flex:1}
+#intro>*{max-width:1040px}
+#intro h2{font-size:20px;line-height:1.35;margin:0 0 4px;font-weight:600}
+#intro h3{font-size:14px;margin:34px 0 10px;font-weight:600}
+#intro p,#intro li{margin:5px 0}
+#intro .lead{color:var(--dim);max-width:70ch}
+.bar{display:flex;gap:2px;height:14px;margin:22px 0 12px}
+.bar i{border-radius:2px;min-width:3px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:4px 16px}
+.keys button{border:0;background:none;padding:4px 0;text-align:left;border-radius:4px}
+.keys button:hover b{color:var(--accent)}
+.keys b{display:block;font:600 19px/1.25 var(--ui);font-variant-numeric:tabular-nums}
+.keys span{font-size:12.5px;color:var(--dim)}
+.keys i,.bar i{background:var(--c)}
+.keys i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px 24px}
+.ways.tight{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}
+body.home #which,body.home #sync,body.home #decl,body.home #about,body.home #name{display:none}
+.ways h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--dim)}
+.ways button{display:block;width:100%;border:0;background:none;padding:3px 0;text-align:left;font:12.5px/18px var(--mono);border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ways button:hover{color:var(--accent)}
+.ways small{font:12px var(--ui);color:var(--dim);margin-left:6px}
+.read{columns:2 340px;column-gap:44px;border-top:1px solid var(--line);margin-top:38px;padding-top:6px}
+.read section{break-inside:avoid;padding-top:14px}
+.read h3{margin:0 0 4px}
+.read ul{padding-left:18px;margin:6px 0}
+.legal{color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:42% 58%}aside{border-right:0;border-bottom:1px solid var(--line)}.top{flex-direction:column}.tools{max-width:none;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<aside>
+ <div class="filters">
+  <input id="q" type="search" autocomplete="off" spellcheck="false">
+  <select id="cls"></select>
+  <div class="chips" id="chips"></div>
+  <div id="count" role="status"></div>
+ </div>
+ <div id="list" tabindex="0"><div id="rows"></div></div>
+</aside>
+<main>
+ <header>
+  <div class="top"><h1 id="name"></h1>
+   <div class="tools"><span id="which"></span><button id="sync" aria-pressed="true"></button><button id="decl"></button><button id="lang"></button><button id="theme"></button><button id="about"></button></div></div>
+  <div id="facts"></div><div id="delta"></div>
+ </header>
+ <div id="intro"></div>
+ <div id="panes" hidden></div>
+</main>
+<script>
+const T={zh:{title:'《战团》1.174 三平台函数对照',q:'搜索名称、操作编号或地址',all:'全部类别',ops:'脚本操作',free:'不属于任何类',
+ same:'三边一致',same2:'两边一致',diff:'内容有差别',form:'写法有出入',only:'确认独有',in:'并入别的函数',none:'没找到对应',tip:{same:'三个平台或其中两个平台都有，内容一致。',diff:'对上了，但用到的文字或系统接口不同。脚本操作标这个时，行为确实不同。',form:'对上了，只有常数或内部调用不同，多半是编译器的写法不同。',only:'有证据表明另外两个平台没有它。',in:'另外两边没有单独的一份，内容在别的函数里。',none:'没有找到，不等于没有；多半是被编译器并进了别的函数。'},sync:'同步滚动',decl:'变量声明',raw:'机器码',fold:n=>`▸ ${n} 行变量声明`,unfold:'▾ 收起变量声明',theme:'深色／浅色',about:'概览',l:'Linux',m:'macOS',w:'Windows',
+ count:n=>`${n.toLocaleString()} 个`,sure:{c:'确定',l:'可能'},basis:'配对依据',insn:'条指令',onlyIn:p=>`只在 ${p} 里`,and:'、',colon:'：',trunc:'反编译不完整，后面缺一截；缺少的部分不能当作差别',
+ nomatch:p=>`在 ${p} 版里没找到对应的函数，多半是被编译器并进了别的函数。`,into:(p,c)=>[`${p} 版没有单独的这个函数，它并入了 `,`，${c?`那里有它 ${c}% 的文字、常数和调用`:'内容直接写在那里'}。`],unused:p=>`在 ${p} 版里没找到对应的函数。Linux 版里也没有任何代码叫到它，属于留下来没有用的函数。`,no:{gl:'Windows 版没有这个类：效果文件由系统的 d3dx9_42.dll 处理，程序没有调用 OpenGL。',d3dx:'Windows 版没有这个函数：同样的工作由系统的 d3dx9_42.dll 完成。',case:'Windows 版没有这个函数：Windows 的文件名不区分大小写，程序直接打开文件。',steam:'macOS 版没有这个函数：主程序没有调用 Steam。',lib:'这是第三方库 Havok 的函数，对照页不收录另外两个平台的 Havok。'},nofile:p=>`${p} 版已经对上，但没有这个函数的反编译代码。`,gone:p=>`${p} 版没有这个函数，依据见上方。`,asm:p=>`${p} 版的这个函数工具推不出代码，这一栏是带名字的指令。`,run:['这个函数执行全部脚本操作，已按编号拆成 1,043 个。','查看脚本操作'],onlystr:'只在这个平台有的文字或系统接口',note:'结论',load:'正在载入…',fail:'载入失败：data 文件夹应与本页放在一起。',miss:'缺少它的：',pseudo:'Linux 版整理成的短伪代码',shared:'P0、P1 等是操作的参数，OUT 写回结果，END 转到下一条操作，chk_ 检查编号是否有效',sharedRaw:'取参数、写结果、跳到下一条这类许多操作共用的段落没有列出',empty:'这个平台上没有自己的指令，直接跳到下一条。',short:'太短，无法区分',
+ kind:{strings:'字符串',constants:'常数',globals:'全局变量','field offsets':'字段位置','system calls':'系统接口',callees:'它叫到的函数',callers:'叫到它的函数',vtable:'虚函数表','other pair agrees':'macOS 与 Windows 单独配对的结果相同','read by hand':'人工核对',code:'代码结构','script operations':'同一批脚本操作都叫到它','too short to tell apart':'太短，无法区分'}},
+en:{title:'Warband 1.174: functions on three platforms',q:'Search a name, operation number or address',all:'All classes',ops:'Script operations',free:'Free functions',
+ same:'Same on all three',same2:'Same on two',diff:'Different content',form:'Different form',only:'Confirmed unique',in:'Merged into another',none:'No counterpart found',tip:{same:'Present on two or three platforms with the same content.',diff:'Matched, but the text or the system interfaces differ. Script operations with this mark do behave differently.',form:'Matched; only constants or internal calls differ, most likely because of how the compiler writes them.',only:'There is evidence that the other two platforms do not have it.',in:'The others have no separate copy; its content is inside another function.',none:'Not found, which does not mean absent; most likely the compiler merged it into another function.'},sync:'Scroll together',decl:'Declarations',raw:'Machine code',fold:n=>`▸ ${n} declarations`,unfold:'▾ Hide declarations',theme:'Dark / light',about:'Overview',l:'Linux',m:'macOS',w:'Windows',
+ count:n=>`${n.toLocaleString()} entries`,sure:{c:'certain',l:'likely'},basis:'matched by',insn:'instructions',onlyIn:p=>`Only in ${p}`,and:', ',colon:': ',trunc:'decompilation incomplete, the end is missing; what is missing is not a difference',
+ nomatch:p=>`No counterpart was found in the ${p} program. Most likely the compiler merged it into another function.`,into:(p,c)=>[`${p} has no separate copy; the function is merged into `,`, ${c?`which contains ${c}% of its text, constants and calls`:'which contains its code'}.`],unused:p=>`No counterpart was found in the ${p} program. Nothing calls this function on Linux either; it is a leftover.`,no:{gl:'Windows does not have this class: effect files are handled by d3dx9_42.dll, and the program does not call OpenGL.',d3dx:'Windows does not have this function: d3dx9_42.dll does the same work.',case:'Windows does not have this function: file names there do not depend on case, and the program opens files directly.',steam:'macOS does not have this function: the main program does not call Steam.',lib:'This function belongs to the Havok library; Havok on the other two platforms is not included here.'},nofile:p=>`Matched on ${p}, but there is no decompiled code for this function.`,gone:p=>`${p} does not have this function; the evidence is given above.`,asm:p=>`The tool cannot derive code for this function on ${p}; that column shows instructions with names.`,run:['This function runs all script operations. It is split into 1,043 parts by number.','Show the script operations'],onlystr:'Text or system interfaces found only in this program',note:'Finding',load:'Loading…',fail:'Could not load. The data folder must sit next to this page.',miss:'Missing in: ',pseudo:'Short pseudo-code, from the Linux version',shared:'P0, P1 and so on are the arguments, OUT stores the result, END goes on to the next operation, and chk_ checks that a number is valid',sharedRaw:'Blocks shared by many operations (reading arguments, storing the result, going to the next statement) are left out',empty:'No instructions of its own on this platform; goes straight to the next statement.',short:'too short to tell apart',
+ kind:{}}};
+let lang='zh',A=[],META={},view=[],cur=null,show={l:1,m:1,w:1},sync=true,decl=false,raw=false,st=new Set,DATA=null;
+try{lang=localStorage.wbLang||'zh';const t=localStorage.wbTheme;if(t)document.documentElement.dataset.theme=t}catch{}
+const $=i=>document.getElementById(i),t=()=>T[lang],P={l:3,m:4,w:5},Q=['l','m','w'];
+const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const norm=z=>z[0]==='n'?'n'+(+Math.abs(parseFloat(z.slice(1))).toPrecision(5)):z;
+function IDX(a,m){const g=r=>/^(thunk_)?FUN_/.test(r[1])?3:r[2]==='#'?2:r[2]===''?1:0,f=r=>r[1].split('(')[0].split('::').pop();
+ A=a.sort((x,y)=>g(x)-g(y)||(g(x)===2?x[0].slice(2)-y[0].slice(2):x[2].localeCompare(y[2])||f(x).localeCompare(f(y))));META=m;labels();filter();const h=decodeURIComponent(location.hash.slice(1));if(h)open(h)}
+function FN(k,code,meta){if(cur&&cur[0]===k){DATA={code,meta};draw()}}
+function labels(){
+ const x=t();document.documentElement.lang=lang==='zh'?'zh-Hans':'en';document.title=x.title;$('q').placeholder=x.q;$('q').ariaLabel=x.q;
+ for(const i of ['sync','decl','theme','about'])$(i).textContent=x[i];$('decl').ariaPressed=decl;$('lang').textContent=lang==='zh'?'English':'中文';
+ const c={};for(const r of A)c[r[2]]=(c[r[2]]||0)+1;
+ const s=$('cls'),v=s.value,o=k=>k==='#'?-2:k===''?-1:0;s.ariaLabel=x.all;s.replaceChildren(new Option(`${x.all} (${A.length.toLocaleString()})`,'*'));
+ for(const k of Object.keys(c).sort((a,b)=>o(a)-o(b)||a.localeCompare(b)))s.add(new Option(`${k==='#'?x.ops:k||x.free} (${c[k]})`,k));
+ s.value=v||'*';if(s.selectedIndex<0)s.value='*';
+ $('chips').replaceChildren(...['same','diff','form','only','in','none'].map(k=>{const b=el('button','',x[k]);b.title=x.tip[k];b.ariaPressed=st.has(k);b.onclick=()=>{st.has(k)?st.delete(k):st.add(k);b.ariaPressed=st.has(k);filter()};return b}));
+ $('which').replaceChildren(...Q.map(k=>{const b=el('button','',x[k]);b.ariaPressed=!!show[k];b.onclick=()=>{show[k]=!show[k];if(!Q.some(q=>show[q]))show[k]=1;labels()};return b}));
+ intro();if(DATA)draw();else if(!cur)home()}
+function filter(){
+ const q=$('q').value.trim().toLowerCase().replace(/^0x/,''),c=$('cls').value;
+ view=A.filter(r=>(c==='*'||r[2]===c)&&(!st.size||st.has(r[8])||r[8]==='same2'&&st.has('same'))&&(!q||r[1].toLowerCase().includes(q)||r[0]===q||r[0]==='op'+q||r[3]===q||r[4]===q||r[5]===q));
+ if(q){const w=r=>{const n=r[1].toLowerCase().split('(')[0],e=n.split('::').pop();return n===q||e===q||r[0]==='op'+q?0:e.startsWith(q)?1:n.includes(q)?2:3};view.sort((a,b)=>w(a)-w(b))}
+ $('count').textContent=t().count(view.length);$('rows').style.height=view.length*40+'px';$('list').scrollTop=0;paint()}
+function paint(){
+ const L=$('list'),a=Math.max(0,(L.scrollTop/40|0)-4),b=Math.min(view.length,a+(L.clientHeight/40|0)+10),x=t();
+ $('rows').replaceChildren(...view.slice(a,b).map((r,i)=>{const e=el('button','row');e.tabIndex=-1;e.style.top=(a+i)*40+'px';e.ariaCurrent=cur===r;
+  const n=el('b');const f=r[1].split('(')[0],c=r[2]&&r[2]!=='#'?r[2]:'';n.append(el('i','dot '+r[8]),(r[2]==='#'?r[0].slice(2)+'  ':'')+(c&&f.startsWith(c+'::')?f.slice(c.length+2):f));
+  const w=el('span','',[c,x[r[8]]].filter(Boolean).join('  ·  ')),b=el('em');for(const k of Q)b.append(r[P[k]]?k.toUpperCase():el('i','',k.toUpperCase()));w.prepend(b);e.append(n,w);e.title=r[1]+'\n'+Q.filter(k=>r[P[k]]).map(k=>x[k]+' 0x'+r[P[k]]).join('\n');e.onclick=()=>open(r[0]);return e}))}
+function open(k){
+ const r=A.find(r=>r[0]===k)||A.find(r=>r[3]===k||r[4]===k||r[5]===k);if(!r)return;cur=r;DATA=null;document.body.classList.remove('home');
+ try{history.replaceState(null,'','#'+encodeURIComponent(r[0]))}catch{}
+ $('intro').hidden=true;$('panes').hidden=false;$('name').textContent=r[1];$('facts').textContent=t().load;$('delta').replaceChildren();$('panes').replaceChildren();paint();
+ const s=el('script');s.src=`data/f/${r[0]}.js`;s.onload=()=>s.remove();s.onerror=()=>{s.remove();$('facts').textContent=t().fail};document.head.append(s)}
+const TOK=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(0x[0-9a-f]+|\d+(?:\.\d*)?(?:e[-+]?\d+)?f?)\b|\b(if|else|while|for|do|return|switch|case|break|default|goto|float|int|uint|char|bool|void|long|ulong|double|undefined\d?|byte|short|ushort)\b|((?:~?[A-Za-z_]\w*(?:<[^()\n;]*?>)?::)*~?[A-Za-z_]\w*)(?=\s*\()/g;
+const unesc=s=>{try{return JSON.parse(s)}catch{return s.slice(1,-1)}};
+function render(text,hot){
+ const pre=el('div','code'),lines=[[]];const put=(x,c,h)=>{x.split('\n').forEach((y,i)=>{if(i)lines.push([]);if(y)lines.at(-1).push([y,c,h])})};let p=0,m;TOK.lastIndex=0;
+ while(m=TOK.exec(text)){if(m.index>p)put(text.slice(p,m.index));const v=m[0];let c=m[1]?'c':m[2]?'s':m[3]?'n':m[4]?'k':'f',h=0,key='';
+  if(c==='s')key='s'+unesc(v);else if(c==='n'){if(/[.e]|f$/.test(v)&&!/^0x/.test(v))key=norm('n'+v)}else if(c==='f')key='c'+v.trim();
+  if(key&&hot.has(key))h=key;put(v,c,h);p=m.index+v.length;if(!v.length)TOK.lastIndex++}
+ put(text.slice(p));
+ let nums=lines.map((_,i)=>i+1),from=lines.findIndex(L=>L.length===1&&L[0][0]==='{')+1,end=from;while(end<lines.length&&/^ {2}[\w ]+[ *]\**\w+(?: ?\[\d+\])*;$/.test(lines[end].map(z=>z[0]).join('')))end++;
+ const many=from>0&&end-from>3?end-from:0;if(many){if(decl){lines.splice(from,0,many);nums.splice(from,0,'')}else{lines.splice(from,many,many);nums.splice(from,many,'')}}
+ for(const[i,L]of lines.entries()){if(typeof L==='number'){const d=el('div','fold','  '+(decl?t().unfold:t().fold(L)));d.dataset.n='';d.onclick=flip;pre.append(d);continue}const d=el('div');d.dataset.n=nums[i];for(const[y,c,h]of L){if(!c&&!h){d.append(y);continue}const s=el(h?'mark':'span',c||'',y);if(h){s.dataset.k=h;d.classList.add('h')}d.append(s)}pre.append(d)}
+ pre.anchors=lines.map((L,i)=>[i,(L.filter?L:[]).filter(x=>x[1]==='s'||x[1]==='f'||x[1]==='n'&&/[.]/.test(x[0])).map(x=>x[0])]).filter(x=>x[1].length);return pre}
+function flip(){if(cur&&cur[2]==='#')raw=!raw;else decl=!decl;if(DATA)draw()}
+function draw(){
+ const r=cur,{meta}=DATA,x=t(),op=r[2]==='#',code=op&&raw&&meta.raw?meta.raw:DATA.code,ks=Q.filter(k=>show[k]);$('decl').textContent=op?x.raw:x.decl;$('decl').ariaPressed=op?raw:decl;$('name').textContent=(op?r[0].slice(2)+'  ':'')+r[1];
+ const kn=a=>(a||[]).map(z=>x.kind[z]||z).join(x.and),F=$('facts');F.replaceChildren();
+ const s0=el('span','',x[r[8]]);s0.prepend(el('i','dot '+r[8]));F.append(s0);
+ for(const[k,g,b]of[['m',6,'mk'],['w',7,'wk']])if(r[P[k]]&&r[g]&&!op){const s=el('span','',`${x[k]} ${x.basis}${x.colon}`);s.append(el('strong','',kn(meta[b])),` (${x.sure[r[g]]})`);F.append(s)}
+ const D=$('delta');D.replaceChildren();if(meta.note)D.append(el('div','',x.note+x.colon+(meta.note[lang]||meta.note.zh)));
+ const hot={l:new Set,m:new Set,w:new Set},only={};
+ for(const[k,v]of Object.entries(meta.d||{}))for(const z of v){hot[k[0]].add(norm(z));const o=only[k[0]]??={};(o[z]??=new Set).add(k[1])}
+ for(const k of ks)if(only[k]){const d=el('div','',x.onlyIn(x[k])+x.colon);for(const z in only[k]){const miss=[...only[k][z]],b=el('button');b.append(el('code','',z[0]==='s'?JSON.stringify(z.slice(1)):z.slice(1)));b.title=x.miss+miss.map(q=>x[q]).join(x.and);b.onclick=()=>jump(k,norm(z));d.append(b)}D.append(d)}
+ if(meta.only){const d=el('div','',x.onlystr+x.colon);for(const z of meta.only)d.append(el('code','',JSON.stringify(z)));D.append(d)}
+ if(op)D.append(el('div','legal',(raw?x.sharedRaw:x.shared)+(lang==='zh'?'。':'.')));
+ for(const k of meta.asm||[])D.append(el('div','',x.asm(x[k])));
+ if(r[9])D.append(el('div','',[...r[9]].map(k=>x[k]).join(x.and)+x.colon+x.trunc));
+ const ps=ks.map(k=>{const s=el('section','pane'),h=el('h2','',x[k]);h.append(el('span','',r[P[k]]?`0x${r[P[k]]}${meta.n?`  ·  ${meta.n[P[k]-3].toLocaleString()} ${x.insn}`:''}`:''));s.append(h);
+  const c=code[k]?render(code[k],hot[k]):op?el('div','empty',x.empty):code[k]!=null?render(code[k],hot[k]):miss(k,r,meta);c.dataset.p=k;s.append(c);return s});
+ $('panes').replaceChildren(...ps);link(ps.map(s=>s.lastChild).filter(c=>c.anchors))}
+function jump(k,z){const m=[...document.querySelectorAll(`.code[data-p=${k}] mark`)].find(m=>m.dataset.k===z);if(!m)return;lead=m.closest('.code');m.scrollIntoView({block:'center',inline:'nearest'});const d=m.closest('div');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),1200)}
+// 同步滚动：两栏里次序相同的字符串、常数和调用当作对齐点，中间按比例
+let lead=null,tm;
+function align(a,b){
+ const pos=new Map;for(const[i,ks]of b)for(const k of ks){if(!pos.has(k))pos.set(k,[]);pos.get(k).push(i)}
+ const cand=[];for(const[i,ks]of a)for(const k of ks){const p=pos.get(k);if(p&&p.length<=3)for(const j of p)cand.push([i,j])}
+ cand.sort((x,y)=>x[0]-y[0]||y[1]-x[1]);const tail=[],prev=[];
+ cand.forEach((c,i)=>{let lo=0,hi=tail.length;while(lo<hi){const m=lo+hi>>1;cand[tail[m]][1]<c[1]?lo=m+1:hi=m}prev[i]=lo?tail[lo-1]:-1;tail[lo]=i});
+ let k=tail.length?tail.at(-1):-1;const o=[];while(k>=0){o.push(cand[k]);k=prev[k]}return o.reverse()}
+function link(cs){
+ const maps={};for(const a of cs)for(const b of cs)if(a!==b)maps[a.dataset.p+b.dataset.p]=[[0,0],...align(a.anchors,b.anchors),[a.childElementCount,b.childElementCount]];
+ for(const a of cs){a.tabIndex=0;for(const e of ['wheel','pointerdown','keydown'])a.addEventListener(e,()=>{lead=a},{passive:true});
+  a.addEventListener('scroll',()=>{if(!sync||lead&&lead!==a)return;lead=a;clearTimeout(tm);tm=setTimeout(()=>lead=null,160);const y=(a.scrollTop+a.clientHeight*.3)/18;
+   for(const b of cs){if(b===a)continue;const M=maps[a.dataset.p+b.dataset.p];let i=1;while(i<M.length-1&&M[i][0]<y)i++;const p=M[i-1],q=M[i],f=q[0]>p[0]?(y-p[0])/(q[0]-p[0]):0;b.scrollTop=(p[1]+Math.min(1,Math.max(0,f))*(q[1]-p[1]))*18-b.clientHeight*.3;b.scrollLeft=a.scrollLeft}},{passive:true})}}
+function home(){document.body.classList.add('home');$('name').textContent=t().about;$('facts').replaceChildren();$('delta').replaceChildren()}
+const WAYS=[['战斗','Combat',['Agent::compute_blow_damage','Mission::compute_blow_magnitude','Agent::received_hit','Agent::get_ideal_speed_human','Agent::get_weapon_speed']],
+ ['士兵和箭','Soldiers and missiles',['Agent::do_ai_movement','Agent::do_ai_simple_behavior','Missile::tick','Missile::stick_to_agent','Mission::spawn_troop']],
+ ['大地图','Campaign map',['compute_party_speed','Party::do_ai_movement','Party::compute_path','Map_window::update_map_camera','Map_event::simulate_battle']],
+ ['画面','Picture',['Tactical_window::update_camera','Terrain_generator::build_terrain','rglResource_manager::get_working_shader','rglRenderer::render_rc_hlsl']],
+ ['联机和平台','Network and platforms',['Network_manager::start_server','Network_manager::send_unreliable_packet_to_player','Server_network::handle_packet_losses','Achievement_manager::unlock_achievement']]];
+const TINT={same:'var(--ok)',same2:'color-mix(in srgb,var(--ok) 50%,var(--bg))',diff:'var(--warn)',form:'color-mix(in srgb,var(--warn) 50%,var(--bg))',in:'var(--accent)',only:'var(--key)',none:'color-mix(in srgb,var(--mute) 45%,var(--bg))'};
+function intro(){
+ const x=t(),zh=lang==='zh',I=$('intro'),n={},add=(p,...e)=>(p.append(...e),p);I.replaceChildren();for(const r of A)n[r[8]]=(n[r[8]]||0)+1;
+ I.append(el('h2','',zh?'《战团》1.174：三个平台，逐个函数并排看':'Warband 1.174: three platforms, function by function'),
+  el('p','lead',zh?'左边选一个函数，右边是它在 Linux、macOS 和 Windows 版里的代码，一起滚动。橙色的文字、常数和调用只在这一边出现；点上方列出的差别，会跳到它所在的那一行。':'Pick a function on the left to read its code in the Linux, macOS and Windows versions, scrolling together. Text, constants and calls in orange appear on that side only; click a difference listed at the top to jump to its line.'));
+ const keys=Object.keys(TINT).filter(k=>n[k]),bar=el('div','bar'),K=el('div','keys');bar.ariaHidden=true;
+ for(const k of keys){const i=el('i');i.style.cssText=`--c:${TINT[k]};flex:${n[k]} 0 0`;bar.append(i);
+  const b=el('button'),l=el('span'),d=el('i');b.style.setProperty('--c',TINT[k]);l.append(d,x[k]);add(b,el('b','',n[k].toLocaleString()),l);b.title=x.tip[k==='same2'?'same':k];b.onclick=()=>{st.clear();st.add(k==='same2'?'same':k);$('q').value='';$('cls').value='*';labels();filter()};K.append(b)}
+ I.append(bar,K);
+ const link=(r,label)=>{const b=el('button');b.append(el('i','dot '+r[8]),label);b.title=r[1];b.onclick=()=>open(r[0]);return b};
+ const W=el('div','ways');for(const[a,b,L]of WAYS){const d=el('div'),R=L.map(q=>A.find(r=>r[1].split('(')[0]===q)).filter(Boolean);if(!R.length)continue;d.append(el('h4','',zh?a:b),...R.map(r=>link(r,r[1].split('(')[0].split('::').pop())));W.append(d)}
+ I.append(el('h3','',zh?'从这里看起':'Where to start'),W);
+ const O=A.filter(r=>r[2]==='#'&&r[8]==='diff');if(O.length){const d=el('div','ways tight');d.append(...O.map(r=>link(r,r[0].slice(2)+'  '+r[1])));I.append(el('h3','',zh?`行为不同的 ${O.length} 个脚本操作`:`The ${O.length} script operations that behave differently`),d)}
+ const R=el('div','read');R.innerHTML=zh?`<section><h3>比较的是什么</h3><p>三个版本由三种编译器生成，同一行源码会变成不同的样子。去掉这些不同以后，比较留下来的三样：<strong>用到的文字、小数常数、叫到的函数</strong>。“一致”表示这三样相同，不表示每一步运算都核对过；只有整数或判断方向不同的地方，要自己看代码。只有常数或内部调用不同的标“写法有出入”，例如 Windows 版用一条指令算对数，另外两版调用 <code>logf</code>。</p></section>
+<section><h3>不算差别的</h3><ul><li>变量名、类型转换、语句次序、循环和分支的写法</li><li>地址、字段位置（32 位与 64 位的长度不同）、单独出现的整数</li><li>一边单独叫一个函数，另一边把它的内容直接写在原处</li><li>少于 80 条指令的函数是否被单独叫到</li><li>内存分配、字符串构造和释放、系统的文件与线程函数</li></ul></section>
+<section><h3>为了好读改过什么</h3><p>macOS 和 Windows 的程序没有函数名，对上的函数换成了 Linux 版里的原名；固定位置的常数换成了它的数值。其余保持反编译工具给出的样子。</p></section>
+<section><h3>没找到对应</h3><p>不等于那边没有。常见的原因是编译器把它并进了别处；能查出并到哪里的，页面写出那个函数和吻合的比例，低于一半的请自行核对。Havok 等第三方库不在列表里。</p></section>
+<section><h3>名字有多可靠</h3><p>“确定”表示至少有两种互相独立的依据，“可能”表示只有一种。把 macOS 和 Windows 直接配对，再和经过 Linux 得到的结果比较，2,072 对中有 1,895 对相同。逐个比较脚本操作时发现过 4 个“确定”的配错，已改正；没查到的里面仍可能有个别错误，请结合代码判断。</p></section>
+<section><h3>代码里没有的</h3><p>出错时清理和捕获异常的代码，反编译工具不会写出来。</p><p class="legal">代码的著作权属于 TaleWorlds Entertainment，仅供本机研究。</p></section>`
+ :`<section><h3>What is compared</h3><p>Three compilers built these programs, so one line of source takes three shapes. With those shapes removed, three things are compared: <strong>text, floating-point constants and calls</strong>. “Same” means that these agree. It does not mean that every step was checked; where only an integer or the direction of a test differs, read the code. Where only constants or internal calls differ, the mark is “different form”: the Windows version, for one, takes a logarithm with a single instruction where the others call <code>logf</code>.</p></section>
+<section><h3>What does not count</h3><ul><li>Variable names, casts, statement order, the form of loops and branches</li><li>Addresses, field positions (they differ between 32 and 64 bits) and bare integers</li><li>One side calls a function, the other contains its body</li><li>Whether a function of fewer than 80 instructions is called on its own</li><li>Helpers for memory and strings, and the systems' own file and thread functions</li></ul></section>
+<section><h3>What is changed for reading</h3><p>The macOS and Windows programs carry no function names, so matched functions show the original name from the Linux program, and constants at fixed addresses show their value. Everything else is as the decompiler produced it.</p></section>
+<section><h3>No counterpart found</h3><p>This does not mean absent. Compilers often merge a function into its callers. Where the place is known, the page names that function and the share of content found there; check shares below one half. Third-party libraries such as Havok are left out.</p></section>
+<section><h3>How sure the names are</h3><p>“Certain” means at least two independent kinds of evidence, “likely” means one. macOS and Windows were also matched directly, and 1,895 of 2,072 pairs agree with the result obtained through Linux. Comparing the script operations one by one brought up 4 wrong “certain” pairs, which are corrected; a few others may remain, so read the names together with the code.</p></section>
+<section><h3>What the code leaves out</h3><p>Code that cleans up after errors and catches exceptions is never shown by the decompiler.</p><p class="legal">The code is the property of TaleWorlds Entertainment and is for private study on this computer.</p></section>`;
+ I.append(R)}
+$('q').oninput=filter;$('cls').onchange=filter;$('list').addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);
+$('sync').onclick=e=>{sync=!sync;e.target.ariaPressed=sync};$('decl').onclick=flip;
+$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.wbLang=lang}catch{}labels();paint()};
+$('theme').onclick=()=>{const d=document.documentElement,n=(d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.wbTheme=n}catch{}};
+$('about').onclick=()=>{cur=DATA=null;$('panes').hidden=true;$('intro').hidden=false;try{history.replaceState(null,'','#')}catch{}home();paint()};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&view[0])open(view[0][0])});
+$('list').addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d||!view.length)return;e.preventDefault();const i=Math.min(view.length-1,Math.max(0,view.indexOf(cur)+d));open(view[i][0]);const y=i*40,L=$('list');if(y<L.scrollTop)L.scrollTop=y;else if(y+40>L.scrollTop+L.clientHeight)L.scrollTop=y+40-L.clientHeight});
+function miss(k,r,meta){const x=t(),w=(meta.x||{})[k],d=el('div','empty');if(meta.run){const b=el('button','',x.run[1]);b.className='lnk';b.onclick=()=>{$('q').value='';st.clear();$('cls').value='#';labels();filter()};d.append(x.run[0]+' ',b)}else if(r[P[k]])d.textContent=x.nofile(x[k]);else if(w?.no)d.textContent=x.no[w.no];else if(w?.in){const[i,n,c]=w.in,[a,z]=x.into(x[k],c),b=el('button','',n);b.className='lnk';b.onclick=()=>open(i);d.append(a,b,z)}else d.textContent=r[8]==='only'?x.gone(x[k]):w?.un?x.unused(x[k]):x.nomatch(x[k]);return d}
+</script>
+<script src="data/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,mtef_enemy_party,The party of the enemy; they always join team 1.,敌方的部队，一定编入第 1 队,certain,Mission::get_entry_troop
+0x00000002,mtef_ally_party,The party of the allies; they always join team 0.,盟友的部队，一定编入第 0 队,certain,Mission::get_entry_troop
+0x00000004,mtef_scene_source,"The player, when this is the entry point the player comes to, otherwise the troops that troops.txt places at this scene and entry point. Exactly the number written, only at the start.",这里是玩家要去的进场点时是玩家，否则是 troops.txt 里写在这个场景、这个进场点的兵种。人数照写的来，只在开始时有效。,certain,"Mission::get_entry_troop, Mission::add_reinforcements"
+0x00000008,mtef_conversation_source,One person: the partner of the conversation,一个人：对话的另一方,certain,Mission::add_reinforcements
+0x00000010,mtef_visitor_source,"The visitors that scripts gave to the entry of this number with set_visitor, the last one first. Stands before all other sources.",脚本用 set_visitor 交给这个编号的访客，后加入的先来。优先于其他来源。,certain,Mission::get_entry_troop
+0x00000040,mtef_defenders,"The defenders, with the parties that joined them",防守方，包括加入他们的部队,certain,Mission::get_entry_troop
+0x00000080,mtef_attackers,"The attackers, with the parties that joined them",进攻方，包括加入他们的部队,certain,Mission::get_entry_troop
+0x00000100,mtef_no_leader,Without the hero in the first place of a party,不含部队第一个位置的英雄,certain,Mission::get_entry_troop
+0x00000200,mtef_no_companions,Without heroes in the other places,不含其他位置的英雄,certain,Mission::get_entry_troop
+0x00000400,mtef_no_regulars,Without ordinary soldiers,不含普通士兵,certain,Mission::get_entry_troop
+0x00001000 … 0x00006000,mtef_team_0 … mtef_team_5,"The team they join. Bits 12 to 14 together are the number of the team plus 1; 0: not given, then 0 for the player's side and 1 for the enemy.",编入哪一队。第 12 到 14 位合起来是队号加 1；0 表示没有写，这时我方是 0，敌方是 1。,certain,Mission::get_entry_troop
+0x00008000,mtef_team_member_2,Not tested by the program,程序不检查,certain,
+0x00010000,mtef_infantry_first,"Infantry comes first: troops with neither tf_guarantee_horse nor tf_guarantee_ranged. When none are left, the others come.",步兵先来：既没有 tf_guarantee_horse 也没有 tf_guarantee_ranged 的兵种。没有步兵以后其他人才来。,certain,Mission::get_entry_troop
+0x00020000,mtef_archers_first,Archers come first: tf_guarantee_ranged without a horse,弓手先来：有 tf_guarantee_ranged 而没有马,certain,Mission::get_entry_troop
+0x00040000,mtef_cavalry_first,"Cavalry comes first: tf_guarantee_horse, unless af_override_horse takes the horses away",骑兵先来：有 tf_guarantee_horse，而且没有用 af_override_horse 去掉马,certain,Mission::get_entry_troop
+0x00080000,mtef_no_auto_reset,The entry point keeps counting the places that were given out. Without the flag it goes back to its first place every 16 pictures.,进场点一直往后排位置。没有它时，每 16 帧回到第一个位置重新排。,certain,Mission::refresh_site_point
+0x01000000,mtef_reverse_order,From the last stack of a party to the first,从部队的最后一堆往前挑,certain,Mission::get_entry_troop
+0x02000000,mtef_use_exact_number,Exactly the number written. Without it the number is multiplied by (1.25 + 4 × battle size) × (15 ± advantage) ÷ 15.,照写的人数来。没有它时，人数乘 (1.25 + 4 × 战斗规模) × (15 ± 优势) ÷ 15。,certain,Mission::add_reinforcements

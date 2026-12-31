@@ -1,0 +1,1 @@
+FN("ebc530",{"l": "/* set_rgl_need_to_reset_device(bool) */\n\nvoid set_rgl_need_to_reset_device(bool param_1)\n\n{\n  rgl_need_to_reset_device = param_1;\n  return;\n}", "w": "void set_rgl_need_to_reset_device(undefined1 param_1)\n\n{\n  DAT_008b84b0 = param_1;\n  return;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [2, 0, 3]})

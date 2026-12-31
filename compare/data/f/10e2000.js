@@ -1,0 +1,1 @@
+FN("10e2000",{"l": "/* CD3DApplication::RestoreDeviceObjects() */\n\nundefined8 CD3DApplication::RestoreDeviceObjects(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

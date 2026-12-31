@@ -1,0 +1,1 @@
+FN("w5019f0",{"w": "void __fastcall FUN_005019f0(int param_1)\n\n{\n  _memset((void *)(param_1 + 0x569c0),0,0x80);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

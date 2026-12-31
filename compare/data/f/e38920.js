@@ -1,0 +1,1 @@
+FN("e38920",{"l": "/* rglResource_manager::get_total_rt_memory_usage(rglIO_text_stream&) */\n\nundefined8 rglResource_manager::get_total_rt_memory_usage(rglIO_text_stream *param_1)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

@@ -1,0 +1,9 @@
+// FUN_007b51e0  Windows 0x7b51e0
+
+void FUN_007b51e0(void)
+
+{
+  FID_conflict____CxxFrameHandler3();
+  return;
+}
+

@@ -1,0 +1,1 @@
+FN("ecea30",{"l": "/* Presentation_window::full_screen() */\n\nundefined8 Presentation_window::full_screen(void)\n\n{\n  return 1;\n}", "m": "undefined1 Presentation_window::full_screen(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 4, 0]})

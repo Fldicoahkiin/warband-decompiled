@@ -1,0 +1,100 @@
+// rglRender_context::rglRender_context()  Linux 0xde1d10
+
+/* rglRender_context::rglRender_context() */
+
+void __thiscall rglRender_context::rglRender_context(rglRender_context *this)
+
+{
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined8 *)(this + 0x28) = 0;
+  *(undefined8 *)(this + 0x30) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x94) = 0x3f800000;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0xac) = 0;
+  *(undefined4 *)(this + 0x98) = 0xffffffff;
+  *(undefined4 *)(this + 0xb0) = 0x3f800000;
+  *(undefined4 *)(this + 0x9c) = 0;
+  *(undefined4 *)(this + 0x180) = 0x3f800000;
+  *(undefined4 *)(this + 0xa0) = 0;
+  *(undefined4 *)(this + 0x184) = 0;
+  *(undefined4 *)(this + 0xa4) = 0;
+  *(undefined4 *)(this + 0x188) = 0;
+  *(undefined4 *)(this + 0xa8) = 0;
+  *(undefined4 *)(this + 400) = 0;
+  *(undefined4 *)(this + 0xb4) = 0xffffffff;
+  *(undefined4 *)(this + 0x194) = 0x3f800000;
+  *(undefined4 *)(this + 0x198) = 0;
+  *(undefined4 *)(this + 0x1a0) = 0;
+  *(undefined4 *)(this + 0x1a4) = 0;
+  *(undefined4 *)(this + 0x1a8) = 0x3f800000;
+  *(undefined4 *)(this + 0x1b0) = 0;
+  *(undefined4 *)(this + 0x1b4) = 0;
+  *(undefined4 *)(this + 0x1b8) = 0;
+  *(rglCamera *)(this + 0xb8) = (rglCamera)0x1;
+  *(undefined4 *)(this + 0x1c4) = 0x3f800000;
+  this[0xb9] = (rglRender_context)0x0;
+  *(undefined4 *)(this + 0x1c8) = 0x3f800000;
+  *(undefined4 *)(this + 0x1d4) = 0x447a0000;
+  *(undefined4 *)(this + 0x1d0) = 0x3f800000;
+  *(undefined4 *)(this + 0x1c0) = 0xbf800000;
+  *(undefined4 *)(this + 0x1cc) = 0xbf800000;
+  rglCamera::compute_clip_planes((rglCamera *)(this + 0xb8));
+  *(undefined4 *)(this + 0x1fc) = 0x3f800000;
+  *(undefined8 *)(this + 0x228) = 0;
+  *(undefined8 *)(this + 0x230) = 0;
+  *(undefined4 *)(this + 0x200) = 0x3f800000;
+  *(undefined8 *)(this + 0x238) = 0;
+  *(undefined4 *)(this + 0x204) = 0x3f800000;
+  *(undefined8 *)(this + 600) = 0;
+  *(undefined4 *)(this + 0x208) = 0x3f800000;
+  *(undefined8 *)(this + 0x260) = 0;
+  *(undefined4 *)(this + 0x1ec) = 0;
+  *(undefined8 *)(this + 0x268) = 0;
+  *(undefined8 *)(this + 0x278) = 0;
+  *(undefined4 *)(this + 0x1f0) = 0;
+  *(undefined8 *)(this + 0x280) = 0;
+  *(undefined4 *)(this + 500) = 0;
+  *(undefined8 *)(this + 0x288) = 0;
+  *(undefined4 *)(this + 0x1f8) = 0;
+  *(undefined4 *)(this + 0x244) = 1;
+  *(undefined8 *)(this + 0x40) = 0;
+  *(undefined8 *)(this + 0x68) = 0;
+  this[0x1e1] = (rglRender_context)0x0;
+  this[0x1e0] = (rglRender_context)0x0;
+  this[0x1e2] = (rglRender_context)0x0;
+  this[0x1e3] = (rglRender_context)0x0;
+  *(undefined4 *)(this + 0x1e4) = 0;
+  *(undefined4 *)(this + 0x220) = 0;
+  *(undefined8 *)(this + 0x20c) = *(undefined8 *)(this + 0x1fc);
+  *(undefined8 *)(this + 0x214) = *(undefined8 *)(this + 0x204);
+  *(undefined8 *)(this + 0x48) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x270) = 0;
+  *(undefined4 *)(this + 0x21c) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  this[0x1e8] = (rglRender_context)0x0;
+  *(undefined4 *)(this + 0x290) = 0;
+  *(undefined8 *)(this + 0x250) = 0;
+  this[0x241] = (rglRender_context)0x0;
+  this[0x1e9] = (rglRender_context)0x0;
+  this[0x1ea] = (rglRender_context)0x0;
+  this[0x248] = (rglRender_context)0x1;
+  this[0x249] = (rglRender_context)0x1;
+  *(undefined8 *)(this + 0x38) = 0;
+  this[0x240] = (rglRender_context)0x0;
+  *(undefined8 *)(this + 0x298) = 0;
+  *(undefined4 *)(this + 0x50) = 0xffffffff;
+  this[0x60] = (rglRender_context)0x0;
+  this[0x61] = (rglRender_context)0x0;
+  *(undefined8 *)this = 0;
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x78) = 0;
+  return;
+}
+

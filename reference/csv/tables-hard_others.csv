@@ -1,0 +1,17 @@
+﻿Name 名字,Kind 种类,Functions 函数
+def_shader_ffp,shader / 着色器,rglResource_manager::get_working_shader
+render_character_shadow,shader / 着色器,rglRenderer::restore_resources
+render_character_shadow_with_skin,shader / 着色器,rglRenderer::restore_resources
+render_to_depth_biased_shader,shader / 着色器,rglRenderer::restore_resources
+render_to_depth_shader,shader / 着色器,rglRenderer::restore_resources
+render_to_depth_skin_shader,shader / 着色器,rglRenderer::restore_resources
+render_to_light_depth_shader,shader / 着色器,rglRenderer::restore_resources
+render_to_light_depth_skin_shader,shader / 着色器,rglRenderer::restore_resources
+tree_billboards_bark,shader / 着色器,Terrain_generator::build_flora_meshes_for_set
+tree_billboards_flora,shader / 着色器,Terrain_generator::build_flora_meshes_for_set
+bo_mesh_passage,collision body / 碰撞体,Mission::add_mob_entity_to_scene
+boshield,collision body / 碰撞体,Mission::add_mob_entity_to_scene
+skel_horse,skeleton / 骨骼,"rglResource_manager::create_resources_from_stream, Mission::create_agent, Mission::add_troop_or_horse_to_scene"
+cursor,texture / 贴图,"rglRenderer::render_rc_hlsl, rglResource_manager::get_texture"
+pfx_map_params,post effect / 后期效果,Map_window::activate
+pfx_indoors,post effect / 后期效果,Mission::setup_battle_scene

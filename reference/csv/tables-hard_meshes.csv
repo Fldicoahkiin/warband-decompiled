@@ -1,0 +1,156 @@
+﻿Name 名字,Functions 函数
+arrow_down,Mission::setup_battle_scene
+arrow_left,Mission::setup_battle_scene
+arrow_right,Mission::setup_battle_scene
+arrow_up,Mission::setup_battle_scene
+battle_icon,Game::add_map_event_to_scene
+battle_track,"rglResource_manager::get_mesh, Game::update_track_mesh"
+board,Conversation_window::activate
+button1_down,widget_create_increment_button
+button1_hl,widget_create_increment_button
+button1_up,widget_create_increment_button
+button5_down,create_custom_size_button
+button5_hl,create_custom_size_button
+button5_up,create_custom_size_button
+button_drop,"Presentation_container::add_combo_button_object, widget_create_combo_button, create_combo_button"
+button_drop_child,"Presentation_container::add_listbox_object, Presentation_container::add_combo_button_object, create_listbox, widget_create_combo_button, create_combo_button"
+button_drop_child_clicked,"Presentation_container::add_listbox_object, Presentation_container::add_combo_button_object, create_listbox, widget_create_combo_button, create_combo_button"
+button_drop_child_hl,"Presentation_container::add_listbox_object, Presentation_container::add_combo_button_object, create_listbox, widget_create_combo_button, create_combo_button"
+button_drop_clicked,"Presentation_container::add_combo_button_object, widget_create_combo_button, create_combo_button"
+button_drop_hl,"Presentation_container::add_combo_button_object, widget_create_combo_button, create_combo_button"
+cb_ui_comp_arrow_l_d,rglCombo_label_widget::create_combo_label_button
+cb_ui_comp_arrow_l_hl,rglCombo_label_widget::create_combo_label_button
+cb_ui_comp_arrow_l_p,rglCombo_label_widget::create_combo_label_button
+cb_ui_comp_arrow_r_d,rglCombo_label_widget::create_combo_label_button
+cb_ui_comp_arrow_r_hl,rglCombo_label_widget::create_combo_label_button
+cb_ui_comp_arrow_r_p,rglCombo_label_widget::create_combo_label_button
+cb_ui_title_panel,rglCombo_label_widget::create_controls
+ch_meet_plain_a,Face_gen_window::activate
+character_window,Character_window::activate
+character_window_shadow,"Inventory_window::create_character_image, Profile_window::create_character_image, Character_window::setup_face_scene"
+checkbox_off,rglCheck_box_widget::create_controls
+checkbox_on,rglCheck_box_widget::create_controls
+compass,Game::launch
+conversation_window,Conversation_window::activate
+crosshair_left,Mission::setup_battle_scene
+crosshair_right,Mission::setup_battle_scene
+crosshair_up,Mission::setup_battle_scene
+def_trousers,Mission::equip_agent_entity
+dlg_button,"Conversation_window::refresh_conversation, Conversation_window::activate"
+dlg_button_down,"Conversation_window::refresh_conversation, Conversation_window::activate"
+edit_cursor,Mission::setup_battle_scene
+entry_arrow,Mission::add_mob_entity_to_scene
+face_gen_window,Face_gen_window::activate
+facegen_board,Terrain_gen_window::activate
+flying_missile,Mission::add_missile_aux
+frame_corner_a,rglWindow_manager::build_matte_mesh
+frame_corner_b,rglWindow_manager::build_matte_mesh
+frame_corner_c,rglWindow_manager::build_matte_mesh
+frame_corner_d,rglWindow_manager::build_matte_mesh
+game_log_window,Game_log_window::create_window
+handle_hor,"Presentation_container::add_slider_object, Presentation_container::add_fill_slider_object, create_slider_hor, widget_create_slider_hor, Terrain_gen_window::activate"
+inv_slot,"Inventory_window::build_equipment_menu, Inventory_window::activate"
+inventory_equipment_panel,Inventory_window::activate
+inventory_window_b,Inventory_window::activate
+inventory_window_hinge,Inventory_window::activate
+left_arrow,create_left_arrow_button
+left_arrow_down,create_left_arrow_button
+left_arrow_hl,create_left_arrow_button
+load_menu_back_a,"Starting_window::activate, Escape_window::activate"
+load_screen_2,Loading_window::activate
+load_window,"widget_create_root_window, Credits_window::create_window, Quick_battle_window::create_window, Quick_battle_window::activate, Multiplayer_server_window::create_window, Multiplayer_server_window::activate"
+longer_button,"widget_create_longer_button, create_longer_button, Group_window::activate, Selection_window::activate"
+longer_button_down,"widget_create_longer_button, create_longer_button, Group_window::activate, Selection_window::activate"
+main_menu_nord,Initial_window::activate
+map_bar,Map_window::activate
+medium_button,"Presentation_container::add_game_button_object, widget_create_medium_button, create_medium_button, Controls_window::activate"
+medium_button_down,"Presentation_container::add_game_button_object, widget_create_medium_button, create_medium_button, Controls_window::activate"
+meeting_window,"Stats_window::activate, Menu_window::activate"
+message_window,"Yes_no_window::activate, Group_window::activate, Selection_window::activate, Conversation_window::activate"
+mp_dedicated_server,Multiplayer_client_window::create_servers_table
+mp_frame_a_h,"rglTable_widget::set_size, rglTable_widget::create_table"
+mp_frame_a_v,"rglTable_widget::set_size, rglTable_widget::create_table"
+mp_ico_gold,Tactical_window::activate
+mp_imgame_scrollbutton_down,Presentation_container::add_text_object_aux
+mp_imgame_scrollbutton_mid,Presentation_container::add_text_object_aux
+mp_imgame_scrollbutton_up,Presentation_container::add_text_object_aux
+mp_imgame_scrollrail_bottom,Presentation_container::add_text_object_aux
+mp_imgame_scrollrail_mid,Presentation_container::add_text_object_aux
+mp_imgame_scrollrail_up,Presentation_container::add_text_object_aux
+mp_inventory_button,Presentation_container::add_in_game_button_object
+mp_server_lock,Multiplayer_client_window::create_servers_table
+mp_server_vac,Multiplayer_client_window::create_servers_table
+mp_table_arrow_down,rglTable_widget::sort_values
+mp_table_arrow_up,rglTable_widget::sort_values
+mp_ui_bg,Multiplayer_client_window::activate
+mp_ui_order_button,Tactical_window::activate
+mp_ui_profile,Profile_window::activate
+note_window,Notes_window::create_window
+options_window,"Graphics_options_window::activate, Options_window::activate, Controls_window::activate"
+party_button,"Presentation_container::add_text_box_object, widget_create_text_box, Terrain_gen_window::activate, Character_window::activate"
+party_button_down,"Presentation_container::add_text_box_object, widget_create_text_box, Terrain_gen_window::activate, Character_window::activate"
+party_member_button,Party_window::reset_party_board
+party_member_button_pressed,Party_window::reset_party_board
+party_window_b,Party_window::activate
+physics_capsule,rglResource_manager::get_capsule_mesh
+physics_cylinder_detailed,rglResource_manager::get_detailed_cylinder_mesh
+physics_sphere,rglResource_manager::get_sphere_mesh
+physics_sphere_detailed,rglResource_manager::get_detailed_sphere_mesh
+progressbar,"Presentation_container::add_fill_slider_object, create_progressbar"
+progressbar_handle,"Presentation_container::add_fill_slider_object, create_progressbar"
+prtcl_drop,Terrain_gen_window::activate
+quests_window,Quests_window::activate
+restore_game_panel,Load_save_window::build_save_game_button
+restore_game_panel_down,Load_save_window::build_save_game_button
+right_arrow,create_right_arrow_button
+right_arrow_down,create_right_arrow_button
+right_arrow_hl,create_right_arrow_button
+sample_flare,Mission::setup_battle_scene
+scrollbar_new_dark,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+scrollbar_new_light,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+scrollbar_new_mid,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+short_button,create_short_button
+short_button_down,create_short_button
+slidebar_new_dark,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+slidebar_new_light,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+slidebar_new_mid,"Presentation_container::add_text_object_aux, rglTable_widget::create_table, create_scrollbar, create_scrollbar, widget_create_vertical_scrollable, Menu_window::activate"
+slider_hor,"Presentation_container::add_slider_object, create_slider_hor, widget_create_slider_hor, Terrain_gen_window::activate"
+small_arrow_down,widget_create_number_box_button
+small_arrow_down_clicked,widget_create_number_box_button
+small_arrow_down_hl,widget_create_number_box_button
+small_arrow_up,widget_create_number_box_button
+small_arrow_up_clicked,widget_create_number_box_button
+small_arrow_up_hl,widget_create_number_box_button
+status_ammo_ready,Tactical_window::activate
+status_background_horse,Tactical_window::activate
+status_background_player,Tactical_window::activate
+status_health_bar,Tactical_window::activate
+status_shield_100,Tactical_window::update_health
+status_shield_20,Tactical_window::update_health
+status_shield_40,Tactical_window::update_health
+status_shield_60,Tactical_window::update_health
+status_shield_80,Tactical_window::update_health
+talk_relation_bar,Conversation_window::activate
+talk_reln_pointer,Conversation_window::activate
+text_box_border_l,rglText_box_simple::set_text_box_width
+text_box_border_m,rglText_box_simple::set_text_box_width
+text_box_border_r,rglText_box_simple::set_text_box_width
+text_box_cursor,rglText_box_simple::set_text_box_width
+track,Game::update_track_mesh
+troop_label_banner,Mission::equip_agent_entity
+troop_label_banner_hl,Mission::equip_agent_entity
+tutorial_flag_yellow,Tactical_window::handle_user_input
+ui_control_hl,rglTab_control_widget::handle_event
+ui_control_off,"rglTab_control_widget::handle_event, create_tab_item"
+ui_control_on,create_tab_item
+ui_general_op_hl,rglTab_control_widget::handle_event
+ui_general_op_off,"rglTab_control_widget::handle_event, create_tab_item"
+ui_general_op_on,create_tab_item
+ui_options_bg,"Graphics_options_window::activate, Options_window::activate, Controls_window::activate"
+ui_server_filter_button,Multiplayer_client_window::activate
+ui_server_filter_panel,Multiplayer_client_window::activate
+ui_video_op_hl,rglTab_control_widget::handle_event
+ui_video_op_off,"rglTab_control_widget::handle_event, create_tab_item"
+ui_video_op_on,create_tab_item
+warrider_logo,"Starting_window::activate, Graphics_options_window::activate, Options_window::activate, Controls_window::activate, Loading_window::activate, Escape_window::activate"
+white_plane,"rglTable_row::set_selected, rglTable_row::set_alternating_style, rglTable_widget::sort_values, rglTable_widget::set_size, rglTable_widget::create_table, Loading_window::activate"

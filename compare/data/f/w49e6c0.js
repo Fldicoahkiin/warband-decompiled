@@ -1,0 +1,1 @@
+FN("w49e6c0",{"w": "void __thiscall FUN_0049e6c0(int param_1,float *param_2)\n\n{\n  if (*param_2 < *(float *)(param_1 + 0x32c)) {\n    *(float *)(param_1 + 0x32c) = *param_2;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

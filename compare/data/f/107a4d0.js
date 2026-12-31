@@ -1,0 +1,1 @@
+FN("107a4d0",{"l": "/* Combat_message::add_message_value(int const&) */\n\nvoid __thiscall Combat_message::add_message_value(Combat_message *this,int *param_1)\n\n{\n  uint uVar1;\n  \n  uVar1 = *(uint *)(this + 0x8c);\n  *(int *)(this + (ulong)uVar1 * 4 + 0xc) = *param_1;\n  *(uint *)(this + 0x8c) = uVar1 + 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [7, 0, 0]})

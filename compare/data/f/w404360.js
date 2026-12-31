@@ -1,0 +1,1 @@
+FN("w404360",{"w": "int FUN_00404360(int *param_1,int *param_2)\n\n{\n  int iVar1;\n  \n  iVar1 = *param_1;\n  if (*param_1 <= *param_2) {\n    iVar1 = *param_2;\n  }\n  return iVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

@@ -1,0 +1,3 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x0000000f,aif_group_mask,"Number of a group, grc_infantry 0, grc_archers 1, grc_cavalry 2, grc_heroes 3, grc_everyone 9. Kept with the agent; no function was found that reads it.",分组的编号：grc_infantry 0、grc_archers 1、grc_cavalry 2、grc_heroes 3、grc_everyone 9。随场上单位保存，没有找到读取它的函数。,likely,Mission::add_agent_aux
+0x00000010,aif_start_alarmed,"Alarmed from the beginning: fights at once. Without it a bot only walks about until somebody within 10 m who is not an enemy is alarmed, or an enemy is seen within 300 m.",一开始就警觉，立即投入战斗。没有它时，机器人只会闲逛，直到 10 米内有不是敌人的单位已经警觉，或在 300 米内看到敌人。,certain,"Mission::add_agent_aux, FUN_01080380"

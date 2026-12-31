@@ -1,0 +1,12 @@
+﻿Name 名字,Right 向右,Left 向左
+amf_rider_rot_bow,0.5,3.142
+amf_rider_rot_throw,1.3,2.8
+amf_rider_rot_crossbow,1.5,2.5
+amf_rider_rot_pistol,3,1
+amf_rider_rot_overswing,2,2
+amf_rider_rot_thrust,1.5,2.4
+amf_rider_rot_swing_right,2,2
+amf_rider_rot_swing_left,2,2
+amf_rider_rot_couched_lance,0.65,0.75
+amf_rider_rot_shield,1.3,3
+amf_rider_rot_defend,2,2

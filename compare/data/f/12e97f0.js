@@ -1,0 +1,1 @@
+FN("12e97f0",{"l": "void FUN_012e97f0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR___cxa_pure_virtual_019c0030;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

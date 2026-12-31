@@ -1,0 +1,12 @@
+// FUN_10088d710  macOS 0x10088d710
+
+void FUN_10088d710(void)
+
+{
+  DAT_103b903d8 = FUN_10088d750;
+  DAT_103b903e0 = 0;
+  DAT_103b903e8 = FUN_10088d770;
+  DAT_103b903f0 = 0;
+  return;
+}
+

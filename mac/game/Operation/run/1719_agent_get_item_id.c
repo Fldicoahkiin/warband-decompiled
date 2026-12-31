@@ -1,0 +1,4 @@
+// 1719 agent_get_item_id  macOS
+  chk_Agent(P1)
+  OUT agent[P1].horse_item.item_no
+  END

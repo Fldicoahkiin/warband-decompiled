@@ -1,0 +1,1 @@
+FN("1091de0",{"l": "/* Agent::process_ai_path(bool const&) */\n\nvoid Agent::process_ai_path(bool *param_1)\n\n{\n  if ((*(int *)(param_1 + 0x8b58) == 0) || ((param_1[0x8b6c] & 3U) == 0)) {\n    return;\n  }\n  FUN_01091900();\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [7, 0, 0]})

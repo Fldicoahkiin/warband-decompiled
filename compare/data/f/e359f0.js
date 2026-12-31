@@ -1,0 +1,1 @@
+FN("e359f0",{"l": "/* rglResource_manager::return_depth_stencil_surface(rglTexture*) */\n\nvoid __thiscall\nrglResource_manager::return_depth_stencil_surface(rglResource_manager *this,rglTexture *param_1)\n\n{\n  *(undefined4 *)(param_1 + 0xa0) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

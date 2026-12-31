@@ -1,0 +1,7 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x000,sf_base_att_str,Based on strength. The lowest four bits together are the number of the attribute. The screen allows one level for every three points of it (attribute_required_per_skill_level).,依据力量。最低四位合起来是属性编号。人物界面里每三点属性可加一级（attribute_required_per_skill_level）。,certain,"Character_window::update_skill_levels, Character_window::update_skill_desc"
+0x001,sf_base_att_agi,Based on agility,依据敏捷,certain,Character_window::update_skill_desc
+0x002,sf_base_att_int,Based on intelligence,依据智力,certain,Character_window::update_skill_desc
+0x003,sf_base_att_cha,Based on charisma,依据魅力,certain,Character_window::update_skill_desc
+0x010,sf_effects_party,"Party skill: the best member counts, plus a bonus for the level of the leader: 2 to 4 gives 1, 5 to 7 gives 2, 8 and 9 give 3, 10 gives 4. Shown in the list of party skills.",队伍技能：取队里最高的人，再按带队者自己的等级加成：2 到 4 级加 1，5 到 7 级加 2，8、9 级加 3，10 级加 4。列在部队界面的队伍技能里。,certain,"Party::get_skill_level, Party_window::build_party_skills_board"
+0x100,sf_inactive,Not shown on the character screen. Skills missing from skills.txt get this flag.,不在人物界面显示。skills.txt 里没有的技能会得到这个标志。,certain,"Character_window::activate, Game::load_module_data"

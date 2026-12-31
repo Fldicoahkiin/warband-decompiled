@@ -1,0 +1,402 @@
+// FUN_10083fc80  macOS 0x10083fc80
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_10083fc80(void)
+
+{
+  FUN_10080e1c0(&DAT_103b8d4f0,"hkp2dAngConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_freeRotationAxis_100dc5a00,2,0,0,0,0);
+  _DAT_103b8d590 = "hkp2dAngConstraintAtom";
+  _DAT_103b8d598 = "!hkp2dAngConstraintAtom";
+  _DAT_103b8d5a0 = FUN_10083f8b0;
+  _DAT_103b8d5a8 = FUN_10083f8c0;
+  _DAT_103b8d5b0 = 0;
+  _DAT_103b8d5b8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8d5c0,"hkp3dAngConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_padding_100dc5a50,1,0,0,0,1);
+  _DAT_103b8d610 = "hkp3dAngConstraintAtom";
+  _DAT_103b8d618 = "!hkp3dAngConstraintAtom";
+  _DAT_103b8d620 = FUN_10083f8d0;
+  _DAT_103b8d628 = FUN_10083f8e0;
+  _DAT_103b8d630 = 0;
+  _DAT_103b8d638 = 0x10;
+  FUN_10080e1c0(&DAT_103b8d640,"hkpAngConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_constrainedAxes_100dc5a80,3,0,0,0,1);
+  _DAT_103b8d690 = "hkpAngConstraintAtom";
+  _DAT_103b8d698 = "!hkpAngConstraintAtom";
+  _DAT_103b8d6a0 = FUN_10083f8f0;
+  _DAT_103b8d6a8 = FUN_10083f900;
+  _DAT_103b8d6b0 = 0;
+  _DAT_103b8d6b8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8d6c0,"hkpAngFrictionConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_isEnabled_100dc5b00,5,0,0,0,0);
+  _DAT_103b8d710 = "hkpAngFrictionConstraintAtom";
+  _DAT_103b8d718 = "!hkpAngFrictionConstraintAtom";
+  _DAT_103b8d720 = FUN_10083f910;
+  _DAT_103b8d728 = FUN_10083f920;
+  _DAT_103b8d730 = 0;
+  _DAT_103b8d738 = 0x10;
+  FUN_10080e1c0(&DAT_103b8d740,"hkpAngLimitConstraintAtom",&DAT_103b8d540,0x20,0,0,0,0,
+                &PTR_s_isEnabled_100dc5bd0,9,&DAT_100b482c0,0,0,1);
+  _DAT_103b8d790 = "hkpAngLimitConstraintAtom";
+  _DAT_103b8d798 = "!hkpAngLimitConstraintAtom";
+  _DAT_103b8d7a0 = FUN_10083f930;
+  _DAT_103b8d7a8 = FUN_10083f940;
+  _DAT_103b8d7b0 = 0;
+  _DAT_103b8d7b8 = 0x20;
+  FUN_10080e1c0(&DAT_103b8d7c0,"hkpAngMotorConstraintAtom",&DAT_103b8d540,0x20,0,0,0,0,
+                &PTR_s_isEnabled_100dc5d40,8,0,0,0,1);
+  _DAT_103b8d810 = "hkpAngMotorConstraintAtom";
+  _DAT_103b8d818 = "!hkpAngMotorConstraintAtom";
+  _DAT_103b8d820 = FUN_10083f950;
+  _DAT_103b8d828 = FUN_10083f960;
+  _DAT_103b8d830 = 0;
+  _DAT_103b8d838 = 0x20;
+  _DAT_103b8d840 = "solvingMethod";
+  _DAT_103b8d848 = 0;
+  _DAT_103b8d850 = PTR_PTR_1012bece0;
+  DAT_103b8d858 = 0x18;
+  DAT_103b8d859 = 4;
+  _DAT_103b8d85a = 0;
+  _DAT_103b8d85c = 0;
+  _DAT_103b8d85e = 2;
+  _DAT_103b8d860 = 0;
+  _DAT_103b8d868 = "bodiesToNotify";
+  _DAT_103b8d878 = 0;
+  _DAT_103b8d870 = 0;
+  DAT_103b8d880 = 4;
+  DAT_103b8d881 = 0;
+  _DAT_103b8d882 = 0;
+  _DAT_103b8d884 = 0;
+  _DAT_103b8d886 = 3;
+  _DAT_103b8d888 = 0;
+  _DAT_103b8d890 = "velocityStabilizationFactor";
+  _DAT_103b8d898 = &DAT_103b87be0;
+  _DAT_103b8d8a0 = 0;
+  DAT_103b8d8a8 = 0x19;
+  DAT_103b8d8a9 = 0;
+  _DAT_103b8d8aa = 0;
+  _DAT_103b8d8ac = 0;
+  _DAT_103b8d8ae = 4;
+  _DAT_103b8d8b0 = 0;
+  _DAT_103b8d8b8 = "enableLinearImpulseLimit";
+  _DAT_103b8d8c8 = 0;
+  _DAT_103b8d8c0 = 0;
+  DAT_103b8d8d0 = 1;
+  DAT_103b8d8d1 = 0;
+  _DAT_103b8d8d2 = 0;
+  _DAT_103b8d8d4 = 0;
+  _DAT_103b8d8d6 = 5;
+  _DAT_103b8d8d8 = 0;
+  _DAT_103b8d8e0 = "breachImpulse";
+  _DAT_103b8d8f0 = 0;
+  _DAT_103b8d8e8 = 0;
+  DAT_103b8d8f8 = 0xb;
+  DAT_103b8d8f9 = 0;
+  _DAT_103b8d8fa = 0;
+  _DAT_103b8d8fc = 0;
+  _DAT_103b8d8fe = 8;
+  _DAT_103b8d900 = 0;
+  _DAT_103b8d908 = "inertiaStabilizationFactor";
+  _DAT_103b8d918 = 0;
+  _DAT_103b8d910 = 0;
+  DAT_103b8d920 = 0xb;
+  DAT_103b8d921 = 0;
+  _DAT_103b8d922 = 0;
+  _DAT_103b8d924 = 0;
+  _DAT_103b8d926 = 0xc;
+  _DAT_103b8d928 = 0;
+  FUN_10080e1c0(&DAT_103b8d930,"hkpBallSocketConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &DAT_103b8d840,6,&DAT_100b482ec,0,0,5);
+  _DAT_103b8d980 = "hkpBallSocketConstraintAtom";
+  _DAT_103b8d988 = "!hkpBallSocketConstraintAtom";
+  _DAT_103b8d990 = FUN_10083f970;
+  _DAT_103b8d998 = FUN_10083f980;
+  _DAT_103b8d9a0 = 0;
+  _DAT_103b8d9a8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8d9b0,"hkpCogWheelConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_cogWheelRadiusA_100dc5e80,6,0,0,0,0);
+  _DAT_103b8da00 = "hkpCogWheelConstraintAtom";
+  _DAT_103b8da08 = "!hkpCogWheelConstraintAtom";
+  _DAT_103b8da10 = FUN_10083f990;
+  _DAT_103b8da18 = FUN_10083f9a0;
+  _DAT_103b8da20 = 0;
+  _DAT_103b8da28 = 0x10;
+  _DAT_10145b200 = "isEnabled";
+  _DAT_10145b210 = 0;
+  _DAT_10145b208 = 0;
+  DAT_10145b218 = 4;
+  DAT_10145b219 = 0;
+  _DAT_10145b21a = 0;
+  _DAT_10145b21c = 0;
+  _DAT_10145b21e = 2;
+  _DAT_10145b220 = 0;
+  _DAT_10145b228 = "twistAxisInA";
+  _DAT_10145b238 = 0;
+  _DAT_10145b230 = 0;
+  DAT_10145b240 = 4;
+  DAT_10145b241 = 0;
+  _DAT_10145b242 = 0;
+  _DAT_10145b244 = 0;
+  _DAT_10145b246 = 3;
+  _DAT_10145b248 = 0;
+  _DAT_10145b250 = "refAxisInB";
+  _DAT_10145b260 = 0;
+  _DAT_10145b258 = 0;
+  DAT_10145b268 = 4;
+  DAT_10145b269 = 0;
+  _DAT_10145b26a = 0;
+  _DAT_10145b26c = 0;
+  _DAT_10145b26e = 4;
+  _DAT_10145b270 = 0;
+  _DAT_10145b278 = "angleMeasurementMode";
+  _DAT_10145b280 = 0;
+  _DAT_10145b288 = PTR_PTR_1012bece8;
+  DAT_10145b290 = 0x18;
+  DAT_10145b291 = 4;
+  _DAT_10145b292 = 0;
+  _DAT_10145b294 = 0;
+  _DAT_10145b296 = 5;
+  _DAT_10145b298 = 0;
+  _DAT_10145b2a0 = "memOffsetToAngleOffset";
+  _DAT_10145b2b0 = 0;
+  _DAT_10145b2a8 = 0;
+  DAT_10145b2b8 = 4;
+  DAT_10145b2b9 = 0;
+  _DAT_10145b2ba = 0;
+  _DAT_10145b2bc = 0;
+  _DAT_10145b2be = 6;
+  _DAT_10145b2c0 = 0;
+  _DAT_10145b2c8 = "minAngle";
+  _DAT_10145b2d8 = 0;
+  _DAT_10145b2d0 = 0;
+  DAT_10145b2e0 = 0xb;
+  DAT_10145b2e1 = 0;
+  _DAT_10145b2e2 = 0;
+  _DAT_10145b2e4 = 0;
+  _DAT_10145b2e6 = 8;
+  _DAT_10145b2e8 = 0;
+  _DAT_10145b2f0 = "maxAngle";
+  _DAT_10145b300 = 0;
+  _DAT_10145b2f8 = 0;
+  DAT_10145b308 = 0xb;
+  DAT_10145b309 = 0;
+  _DAT_10145b30a = 0;
+  _DAT_10145b30c = 0;
+  _DAT_10145b30e = 0xc;
+  _DAT_10145b310 = 0;
+  _DAT_10145b318 = "angularLimitsTauFactor";
+  _DAT_10145b328 = 0;
+  _DAT_10145b320 = 0;
+  DAT_10145b330 = 0xb;
+  DAT_10145b331 = 0;
+  _DAT_10145b332 = 0;
+  _DAT_10145b334 = 0;
+  _DAT_10145b336 = 0x10;
+  _DAT_10145b338 = 0;
+  _DAT_10145b340 = "angularLimitsDampFactor";
+  _DAT_10145b350 = 0;
+  _DAT_10145b348 = 0;
+  DAT_10145b358 = 0xb;
+  DAT_10145b359 = 0;
+  _DAT_10145b35a = 0;
+  _DAT_10145b35c = 0;
+  _DAT_10145b35e = 0x14;
+  _DAT_10145b360 = 0;
+  _DAT_10145b368 = "padding";
+  _DAT_10145b378 = 0;
+  _DAT_10145b370 = 0;
+  DAT_10145b380 = 4;
+  DAT_10145b381 = 0;
+  _DAT_10145b382 = 8;
+  _DAT_10145b384 = 0x400;
+  _DAT_10145b386 = 0x18;
+  _DAT_10145b388 = 0;
+  FUN_10080e1c0(&DAT_103b8da30,"hkpConeLimitConstraintAtom",&DAT_103b8d540,0x20,0,0,
+                &PTR_s_MeasurementMode_100dc73a0,1,&DAT_10145b200,10,&DAT_100b4830c,0,0,1);
+  _DAT_103b8da80 = "hkpConeLimitConstraintAtom";
+  _DAT_103b8da88 = "!hkpConeLimitConstraintAtom";
+  _DAT_103b8da90 = FUN_10083f9b0;
+  _DAT_103b8da98 = FUN_10083f9c0;
+  _DAT_103b8daa0 = 0;
+  _DAT_103b8daa8 = 0x20;
+  _DAT_10145b390 = "type";
+  _DAT_10145b398 = 0;
+  _DAT_10145b3a0 = PTR_PTR_1012becf0;
+  DAT_10145b3a8 = 0x18;
+  DAT_10145b3a9 = 6;
+  _DAT_10145b3b6 = 0;
+  _DAT_10145b3b2 = 0;
+  _DAT_10145b3aa = 0;
+  FUN_10080e1c0(&DAT_103b8d540,"hkpConstraintAtom",0,2,0,0,&PTR_s_AtomType_100dc7300,3,
+                &DAT_10145b390,1,0,0,0,0);
+  _DAT_103b8dab0 = "hkpConstraintAtom";
+  _DAT_103b8dab8 = "!hkpConstraintAtom";
+  _DAT_103b8dac0 = FUN_10083f9d0;
+  _DAT_103b8dac8 = FUN_10083f9e0;
+  _DAT_103b8dad0 = 0;
+  _DAT_103b8dad8 = 2;
+  FUN_10080e1c0(&DAT_103b8dae0,"hkpDeformableAngConstraintAtom",&DAT_103b8d540,0x60,0,0,0,0,
+                &PTR_s_offset_100dc5f70,5,&DAT_100b48340,0,0,1);
+  _DAT_103b8db30 = "hkpDeformableAngConstraintAtom";
+  _DAT_103b8db38 = "!hkpDeformableAngConstraintAtom";
+  _DAT_103b8db40 = FUN_10083f9f0;
+  _DAT_103b8db48 = FUN_10083fa00;
+  _DAT_103b8db50 = 0;
+  _DAT_103b8db58 = 0x60;
+  FUN_10080e1c0(&DAT_103b8db60,"hkpDeformableLinConstraintAtom",&DAT_103b8d540,0x60,0,0,0,0,
+                &PTR_s_offset_100dc6040,5,&DAT_100b48364,0,0,1);
+  _DAT_103b8dbb0 = "hkpDeformableLinConstraintAtom";
+  _DAT_103b8dbb8 = "!hkpDeformableLinConstraintAtom";
+  _DAT_103b8dbc0 = FUN_10083fa10;
+  _DAT_103b8dbc8 = FUN_10083fa20;
+  _DAT_103b8dbd0 = 0;
+  _DAT_103b8dbd8 = 0x60;
+  FUN_10080e1c0(&DAT_103b8dbe0,"hkpEllipticalLimitConstraintAtom",&DAT_103b8d540,0x30,0,0,0,0,
+                &PTR_s_isEnabled_100dc6110,0xd,&DAT_100b48388,0,0,0);
+  _DAT_103b8dc30 = "hkpEllipticalLimitConstraintAtom";
+  _DAT_103b8dc38 = "!hkpEllipticalLimitConstraintAtom";
+  _DAT_103b8dc40 = FUN_10083fa30;
+  _DAT_103b8dc48 = FUN_10083fa40;
+  _DAT_103b8dc50 = 0;
+  _DAT_103b8dc58 = 0x30;
+  FUN_10080e1c0(&DAT_103b8dc60,"hkpLinConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_axisIndex_100dc6320,2,0,0,0,0);
+  _DAT_103b8dcb0 = "hkpLinConstraintAtom";
+  _DAT_103b8dcb8 = "!hkpLinConstraintAtom";
+  _DAT_103b8dcc0 = FUN_10083fa50;
+  _DAT_103b8dcc8 = FUN_10083fa60;
+  _DAT_103b8dcd0 = 0;
+  _DAT_103b8dcd8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8dce0,"hkpLinFrictionConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_isEnabled_100dc6370,4,0,0,0,0);
+  _DAT_103b8dd30 = "hkpLinFrictionConstraintAtom";
+  _DAT_103b8dd38 = "!hkpLinFrictionConstraintAtom";
+  _DAT_103b8dd40 = FUN_10083fa70;
+  _DAT_103b8dd48 = FUN_10083fa80;
+  _DAT_103b8dd50 = 0;
+  _DAT_103b8dd58 = 0x10;
+  FUN_10080e1c0(&DAT_103b8dd60,"hkpLinLimitConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_axisIndex_100dc6410,4,0,0,0,0);
+  _DAT_103b8ddb0 = "hkpLinLimitConstraintAtom";
+  _DAT_103b8ddb8 = "!hkpLinLimitConstraintAtom";
+  _DAT_103b8ddc0 = FUN_10083fa90;
+  _DAT_103b8ddc8 = FUN_10083faa0;
+  _DAT_103b8ddd0 = 0;
+  _DAT_103b8ddd8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8dde0,"hkpLinMotorConstraintAtom",&DAT_103b8d540,0x20,0,0,0,0,
+                &PTR_s_isEnabled_100dc64b0,7,0,0,0,1);
+  _DAT_103b8de30 = "hkpLinMotorConstraintAtom";
+  _DAT_103b8de38 = "!hkpLinMotorConstraintAtom";
+  _DAT_103b8de40 = FUN_10083fab0;
+  _DAT_103b8de48 = FUN_10083fac0;
+  _DAT_103b8de50 = 0;
+  _DAT_103b8de58 = 0x20;
+  FUN_10080e1c0(&DAT_103b8de60,"hkpLinSoftConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_axisIndex_100dc65d0,4,0,0,0,0);
+  _DAT_103b8deb0 = "hkpLinSoftConstraintAtom";
+  _DAT_103b8deb8 = "!hkpLinSoftConstraintAtom";
+  _DAT_103b8dec0 = FUN_10083fad0;
+  _DAT_103b8dec8 = FUN_10083fae0;
+  _DAT_103b8ded0 = 0;
+  _DAT_103b8ded8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8dee0,"hkpOverwritePivotConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_copyToPivotBFromPivotA_100dc6670,2,0,0,0,0);
+  _DAT_103b8df30 = "hkpOverwritePivotConstraintAtom";
+  _DAT_103b8df38 = "!hkpOverwritePivotConstraintAtom";
+  _DAT_103b8df40 = FUN_10083faf0;
+  _DAT_103b8df48 = FUN_10083fb00;
+  _DAT_103b8df50 = 0;
+  _DAT_103b8df58 = 0x10;
+  FUN_10080e1c0(&DAT_103b8df60,"hkpPulleyConstraintAtom",&DAT_103b8d540,0x40,0,0,0,0,
+                &PTR_s_fixedPivotAinWorld_100dc66c0,4,0,0,0,0);
+  _DAT_103b8dfb0 = "hkpPulleyConstraintAtom";
+  _DAT_103b8dfb8 = "!hkpPulleyConstraintAtom";
+  _DAT_103b8dfc0 = FUN_10083fb10;
+  _DAT_103b8dfc8 = FUN_10083fb20;
+  _DAT_103b8dfd0 = 0;
+  _DAT_103b8dfd8 = 0x40;
+  FUN_10080e1c0(&DAT_103b8dfe0,"hkpRackAndPinionConstraintAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_pinionRadiusOrScrewPitch_100dc6760,6,0,0,0,0);
+  _DAT_103b8e030 = "hkpRackAndPinionConstraintAtom";
+  _DAT_103b8e038 = "!hkpRackAndPinionConstraintAtom";
+  _DAT_103b8e040 = FUN_10083fb30;
+  _DAT_103b8e048 = FUN_10083fb40;
+  _DAT_103b8e050 = 0;
+  _DAT_103b8e058 = 0x10;
+  FUN_10080e1c0(&DAT_103b8e060,"hkpRagdollMotorConstraintAtom",&DAT_103b8d540,0x60,0,0,0,0,
+                &PTR_s_isEnabled_100dc6850,5,0,0,0,1);
+  _DAT_103b8e0b0 = "hkpRagdollMotorConstraintAtom";
+  _DAT_103b8e0b8 = "!hkpRagdollMotorConstraintAtom";
+  _DAT_103b8e0c0 = FUN_10083fb50;
+  _DAT_103b8e0c8 = FUN_10083fb60;
+  _DAT_103b8e0d0 = 0;
+  _DAT_103b8e0d8 = 0x60;
+  FUN_10080e1c0(&DAT_103b8e0e0,"hkpSetLocalRotationsConstraintAtom",&DAT_103b8d540,0x70,0,0,0,0,
+                &PTR_s_rotationA_100dc6920,2,0,0,0,0);
+  _DAT_103b8e130 = "hkpSetLocalRotationsConstraintAtom";
+  _DAT_103b8e138 = "!hkpSetLocalRotationsConstraintAtom";
+  _DAT_103b8e140 = FUN_10083fb70;
+  _DAT_103b8e148 = FUN_10083fb80;
+  _DAT_103b8e150 = 0;
+  _DAT_103b8e158 = 0x70;
+  FUN_10080e1c0(&DAT_103b8e160,"hkpSetLocalTransformsConstraintAtom",&DAT_103b8d540,0x90,0,0,0,0,
+                &PTR_s_transformA_100dc6970,2,0,0,0,0);
+  _DAT_103b8e1b0 = "hkpSetLocalTransformsConstraintAtom";
+  _DAT_103b8e1b8 = "!hkpSetLocalTransformsConstraintAtom";
+  _DAT_103b8e1c0 = FUN_10083fb90;
+  _DAT_103b8e1c8 = FUN_10083fba0;
+  _DAT_103b8e1d0 = 0;
+  _DAT_103b8e1d8 = 0x90;
+  FUN_10080e1c0(&DAT_103b8e1e0,"hkpSetLocalTranslationsConstraintAtom",&DAT_103b8d540,0x30,0,0,0,0,
+                &PTR_s_translationA_100dc69c0,2,0,0,0,0);
+  _DAT_103b8e230 = "hkpSetLocalTranslationsConstraintAtom";
+  _DAT_103b8e238 = "!hkpSetLocalTranslationsConstraintAtom";
+  _DAT_103b8e240 = FUN_10083fbb0;
+  _DAT_103b8e248 = FUN_10083fbc0;
+  _DAT_103b8e250 = 0;
+  _DAT_103b8e258 = 0x30;
+  FUN_10080e1c0(&DAT_103b8e260,"hkpSetupStabilizationAtom",&DAT_103b8d540,0x10,0,0,0,0,
+                &PTR_s_enabled_100dc6a10,5,&DAT_100b483c4,0,0,3);
+  _DAT_103b8e2b0 = "hkpSetupStabilizationAtom";
+  _DAT_103b8e2b8 = "!hkpSetupStabilizationAtom";
+  _DAT_103b8e2c0 = FUN_10083fbd0;
+  _DAT_103b8e2c8 = FUN_10083fbe0;
+  _DAT_103b8e2d0 = 0;
+  _DAT_103b8e2d8 = 0x10;
+  FUN_10080e1c0(&DAT_103b8e2e0,"hkpStiffSpringConstraintAtom",&DAT_103b8d540,0x20,0,0,0,0,
+                &PTR_s_length_100dc6ae0,4,&DAT_100b483e4,0,0,2);
+  _DAT_103b8e330 = "hkpStiffSpringConstraintAtom";
+  _DAT_103b8e338 = "!hkpStiffSpringConstraintAtom";
+  _DAT_103b8e340 = FUN_10083fbf0;
+  _DAT_103b8e348 = FUN_10083fc00;
+  _DAT_103b8e350 = 0;
+  _DAT_103b8e358 = 0x20;
+  FUN_10080e1c0(&DAT_103b8e360,"hkpTwistLimitConstraintAtom",&DAT_103b8d540,0x20,0,0,0,0,
+                &PTR_s_isEnabled_100dc6b80,8,&DAT_100b483fc,0,0,1);
+  _DAT_103b8e3b0 = "hkpTwistLimitConstraintAtom";
+  _DAT_103b8e3b8 = "!hkpTwistLimitConstraintAtom";
+  _DAT_103b8e3c0 = FUN_10083fc10;
+  _DAT_103b8e3c8 = FUN_10083fc20;
+  _DAT_103b8e3d0 = 0;
+  _DAT_103b8e3d8 = 0x20;
+  FUN_10080e1c0(&DAT_103b8e3e0,"hkpWheelFrictionConstraintAtomAxle",0,0x2c,0,0,0,0,
+                &PTR_s_spinVelocity_100dc6cc0,0xb,0,0,0,0);
+  _DAT_103b8e430 = "hkpWheelFrictionConstraintAtomAxle";
+  _DAT_103b8e438 = "!hkpWheelFrictionConstraintAtom::Axle";
+  _DAT_103b8e440 = FUN_10083fc30;
+  _DAT_103b8e448 = FUN_10083fc40;
+  _DAT_103b8e450 = 0;
+  _DAT_103b8e458 = 0x2c;
+  FUN_10080e1c0(&DAT_103b8e460,"hkpWheelFrictionConstraintAtom",&DAT_103b8d540,0x40,0,0,0,0,
+                &PTR_s_isEnabled_100dc6e80,10,0,0,0,0);
+  _DAT_103b8e4b0 = "hkpWheelFrictionConstraintAtom";
+  _DAT_103b8e4b8 = "!hkpWheelFrictionConstraintAtom";
+  _DAT_103b8e4c0 = FUN_10083fc50;
+  _DAT_103b8e4c8 = FUN_10083fc70;
+  _DAT_103b8e4d0 = 0;
+  _DAT_103b8e4d8 = 0x40;
+  return;
+}
+

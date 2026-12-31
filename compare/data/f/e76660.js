@@ -1,0 +1,1 @@
+FN("e76660",{"l": "/* rglGame_object::destruct_obj() */\n\nvoid rglGame_object::destruct_obj(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

@@ -1,0 +1,332 @@
+// FUN_0077caa0  Windows 0x77caa0
+
+undefined4 FUN_0077caa0(undefined4 param_1,int param_2)
+
+{
+  int *piVar1;
+  undefined4 *puVar2;
+  uint *puVar3;
+  undefined8 uVar4;
+  LPVOID pvVar5;
+  undefined4 uVar6;
+  int iVar7;
+  uint local_41c;
+  undefined4 local_418;
+  undefined4 local_414;
+  undefined2 local_410;
+  undefined2 local_40e;
+  undefined2 local_40c;
+  undefined2 local_408;
+  undefined2 local_406;
+  undefined2 local_404;
+  undefined1 local_400;
+  undefined1 local_3ff;
+  undefined1 local_3fe;
+  undefined2 local_3fc;
+  undefined2 local_3fa;
+  undefined4 local_3f0;
+  undefined4 local_3ec;
+  undefined4 local_3e8;
+  int local_3e0;
+  undefined4 local_3dc;
+  undefined4 local_3d8;
+  undefined4 local_3d4;
+  undefined4 local_3d0;
+  undefined4 local_3cc;
+  undefined4 local_3c8;
+  undefined4 local_3c0;
+  undefined4 local_3bc;
+  undefined4 local_3b8;
+  undefined4 local_3b4;
+  undefined4 local_3b0;
+  undefined4 local_3ac;
+  uint local_3a8;
+  undefined1 local_3a0;
+  undefined1 local_39f;
+  undefined1 local_39e;
+  undefined2 local_39c;
+  undefined2 local_39a;
+  undefined4 local_390;
+  undefined4 local_38c;
+  undefined4 local_388;
+  int local_380;
+  undefined4 local_37c;
+  undefined4 local_378;
+  undefined4 local_374;
+  undefined4 local_370;
+  undefined4 local_36c;
+  undefined4 local_368;
+  undefined4 local_360;
+  undefined4 local_35c;
+  undefined4 local_358;
+  undefined4 local_354;
+  int local_350;
+  undefined4 local_34c;
+  uint local_348;
+  undefined1 local_340;
+  undefined1 local_33f;
+  undefined1 local_33e;
+  undefined2 local_33c;
+  undefined2 local_33a;
+  undefined4 local_330;
+  undefined4 local_32c;
+  undefined4 local_328;
+  int local_320;
+  undefined4 local_31c;
+  undefined4 local_318;
+  undefined4 local_314;
+  undefined4 local_310;
+  undefined4 local_30c;
+  undefined4 local_308;
+  undefined4 local_300;
+  undefined4 local_2fc;
+  undefined4 local_2f8;
+  undefined4 local_2f4;
+  int local_2f0;
+  undefined4 local_2ec;
+  uint local_2e8;
+  undefined1 local_2e0;
+  undefined1 local_2df;
+  undefined1 local_2de;
+  undefined2 local_2dc;
+  undefined2 local_2da;
+  undefined4 local_2d0;
+  undefined4 local_2cc;
+  undefined4 local_2c8;
+  int local_2c0;
+  undefined4 local_2bc;
+  undefined4 local_2b8;
+  undefined4 local_2b4;
+  undefined4 local_2b0;
+  undefined4 local_2ac;
+  undefined4 local_2a8;
+  undefined4 local_2a0;
+  undefined4 local_29c;
+  undefined4 local_298;
+  undefined4 local_294;
+  int local_290;
+  undefined4 local_28c;
+  int local_288;
+  undefined4 *local_280;
+  undefined4 local_27c;
+  undefined4 local_278;
+  undefined4 local_274;
+  undefined4 local_270;
+  undefined4 local_260;
+  undefined4 local_25c;
+  undefined4 local_258;
+  undefined4 local_254;
+  undefined4 local_24c;
+  undefined4 *local_240;
+  undefined4 local_23c;
+  undefined4 local_238;
+  undefined4 local_234;
+  undefined4 local_230;
+  undefined4 local_220;
+  undefined4 local_21c;
+  undefined4 local_218;
+  undefined4 local_214;
+  undefined4 local_20c;
+  undefined4 *local_200;
+  undefined4 local_1fc;
+  undefined4 local_1f8;
+  undefined4 local_1f4;
+  undefined4 local_1f0;
+  undefined4 local_1e0;
+  undefined4 local_1dc;
+  undefined4 local_1d8;
+  undefined4 local_1d4;
+  undefined4 local_1cc;
+  undefined4 *local_1c0;
+  undefined4 local_1bc;
+  undefined4 local_1b8;
+  undefined4 local_1b4;
+  undefined4 local_1b0;
+  undefined4 local_1a0;
+  undefined4 local_19c;
+  undefined4 local_198;
+  undefined4 local_194;
+  undefined4 local_18c;
+  undefined4 local_180 [2];
+  undefined4 local_178 [2];
+  undefined4 local_170 [2];
+  undefined4 local_168 [2];
+  undefined1 local_160 [348];
+  
+  pvVar5 = TlsGetValue(DAT_02dad244);
+  puVar2 = *(undefined4 **)((int)pvVar5 + 4);
+  if (puVar2 < *(undefined4 **)((int)pvVar5 + 0xc)) {
+    *puVar2 = "TtCpuKdTreeBuildFastDistributed";
+    uVar4 = rdtsc();
+    local_41c = (uint)uVar4;
+    puVar2[1] = local_41c;
+    *(undefined4 **)((int)pvVar5 + 4) = puVar2 + 3;
+  }
+  local_414 = *(undefined4 *)(param_2 + 0x24);
+  local_418 = *(undefined4 *)(param_2 + 0x20);
+  iVar7 = *(int *)(param_2 + 0x38);
+  if (iVar7 < 8) {
+    FUN_007602e0(&local_418,*(undefined4 *)(param_2 + 0x28),*(undefined4 *)(param_2 + 0x2c),
+                 *(undefined4 *)(param_2 + 0x3c),iVar7,*(undefined4 *)(param_2 + 0x40),&local_41c);
+    puVar3 = *(uint **)(param_2 + 0x30);
+    if (puVar3 != (uint *)0x0) {
+      *puVar3 = local_41c;
+      puVar3[1] = local_41c;
+      puVar3[2] = local_41c;
+      puVar3[3] = local_41c;
+    }
+  }
+  else {
+    local_40e = 0;
+    local_40c = 0;
+    local_410 = 0;
+    local_404 = 0xffff;
+    local_408 = 0xffff;
+    local_406 = 0xffff;
+    local_24c = 0xe;
+    local_20c = 0xe;
+    local_1cc = 0xe;
+    local_18c = 0xe;
+    local_280 = local_180;
+    local_240 = local_178;
+    local_200 = local_170;
+    local_1c0 = local_168;
+    local_278 = 0xffffffff;
+    local_238 = 0xffffffff;
+    local_1f8 = 0xffffffff;
+    local_1b8 = 0xffffffff;
+    FUN_007749c0(&local_418,*(undefined4 *)(param_2 + 0x28),*(undefined4 *)(param_2 + 0x3c),iVar7,
+                 &local_280,*(undefined4 *)(param_2 + 0x34),&local_410);
+    local_3fc = 0x60;
+    local_39c = 0x60;
+    local_39a = 0xffff;
+    local_3fa = 0xffff;
+    local_400 = 5;
+    local_3a0 = 5;
+    local_340 = 5;
+    local_33c = 0x60;
+    local_2e0 = 5;
+    local_3ff = 3;
+    local_3e8 = 0;
+    local_3fe = 1;
+    local_39f = 3;
+    local_388 = 0;
+    local_39e = 1;
+    local_33f = 3;
+    local_33a = 0xffff;
+    local_328 = 0;
+    local_33e = 1;
+    local_2df = 3;
+    local_2dc = 0x60;
+    local_2da = 0xffff;
+    local_2de = 1;
+    local_3ec = *(undefined4 *)(param_2 + 0x14);
+    local_2c8 = 0;
+    local_3d4 = *local_280;
+    local_3d0 = local_280[1];
+    local_3d8 = local_27c;
+    local_3cc = local_274;
+    local_3ac = local_278;
+    local_3c0 = local_260;
+    local_3c8 = local_270;
+    local_3b8 = local_258;
+    local_3f0 = *(undefined4 *)(param_2 + 0x10);
+    local_3bc = local_25c;
+    local_3b4 = local_254;
+    local_3dc = *(undefined4 *)(param_2 + 0x2c);
+    local_3b0 = *(undefined4 *)(param_2 + 0x30);
+    local_3e0 = *(int *)(param_2 + 0x28) + 0x40;
+    local_3a8 = (int)(*(int *)(param_2 + 0x40) + (*(int *)(param_2 + 0x40) >> 0x1f & 3U)) >> 2;
+    local_41c = local_3a8 & 1;
+    **(int **)(param_2 + 0x34) = **(int **)(param_2 + 0x34) + local_41c + local_3a8;
+    local_38c = *(undefined4 *)(param_2 + 0x14);
+    local_374 = *local_240;
+    local_370 = local_240[1];
+    local_378 = local_23c;
+    local_34c = local_238;
+    local_36c = local_234;
+    local_368 = local_230;
+    local_360 = local_220;
+    local_35c = local_21c;
+    local_358 = local_218;
+    local_354 = local_214;
+    local_390 = *(undefined4 *)(param_2 + 0x10);
+    local_37c = *(undefined4 *)(param_2 + 0x2c);
+    iVar7 = **(int **)(param_2 + 0x34) + 8;
+    if (*(int *)(param_2 + 0x30) == 0) {
+      local_350 = 0;
+    }
+    else {
+      local_350 = *(int *)(param_2 + 0x30) + 4;
+    }
+    local_380 = *(int *)(param_2 + 0x28) + iVar7 * 8;
+    piVar1 = (int *)(*(int *)(param_2 + 0x34) + 4);
+    *piVar1 = *piVar1 + local_41c + local_3a8;
+    iVar7 = iVar7 + *(int *)(*(int *)(param_2 + 0x34) + 4);
+    local_32c = *(undefined4 *)(param_2 + 0x14);
+    local_314 = *local_200;
+    local_310 = local_200[1];
+    local_318 = local_1fc;
+    local_2ec = local_1f8;
+    local_30c = local_1f4;
+    local_308 = local_1f0;
+    local_300 = local_1e0;
+    local_2fc = local_1dc;
+    local_2f8 = local_1d8;
+    local_2f4 = local_1d4;
+    local_330 = *(undefined4 *)(param_2 + 0x10);
+    local_31c = *(undefined4 *)(param_2 + 0x2c);
+    if (*(int *)(param_2 + 0x30) == 0) {
+      local_2f0 = 0;
+    }
+    else {
+      local_2f0 = *(int *)(param_2 + 0x30) + 8;
+    }
+    local_320 = *(int *)(param_2 + 0x28) + iVar7 * 8;
+    piVar1 = (int *)(*(int *)(param_2 + 0x34) + 8);
+    *piVar1 = *piVar1 + local_41c + local_3a8;
+    local_2cc = *(undefined4 *)(param_2 + 0x14);
+    local_2b4 = *local_1c0;
+    local_2b0 = local_1c0[1];
+    local_2b8 = local_1bc;
+    local_28c = local_1b8;
+    local_2ac = local_1b4;
+    local_2a8 = local_1b0;
+    local_2a0 = local_1a0;
+    local_29c = local_19c;
+    local_298 = local_198;
+    local_294 = local_194;
+    local_2d0 = *(undefined4 *)(param_2 + 0x10);
+    local_2bc = *(undefined4 *)(param_2 + 0x2c);
+    if (*(int *)(param_2 + 0x30) == 0) {
+      local_290 = 0;
+    }
+    else {
+      local_290 = *(int *)(param_2 + 0x30) + 0xc;
+    }
+    local_2c0 = *(int *)(param_2 + 0x28) + (iVar7 + *(int *)(*(int *)(param_2 + 0x34) + 8)) * 8;
+    piVar1 = (int *)(*(int *)(param_2 + 0x34) + 0xc);
+    *piVar1 = *piVar1 + local_41c + local_3a8;
+    local_288 = *(int *)(param_2 + 0x40) + local_3a8 * -3;
+    **(undefined4 **)(param_2 + 0x14) = 4;
+    local_348 = local_3a8;
+    local_2e8 = local_3a8;
+    local_41c = FUN_00758be0(local_160);
+    FUN_00759350(local_41c,&local_400,0);
+    FUN_00759350(local_41c,&local_3a0,0);
+    FUN_00759350(local_41c,&local_340,0);
+    FUN_00759350(local_41c,&local_2e0,0);
+    FUN_00758c00(local_41c);
+  }
+  uVar6 = FUN_007596b0(param_2,param_2,0);
+  pvVar5 = TlsGetValue(DAT_02dad244);
+  puVar2 = *(undefined4 **)((int)pvVar5 + 4);
+  if (puVar2 < *(undefined4 **)((int)pvVar5 + 0xc)) {
+    *puVar2 = &DAT_0083b1d0;
+    uVar4 = rdtsc();
+    puVar2[1] = (int)uVar4;
+    *(undefined4 **)((int)pvVar5 + 4) = puVar2 + 3;
+  }
+  return uVar6;
+}
+

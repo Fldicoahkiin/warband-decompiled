@@ -1,0 +1,1 @@
+FN("w4fcf70",{"w": "undefined4 * __thiscall FUN_004fcf70(int param_1,undefined4 *param_2,int param_3)\n\n{\n  *param_2 = 0;\n  param_2[1] = 0xbf800000;\n  param_2[2] = 0;\n  FUN_0049f490(*(float *)(param_1 + 0x98) * 0.017453292);\n  rglVec3::rotate_around_z((float)(param_3 + -0xc) * -0.017453292 * 15.0);\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 30]})

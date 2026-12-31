@@ -1,0 +1,1 @@
+FN("dd86c0",{"l": "/* rglResource::~rglResource() */\n\nvoid __thiscall rglResource::~rglResource(rglResource *this)\n\n{\n  *(undefined ***)this = &PTR__rglResource_01417340;\n  rglString::~rglString((rglString *)(this + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

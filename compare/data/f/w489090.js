@@ -1,0 +1,1 @@
+FN("w489090",{"w": "void * FUN_00489090(void *param_1,int param_2,int param_3)\n\n{\n  int iVar1;\n  void *_Dst;\n  \n  iVar1 = param_2 - (int)param_1 >> 3;\n  _Dst = (void *)(param_3 + iVar1 * -8);\n  if (0 < iVar1) {\n    _memmove_s(_Dst,iVar1 * 8,param_1,iVar1 * 8);\n  }\n  return _Dst;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 19]})

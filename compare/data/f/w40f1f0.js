@@ -1,0 +1,1 @@
+FN("w40f1f0",{"w": "bool __fastcall FUN_0040f1f0(undefined4 *param_1)\n\n{\n  int iVar1;\n  \n  *param_1 = 0;\n  param_1[1] = 0;\n  param_1[2] = 0;\n  param_1[3] = 0;\n  iVar1 = Ordinal_2(param_1[4],param_1);\n  return iVar1 == 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

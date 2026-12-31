@@ -1,0 +1,5 @@
+﻿File,文件,Format,格式,Use,用途
+variables.txt,variables.txt,"One name per line, without the $. The position in the file is the number of the global variable.",每行一个名字，不带 $。行的次序就是全局变量的编号。,"Keeps the numbers of global variables the same from one build to the next. Saved games store the variables by number, so losing this file breaks them.",让全局变量的编号在每次编译之间保持不变。存档按编号保存变量，丢了这个文件，旧存档就对不上。
+variable_uses.txt,variable_uses.txt,"One whole number per line, in the same order.",每行一个整数，次序相同。,How often each variable is read; the module system warns about those with 0.,每个变量被读取的次数，为 0 的会给出警告。
+dialog_states.txt,dialog_states.txt,One name per line. The position is the number used in conversation.txt.,每行一个名字，次序就是 conversation.txt 里使用的编号。,Names the states of dialogs. Useful for reading a module without its source.,对话状态的名字。没有源码时，靠它看懂对话。
+tag_uses.txt,tag_uses.txt,"One line for each kind of value, each with entries kind number uses;.",每种数值标签一行，每项写作 种类 编号 次数;。,How often each object is mentioned by scripts; the module system warns about those never mentioned.,每个对象被脚本提到的次数，从未提到的会给出警告。

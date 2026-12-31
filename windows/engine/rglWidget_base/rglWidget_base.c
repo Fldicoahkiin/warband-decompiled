@@ -1,0 +1,102 @@
+// rglWidget_base::rglWidget_base()  Windows 0x4593b0
+
+undefined4 * __fastcall FUN_004593b0(undefined4 *param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  
+  *param_1 = rglWidget_base::vftable;
+  param_1[2] = 0;
+  param_1[4] = DAT_008b84c8;
+  param_1[5] = DAT_008b84cc;
+  param_1[6] = 0;
+  param_1[8] = DAT_008b84c8;
+  param_1[9] = DAT_008b84cc;
+  param_1[10] = 0;
+  param_1[0xc] = DAT_008b84c8;
+  param_1[0xd] = DAT_008b84cc;
+  param_1[0xe] = 0;
+  param_1[0x10] = DAT_008b84c8;
+  param_1[0x11] = DAT_008b84cc;
+  param_1[0x12] = 0;
+  param_1[0x14] = DAT_008b84c8;
+  param_1[0x15] = DAT_008b84cc;
+  param_1[0x16] = 0;
+  param_1[0x18] = DAT_008b84c8;
+  param_1[0x19] = DAT_008b84cc;
+  param_1[0x1a] = 0;
+  param_1[0x1c] = DAT_008b84c8;
+  param_1[0x1d] = DAT_008b84cc;
+  FUN_00452e40();
+  param_1[0x60] = 0;
+  param_1[0x62] = DAT_008b84c8;
+  param_1[99] = DAT_008b84cc;
+  FUN_00452e40();
+  *(undefined1 *)(param_1 + 100) = 1;
+  uVar1 = (&DAT_008b84c8)[param_1[2] * 2];
+  iVar2 = (&DAT_008b84cc)[param_1[2] * 2];
+  param_1[4] = uVar1 - 100000;
+  param_1[5] = iVar2 - (uint)(uVar1 < 100000);
+  param_1[0x67] = 0;
+  param_1[0x68] = 0;
+  param_1[0x69] = 0;
+  param_1[0x6a] = 0;
+  param_1[0xaa] = 0;
+  param_1[0x6f] = 0;
+  iVar2 = 0;
+  puVar3 = param_1 + 0x70;
+  do {
+    *puVar3 = 0;
+    *(undefined1 *)((int)param_1 + iVar2 + 0x1e8) = 0;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (iVar2 < 10);
+  *(undefined1 *)(param_1 + 0x7a) = 1;
+  param_1[0xa2] = 0x3ba3d70a;
+  param_1[0xa3] = 0;
+  param_1[0xa4] = 0x3cc49ba6;
+  param_1[0xaf] = 0;
+  *(undefined1 *)(param_1 + 0x7b) = 1;
+  param_1[0xb0] = 0;
+  param_1[0xae] = 1;
+  param_1[0xa5] = 0x3cc49ba6;
+  param_1[0xb1] = 0x3f800000;
+  param_1[0xa8] = 0xff000000;
+  param_1[0xa9] = 0xff000000;
+  param_1[0x6d] = 0;
+  param_1[0x1e] = 0xbf800000;
+  param_1[0x1f] = 0xbf800000;
+  param_1[0x6b] = 0;
+  param_1[0x20] = 0xbf800000;
+  param_1[0x6e] = 0;
+  param_1[0x21] = 0xbf800000;
+  param_1[0x7d] = 0;
+  param_1[0x22] = 0xbf800000;
+  *(undefined1 *)(param_1 + 0xa6) = 0;
+  param_1[0x23] = 0xbf800000;
+  param_1[0x36] = 0;
+  param_1[0x37] = 0;
+  param_1[0x38] = 0;
+  param_1[0x66] = 0x3f800000;
+  param_1[0x39] = 0;
+  param_1[0xb2] = 0;
+  param_1[0xab] = 0;
+  param_1[0xac] = 0;
+  param_1[0xad] = 0;
+  *(undefined1 *)((int)param_1 + 0x1f2) = 0;
+  *(undefined1 *)((int)param_1 + 499) = 0;
+  *(undefined1 *)(param_1 + 0x34) = 0;
+  *(undefined1 *)((int)param_1 + 0xd1) = 0;
+  *(undefined1 *)((int)param_1 + 0xd2) = 0;
+  *(undefined1 *)((int)param_1 + 0xd3) = 0;
+  *(undefined1 *)(param_1 + 0x35) = 0;
+  *(undefined1 *)((int)param_1 + 0xd5) = 0;
+  param_1[0x5e] = 0;
+  param_1[0xa7] = 0x11;
+  param_1[0x6c] = 0;
+  param_1[0x65] = 0x3f800000;
+  return param_1;
+}
+

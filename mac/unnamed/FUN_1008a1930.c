@@ -1,0 +1,12 @@
+// FUN_1008a1930  macOS 0x1008a1930
+
+void FUN_1008a1930(void)
+
+{
+  DAT_103b903d8 = FUN_1008a1970;
+  DAT_103b903e0 = 0;
+  DAT_103b903e8 = FUN_1008a1990;
+  DAT_103b903f0 = 0;
+  return;
+}
+

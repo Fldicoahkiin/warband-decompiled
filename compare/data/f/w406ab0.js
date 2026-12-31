@@ -1,0 +1,1 @@
+FN("w406ab0",{"w": "void FUN_00406ab0(undefined4 *param_1,undefined4 *param_2)\n\n{\n  if (param_1 != (undefined4 *)0x0) {\n    *param_1 = *param_2;\n    FUN_004536e0(param_2 + 1);\n    param_1[0x25] = param_2[0x25];\n    param_1[0x26] = param_2[0x26];\n    param_1[0x27] = param_2[0x27];\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 21]})

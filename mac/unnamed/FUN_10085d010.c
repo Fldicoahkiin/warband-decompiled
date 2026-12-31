@@ -1,0 +1,29 @@
+// FUN_10085d010  macOS 0x10085d010
+
+void FUN_10085d010(long param_1,long param_2)
+
+{
+  undefined1 uVar1;
+  undefined8 uVar2;
+  undefined4 uVar3;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  FUN_1007f3190(&local_28,*(undefined8 *)(param_1 + 0x10),param_2);
+  local_38 = local_28;
+  uStack_34 = uStack_24;
+  uStack_30 = uStack_20;
+  uStack_2c = uStack_1c;
+  uVar1 = *(undefined1 *)(param_2 + 0x18);
+  uVar3 = FUN_1007fcc90(param_2);
+  uVar2 = FUN_1007f3240(&local_38);
+  FUN_1007f56d0(uVar1,uVar3,uVar2,*(long *)(param_1 + 0x20) + 0x158);
+  return;
+}
+

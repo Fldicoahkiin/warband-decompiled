@@ -1,0 +1,76 @@
+// FUN_100984bac  macOS 0x100984bac
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_100984bac(void)
+
+{
+  _memset(&DAT_1018453b0,0xff,0x19c);
+  DAT_1018453ac = 0x11;
+  DAT_1018453b4 = 0x1f;
+  DAT_1018453bc = 0x1e;
+  DAT_1018453c4 = 0x20;
+  DAT_1018453cc = 0x21;
+  DAT_1018453d4 = 0x39;
+  DAT_101845534 = 0x2c;
+  DAT_1018453dc = 0xe0;
+  DAT_1018453e4 = 0xe1;
+  DAT_1018453ec = 0x12;
+  DAT_1018453f4 = 0x2d;
+  DAT_1018453fc = 0x4f;
+  DAT_101845404 = 0x50;
+  DAT_10184540c = 0x51;
+  DAT_101845414 = 0x4b;
+  DAT_10184541c = 0xee;
+  DAT_101845424 = 0xef;
+  DAT_10184542c = 0x22;
+  DAT_101845434 = 0x2b;
+  DAT_10184543c = 0xf;
+  DAT_101845444 = 0x2a;
+  DAT_10184544c = 0x29;
+  DAT_101845454 = 0x13;
+  _DAT_10184545c = 0xe;
+  DAT_101845464 = 0x3b;
+  DAT_10184546c = 0x3c;
+  DAT_101845474 = 0x3d;
+  DAT_10184547c = 0x3e;
+  DAT_101845484 = 0x3f;
+  DAT_10184548c = 0x40;
+  DAT_10184553c = 0x41;
+  _DAT_101845544 = 0x42;
+  DAT_101845494 = 0xb;
+  DAT_10184549c = 2;
+  DAT_1018454a4 = 3;
+  DAT_1018454ac = 4;
+  DAT_1018454b4 = 5;
+  DAT_1018454bc = 6;
+  DAT_1018454c4 = 7;
+  DAT_1018454cc = 8;
+  DAT_1018454d4 = 9;
+  DAT_1018454dc = 10;
+  DAT_1018454e4 = 0xd;
+  DAT_1018454ec = 0xc;
+  DAT_1018454f4 = 0x14;
+  DAT_1018454fc = 0x15;
+  DAT_101845504 = 0x2e;
+  DAT_10184550c = 0x17;
+  DAT_101845514 = 0x19;
+  DAT_10184551c = 0x10;
+  DAT_101845524 = 0x26;
+  DAT_10184552c = 0x58;
+  DAT_1018453e0 = 0xfd;
+  DAT_1018453e8 = 0xfc;
+  DAT_1018453d0 = 0xf3;
+  DAT_1018453f0 = 0xf2;
+  DAT_1018453d8 = 0xf0;
+  DAT_101845440 = 0xf9;
+  DAT_101845430 = 0xf1;
+  DAT_1018453f8 = 0xf5;
+  DAT_101845420 = 0xfa;
+  DAT_101845428 = 0xfb;
+  DAT_101845458 = 0xff;
+  DAT_101845448 = 0xfe;
+  DAT_101845520 = 0xf4;
+  return;
+}
+

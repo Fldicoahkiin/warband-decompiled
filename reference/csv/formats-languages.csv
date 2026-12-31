@@ -1,0 +1,18 @@
+﻿File,文件,Folder,位置,Identifiers,标识
+ui.csv,ui.csv,game,游戏,ui_…: texts of the interface built into the program,ui_…：写在程序里的界面文字
+uimain.csv,uimain.csv,game,游戏,ui_…: the main menu,ui_…：主菜单
+hints.csv,hints.csv,game,游戏,"hint_1, hint_2 …: the hints on the loading screen; num_hints in module.ini gives their number",hint_1、hint_2 ……：载入画面的提示，条数由 module.ini 的 num_hints 决定
+dialogs.csv,dialogs.csv,module,模组,dlga_…: lines of dialogs,dlga_…：对话
+factions.csv,factions.csv,module,模组,fac_…: factions,fac_…：阵营
+game_menus.csv,game_menus.csv,module,模组,menu_… and mno_…: menus and their options,menu_…、mno_…：菜单和选项
+game_strings.csv,game_strings.csv,module,模组,str_…: strings,str_…：字符串
+info_pages.csv,info_pages.csv,module,模组,"ip_…, and ip_…_text for the text: info pages",ip_…，正文为 ip_…_text：说明页
+item_kinds.csv,item_kinds.csv,module,模组,"itm_…, and itm_…_pl for the plural: items",itm_…，复数为 itm_…_pl：物品
+item_modifiers.csv,item_modifiers.csv,module,模组,imod_…: item modifiers,imod_…：物品修正
+parties.csv,parties.csv,module,模组,p_…: parties,p_…：部队
+party_templates.csv,party_templates.csv,module,模组,pt_…: party templates,pt_…：部队模板
+quests.csv,quests.csv,module,模组,"qst_…, and qst_…_text: quests",qst_…、qst_…_text：任务
+quick_strings.csv,quick_strings.csv,module,模组,qstr_…: texts inside scripts,qstr_…：脚本里的文字
+skills.csv,skills.csv,module,模组,"skl_…, and skl_…_desc: skills",skl_…、skl_…_desc：技能
+skins.csv,skins.csv,module,模组,skinkey_…: face controls,skinkey_…：捏脸滑块
+troops.csv,troops.csv,module,模组,"trp_…, and trp_…_pl for the plural: troops",trp_…，复数为 trp_…_pl：兵种

@@ -1,0 +1,8 @@
+﻿Subject,事项,Server,服务器,Client,客户端
+Movement of the player's own agent,玩家自己的单位怎样走,works it out from the keys it receives; its result counts,按收到的按键计算，以它的结果为准,"moves at once, and is corrected afterwards",立即移动，之后按服务器纠正
+Movement of others,其他单位怎样走,works it out,计算,continues by the same rules from what it last heard,按同样的规则从上次收到的状态往前推
+"Swings, hits and damage",挥击、命中和伤害,only here,只在这里算,waits to be told,等待通知
+"Raising a weapon, blocking",举起武器、格挡,works it out,计算,shows its own at once,自己的立即显示
+Missiles,投射物,"makes, moves and judges them",生成、移动并判定,"shows one of its own when the player shoots, for looks only",玩家射出时自己先显示一支，只供观看
+"Hit points, death, stun",生命、死亡、眩晕,only here,只在这里算,waits to be told,等待通知
+"Bots, most triggers",机器人、大部分触发器,only here,只在这里,—,—

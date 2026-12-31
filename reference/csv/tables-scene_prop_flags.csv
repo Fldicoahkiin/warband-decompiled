@@ -1,0 +1,19 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000100,sokf_add_fire,Not tested by the program. Fires are made by the trigger ti_on_init_scene_prop with particle_system_add_new.,程序不检查。火焰由触发器 ti_on_init_scene_prop 用 particle_system_add_new 加上。,certain,
+0x00000200,sokf_add_smoke,Not tested by the program,程序不检查,certain,
+0x00000400,sokf_add_light,Not tested by the program,程序不检查,certain,
+0x00000800,sokf_show_hit_point_bar,A bar with the hit points appears when the player looks at the prop,玩家对着它时显示耐久条,certain,Tactical_window::check
+0x00001000,sokf_place_at_origin,"Is moved to the origin of the scene, wherever the scene file puts it",不论场景文件把它放在哪里，都移到场景的原点,certain,Mission::setup_battle_scene
+0x00002000,sokf_dynamic,"Casts no shadow into the fixed shadow of the scene, unless sokf_enforce_shadows is set",不产生场景的固定影子，除非有 sokf_enforce_shadows,certain,Mission::add_mob_entity_to_scene
+0x00004000,sokf_invisible,"Is not drawn, except in edit mode; the collision body stays, and missiles and the camera pass through it.",不显示，编辑模式除外；碰撞体仍在，但投射物和镜头可以穿过。,certain,Mission::add_mob_entity_to_scene
+0x00008000,sokf_destructible,Can be damaged. At 0 hit points the trigger ti_on_scene_prop_destroy runs.,可以受损，耐久降到 0 时运行触发器 ti_on_scene_prop_destroy。,certain,"Mission::add_mob_entity_to_scene, Mission::check_attack_clsn, prop_instance_receive_damage"
+0x00010000,sokf_moveable,Scripts can move it. Those who stand on it move along.,可以由脚本移动，站在上面的人跟着动。,certain,"Mission::add_mob_entity_to_scene, Mission_object::set_mob_position"
+0x00020000,sokf_face_player,Always turns to the camera,始终朝向镜头,likely,Mission::add_mob_entity_to_scene
+0x00040000,sokf_dynamic_physics,Moves by the rules of physics. Single player only.,按物理规则运动，只在单人游戏里有效。,certain,Mission::add_mob_entity_to_scene
+0x00080000,sokf_missiles_not_attached,"Props that are movable, driven by physics or destructible: missiles do not stick in them but disappear",用于可移动、受物理驱动或可摧毁的物件：投射物不会插在上面，直接消失,certain,"Mission::check_attack_clsn, Missile::stick_and_remove_missile"
+0x00100000,sokf_enforce_shadows,"Casts the fixed shadow of the scene although it is movable or dynamic. The bit is also the lowest of the hit points, see below.",虽然可移动，仍产生场景的固定影子。这一位也是耐久值的最低位，见下。,certain,Mission::add_mob_entity_to_scene
+0x00200000,sokf_dont_move_agent_over,Those who stand on it do not move along. The bit is also part of the hit points.,移动时不带动站在上面的人。这一位也属于耐久值。,certain,Mission_object::set_mob_position
+0x01000000,sokf_handle_as_flora,Meshes with several levels of detail are drawn together like plants. Also part of the hit points.,有多级精度的模型按植被的方式合并绘制。这一位也属于耐久值。,certain,Mission::add_mob_entity_to_scene
+0x02000000,sokf_static_movement,Moves without pushing anybody out of the way. Also part of the hit points.,移动时不把人推开。这一位也属于耐久值。,likely,Mission::add_mob_entity_to_scene
+0x0ff00000,spr_hit_points(n),"Hit points, 0 to 255, in bits 20 to 27. The module system writes them into a field of their own, which is what the program reads, but leaves the bits in the flags: a prop with hit points can switch on the four flags above by accident.",耐久，0 到 255，写在第 20 到 27 位。模块系统把它另写成单独的一个字段，程序读的是那个字段；但这些位仍留在标志里，写了耐久的物件可能无意中打开上面四个标志。,certain,Mission::add_mob_entity_to_scene
+0xff0000000,spr_use_time(n),"Seconds the use key has to be held, 0 to 255, in bits 28 to 35",需要按住使用键的秒数，0 到 255，写在第 28 到 35 位,certain,Server_network::process_start_stop_using_item_event

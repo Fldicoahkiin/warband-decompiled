@@ -1,0 +1,1 @@
+FN("eb9d00",{"l": "/* Steam_manager::OnGSClientApprove(GSClientApprove_t*) */\n\nvoid Steam_manager::OnGSClientApprove(GSClientApprove_t *param_1)\n\n{\n  return;\n}", "w": "void Steam_manager::OnGSClientApprove(void)\n\n{\n  return;\n}"},{"x": {"m": {"no": "steam"}}, "d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [1, 0, 1]})

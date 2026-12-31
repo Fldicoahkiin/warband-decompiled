@@ -1,0 +1,1 @@
+FN("1085e80",{"l": "/* Agent::change_attack_dir_on_chamber_block() */\n\nvoid Agent::change_attack_dir_on_chamber_block(void)\n\n{\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

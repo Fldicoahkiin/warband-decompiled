@@ -1,0 +1,10 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000004,tf_left_align,"Aligned to the left, which is also what happens without any of the three. The flag itself is kept but not tested.",左对齐，三个对齐标志都没有时也是左对齐。标志本身会保留，但程序不检查。,certain,"Presentation_container::add_text_object_aux, rglFont::add_text"
+0x00000008,tf_right_align,Aligned to the right,右对齐,certain,rglFont::add_text
+0x00000010,tf_center_justify,"Centered: every line, and the text as a whole around its position",居中：每一行居中，整段文字以所在位置为中心,certain,"rglFont::add_text, rglWidget_base::tick"
+0x00000800,tf_double_space,Distance between lines × 1.2,行距乘 1.2,certain,rglFont::add_text
+0x00001000,tf_vertical_align_center,Half of the height of the text lies above its position,文字高度的一半在所在位置的上方，即垂直居中,certain,rglWidget_base::tick
+0x00002000,tf_scrollable,"The text gets a scroll bar, with the parts mp_imgame_scrollbutton_down and so on. The visible area is set by overlay_set_area_size.",文字带滚动条，使用 scrollbar_new_dark 等图案。可见范围由 overlay_set_area_size 设定。,certain,Presentation_container::add_text_object_aux
+0x00008000,tf_single_line,Is not broken into lines,不自动换行,certain,Presentation_container::add_text_object_aux
+0x00010000,tf_with_outline,"Letters with an outline, and a quarter of the size of a letter more at the edge",字带描边，边缘多留四分之一字宽,certain,rglFont::add_text
+0x00020000,tf_scrollable_style_2,"Like tf_scrollable, with the other pattern for the scroll bar",与 tf_scrollable 相同，使用另一种滚动条图案,certain,Presentation_container::add_text_object_aux

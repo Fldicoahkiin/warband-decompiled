@@ -1,0 +1,1 @@
+FN("w59d460",{"w": "void __fastcall FUN_0059d460(undefined4 *param_1)\n\n{\n  if (param_1[0x51] != 0) {\n    FUN_00624159(param_1[0x51]);\n  }\n  param_1[0x51] = 0;\n  param_1[0x52] = 0;\n  param_1[0x53] = 0;\n  *param_1 = Game_window::vftable;\n  rglString::~rglString();\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

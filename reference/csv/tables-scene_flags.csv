@@ -1,0 +1,8 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,sf_indoors,"No light from the sun and a fixed dim light instead, the post effect pfx_indoors, no fog when the scene has none, shadows for rooms, and another sound of voices.",没有阳光，改用固定的暗光；使用后期效果 pfx_indoors，按室内处理影子和人声。,certain,"Mission::setup_lights, Mission::setup_battle_scene, update_shadow_map, Agent::setup_sound_sample"
+0x00000002,sf_force_skybox,Not tested by the program,程序不检查,certain,
+0x00000100,sf_generate,"The ground is made by the terrain generator from the terrain code. The border lies 24 m inside its edge, and the AI mesh is made by the program.",地面由地形生成器按地形代码生成。边界在地形边缘往里 24 米，AI 网格由程序自动生成。,certain,"Mission::setup_battle_scene, Mission::create_ai_mesh"
+0x00000200,sf_randomize,"Campaign: the seeds of the terrain code come from the place of the main party on the map (whole units), a number fixed for the game, and one of three variants; the same place therefore gives one of three landscapes. The kind of ground follows the terrain of the map.",战役中：地形代码的种子由主队在大地图上的位置（取整）、每局固定的一个数和三种变化之一算出，所以同一地点只会出现三种地形之一。地面类型取自大地图的地形。,certain,Mission::setup_battle_scene
+0x00000400,sf_auto_entry_points,Entry points are placed by the program,出生点由程序设置,certain,Mission::place_auto_entry_points
+0x00000800,sf_no_horses,Only answers scene_allows_mounted_units; whether horses come is left to the scripts.,只影响 scene_allows_mounted_units 的结果，是否带马进场由脚本决定。,certain,scene_allows_mounted_units
+0x00001000,sf_muddy_water,The river uses the material river_mud,河流使用材质 river_mud,certain,Mission::setup_battle_scene

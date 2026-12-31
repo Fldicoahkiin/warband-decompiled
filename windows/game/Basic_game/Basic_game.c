@@ -1,0 +1,152 @@
+// Basic_game::Basic_game()  Windows 0x4de640
+
+int __fastcall FUN_004de640(int param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  iVar4 = 7;
+  do {
+    FUN_00452e40();
+    iVar4 = iVar4 + -1;
+  } while (-1 < iVar4);
+  FUN_00452e40();
+  *(undefined4 *)(param_1 + 0x838) = 0;
+  *(undefined4 *)(param_1 + 0x83c) = 0;
+  *(undefined4 *)(param_1 + 0x840) = 0;
+  iVar4 = 0x7f;
+  do {
+    FUN_00452e40();
+    iVar4 = iVar4 + -1;
+  } while (-1 < iVar4);
+  *(undefined4 *)(param_1 + 0x7678) = 0;
+  *(undefined4 *)(param_1 + 0x767c) = 0;
+  *(undefined4 *)(param_1 + 0x7680) = 0;
+  *(undefined4 *)(param_1 + 0x7688) = 0;
+  *(undefined4 *)(param_1 + 0x768c) = 0;
+  *(undefined4 *)(param_1 + 0x7690) = 0;
+  *(undefined4 *)(param_1 + 0x7698) = 0;
+  *(undefined4 *)(param_1 + 0x769c) = 0;
+  *(undefined4 *)(param_1 + 0x76a0) = 0;
+  *(undefined4 *)(param_1 + 0x76a8) = 0;
+  *(undefined4 *)(param_1 + 0x76ac) = 0;
+  *(undefined4 *)(param_1 + 0x76b0) = 0;
+  uVar1 = FUN_005079b0();
+  *(undefined4 *)(param_1 + 0x76b8) = uVar1;
+  *(undefined4 *)(param_1 + 0x76bc) = 0;
+  *(undefined4 *)(param_1 + 0x76c0) = 0x400;
+  *(undefined4 *)(param_1 + 0x76c4) = 0;
+  uVar1 = FUN_005079b0();
+  *(undefined4 *)(param_1 + 0x76cc) = uVar1;
+  *(undefined4 *)(param_1 + 0x76d0) = 0;
+  *(undefined4 *)(param_1 + 0x76d4) = 0x400;
+  *(undefined4 *)(param_1 + 0x76d8) = 0;
+  uVar1 = FUN_005079b0();
+  *(undefined4 *)(param_1 + 0x76e0) = uVar1;
+  *(undefined4 *)(param_1 + 0x76e4) = 0;
+  *(undefined4 *)(param_1 + 0x76e8) = 0x400;
+  *(undefined4 *)(param_1 + 0x76ec) = 0;
+  *(undefined4 *)(param_1 + 0x76f0) = 0;
+  *(undefined4 *)(param_1 + 0x76f4) = 0;
+  *(undefined4 *)(param_1 + 0x76fc) = 0;
+  *(int *)(param_1 + 0x76f8) = param_1 + 0x76b4;
+  *(undefined4 *)(param_1 + 0x7700) = 0;
+  *(undefined4 *)(param_1 + 0x7704) = 0;
+  *(undefined4 *)(param_1 + 0x770c) = 0;
+  *(int *)(param_1 + 0x7708) = param_1 + 0x76c8;
+  *(int *)(param_1 + 0x7718) = param_1 + 0x76dc;
+  *(undefined4 *)(param_1 + 0x7710) = 0;
+  *(undefined4 *)(param_1 + 0x7714) = 0;
+  *(undefined4 *)(param_1 + 0x771c) = 0;
+  FUN_00452e40();
+  *(undefined4 *)(param_1 + 0x7838) = 0;
+  *(undefined4 *)(param_1 + 0x7840) = DAT_008b84c8;
+  *(undefined4 *)(param_1 + 0x7844) = DAT_008b84cc;
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  *(undefined4 *)(param_1 + 0x7b10) = 0;
+  *(undefined4 *)(param_1 + 0x7b14) = 0;
+  *(undefined4 *)(param_1 + 0x7b18) = 0;
+  FUN_00453000("Mount&Blade Warband");
+  FUN_00453000("http://warbandmain.taleworlds.com/");
+  FUN_00453000("warbandmain.taleworlds.com");
+  FUN_00453000("http://www.taleworlds.com/warband/download");
+  FUN_00453000("http://www.taleworlds.com/mb_warband_download_module.html");
+  *(undefined4 *)(param_1 + 0x7720) = 0;
+  *(undefined1 *)(param_1 + 0x7448) = 0;
+  *(undefined1 *)(param_1 + 0x7449) = 0;
+  FUN_004deb20();
+  *(undefined4 *)(param_1 + 0x766c) = 0;
+  puVar2 = (undefined4 *)(param_1 + 0x744c);
+  iVar4 = 8;
+  do {
+    iVar3 = iVar4;
+    iVar4 = 8;
+    do {
+      puVar2[0x40] = 0;
+      *puVar2 = 0;
+      puVar2 = puVar2 + 1;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+    iVar4 = iVar3 + -1;
+  } while (iVar4 != 0);
+  *(undefined4 *)(param_1 + 0x77a4) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x784c) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x7724) = 0;
+  *(undefined1 *)(param_1 + 0x7848) = 0;
+  *(undefined1 *)(param_1 + 0x7849) = 0;
+  *(undefined1 *)(param_1 + 0x7854) = 0;
+  *(undefined1 *)(param_1 + 0x7a99) = 0;
+  *(undefined4 *)(param_1 + 0x750) = 0;
+  *(undefined1 *)(param_1 + 0x7a98) = 0;
+  *(undefined4 *)(param_1 + 0x7728) = 1;
+  *(undefined4 *)(param_1 + 0x772c) = 3;
+  *(undefined4 *)(param_1 + 0x7730) = 7;
+  *(undefined4 *)(param_1 + 0x7734) = 0xf;
+  *(undefined4 *)(param_1 + 0x7738) = 0x1f;
+  *(undefined4 *)(param_1 + 0x773c) = 0x3f;
+  *(undefined4 *)(param_1 + 0x7740) = 0x7f;
+  *(undefined4 *)(param_1 + 0x7744) = 0xff;
+  *(undefined4 *)(param_1 + 0x7748) = 0x1ff;
+  *(undefined4 *)(param_1 + 0x774c) = 0x3ff;
+  *(undefined4 *)(param_1 + 0x7750) = 0x7ff;
+  *(undefined4 *)(param_1 + 0x7754) = 0xfff;
+  *(undefined4 *)(param_1 + 0x7758) = 0x1fff;
+  *(undefined4 *)(param_1 + 0x775c) = 0x3fff;
+  *(undefined4 *)(param_1 + 0x7760) = 0x7fff;
+  *(undefined4 *)(param_1 + 0x7764) = 0xffff;
+  *(undefined4 *)(param_1 + 0x7768) = 0x1ffff;
+  *(undefined4 *)(param_1 + 0x776c) = 0x3ffff;
+  *(undefined4 *)(param_1 + 0x7770) = 0x7ffff;
+  *(undefined4 *)(param_1 + 0x7774) = 0xfffff;
+  *(undefined4 *)(param_1 + 0x7778) = 0x1fffff;
+  *(undefined4 *)(param_1 + 0x777c) = 0x3fffff;
+  *(undefined4 *)(param_1 + 0x7780) = 0x7fffff;
+  *(undefined4 *)(param_1 + 0x7784) = 0xffffff;
+  *(undefined4 *)(param_1 + 0x7788) = 0x1ffffff;
+  *(undefined4 *)(param_1 + 0x778c) = 0x3ffffff;
+  *(undefined4 *)(param_1 + 0x7790) = 0x7ffffff;
+  *(undefined4 *)(param_1 + 0x7794) = 0xfffffff;
+  *(undefined4 *)(param_1 + 0x7798) = 0x1fffffff;
+  *(undefined4 *)(param_1 + 0x779c) = 0x3fffffff;
+  *(undefined4 *)(param_1 + 0x77a0) = 0x7fffffff;
+  puVar2 = (undefined4 *)(param_1 + 0x7aa0);
+  for (iVar3 = iVar3 + 0x18; iVar3 != 0; iVar3 = iVar3 + -1) {
+    *puVar2 = 0;
+    puVar2 = puVar2 + 1;
+  }
+  *(undefined4 *)(param_1 + 0x7b04) = 0x1d;
+  *(undefined4 *)(param_1 + 0x7b08) = 2;
+  return param_1;
+}
+

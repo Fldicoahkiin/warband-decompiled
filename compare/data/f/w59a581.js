@@ -1,0 +1,1 @@
+FN("w59a581",{"w": "void Catch_0059a581(void)\n\n{\n  int iVar1;\n  int unaff_EBP;\n  \n  iVar1 = *(int *)(unaff_EBP + 0xc) * 0x2888;\n  FUN_00567110(iVar1 + *(int *)(unaff_EBP + 8),*(int *)(*(int *)(unaff_EBP + -0x1c) + 8) + iVar1);\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 52]})

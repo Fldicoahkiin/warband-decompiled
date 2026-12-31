@@ -1,0 +1,1 @@
+FN("m100920166",{"m": "void FUN_100920166(long *param_1)\n\n{\n  rglRender_context::cleanup(param_1 + 4);\n  if (param_1[1] != 0) {\n    *(undefined4 *)(param_1[1] + 0xa0) = 0;\n    param_1[1] = 0;\n  }\n  if (*param_1 != 0) {\n    *(undefined4 *)(*param_1 + 0xa0) = 0;\n    *param_1 = 0;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 21, 0]})

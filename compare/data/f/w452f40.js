@@ -1,0 +1,1 @@
+FN("w452f40",{"w": "int * __fastcall FUN_00452f40(int *param_1)\n\n{\n  int *piVar1;\n  \n  piVar1 = param_1 + 1;\n  if (param_1[1] != 0) {\n    piVar1 = (int *)(*param_1 + param_1[1]);\n  }\n  return piVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

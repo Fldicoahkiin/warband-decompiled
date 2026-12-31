@@ -1,0 +1,5 @@
+﻿File,文件,Content,内容
+"mb_2a.fxo, mb_2b.fxo","mb_2a.fxo, mb_2b.fxo","All techniques for meshes, compiled for pixel shader 2.a and 2.b",模型用的全部技术，分别为像素着色器 2.a 和 2.b 编译
+earlyz.fxo,earlyz.fxo,Drawing the depth beforehand,预先绘制深度
+postFX.fx,postFX.fx,"Exposure, glow and depth of field, compiled when the game starts",曝光、泛光、景深，游戏启动时编译
+"mb.fx, fx_configuration.h, fxc.exe","mb.fx, fx_configuration.h, fxc.exe","Source and compiler, for modders. Not read by the program unless it is told to compile.",供模组作者使用的源码和编译器，除非让程序自行编译，否则不读

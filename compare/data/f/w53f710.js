@@ -1,0 +1,1 @@
+FN("w53f710",{"w": "void __fastcall FUN_0053f710(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = 0;\n  do {\n    *(undefined4 *)(param_1 + iVar1 * 8) = 0xffffffff;\n    iVar1 = iVar1 + 1;\n  } while (iVar1 < 0x60);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

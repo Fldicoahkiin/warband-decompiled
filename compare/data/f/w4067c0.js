@@ -1,0 +1,1 @@
+FN("w4067c0",{"w": "void FUN_004067c0(undefined4 *param_1,undefined4 *param_2)\n\n{\n  int iVar1;\n  \n  if (param_1 != (undefined4 *)0x0) {\n    for (iVar1 = 0x12; iVar1 != 0; iVar1 = iVar1 + -1) {\n      *param_1 = *param_2;\n      param_2 = param_2 + 1;\n      param_1 = param_1 + 1;\n    }\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

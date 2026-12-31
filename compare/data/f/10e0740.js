@@ -1,0 +1,1 @@
+FN("10e0740",{"l": "/* CD3DApplication::FindBestWindowedMode(bool, bool) */\n\nundefined8 CD3DApplication::FindBestWindowedMode(bool param_1,bool param_2)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

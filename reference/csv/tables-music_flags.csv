@@ -1,0 +1,22 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x0000003f,mtf_culture_1 … mtf_culture_6,"Cultures the track belongs to, one bit each (0x01 is culture 1). A track without any belongs to all six. music_set_culture chooses the culture; 0 allows every track.",曲目所属的文化，每种一位（0x01 是文化 1）。一个都没写的属于全部 6 种。music_set_culture 选定文化，0 表示不限。,certain,"rglMusic_track::read, rglSound_manager::check_music, music_set_culture"
+0x00000040,mtf_looping,Repeats until something else is played,循环播放，直到换成别的曲目,certain,rglSound_manager::start_track
+0x00000080,mtf_start_immediately,"Interrupts the present track when the situation changes. Without it a track that fits begins once the present one has faded, or by a chance of 1 % at each check.",场合改变时立即打断当前曲目。没有它时，等当前曲目淡出后开始，或在每次检查时以 1% 的机会开始。,certain,rglSound_manager::check_music
+0x00000100,mtf_persist_until_finished,Is played to its end even when the situation changes,场合改变也一直放完,certain,rglSound_manager::check_music
+0x00400000,mtf_sit_main_title,"Main menu. The only situation the program sets by itself, together with the credits.",主菜单。只有这个场合由程序自己设定，制作人员名单也用它。,certain,"Initial_window::activate, Credits_window::activate"
+0x00000200,mtf_sit_tavern,Tavern. This and all other situations are set by scripts with music_set_situation; for the program they are only bits that have to match.,酒馆。这一种和其他场合都由脚本用 music_set_situation 设定，程序只看对应的位是否相符。,certain,"rglSound_manager::check_music, music_set_situation"
+0x00000400,mtf_sit_fight,Battle,战斗,by name,music_set_situation
+0x00000800,mtf_sit_multiplayer_fight,Multiplayer battle,联机战斗,by name,music_set_situation
+0x00001000,mtf_sit_ambushed,Ambush,遭到伏击,by name,music_set_situation
+0x00002000,mtf_sit_town,Town,城镇,by name,music_set_situation
+0x00004000,mtf_sit_town_infiltrate,Sneaking into a town,潜入城镇,by name,music_set_situation
+0x00008000,mtf_sit_killed,The player falls,玩家倒下,by name,music_set_situation
+0x00010000,mtf_sit_travel,Travel on the world map,在大地图上旅行,by name,music_set_situation
+0x00020000,mtf_sit_arena,Arena,竞技场,by name,music_set_situation
+0x00040000,mtf_sit_siege,Siege,攻城,by name,music_set_situation
+0x00080000,mtf_sit_night,Night,夜晚,by name,music_set_situation
+0x00100000,mtf_sit_day,Day,白天,by name,music_set_situation
+0x00200000,mtf_sit_encounter_hostile,Meeting enemies,遇到敌人,by name,music_set_situation
+0x00800000,mtf_sit_victorious,Victory,胜利,by name,music_set_situation
+0x01000000,mtf_sit_feast,Feast,宴会,by name,music_set_situation
+0x10000000,mtf_module_track,"Not tested by the program. All three versions look for the file in the folder of the module first, then in the folder of the game.",程序不检查。三个版本都先在模组文件夹里找文件，再到游戏文件夹里找。,certain,rglMusic_track::read

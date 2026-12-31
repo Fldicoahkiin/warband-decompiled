@@ -1,0 +1,8 @@
+﻿Number 编号,Name 名字,When it is used,什么时候用,Confidence 把握,Functions 函数
+0,prsnt_game_start,"On the main menu, behind its buttons",主菜单，在按钮后面,certain,Initial_window::activate
+1,prsnt_game_escape,On the pause menu,暂停菜单,certain,Escape_window::activate
+2,prsnt_game_credits,The screen with the credits,制作人员名单,certain,Credits_window::create_window
+3,prsnt_game_before_quit,"Before the program closes, unless it fills the whole screen",关闭程序之前，全屏时不显示,certain,"Initial_window::check, Quit_ads_window::create_window"
+4,prsnt_game_multiplayer_admin_panel,The screen on which a multiplayer game is set up,联机开局设置的画面,certain,"Multiplayer_server_window::create_window, Profile_window::activate"
+5,prsnt_game_profile_banner_selection,Choosing the banner of a multiplayer profile,选择联机档案的旗帜,certain,"Banner_selection_window::create_window, Profile_window::activate"
+6,prsnt_game_custom_battle_designer,The screen for a custom battle. Without it the main menu has no button for it.,自定义战斗的画面。没有它时，主菜单上没有对应的按钮。,certain,"Quick_battle_window::create_window, Initial_window::activate"

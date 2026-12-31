@@ -1,0 +1,1 @@
+FN("w53faf0",{"w": "void __thiscall FUN_0053faf0(int param_1,undefined4 param_2)\n\n{\n  rglString::operator=(param_2);\n  *(undefined1 *)(param_1 + 0x9c) = 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

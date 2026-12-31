@@ -1,0 +1,1 @@
+FN("ecec20",{"l": "/* rglPostFX_params::~rglPostFX_params() */\n\nvoid __thiscall rglPostFX_params::~rglPostFX_params(rglPostFX_params *this)\n\n{\n  if (*(rglPostFX_params **)(this + 8) == this + 0x18) {\n    return;\n  }\n  free(*(rglPostFX_params **)(this + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

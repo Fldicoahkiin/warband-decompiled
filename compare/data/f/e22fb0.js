@@ -1,0 +1,1 @@
+FN("e22fb0",{"l": "/* rglSound_manager::set_listener_frame(rglMatrix_frame const&) */\n\nvoid rglSound_manager::set_listener_frame(rglMatrix_frame *param_1)\n\n{\n  if (rgl_config._232_4_ == 0) {\n    FUN_00e222f0();\n    return;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})

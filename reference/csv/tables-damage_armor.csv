@@ -1,0 +1,4 @@
+﻿Kind 类型,Armor that is subtracted 减去的护甲,Armor that scales the damage 按比例减伤的护甲,Functions 函数
+Cutting / 砍,armor_soak_factor_against_cut,armor_reduction_factor_against_cut,Agent::compute_blow_damage
+Piercing / 刺,armor_soak_factor_against_pierce,armor_reduction_factor_against_pierce,Agent::compute_blow_damage
+Blunt / 钝,armor_soak_factor_against_blunt,armor_reduction_factor_against_blunt,Agent::compute_blow_damage

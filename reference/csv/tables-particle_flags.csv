@@ -1,0 +1,12 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00002,psf_always_emit,Keeps making particles. Without it a placed system stops after the number of particles it began with; a burst never repeats.,持续产生粒子。没有它时，放置的粒子系统发完最初的数量就停止；一次性爆发从不重复。,certain,Particle_system_manager::fill_particle_system_instance
+0x00010,psf_global_emit_dir,The velocity and the box in which particles appear are those of the world; without it they turn with the emitter.,粒子的初速度以世界坐标为准；没有它时随发射点转动。,certain,FUN_00e62850
+0x00020,psf_emit_at_water_level,Particles appear at the height of the water,粒子出现在水面的高度,certain,FUN_00e62850
+0x00100,psf_billboard_2d,"Upright, turned to the camera around the vertical axis. Bits 8 to 11 together are a number; 0 leaves the particle turned as it was made.",竖直，绕竖直轴朝向镜头。第 8 到 11 位合起来是一个数，为 0 时保持产生时的朝向。,certain,rglParticle_system::add_particle_to_mesh
+0x00200,psf_billboard_3d,Turned to the camera completely,完全朝向镜头,certain,rglParticle_system::add_particle_to_mesh
+0x00300,psf_billboard_drop,"Stretched along the way it falls, for rain",沿下落方向拉长，用于雨,likely,rglParticle_system::add_particle_to_mesh
+0x00400,psf_turn_to_velocity,Turned the way it flies,朝向飞行方向,likely,rglParticle_system::add_particle_to_mesh
+0x01000,psf_randomize_rotation,Starts with a random rotation in its plane; when bits 8 to 11 are 0 it is turned at random around all three axes.,初始在自身平面内随机旋转；第 8 到 11 位为 0 时，绕三个轴都随机旋转。,certain,FUN_00e62850
+0x02000,psf_randomize_size,"Half of the particles are made 0.6 to 1.0 times as large, the other half 1.0 to 1.6 times",一半粒子的大小乘 0.6 到 1.0，另一半乘 1.0 到 1.6,certain,FUN_00e62850
+0x10000,psf_2d_turbulance,"The turbulence acts sideways only, not up and down",扰动只作用于水平方向,certain,rglParticle_system::tick
+0x20000,psf_next_effect_is_lod,"For bursts: when the place is more than 25 m from the camera, the next system in the list is used instead, with half the number of particles; when its rate is 0, nothing is shown.",用于一次性爆发：离镜头超过 25 米时改用列表里的下一个系统，粒子数减半；下一个系统的速率为 0 时什么都不显示。,certain,Mission::add_particle_system_burst

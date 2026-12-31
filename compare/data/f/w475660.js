@@ -1,0 +1,1 @@
+FN("w475660",{"w": "undefined1 * FUN_00475660(undefined1 *param_1,int param_2,undefined1 *param_3)\n\n{\n  int iVar1;\n  undefined1 *puVar2;\n  \n  puVar2 = param_1;\n  for (iVar1 = param_2; iVar1 != 0; iVar1 = iVar1 + -1) {\n    *puVar2 = *param_3;\n    puVar2 = puVar2 + 1;\n  }\n  return param_1 + param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 21]})

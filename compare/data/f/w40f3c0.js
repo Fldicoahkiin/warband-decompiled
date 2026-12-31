@@ -1,0 +1,1 @@
+FN("w40f3c0",{"w": "void FUN_0040f3c0(float *param_1,float *param_2,float *param_3)\n\n{\n  *param_1 = param_2[1] * param_3[2] - param_2[2] * param_3[1];\n  param_1[1] = param_2[2] * *param_3 - *param_2 * param_3[2];\n  param_1[2] = param_3[1] * *param_2 - *param_3 * param_2[1];\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 22]})

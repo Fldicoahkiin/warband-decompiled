@@ -1,0 +1,1 @@
+FN("ece3f0",{"l": "/* rglInput_binary_file_stream_no_cache::TEMPNAMEPLACEHOLDERVALUE(long long const&) */\n\nrglInput_binary_file_stream_no_cache * __thiscall\nrglInput_binary_file_stream_no_cache::operator<<\n          (rglInput_binary_file_stream_no_cache *this,longlong *param_1)\n\n{\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

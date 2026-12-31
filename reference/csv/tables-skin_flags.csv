@@ -1,0 +1,2 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x07,skf_use_morph_key_10 … skf_use_morph_key_70,"Which shape stored in the mesh this skin wears: 1 to 7 stand for time 10 to 70 of the vertex animation; 0 is the mesh as it is. Used for armor and gloves, so that women can wear the armor of men. Body armor that stores no shapes is replaced by the mesh with _fem added to its name, when there is one.",这种外形使用模型里存着的哪个变形：1 到 7 对应顶点动画的时刻 10 到 70，0 是模型本来的形状。用于护甲和手套，女性因此可以穿男性的护甲。没有存变形的身体护甲，改用名字后面加 _fem 的模型（有这个模型时）。,certain,Mission::equip_agent_entity

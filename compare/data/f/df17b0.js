@@ -1,0 +1,1 @@
+FN("df17b0",{"l": "/* rglStrategic_entity::entity_type() const */\n\nundefined8 rglStrategic_entity::entity_type(void)\n\n{\n  return 9;\n}", "m": "undefined8 rglStrategic_entity::entity_type(void)\n\n{\n  return 9;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [2, 5, 0]})

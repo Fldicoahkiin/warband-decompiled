@@ -1,0 +1,38 @@
+// FUN_1008ecb12  macOS 0x1008ecb12
+
+void FUN_1008ecb12(long param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6)
+
+{
+  undefined8 local_640;
+  undefined1 local_638 [1504];
+  void *local_58;
+  undefined1 *local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_100c10798;
+  *(undefined2 *)(param_1 + 8) = 0x1d;
+  local_50 = local_638;
+  local_640 = 0x2ee000000000;
+  local_58 = (void *)0x0;
+  local_40 = 0;
+  local_48 = 0;
+  FUN_1008e7a92(&local_640,param_2,&DAT_100b4d964,&DAT_100b4d968);
+  FUN_1008e7a92(&local_640,param_3,&DAT_100b4d964,&DAT_100b4d968);
+  FUN_1008e7a92(&local_640,param_4,&DAT_100b4d974,&DAT_100b4d978);
+  FUN_1008e7a92(&local_640,param_5,&DAT_100b4d974,&DAT_100b4d978);
+  FUN_1008e7a92(&local_640,param_6,&DAT_100b4d974,&DAT_100b4d978);
+  FUN_10091a282(param_1,&local_640);
+  if (local_58 != (void *)0x0) {
+    operator_delete(local_58);
+    local_58 = (void *)0x0;
+  }
+  if (*(long *)PTR____stack_chk_guard_100c10798 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+

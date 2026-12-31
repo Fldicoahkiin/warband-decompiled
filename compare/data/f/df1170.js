@@ -1,0 +1,1 @@
+FN("df1170",{"l": "/* rglSphere::type_name() */\n\nchar * rglSphere::type_name(void)\n\n{\n  return \"sphere\";\n}", "m": "char * rglSphere::type_name(void)\n\n{\n  return \"sphere\";\n}", "w": "char * rglSphere::type_name(void)\n\n{\n  return \"sphere\";\n}"},{"d": {}, "mk": ["strings", "other pair agrees"], "wk": ["strings", "vtable", "other pair agrees"], "n": [2, 5, 2]})

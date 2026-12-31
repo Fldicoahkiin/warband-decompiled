@@ -1,0 +1,5 @@
+// 2041 change_screen_loot  macOS
+  chk_Troop(P0)
+  game.cur_screen_troop_no = P0
+  r2 = void std::vector<Window_change_info, std::allocator<Window_change_info>>::emplace_back<Window_change_info>(game, 2)
+  END

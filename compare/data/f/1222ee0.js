@@ -1,0 +1,1 @@
+FN("1222ee0",{"l": "void FUN_01222ee0(void)\n\n{\n  hkpTriangleShape::hkpTriangleShape();\n  return;\n}", "m": "void hkpTriangleShape::hkpTriangleShape(void)\n\n{\n  hkpTriangleShape::hkpTriangleShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

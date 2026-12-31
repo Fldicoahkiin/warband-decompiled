@@ -1,0 +1,1 @@
+FN("w583f80",{"w": "void FUN_00583f80(void)\n\n{\n  rglWindow_manager::clear_all();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

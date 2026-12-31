@@ -1,0 +1,1 @@
+FN("12622a0",{"l": "void FUN_012622a0(void)\n\n{\n  hkpSimpleBreakableMaterial::hkpSimpleBreakableMaterial();\n  return;\n}", "m": "void hkpSimpleBreakableMaterial::hkpSimpleBreakableMaterial(void)\n\n{\n  hkpSimpleBreakableMaterial::hkpSimpleBreakableMaterial();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

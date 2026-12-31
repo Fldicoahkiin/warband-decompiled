@@ -1,0 +1,20 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,mf_no_fog,Not covered by the fog,不受雾影响,certain,rglRenderer::process_render_record_main
+0x00000002,mf_no_lighting,No function was found that tests it,没有找到检查它的函数,likely,
+0x00000004,mf_no_depth_effects,"Left out when the depth of the scene is drawn beforehand, so effects that use the depth do not see it",预先绘制深度时略过，使用深度的效果看不到它,certain,"rglRenderer::process_render_record_main, rglRenderer::render_rc_hlsl"
+0x00000008,mf_no_depth_write,Does not hide what is drawn later behind it,不写深度，不会遮住之后画在它后面的东西,certain,"rglRenderer::process_render_record_main, rglGraphics_context::restore_device"
+0x00000010,mf_no_depth_test,"Is drawn over everything, also what stands in front of it",不检查深度，画在所有东西上面,certain,"rglRenderer::process_render_record_main, rglGraphics_context::restore_device"
+0x00000040,mf_uniform_shading,"Lit by the same light on all sides when the light is stored in the vertices (terrain, plants, props)",把光照存进顶点时（地形、植被、物件），各个方向用同样的光,certain,"rglScene::shade_mesh, Terrain_generator::build_flora_meshes_for_set, Terrain_generator::shade_flora"
+0x00000100,mf_alpha_blend_modulate,See-through by its opacity. Bits 8 to 10 together are a number; 0: solid.,按不透明度混合。第 8 到 10 位合起来是一个数，0 表示不透明。,certain,"rglGraphics_context::set_alpha_blend_mode, rglGraphics_context::restore_device"
+0x00000200,mf_alpha_blend_add,"Added to what is behind it, times its opacity",乘不透明度后加到后面的画面上,certain,"rglGraphics_context::set_alpha_blend_mode, rglGraphics_context::restore_device"
+0x00000300,—,Multiplies what is behind it by its color,用自身颜色去乘后面的画面,certain,"rglGraphics_context::set_alpha_blend_mode, rglGraphics_context::restore_device"
+0x00000400,mf_alpha_blend_multiply,Added to what is behind it without regard to opacity. The name says otherwise.,不看不透明度，直接加到后面的画面上，与名字的意思不同。,certain,"rglGraphics_context::set_alpha_blend_mode, rglGraphics_context::restore_device"
+0x00000700,mf_alpha_blend_factor,"See-through only while the color of the mesh itself has an opacity below 1, for things that fade",只在模型自身颜色的不透明度小于 1 时按 0x100 混合，用于淡入淡出,certain,"rglRenderer::process_render_record_main, rglMesh::update_sorting_key"
+0x00001000,mf_alpha_test_1,Points with an opacity below 8 ÷ 256 are left out. Bits 12 and 13 together are a number.,不透明度低于 8 ÷ 256 的点不画。第 12、13 位合起来是一个数。,certain,rglGraphics_context::set_alpha_test_mode
+0x00002000,mf_alpha_test_128,The same below 136 ÷ 256,低于 136 ÷ 256 的点不画,certain,rglGraphics_context::set_alpha_test_mode
+0x00003000,mf_alpha_test_255,The same below 251 ÷ 256,低于 251 ÷ 256 的点不画,certain,rglGraphics_context::set_alpha_test_mode
+0x00010000,mf_render_first,"Drawn before everything else, for example the sky",最先绘制，例如天空,certain,rglMesh::update_sorting_key
+0x00020000,mf_origin_at_camera,"Moves with the camera, so that nobody can come nearer to it",随镜头移动，永远走不近,certain,rglRenderer::get_world_matrix
+0x00040000,mf_lod,May be joined with others into one mesh when the scene is drawn,绘制场景时可以与其他模型合并,likely,FUN_00e14470
+0x00080000,mf_lod_if_low_poly,"The same, but only when it has few faces",同上，但只在面数较少时,likely,FUN_00e14470
+0x0f000000,mf_render_order_…,"Place in the order of drawing, −8 to 7: 1 to 7 later, 8 to f (−8 to −1) earlier. See-through materials come 4 later.",绘制次序，−8 到 7：1 到 7 往后，8 到 f（−8 到 −1）往前。半透明的材质再往后 4。,certain,rglMesh::update_sorting_key

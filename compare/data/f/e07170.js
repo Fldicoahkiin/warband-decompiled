@@ -1,0 +1,1 @@
+FN("e07170",{"l": "void FUN_00e07170(rglString *param_1)\n\n{\n  char *__nptr;\n  \n  __nptr = (char *)rglString::char_p(param_1);\n  strtol(__nptr,(char **)0x0,10);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [8, 0, 0]})

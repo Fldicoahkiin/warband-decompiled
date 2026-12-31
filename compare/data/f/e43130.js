@@ -1,0 +1,1 @@
+FN("e43130",{"l": "/* rglIO_Stream::flush() */\n\nundefined8 rglIO_Stream::flush(void)\n\n{\n  return 0;\n}", "w": "void __thiscall rglIO_Stream::flush(int param_1,int param_2)\n\n{\n  *(int *)(param_1 + 0xa4) = *(int *)(param_1 + 0xa4) + param_2;\n  return;\n}"},{"d": {}, "mk": [], "wk": ["vtable", "too short to tell apart"], "n": [2, 0, 3]})

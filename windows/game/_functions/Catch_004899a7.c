@@ -1,0 +1,12 @@
+// Catch@004899a7  Windows 0x4899a7
+
+void Catch_004899a7(void)
+
+{
+  int unaff_EBP;
+  
+  FUN_00624159(*(undefined4 *)(unaff_EBP + 0xc));
+                    /* WARNING: Subroutine does not return */
+  __CxxThrowException_8(0,0);
+}
+

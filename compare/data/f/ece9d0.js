@@ -1,0 +1,1 @@
+FN("ece9d0",{"l": "/* Menu_window::reset() */\n\nvoid Menu_window::reset(void)\n\n{\n  return;\n}", "m": "void Menu_window::reset(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

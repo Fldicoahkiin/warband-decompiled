@@ -1,0 +1,1 @@
+FN("w4a1f10",{"w": "uint __fastcall FUN_004a1f10(int param_1)\n\n{\n  uint uVar1;\n  \n  uVar1 = *(uint *)(*(int *)(param_1 + 0xb7f8) * 0x1d8 + 0x120 + mission_templates);\n  return CONCAT31((uint3)(uVar1 >> 9),(char)(uVar1 >> 1)) & 0xffffff01;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

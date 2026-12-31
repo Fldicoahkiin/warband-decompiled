@@ -1,0 +1,1 @@
+FN("e43430",{"l": "/* rglSkeleton_anim::resource_type() */\n\nundefined8 rglSkeleton_anim::resource_type(void)\n\n{\n  return 8;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

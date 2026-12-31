@@ -1,0 +1,1 @@
+FN("ebc5a0",{"l": "/* get_rgl_need_to_reset_device() */\n\nundefined1 get_rgl_need_to_reset_device(void)\n\n{\n  return rgl_need_to_reset_device;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

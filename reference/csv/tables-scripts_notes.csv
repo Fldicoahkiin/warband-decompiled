@@ -1,0 +1,6 @@
+﻿Number 编号,Script 脚本,When it is called,什么时候叫,Parameters,参数,What the answer does,结果怎样用,Confidence 把握,Functions 函数
+32,game_get_troop_note,The notes of a troop are opened; for each entry from 0 to 15,打开兵种的笔记，第 0 到 15 条各一次,"troop, entry",兵种，第几条,Other than 0: the text in s0 is shown instead of the stored one (0).,不为 0 时用 s0 的文字代替存着的（0）。,certain,Notes_window::create_window
+33,game_get_center_note,The same for a party that is a place,同上，城镇等地点,"party, entry",部队，第几条,The same,同上,certain,Notes_window::create_window
+34,game_get_faction_note,The same for a faction,同上，阵营,"faction, entry",阵营，第几条,The same,同上,certain,Notes_window::create_window
+35,game_get_quest_note,The same for a quest,同上，任务,"quest, entry",任务，第几条,The same,同上,certain,Notes_window::create_window
+36,game_get_info_page_note,The same for an info page,同上，说明页,"page, entry",说明页，第几条,The same,同上,certain,Notes_window::create_window

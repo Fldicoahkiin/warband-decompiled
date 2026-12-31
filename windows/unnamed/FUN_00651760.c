@@ -1,0 +1,16 @@
+// FUN_00651760  Windows 0x651760
+
+/* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
+
+undefined4 __thiscall FUN_00651760(undefined4 param_1,float param_2)
+
+{
+  undefined1 local_2728 [10020];
+  undefined4 uStack_4;
+  
+  uStack_4 = 0x65176a;
+  FUN_00650110(local_2728,0x2728,&DAT_007c4860,(double)param_2);
+  FUN_006514c0();
+  return param_1;
+}
+

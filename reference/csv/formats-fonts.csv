@@ -1,0 +1,7 @@
+﻿Attribute of FontData,FontData 的属性,Meaning,含义,Without it,不写时,In memory,内存位置
+width,width,"Width of the texture, in pixels",贴图的宽，单位像素,512,512,rglFont+0x0c,rglFont+0x0c
+height,height,Height of the texture,贴图的高,512,512,rglFont+0x10,rglFont+0x10
+padding,padding,Pixels between two characters,字符之间的像素数,—,—,rglFont+0x14,rglFont+0x14
+font_size,font_size,"Height of a line of text in the picture, in pixels",图上一行字的高度，单位像素,75,75,rglFont+0x18,rglFont+0x18
+font_scale,font_scale,"Size on the screen, in percent",显示时的大小，百分比,—,—,rglFont+0x24,rglFont+0x24
+line_spacing,line_spacing,"Distance between lines, in percent",行距，百分比,—,—,rglFont+0x28,rglFont+0x28

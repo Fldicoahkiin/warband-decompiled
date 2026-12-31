@@ -1,0 +1,127 @@
+// FUN_100090400  macOS 0x100090400
+
+void FUN_100090400(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined2 uVar1;
+  long lVar2;
+  long lVar3;
+  int iVar4;
+  int iVar5;
+  undefined2 *puVar6;
+  long *plVar7;
+  long *plVar8;
+  undefined8 uVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  undefined4 local_100;
+  undefined4 uStack_fc;
+  undefined4 uStack_f8;
+  undefined4 uStack_f4;
+  undefined4 local_f0;
+  undefined4 uStack_ec;
+  undefined4 uStack_e8;
+  undefined4 uStack_e4;
+  undefined1 local_e0 [16];
+  undefined1 local_d0 [16];
+  undefined1 local_c0 [16];
+  undefined1 local_b0 [16];
+  undefined4 local_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  undefined4 local_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined1 local_60 [16];
+  undefined1 local_50 [16];
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  
+  FUN_1007f33f0(local_50,param_1);
+  FUN_1007f33f0(local_60,param_2);
+  FUN_1007f31a0(&local_40,local_50,"ragdollLeftFootBoneIndex");
+  local_70 = local_40;
+  uStack_6c = uStack_3c;
+  uStack_68 = uStack_38;
+  uStack_64 = uStack_34;
+  iVar11 = 0;
+  puVar6 = (undefined2 *)FUN_1007f3290(&local_70,0);
+  uVar1 = *puVar6;
+  FUN_1007f31a0(&local_40,local_60,"ragdollLeftFootBoneIndex");
+  local_80 = local_40;
+  uStack_7c = uStack_3c;
+  uStack_78 = uStack_38;
+  uStack_74 = uStack_34;
+  puVar6 = (undefined2 *)FUN_1007f32c0(&local_80,0);
+  *puVar6 = uVar1;
+  FUN_1007f31a0(&local_40,local_50,"ragdollRightFootBoneIndex");
+  local_90 = local_40;
+  uStack_8c = uStack_3c;
+  uStack_88 = uStack_38;
+  uStack_84 = uStack_34;
+  puVar6 = (undefined2 *)FUN_1007f3290(&local_90,0);
+  uVar1 = *puVar6;
+  FUN_1007f31a0(&local_40,local_60,"ragdollRightFootBoneIndex");
+  local_a0 = local_40;
+  uStack_9c = uStack_3c;
+  uStack_98 = uStack_38;
+  uStack_94 = uStack_34;
+  puVar6 = (undefined2 *)FUN_1007f32c0(&local_a0,0);
+  *puVar6 = uVar1;
+  FUN_1007f31a0(local_b0,param_1,"stepInfo");
+  FUN_1007f31a0(local_c0,param_2,"stepInfo");
+  plVar7 = (long *)FUN_1007f3240(local_b0);
+  plVar8 = (long *)FUN_1007f3240(local_c0);
+  iVar10 = (int)plVar7[1];
+  uVar9 = FUN_1007f3370(local_b0);
+  uVar9 = FUN_1007fcca0(uVar9);
+  iVar4 = FUN_10080e760(uVar9);
+  uVar9 = FUN_1007f3370(local_c0);
+  uVar9 = FUN_1007fcca0(uVar9);
+  iVar5 = FUN_10080e760(uVar9);
+  if (0 < iVar10) {
+    lVar2 = *plVar7;
+    lVar3 = *plVar8;
+    iVar12 = 0;
+    do {
+      uVar9 = FUN_1007f3370(local_b0);
+      uVar9 = FUN_1007fcca0(uVar9);
+      FUN_1007f33e0(local_d0,lVar2 + iVar11,uVar9);
+      uVar9 = FUN_1007f3370(local_c0);
+      uVar9 = FUN_1007fcca0(uVar9);
+      FUN_1007f33e0(local_e0,lVar3 + iVar12,uVar9);
+      FUN_1007f31a0(&local_40,local_d0,"boneIndex");
+      local_f0 = local_40;
+      uStack_ec = uStack_3c;
+      uStack_e8 = uStack_38;
+      uStack_e4 = uStack_34;
+      puVar6 = (undefined2 *)FUN_1007f3290(&local_f0,0);
+      uVar1 = *puVar6;
+      FUN_1007f31a0(&local_40,local_e0,"boneIndex");
+      local_100 = local_40;
+      uStack_fc = uStack_3c;
+      uStack_f8 = uStack_38;
+      uStack_f4 = uStack_34;
+      puVar6 = (undefined2 *)FUN_1007f32c0(&local_100,0);
+      *puVar6 = uVar1;
+      iVar12 = iVar12 + iVar5;
+      iVar11 = iVar11 + iVar4;
+      iVar10 = iVar10 + -1;
+    } while (iVar10 != 0);
+  }
+  return;
+}
+

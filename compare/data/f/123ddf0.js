@@ -1,0 +1,1 @@
+FN("123ddf0",{"l": "void FUN_0123ddf0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpSpringDamperConstraintMotor_019c7bf0;\n  return;\n}", "m": "void FUN_100839fe0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_100dc4c50;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

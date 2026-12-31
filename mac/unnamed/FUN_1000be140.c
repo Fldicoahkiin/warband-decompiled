@@ -1,0 +1,97 @@
+// FUN_1000be140  macOS 0x1000be140
+
+void FUN_1000be140(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined2 uVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  undefined2 *puVar4;
+  undefined2 *puVar5;
+  undefined1 local_190 [16];
+  undefined1 local_180 [16];
+  undefined1 local_170 [16];
+  undefined1 local_160 [16];
+  undefined1 local_150 [16];
+  undefined1 local_140 [16];
+  undefined1 local_130 [16];
+  undefined1 local_120 [16];
+  undefined1 local_110 [16];
+  undefined1 local_100 [16];
+  undefined1 local_f0 [16];
+  undefined1 local_e0 [16];
+  undefined1 local_d0 [16];
+  undefined1 local_c0 [16];
+  undefined1 local_b0 [16];
+  undefined1 local_a0 [16];
+  undefined1 local_90 [16];
+  undefined1 local_80 [16];
+  undefined1 local_70 [16];
+  undefined1 local_60 [16];
+  undefined1 local_50 [16];
+  undefined1 local_40 [16];
+  
+  FUN_1007f31a0(local_40,param_1,"catchFallDoneEvent");
+  FUN_1007f31a0(local_50,param_2,"catchFallDoneEventId");
+  local_60 = FUN_1007f3380(local_40,"id");
+  puVar3 = (undefined4 *)FUN_1007f3290(local_60,0);
+  uVar2 = *puVar3;
+  puVar3 = (undefined4 *)FUN_1007f3290(local_50,0);
+  *puVar3 = uVar2;
+  FUN_1007f31a0(local_70,param_1,"catchFallDirectionRagdollBone");
+  FUN_1007f31a0(local_80,param_2,"catchFallDirectionRagdollBoneIndex");
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_70,0);
+  uVar1 = *puVar4;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_80,0);
+  *puVar4 = uVar1;
+  FUN_1007f31a0(local_90,param_1,"velocityRagdollBoneIndex");
+  FUN_1007f31a0(local_a0,param_2,"velocityRagdollBoneIndex");
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_90,0);
+  uVar1 = *puVar4;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_a0,0);
+  *puVar4 = uVar1;
+  FUN_1007f31a0(local_b0,param_1,"raycastLayer");
+  FUN_1007f31a0(local_c0,param_2,"raycastLayer");
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_b0,0);
+  uVar1 = *puVar4;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_c0,0);
+  *puVar4 = uVar1;
+  FUN_1007f31a0(local_d0,param_1);
+  puVar4 = (undefined2 *)FUN_1007f3240(local_d0);
+  FUN_1007f31a0(local_e0,param_2,"leftHand");
+  local_f0 = FUN_1007f3380(local_e0,"handIndex");
+  local_100 = FUN_1007f3380(local_e0,"handIkTrackIndex");
+  local_110 = FUN_1007f3380(local_e0,"animShoulderIndex");
+  local_120 = FUN_1007f3380(local_e0,"ragdollShoulderIndex");
+  local_130 = FUN_1007f3380(local_e0,"ragdollAnkleIndex");
+  uVar1 = *puVar4;
+  puVar5 = (undefined2 *)FUN_1007f32c0(local_100,0);
+  *puVar5 = uVar1;
+  puVar5 = (undefined2 *)FUN_1007f32c0(local_f0,0);
+  *puVar5 = uVar1;
+  puVar5 = (undefined2 *)FUN_1007f32c0(local_130,0);
+  *puVar5 = 0xffff;
+  puVar5 = (undefined2 *)FUN_1007f32c0(local_120,0);
+  *puVar5 = 0xffff;
+  puVar5 = (undefined2 *)FUN_1007f32c0(local_110,0);
+  *puVar5 = 0xffff;
+  FUN_1007f31a0(local_140,param_2,"rightHand");
+  local_150 = FUN_1007f3380(local_140,"handIndex");
+  local_160 = FUN_1007f3380(local_140,"handIkTrackIndex");
+  local_170 = FUN_1007f3380(local_140,"animShoulderIndex");
+  local_180 = FUN_1007f3380(local_140,"ragdollShoulderIndex");
+  local_190 = FUN_1007f3380(local_140,"ragdollAnkleIndex");
+  uVar1 = puVar4[1];
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_160,0);
+  *puVar4 = uVar1;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_150,0);
+  *puVar4 = uVar1;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_190,0);
+  *puVar4 = 0xffff;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_180,0);
+  *puVar4 = 0xffff;
+  puVar4 = (undefined2 *)FUN_1007f32c0(local_170,0);
+  *puVar4 = 0xffff;
+  return;
+}
+

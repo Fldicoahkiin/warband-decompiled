@@ -1,0 +1,12 @@
+﻿Name,名字,Value,值,In memory,内存位置
+charfile_version,charfile_version,"1. Written, not used when reading.",1。只写出，读入时不用。,—,—
+name,name,"Name of the character, underscores for spaces.",角色的名字，空格写成下划线。,Troop+0x008,Troop+0x008
+xp,xp,Experience. The level follows from it. Limited to the experience of the highest level.,经验，等级由它算出。不超过最高等级所需的经验。,Troop+0x2d4,Troop+0x2d4
+money,money,Denars.,第纳尔。,Troop+0x5f0,Troop+0x5f0
+attribute_points,attribute_points,Attribute points to spend.,可用的属性点。,Troop+0x2e0,Troop+0x2e0
+skill_points,skill_points,Skill points to spend.,可用的技能点。,Troop+0x2dc,Troop+0x2dc
+weapon_points,weapon_points,Weapon points to spend.,可用的武器点。,Troop+0x2e4,Troop+0x2e4
+"strength, agility, intelligence, charisma","strength, agility, intelligence, charisma","The attributes, not limited.",四项属性，不设上限。,Troop+0x290,Troop+0x290
+name of a skill,技能的名字,"0 to 10. The name is the one in skills.txt, lower case, with underscores for spaces.",0 到 10。名字取自 skills.txt，小写，空格写成下划线。,Troop+0x2a0,Troop+0x2a0
+"one_handed_weapons, two_handed_weapons, polearms, archery, crossbows, throwing, firearms","one_handed_weapons, two_handed_weapons, polearms, archery, crossbows, throwing, firearms","Weapon proficiency, 0 to 699.",武器熟练度，0 到 699。,Troop+0x2b8,Troop+0x2b8
+"face_key_1, face_key_2","face_key_1, face_key_2","The first two words of the face code, hexadecimal.",面部代码的前两个数，十六进制。,Troop+0x600,Troop+0x600

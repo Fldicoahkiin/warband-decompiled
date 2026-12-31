@@ -1,0 +1,1 @@
+FN("w53f580",{"w": "undefined4 __fastcall FUN_0053f580(int *param_1)\n\n{\n  if (*param_1 < 0) {\n    return 0;\n  }\n  return *(undefined4 *)(*param_1 * 0xc38 + 0xc00 + item_kinds);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

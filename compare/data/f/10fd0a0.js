@@ -1,0 +1,1 @@
+FN("10fd0a0",{"l": "void __thiscall hkRefCountedProperties::~hkRefCountedProperties(hkRefCountedProperties *this)\n\n{\n  ~hkRefCountedProperties(this);\n  return;\n}", "m": "void hkRefCountedProperties::~hkRefCountedProperties(void)\n\n{\n  hkRefCountedProperties::~hkRefCountedProperties();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [1, 1, 0]})

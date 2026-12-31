@@ -1,0 +1,50 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x0000000000000001,itcf_thrust_onehanded,"Thrust with one hand, on foot (ready_thrust_onehanded) and on horseback (ready_thrust_onehanded_horseback)",单手直刺，步行（ready_thrust_onehanded）和骑马（ready_thrust_onehanded_horseback）都有效,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000002,itcf_overswing_onehanded,"Swing from above with one hand (ready_overswing_onehanded), on foot and on horseback",单手上劈（ready_overswing_onehanded），步行和骑马都有效,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000004,itcf_slashright_onehanded,"Swing from the right with one hand, on foot (ready_slashright_onehanded)",步行时单手右挥（ready_slashright_onehanded）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000008,itcf_slashleft_onehanded,"Swing from the left with one hand, on foot (ready_slashleft_onehanded)",步行时单手左挥（ready_slashleft_onehanded）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000010,itcf_thrust_twohanded,Thrust with two hands (ready_thrust_twohanded). All capabilities for two hands need an empty left hand and hold on foot only.,双手直刺（ready_thrust_twohanded）。双手的各项能力都要求左手空着，而且只在步行时有效。,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000020,itcf_overswing_twohanded,Swing from above with two hands (ready_overswing_twohanded),双手上劈（ready_overswing_twohanded）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000040,itcf_slashright_twohanded,Swing from the right with two hands (ready_slashright_twohanded),双手右挥（ready_slashright_twohanded）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000080,itcf_slashleft_twohanded,Swing from the left with two hands (ready_slashleft_twohanded),双手左挥（ready_slashleft_twohanded）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000100,itcf_thrust_polearm,"Thrust with a polearm in both hands (ready_thrust_staff), when there is no itcf_thrust_twohanded",双手持长杆直刺（ready_thrust_staff），没有 itcf_thrust_twohanded 时使用,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000200,itcf_overswing_polearm,Swing from above with a polearm (ready_overswing_staff),长杆上劈（ready_overswing_staff）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000400,itcf_slashright_polearm,Swing from the right with a polearm (ready_slashright_staff),长杆右挥（ready_slashright_staff）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000000800,itcf_slashleft_polearm,Swing from the left with a polearm (ready_slashleft_staff),长杆左挥（ready_slashleft_staff）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000000001000,itcf_shoot_bow,Shoots with ready_bow and release_bow. Bits 12 to 19 together are a number; when it is not 0 the weapon shoots or is thrown and has no melee attack in this use.,用 ready_bow、release_bow 射击。第 12 到 19 位合起来是一个数；不为 0 时这种用法只射击或投掷，没有近战攻击。,certain,Agent::get_attack_action
+0x0000000000002000,itcf_shoot_javelin,Has no action: no function knows this number. Throwing spears use itcf_throw_javelin.,没有对应的动作，程序不认识这个数。标枪使用 itcf_throw_javelin。,certain,Agent::get_attack_action
+0x0000000000004000,itcf_shoot_crossbow,Shoots with ready_crossbow,用 ready_crossbow 射击,certain,Agent::get_attack_action
+0x0000000000010000,itcf_throw_stone,Thrown with ready_stone,用 ready_stone 投掷,certain,Agent::get_attack_action
+0x0000000000020000,itcf_throw_knife,Thrown with ready_throwing_knife; turns in flight,用 ready_throwing_knife 投掷，飞行中旋转,certain,"Agent::get_attack_action, Mission::add_missile_aux"
+0x0000000000030000,itcf_throw_axe,"Thrown with ready_throwing_axe; turns in flight, half as fast as a knife",用 ready_throwing_axe 投掷，飞行中旋转，速度是飞刀的一半,certain,"Agent::get_attack_action, Mission::add_missile_aux"
+0x0000000000040000,itcf_throw_javelin,"Thrown with ready_javelin; held turned round, with the point forward",用 ready_javelin 投掷，握持时掉转，枪尖朝前,certain,"Agent::get_attack_action, Agent::handle_combat_actions_ranged, Item_kind::get_weapon_frame"
+0x0000000000070000,itcf_shoot_pistol,"Shoots with ready_pistol, crouching with crouch_ready_pistol",用 ready_pistol 射击，蹲下时用 crouch_ready_pistol,certain,Agent::get_attack_action
+0x0000000000080000,itcf_shoot_musket,Shoots with ready_musket,用 ready_musket 射击,certain,Agent::get_attack_action
+0x0000000000100000,itcf_horseback_thrust_onehanded,Not tested by the program. On horseback a thrust needs itcf_thrust_onehanded or itcf_thrust_onehanded_lance.,程序不检查。骑马直刺看的是 itcf_thrust_onehanded 或 itcf_thrust_onehanded_lance。,certain,Agent::get_attack_action_melee
+0x0000000000200000,itcf_horseback_overswing_right_onehanded,Not tested by the program. On horseback a swing from above needs itcf_overswing_onehanded.,程序不检查。骑马上劈看的是 itcf_overswing_onehanded。,certain,Agent::get_attack_action_melee
+0x0000000000400000,itcf_horseback_overswing_left_onehanded,Not tested by the program,程序不检查,certain,Agent::get_attack_action_melee
+0x0000000000800000,itcf_horseback_slashright_onehanded,Swing to the right on horseback (ready_slash_horseback_right),骑马右挥（ready_slash_horseback_right）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000001000000,itcf_horseback_slashleft_onehanded,Swing to the left on horseback (ready_slash_horseback_left),骑马左挥（ready_slash_horseback_left）,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000004000000,itcf_thrust_onehanded_lance,"Thrust with a lance in one hand (ready_thrust_onehanded_lance), on foot and on horseback",单手持长枪直刺（ready_thrust_onehanded_lance），步行和骑马都有效,certain,"Agent::get_attack_action_melee, Agent::check_attack_dir_validity"
+0x0000000008000000,itcf_thrust_onehanded_lance_horseback,Not tested by the program; itcf_thrust_onehanded_lance holds on horseback too.,程序不检查，itcf_thrust_onehanded_lance 在马上同样有效。,certain,Agent::get_attack_action_melee
+0x00000007f0000000,itcf_carry_mask,"Where the weapon hangs when it is put away, a number from the next section; 0: it disappears.",收起后挂在哪里，取值见下一节；为 0 时看不见。,certain,"Item_kind::get_holster_frame, Agent::update_weapon_meshes"
+0x0000000800000000,itcf_show_holster_when_drawn,The sheath (the mesh for ixmesh_carry) stays at the body while the weapon is in the hand.,武器拿在手里时，身上仍显示鞘（ixmesh_carry 的模型）。,certain,Agent::update_weapon_meshes
+0x0000007000000000,itcf_reload_pistol,"Reloaded with reload_pistol. Bits 36 to 39 together are a number; when it is 0 a crossbow still has its own action, other weapons have none. With use_phased_reload, reload_pistol_half completes an interrupted reload.",用 reload_pistol 装填。第 36 到 39 位合起来是一个数；为 0 时弩仍有自己的动作，其他武器没有。use_phased_reload 打开时，用 reload_pistol_half 接着完成被打断的装填。,certain,Agent::get_reload_action
+0x0000008000000000,itcf_reload_musket,"Reloaded with reload_musket, or with reload_musket_full, reload_musket_two_third and reload_musket_one_third when use_phased_reload is on",用 reload_musket 装填；use_phased_reload 打开时用 reload_musket_full、reload_musket_two_third、reload_musket_one_third,certain,Agent::get_reload_action
+0x0000010000000000,itcf_parry_forward_onehanded,"Blocks with one hand, **in all four directions**: defend_forward_onehanded, defend_up_onehanded, defend_right_onehanded, defend_left_onehanded",单手格挡，**四个方向都由它决定**：defend_forward_onehanded、defend_up_onehanded、defend_right_onehanded、defend_left_onehanded,certain,Agent::get_defend_action
+0x0000020000000000,itcf_parry_up_onehanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0000040000000000,itcf_parry_right_onehanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0000080000000000,itcf_parry_left_onehanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0000100000000000,itcf_parry_forward_twohanded,"Blocks with two hands in all four directions, when there is no itcf_parry_forward_onehanded",双手格挡，四个方向都由它决定；有 itcf_parry_forward_onehanded 时先用单手,certain,Agent::get_defend_action
+0x0000200000000000,itcf_parry_up_twohanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0000400000000000,itcf_parry_right_twohanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0000800000000000,itcf_parry_left_twohanded,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0001000000000000,itcf_parry_forward_polearm,"Blocks with a polearm in all four directions, when there is neither of the two above",长杆格挡，四个方向都由它决定；前两种都没有时使用,certain,Agent::get_defend_action
+0x0002000000000000,itcf_parry_up_polearm,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0004000000000000,itcf_parry_right_polearm,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0008000000000000,itcf_parry_left_polearm,Not tested by the program,程序不检查,certain,Agent::get_defend_action
+0x0010000000000000,itcf_horseback_slash_polearm,"Swings on horseback use the actions for polearms (ready_slash_horseback_polearm_right, …_left). The flags for the swings are needed as well.",骑马挥砍使用长杆的动作（ready_slash_horseback_polearm_right、…_left），仍需要右挥、左挥的标志。,certain,Agent::get_attack_action_melee
+0x0020000000000000,itcf_overswing_spear,The attack from above is a stab (ready_overswing_spear) and does thrust damage; needs an empty left hand.,上方的攻击是向下刺（ready_overswing_spear），按直刺伤害计算；要求左手空着。,certain,"Agent::get_attack_action_melee, Mission::compute_blow_magnitude"
+0x0040000000000000,itcf_overswing_musket,Attack from above with a musket (ready_overswing_musket),步枪的上方攻击（ready_overswing_musket）,certain,Agent::get_attack_action_melee
+0x0080000000000000,itcf_thrust_musket,Thrust with a musket (ready_thrust_musket),步枪直刺（ready_thrust_musket）,certain,Agent::get_attack_action_melee
+0x8000000000000000,itcf_force_64_bits,Not tested by the program; it only makes the module system write a number of 64 bits.,程序不检查，只用来让模块系统写出 64 位的数。,certain,

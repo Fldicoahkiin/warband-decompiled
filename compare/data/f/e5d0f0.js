@@ -1,0 +1,1 @@
+FN("e5d0f0",{"l": "/* rglPhysicsManager::create_tree_collision() */\n\nvoid __thiscall rglPhysicsManager::create_tree_collision(rglPhysicsManager *this)\n\n{\n  *(undefined8 *)(this + 0x68) = *(undefined8 *)(this + 0x60);\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

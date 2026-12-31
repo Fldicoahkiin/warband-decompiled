@@ -1,0 +1,1 @@
+FN("w49aea7",{"w": "undefined4 Catch_0049aea7(void)\n\n{\n  int unaff_EBP;\n  \n  *(undefined1 *)(unaff_EBP + -0x11) = 0;\n  *(undefined4 *)(unaff_EBP + -4) = 0xffffffff;\n  return 0x49ae93;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

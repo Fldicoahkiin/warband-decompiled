@@ -1,0 +1,10 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00,—,"Stops everybody from all sides, when it has a collision body",有碰撞体时，从各个方向挡住所有人,certain,Mission::add_mob_entity_to_scene
+0x05,sokf_type_container,Chest: stops everybody; using it opens the inventory of the troop in var_id_1 of the scene file,箱子：挡住所有人，使用时打开场景文件里 var_id_1 所写兵种的物品栏,certain,"Mission::add_mob_entity_to_scene, Agent::can_use_item, Tactical_window::check"
+0x08,sokf_type_ai_limiter,"Stops only what the computer controls, from one side",只挡电脑控制的人和马，从一面挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x09,sokf_type_barrier,"Stops everybody, from one side",挡住所有人，从一面挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x0a,sokf_type_barrier_leave,Stops everybody from all sides; the player who uses it can leave the scene,从各个方向挡住所有人，玩家对它按使用键可以离开场景,certain,"Mission::add_mob_entity_to_scene, Agent::can_use_item"
+0x0b,sokf_type_ladder,"Ladder: can be climbed, however steep",梯子：再陡也能爬,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x0c,sokf_type_barrier3d,"Stops everybody, from all sides",挡住所有人，从各个方向挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x0d,sokf_type_player_limiter,"Stops only what the computer does not control, from one side",只挡不是电脑控制的人，从一面挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x0e,sokf_type_ai_limiter3d,"Stops only what the computer controls, from all sides",只挡电脑控制的人和马，从各个方向挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"

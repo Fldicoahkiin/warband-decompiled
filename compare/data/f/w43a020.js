@@ -1,0 +1,1 @@
+FN("w43a020",{"w": "undefined1 FUN_0043a020(void)\n\n{\n  undefined1 *puVar1;\n  int unaff_EBP;\n  \n  puVar1 = *(undefined1 **)(unaff_EBP + -0x14);\n  *puVar1 = 1;\n  ExceptionList = *(void **)(unaff_EBP + -0xc);\n  return *puVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 1]})

@@ -1,0 +1,1 @@
+FN("f4e970",{"l": "/* Vertex_map_rec_group::~Vertex_map_rec_group() */\n\nvoid __thiscall Vertex_map_rec_group::~Vertex_map_rec_group(Vertex_map_rec_group *this)\n\n{\n  if (*(void **)(this + 0x98) != (void *)0x0) {\n    ::operator_delete(*(void **)(this + 0x98));\n  }\n  rglString::~rglString((rglString *)this);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [9, 0, 0]})

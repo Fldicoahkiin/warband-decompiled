@@ -1,0 +1,104 @@
+// Multiplayer_data::Multiplayer_data()  Windows 0x47aa00
+
+undefined4 * __fastcall FUN_0047aa00(undefined4 *param_1)
+
+{
+  int local_4;
+  
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  *param_1 = 0xffffffff;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  param_1[8] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0;
+  param_1[0xc] = 0;
+  FUN_00452e40();
+  param_1[0x3c] = 0xffffffff;
+  param_1[0x38] = 0;
+  param_1[0x39] = 0;
+  param_1[0x3a] = 0;
+  param_1[0x3b] = 0;
+  param_1[0x41] = 0xffffffff;
+  param_1[0x3d] = 0;
+  param_1[0x3e] = 0;
+  param_1[0x3f] = 0;
+  param_1[0x40] = 0;
+  param_1[0x46] = 0xffffffff;
+  param_1[0x42] = 0;
+  param_1[0x43] = 0;
+  param_1[0x44] = 0;
+  param_1[0x45] = 0;
+  param_1[0x4b] = 0xffffffff;
+  param_1[0x47] = 0;
+  param_1[0x48] = 0;
+  param_1[0x49] = 0;
+  param_1[0x4a] = 0;
+  local_4 = 0xf9;
+  do {
+    FUN_0047b6d0();
+    local_4 = local_4 + -1;
+  } while (-1 < local_4);
+  param_1[0x3f0142] = 0;
+  param_1[0x3f0144] = DAT_008b84c8;
+  param_1[0x3f0145] = DAT_008b84cc;
+  param_1[0x3f0146] = 0;
+  param_1[0x3f0148] = DAT_008b84c8;
+  param_1[0x3f0149] = DAT_008b84cc;
+  param_1[0x3f014b] = 0;
+  param_1[0x3f014c] = 0;
+  param_1[0x3f014d] = 0;
+  param_1[0x3f014f] = 0;
+  param_1[0x3f0150] = 0;
+  param_1[0x3f0151] = 0;
+  param_1[0x3f0153] = 0;
+  param_1[0x3f0154] = 0;
+  param_1[0x3f0155] = 0;
+  param_1[0x3f0157] = 0;
+  param_1[0x3f0158] = 0;
+  param_1[0x3f0159] = 0;
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  FUN_00452e40();
+  param_1[0x3f01f0] = 0;
+  param_1[0x3f020b] = 0;
+  param_1[0x3f020c] = 0;
+  param_1[0x3f020d] = 0;
+  param_1[0x3f020f] = 0;
+  param_1[0x3f0210] = 0;
+  param_1[0x3f0211] = 0;
+  param_1[0x3f0213] = 0;
+  param_1[0x3f0214] = 0;
+  param_1[0x3f0215] = 0;
+  param_1[0x3f0216] = 0;
+  param_1[0x3f0218] = 0;
+  param_1[0x3f0219] = 0;
+  param_1[0x3f021a] = 0;
+  FUN_00452e40();
+  param_1[0x3f01eb] = 0;
+  param_1[0x3f0134] = 0xffffffff;
+  param_1[0x3f0138] = 0xffffffff;
+  param_1[0x3f0135] = 0;
+  param_1[0x3f0136] = 0;
+  param_1[0x33] = 0xffffffff;
+  param_1[0x36] = 0x14;
+  param_1[0x37] = 0x14;
+  param_1[0x3f0208] = 0xf6950;
+  param_1[0x3f0209] = 0;
+  FUN_0047cfb0();
+  *(undefined1 *)(param_1 + 0xe) = 0;
+  FUN_00453000(&DAT_007c0dd8);
+  param_1[0x3f0139] = param_1[0x3f0134];
+  param_1[0x3f013a] = 0;
+  param_1[0x3f013b] = param_1[0x3f0138];
+  param_1[0x3f013c] = 0xffffffff;
+  param_1[0x3f013d] = 0xffffffff;
+  *(undefined1 *)(param_1 + 0x3f013e) = 0;
+  *(undefined1 *)(param_1 + 0x3f0446) = 0;
+  FUN_0047bb30();
+  return param_1;
+}
+

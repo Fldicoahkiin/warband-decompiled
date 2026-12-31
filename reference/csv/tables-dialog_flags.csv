@@ -1,0 +1,12 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000fff,speaker,"Number of the troop that must stand opposite, or whose line it is; anyone (0xfff) for everybody. With party_tpl it is a party template.",必须是哪个兵种在对面、或由谁说的编号；anyone（0xfff）表示任何人。带 party_tpl 时是部队模板的编号。,certain,Conversation_manager::get_sentence_match
+0x00001000,repeat_for_factions,The answer is offered once for each faction whose number passes the conditions. Bits 12 to 15 together are a number. store_repeat_object gives the number.,对每个满足条件的阵营各出现一次。第 12 到 15 位合起来是一个数。store_repeat_object 取得当前的编号。,certain,Conversation_manager::get_sentence_options
+0x00002000,repeat_for_parties,Once for each party,对每支部队各出现一次,certain,Conversation_manager::get_sentence_options
+0x00003000,repeat_for_troops,Once for each troop,对每个兵种各出现一次,certain,Conversation_manager::get_sentence_options
+0x00004000,repeat_for_100,For the numbers 0 to 99,对 0 到 99 各出现一次,certain,Conversation_manager::get_sentence_options
+0x00005000,repeat_for_1000,For the numbers 0 to 999,对 0 到 999 各出现一次,certain,Conversation_manager::get_sentence_options
+0x00010000,plyr,The player says it,由玩家说,certain,"Conversation_manager::get_sentence_match, Conversation_manager::get_utterer_id"
+0x00020000,party_tpl,"The low 12 bits are the template of the party met, not a troop",低 12 位是所遇部队的模板，不是兵种,certain,Conversation_manager::get_sentence_match
+0x00040000,auto_proceed,The line is not shown; its consequences run and the conversation goes on.,不显示这一句，执行它的结果并继续对话。,certain,"Conversation_manager::process_partner_sentence, Conversation_manager::start_new, Conversation_manager::get_player_sentence_options"
+0x00080000,multi_line,An answer that may take several lines,可以占多行的回答,certain,Conversation_window::refresh_conversation
+0xfff00000,other(n),"Troop n says the line instead of the partner, for a third person in the conversation",由兵种 n 而不是对话的另一方说这一句，用于第三个人插话,certain,Conversation_manager::get_utterer_id

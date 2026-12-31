@@ -1,0 +1,1 @@
+FN("10e0330",{"l": "/* CD3DFont::BeginRendering(bool const&) */\n\nvoid CD3DFont::BeginRendering(bool *param_1)\n\n{\n  param_1[0] = false;\n  param_1[1] = false;\n  param_1[2] = false;\n  param_1[3] = false;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

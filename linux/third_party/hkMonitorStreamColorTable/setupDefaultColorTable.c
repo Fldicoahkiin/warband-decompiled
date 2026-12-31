@@ -1,0 +1,100 @@
+// hkMonitorStreamColorTable::setupDefaultColorTable()  Linux 0x1115f80
+
+/* hkMonitorStreamColorTable::setupDefaultColorTable() */
+
+void __thiscall hkMonitorStreamColorTable::setupDefaultColorTable(hkMonitorStreamColorTable *this)
+
+{
+  addColor(this,"Physics 2012",0xff404040);
+  addColor(this,"NarrowPhase",0xff6495ed);
+  addColor(this,"Broadphase",0xff0000ff);
+  addColor(this,"3AxisSweep",0xff191970);
+  addColor(this,"WaitForExport",0xff483d8b);
+  addColor(this,"SplitIsle",0xffa52a2a);
+  addColor(this,"PostCollide",0xfff5f5dc);
+  addColor(this,"Maintenance",0xffffff00);
+  addColor(this,"InterIsland",0xffffff00);
+  addColor(this,"PendingOps",0xffffff00);
+  addColor(this,"ConstraintCallbacks",0xffffff00);
+  addColor(this,"SingleObj",0xffd2b48c);
+  addColor(this,"TOIs",0xffffd700);
+  addColor(this,"PostSimCB",0xfff5deb3);
+  addColor(this,"Integrate",0xff008000);
+  addColor(this,"Actions",0xff00ff7f);
+  addColor(this,"SetupJobs",0xff32cd32);
+  addColor(this,"BuildJacTask",0xff2e8b57);
+  addColor(this,"BuildAccumulators",0xff808000);
+  addColor(this,"BuildJacobians",0xff228b22);
+  addColor(this,"Solver",0xff98fb98);
+  addColor(this,"Solve",0xff98fb98);
+  addColor(this,"IntegrateMotions",0xff90ee90);
+  addColor(this,"SolverExport",0xff8fbc8f);
+  addColor(this,"GetNextJob",0xff8b0000);
+  addColor(this,"GetNextTask",0xff8b0000);
+  addColor(this,"FinishJob",0xff8b0000);
+  addColor(this,"FinishTask",0xff8b0000);
+  addColor(this,"FinishJobAndGetNext",0xff8b0000);
+  addColor(this,"FinishTaskAndGetNext",0xff8b0000);
+  addColor(this,"WaitForSignal",0xff800000);
+  addColor(this,"WaitForTasks",0xff800000);
+  addColor(this,"LockQueue",0xffff0000);
+  addColor(this,"CriticalLock",0xffdc143c);
+  addColor(this,"hkSpuMoppRaycastQuery",0xff9370db);
+  addColor(this,"VehicleManager",0xffeee8aa);
+  addColor(this,"Vehicle",0xfff5deb3);
+  addColor(this,"VehicleJob",0xffbdb76b);
+  addColor(this,"ApplyVehicleForces",0xfff0e68c);
+  addColor(this,"Physics",0xffffb300);
+  addColor(this,"PreCollide",0xfff5f5dc);
+  addColor(this,"DispatchCommands",0xffffd700);
+  addColor(this,"PostCollideEvent",0xfff5deb3);
+  addColor(this,"BroadPhase",0xff0000ff);
+  addColor(this,"NarrowPhase",0xff6495ed);
+  addColor(this,"2ndRoundNarrowPhase",0xff6495ed);
+  addColor(this,"PrepareConstraints",0xff32cd32);
+  addColor(this,"BuildConstraintJacobians",0xff32cd32);
+  addColor(this,"PreSolve",0xff808000);
+  addColor(this,"Solve",0xff98fb98);
+  addColor(this,"SolveConstraints",0xff90ee90);
+  addColor(this,"SubIntegrate",0xff32cd32);
+  addColor(this,"UpdateBodies",0xff8fbc8f);
+  addColor(this,"PostSolve",0xff808000);
+  addColor(this,"PostSimulateEvent",0xfff5deb3);
+  addColor(this,"WaitForMainThread",0xff8b0000);
+  addColor(this,"WaitForWorkerThreads",0xff8b0000);
+  addColor(this,"WaitForOtherTasks",0xff8b0000);
+  addColor(this,"ReleaseSemaphore",0xff9370db);
+  addColor(this,"ReleaseSemaphore_1",0xff9370db);
+  addColor(this,"ReleaseSemaphore_2",0xff9370db);
+  addColor(this,"ReleaseSemaphore_3",0xff9370db);
+  addColor(this,"ReleaseSemaphore_4",0xff9370db);
+  addColor(this,"ReleaseSemaphore_5+",0xff9370db);
+  addColor(this,"hkaQuantizedSampleAndCombineJob",0xffda70d6);
+  addColor(this,"SampleAndBlend",0xff9370db);
+  addColor(this,"hkaCpuSampleAnimationJob",0xffffff00);
+  addColor(this,"hkaCpuSampleAndCombineJob",0xff98fb98);
+  addColor(this,"SpuAnim",0xffadd8e6);
+  addColor(this,"Cloth",0xff9370db);
+  addColor(this,"Simulate",0xff90ee90);
+  addColor(this,"Accumulate Actions",0xff00ff7f);
+  addColor(this,"Collide",0xff006400);
+  addColor(this,"Collide And Solve",0xff006400);
+  addColor(this,"Input Conversion",0xffffc0cb);
+  addColor(this,"Output Conversion",0xffffc0cb);
+  addColor(this,"Mesh Mesh Deform",0xffadd8e6);
+  addColor(this,"Mesh Bone Deform",0xffadd8e6);
+  addColor(this,"Skin",0xff0000ff);
+  addColor(this,"Gather All Vertices",0xffffff00);
+  addColor(this,"Gather Some Vertices",0xffffff00);
+  addColor(this,"Copy Vertices",0xffffff00);
+  addColor(this,"Recalculate Some Normals",0xffffa500);
+  addColor(this,"Recalculate All Normals",0xffffa500);
+  addColor(this,"Update Some Vertex Frames (N)",0xffffa500);
+  addColor(this,"Update Some Vertex Frames (T)",0xffff8c00);
+  addColor(this,"Update Some Vertex Frames (TB)",0xffff8c00);
+  addColor(this,"Update All Vertex Frames (N)",0xffffa500);
+  addColor(this,"Update All Vertex Frames (T)",0xffff8c00);
+  addColor(this,"Update All Vertex Frames (TB)",0xffff8c00);
+  return;
+}
+

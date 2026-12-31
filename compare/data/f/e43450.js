@@ -1,0 +1,1 @@
+FN("e43450",{"l": "/* rglTexture::resource_type() */\n\nundefined8 rglTexture::resource_type(void)\n\n{\n  return 2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

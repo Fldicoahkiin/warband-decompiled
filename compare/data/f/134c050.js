@@ -1,0 +1,1 @@
+FN("134c050",{"l": "void FUN_0134c050(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkBaseObject_0196b1b0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

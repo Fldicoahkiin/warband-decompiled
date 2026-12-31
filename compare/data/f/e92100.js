@@ -1,0 +1,1 @@
+FN("e92100",{"l": "/* Client_network::apply_player_movement_data() */\n\nvoid Client_network::apply_player_movement_data(void)\n\n{\n  if (DAT_040f33f8 == 0) {\n    return;\n  }\n  FUN_00e91960();\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})

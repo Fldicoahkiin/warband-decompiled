@@ -1,0 +1,1 @@
+FN("w404300",{"w": "void __fastcall FUN_00404300(undefined4 *param_1)\n\n{\n  *param_1 = std::bad_alloc::vftable;\n  *param_1 = std::exception::vftable;\n  if (param_1[2] != 0) {\n    _free((void *)param_1[1]);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

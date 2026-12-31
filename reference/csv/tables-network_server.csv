@@ -1,0 +1,59 @@
+﻿Number 编号,Message 消息,When,什么时候,Content,内容,Confidence 把握,Function that makes it 生成它的函数
+0,map_info,"Before a player comes into the scene, and at a change of scene",玩家进入场景之前，以及更换场景时,"scene, two check numbers (the entry of the scene in scenes.txt, and its scene file), seed, mission template, factions of both teams, name of the scene, welcome message",场景，两个校验值（scenes.txt 里这个场景的内容、它的场景文件），种子，战斗模板，两队的阵营，场景的名字，欢迎词,certain,Network_manager::get_map_info_event
+1,server_settings,The settings change,设置改变,"control of the direction of blocks, ghost mode, combat speed",格挡方向的控制方式，观战方式，战斗速度,certain,Network_manager::get_server_settings_event
+2,team_data,The score of a team changes,队伍的分数改变,"team, faction, kills, kills of bots, deaths of bots, score",队伍，阵营，击倒数，机器人的击倒数，机器人的阵亡数，得分,certain,Network_manager::get_team_data_event
+3,create_new_player,"A player has come in, and for each player already there",有玩家加入，以及对已在场的每名玩家,"number, name, gender, banner, face code, team, troop",玩家编号，名字，性别，旗帜，面部代码，队伍，兵种,certain,Network_manager::get_create_new_player_event
+4,player_data,The numbers of a player change,玩家的数据改变,"player, kills, deaths",玩家编号，击倒数，死亡数,certain,Network_manager::get_player_data_event
+5,create_new_agent,An agent comes in,单位进场,"agent, its player, troop, team, whose orders it follows, random number for face and equipment, items, item of the horse, horse, rider, position, direction, whether it is alive",场上单位，控制它的玩家，兵种，队伍，听从谁的命令，决定面孔和装备的随机数，物品，马匹物品，所骑的马，骑手，位置，朝向，是否存活,certain,Network_manager::get_create_new_agent_event
+6,create_new_missile,A missile was launched,发射了投射物,"missile, place, direction, speed, who shot it, weapon, item of the missile",投射物编号，位置，方向，速度，射手，发射它的武器，投射物的物品,certain,Network_manager::get_create_new_missile_event
+7,create_new_mission_object,A prop or an item on the ground was made,生成了物件或地上的物品,"prop, agent it comes from or −1, prop it is fastened to, type and kind, variation, whether it disappears after a time, position",物件编号，来自哪个单位（没有时为 −1），附着在哪个物件上，类型和种类，变化编号，是否会过一段时间消失，位置,certain,Network_manager::get_create_new_mission_object_event
+8,missile_stick_on_static,A missile stopped in the ground or a wall,投射物停在地面或墙上,"missile, position",投射物，位置,certain,Network_manager::get_missile_stick_on_static_event
+9,missile_stick_on_agent,It stopped in an agent,停在单位身上,"missile, agent, bone, position",投射物，场上单位，骨头，位置,certain,Network_manager::get_missile_stick_on_agent_event
+10,missile_stick_on_mission_object,It stopped in a prop,停在物件上,"missile, prop, position",投射物，物件，位置,certain,Network_manager::get_missile_stick_on_mission_object_event
+11,missile_stick_on_shield,It stopped in a shield,停在盾上,"missile, agent, position",投射物，场上单位，位置,certain,Network_manager::get_missile_stick_on_shield_event
+12,missile_make_invisible,It disappeared,消失,missile,投射物,certain,Network_manager::get_missile_make_invisible_event
+13,agent_dead,An agent has fallen,单位倒下,"agent, who struck it, icon for the list, whether it is dead, the actions played, direction and place of the blow, bone",场上单位，击倒它的单位，提示的图标，是否死亡，播放的动作，击中的方向和位置，骨头,certain,Network_manager::get_agent_dead_event
+14,notify_change_team,A player changes the team,玩家换队,"player, team",玩家，队伍,certain,Network_manager::get_notify_change_team_event
+15,notify_change_troop,A player chooses a troop,玩家选择兵种,"player, troop",玩家，兵种,certain,Network_manager::get_notify_change_troop_event
+16,player_quit,A player has left,玩家离开,player,玩家,certain,Network_manager::get_player_quit_event
+17,delete_mission_object,A prop is removed,删除物件,prop,物件,certain,Network_manager::get_delete_mission_object_event
+18,delete_agent,An agent is removed,删除单位,agent,场上单位,certain,Network_manager::get_delete_agent_event
+19,horse_retreat,A horse without a rider leaves the field and fades,没有骑手的马离开战场并淡出,horse,马,certain,Network_manager::get_horse_retreat_event
+20,"make_sound, make_mission_object_sound","A sound at a place, or from a prop",某处或某个物件发出的声音,"sound, number of the recording, place, distance; or prop, sound, recording",声音，录音编号，位置，距离；或物件，声音，录音编号,certain,"Network_manager::get_make_sound_event, Network_manager::get_make_mission_object_sound_event"
+21,make_voice,An agent makes a sound,单位发出声音,"agent, sound, recording, place, distance",场上单位，声音，录音编号，位置，距离,certain,Network_manager::get_make_voice_event
+22,add_blow_knock_back,The player's own agent is pushed by a blow,玩家自己的单位被打退,speed,速度,certain,Network_manager::get_add_blow_knock_back_event
+23,add_jump,An agent jumps,单位跳起,agent,场上单位,certain,Network_manager::get_add_jump_event
+24,set_horse_speed,The speed of the horse of the player is set,设定玩家所骑的马的速度,speed,速度,certain,Network_manager::get_set_horse_speed_event
+"25, 26, 27","position_grid_index_x, _y, _z",An agent crosses into another cell of the grid from which positions are measured,单位进入另一个网格单元，位置从单元算起,"agent, cell",场上单位，单元,certain,"Network_manager::get_position_grid_index_x_change_event, Network_manager::get_position_grid_index_y_change_event, Network_manager::get_position_grid_index_z_change_event"
+28,create_blood_stains_and_particles,Somebody bleeds nearby,附近有人流血,"who struck, who bleeds (each −1 when 4 m or more from the wound), place of the wound seen from each of them, direction, damage, kind of damage",攻击者，流血的单位（离伤口 4 米以上时为 −1），伤口相对两者的位置，方向，伤害，伤害类型,certain,Network_manager::get_create_blood_stains_and_particles_event
+29,change_horse_agent_id,An agent mounts or dismounts,上马或下马,"rider, horse or −1, position of the rider",骑手，马（下马时为 −1），骑手的位置,certain,Network_manager::get_change_horse_agent_id_event
+30,change_rider_agent_id,The same for the horse,同上，针对马,"horse, rider",马，骑手,certain,Network_manager::get_change_rider_agent_id_event
+31,change_gold,The player's money changes,玩家的钱改变,amount,金额,certain,Network_manager::get_change_gold_event
+32,send_message_team_server,Chat of the team,队内聊天,"player, text of up to 300 characters",玩家，最多 300 字符的文字,certain,Network_manager::get_send_message_team_server_event
+33,send_message_all_server,Chat for everybody,全体聊天,"player, text",玩家，文字,certain,Network_manager::get_send_message_all_server_event
+34 … 38,"module_server_message, _int, _2_int, _3_int, _4_int","A script uses multiplayer_send_message_to_player or multiplayer_send_int_to_player, …_2_int_…, …_3_int_…, …_4_int_…",脚本执行 multiplayer_send_message_to_player，或 multiplayer_send_int_to_player、…_2_int_…、…_3_int_…、…_4_int_…,"number of the message, none to four numbers",消息编号，0 到 4 个数,certain,"Network_manager::get_module_server_message, Network_manager::get_module_server_int, Network_manager::get_module_server_2_int, Network_manager::get_module_server_3_int, Network_manager::get_module_server_4_int"
+39,module_server_string,A script uses multiplayer_send_string_to_player,脚本执行 multiplayer_send_string_to_player,"number of the message, text of up to 300 characters",消息编号，最多 300 字符的文字,certain,Network_manager::get_module_server_string
+40,combat_message,An order is given: the line shown in the message log,发出命令：消息记录里显示的那一行,"player, kind (0 calling for attention, 1 an order), how many numbers follow, the numbers: which groups, which order",玩家，种类（0 招呼注意，1 命令），后面有几个数，各个数：哪些分队，哪个命令,certain,Network_manager::get_combat_message_event
+41,clear_scene,The scene is emptied for a new round,新的一局开始，清空场景,—,—,certain,Network_manager::get_clear_scene_event
+42,item_use_approve,The use of a prop was allowed,允许使用物件,prop,物件,certain,Network_manager::get_item_use_approve_event
+43,setup_animation,"A prop begins to move: prop_instance_animate_to_position, prop_instance_rotate_to_position",物件开始移动：prop_instance_animate_to_position、prop_instance_rotate_to_position,"prop, where it goes, seconds, whether it turns, by which angle in all",物件，移到哪里，秒数，是否转动，一共转多少角度,certain,Network_manager::get_setup_animation_event
+44,setup_continuous_animation,A player comes in while a prop is moving,有玩家进入场景时，对正在移动的每个物件,"prop, where it is now, where it goes, seconds left, whether it turns, by which angle in all",物件，现在的位置，移到哪里，剩余的秒数，是否转动，一共转多少角度,certain,Network_manager::get_setup_continuous_animation_event
+45,stop_animation,A prop stops,物件停下,prop,物件,certain,Network_manager::get_stop_animation_event
+46,prop_instance_set_position,A prop is put somewhere else,物件被放到别处,"prop, position",物件，位置,certain,Network_manager::get_prop_instance_set_position_event
+47,particle_system_burst,A script uses particle_system_burst,脚本执行 particle_system_burst,"particle system, position, strength",粒子系统，位置，强度,certain,Network_manager::get_particle_system_burst_event
+48,mob_hit_point_change,A prop was hit,物件被击中,"prop, who struck it, place, remaining hit points, whether a missile did it",物件，攻击者，位置，剩余的耐久，是否由投射物造成,certain,Network_manager::get_mob_hit_point_change_event
+49,damage_done,The shot of the player has hit: the sound snd_mp_arrow_hit_target is played,玩家射出的投射物命中：播放声音 snd_mp_arrow_hit_target,—,—,certain,Network_manager::get_damage_done_event
+50,assign_player_to_agent,A player takes over an agent,玩家控制一个单位,"player, agent",玩家，场上单位,certain,Network_manager::get_assign_player_to_agent_event
+51,change_agent_modifier,"A script changes a factor of an agent, such as its speed",脚本改变单位的某个倍数，例如速度,"agent, which factor, value",场上单位，哪个倍数，数值,certain,Network_manager::get_change_agent_modifier_event
+52,make_module_sound,A script uses agent_play_sound,脚本执行 agent_play_sound,"agent, sound, recording, place, distance",场上单位，声音，录音编号，位置，距离,certain,Network_manager::get_make_module_sound_event
+53,server_info,"Answer to a question of the server list, older form",回应服务器列表的查询，旧格式,"like 56, and at the end the Steam number of the server",同 56，末尾多一个服务器的 Steam 编号,certain,Network_manager::get_server_info_event
+54,connect,A connection was accepted,接受连接,number of the player,玩家编号,certain,Network_manager::get_connect_event
+55,server_disconnect,The server closes,服务器关闭,—,—,certain,Network_manager::get_server_disconnect_event
+56,server_info_new,Answer to a question of the server list,回应服务器列表的查询,"name, versions of game and module, name of the module, scene and mission template with their names, players and the most allowed, password or not, options of the mission template, how long the server took to answer",名字，游戏和模组的版本，模组的名字，场景和战斗模板及其名字，玩家数和上限，是否有密码，战斗模板的选项，服务器用了多久才回答,certain,Network_manager::get_server_info_new_event
+57,change_class_leader,A division gets another leader,分队更换带队者,"division, agent",分队，场上单位,certain,Network_manager::get_change_class_leader_event
+58,add_kick,An agent kicks,单位踢击,agent,场上单位,certain,Network_manager::get_add_kick_event
+59,add_stun,The player's agent is stunned,玩家的单位被击晕,seconds,秒数,certain,Network_manager::get_add_stun_event
+60,add_fall,An agent falls and lands,单位坠落着地,"agent, 1 for a heavy fall",场上单位，重重落地时为 1,certain,Network_manager::get_add_fall_event
+61,server_kick,The player is sent away,玩家被请出,—,—,certain,Network_manager::get_server_kick_event
+62,send_scene,"A piece of the scene file, for servers that send it",场景文件的一段，用于由服务器发送场景的情况,"which piece, data",第几段，数据,certain,Network_manager::get_send_scene_event
+63,"request_to_join_granted, …_denied",Answer to a request to come in,回应加入请求,"granted: number of the player, rights (1 player, 2 private place, 3 administrator), scene, seed, mission template, factions, seed for the spread of shots, two check numbers as in 0, name of the scene, welcome message. Denied: the reason, 2 full, 3 only private places left, 4 wrong password, 5 wrong license key, 7 name in use, 11 banned",允许：玩家编号，权限（1 普通，2 保留位置，3 管理员），场景，种子，战斗模板，阵营，散布用的种子，与 0 相同的两个校验值，场景的名字，欢迎词。拒绝：原因，2 已满，3 只剩保留位置，4 密码不对，5 授权不对，7 名字已被使用，11 被封禁,certain,"Network_manager::get_request_to_join_granted_event, Network_manager::get_request_to_join_denied_event"

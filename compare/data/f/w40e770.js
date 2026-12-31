@@ -1,0 +1,1 @@
+FN("w40e770",{"w": "void FUN_0040e770(HWND param_1)\n\n{\n  DialogBoxParamA((HINSTANCE)0x0,(LPCSTR)0x90,param_1,FUN_0040e760,0);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "note": {"en": "Part of the graphics settings window from Microsoft's Direct3D sample framework.", "zh": "微软 Direct3D 示例框架自带的显卡设置窗口的一部分。"}, "only": ["DialogBoxParamA"], "n": [0, 0, 8]})

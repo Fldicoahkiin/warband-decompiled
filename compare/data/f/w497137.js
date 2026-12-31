@@ -1,0 +1,1 @@
+FN("w497137",{"w": "undefined4 Catch_00497137(void)\n\n{\n  int iVar1;\n  DWORD DVar2;\n  int unaff_EBP;\n  \n  iVar1 = *(int *)(unaff_EBP + -0x14);\n  FUN_00497690(\"Memory Exception occured\");\n  DVar2 = GetLastError();\n  *(DWORD *)(iVar1 + 0xe8) = DVar2;\n  *(undefined4 *)(unaff_EBP + -4) = 0xffffffff;\n  return 0x49704a;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

@@ -1,0 +1,1 @@
+FN("102b050",{},{"run": 1, "note": {"zh": "1,043 个操作中有 16 个在三个平台上不同，逐个见拆开的操作。", "en": "16 of the 1,043 operations differ between the platforms; see the separate operations."}, "d": {}, "mk": ["read by hand"], "wk": ["read by hand"], "n": [31944, 37510, 32445]})

@@ -1,0 +1,1 @@
+FN("m100a5bc1a",{"m": "void FUN_100a5bc1a(long *param_1,ulong param_2)\n\n{\n  ulong uVar1;\n  \n  uVar1 = param_1[1] - *param_1 >> 4;\n  if (uVar1 < param_2) {\n    FUN_100a5bea8(param_1,param_2 - uVar1);\n    return;\n  }\n  if (param_2 < uVar1) {\n    param_1[1] = *param_1 + param_2 * 0x10;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 17, 0]})

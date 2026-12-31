@@ -1,0 +1,4 @@
+// 486 server_set_add_to_game_servers_list  Linux
+  if (game_type == 0) END
+  network_manager+0x18 = (P0 != 0)
+  END

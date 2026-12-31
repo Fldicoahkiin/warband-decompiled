@@ -1,0 +1,4 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x1000000000000000,ixmesh_inventory,In the inventory,物品栏里,certain,Item::create_item_meta_mesh
+0x2000000000000000,ixmesh_flying_ammo,For flying ammunition,飞行中的弹药,certain,Mission::add_missile_aux
+0x3000000000000000,ixmesh_carry,"While the item is carried at the body, for example with its sheath",挂在身上时，例如带鞘的模型,certain,"Mission::equip_agent_entity_weapons, Mission::add_mob_entity_to_scene"

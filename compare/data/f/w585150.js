@@ -1,0 +1,1 @@
+FN("w585150",{"w": "undefined4 * __fastcall FUN_00585150(undefined4 *param_1)\n\n{\n  rglWidget_base::rglWidget_base();\n  param_1[0xb4] = 0;\n  param_1[0xb5] = 0;\n  *param_1 = rglTable_player_count_cell::vftable;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

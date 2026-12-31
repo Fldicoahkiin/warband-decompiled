@@ -1,0 +1,39 @@
+﻿Name 名字,Functions 函数
+agent_name,Mission::equip_agent_entity
+background,Quests_window::activate
+def_shader,"rglResource_manager::get_shader, rglResource_manager::get_working_shader"
+default,"rglScene::get_particle_mesh_with_material, FUN_00e14470, rglResource_manager::get_material, rglResource_manager::get_material_for_mesh, rglResource_manager::get_default_material, Starting_window::activate"
+escape_menu,Escape_window::activate
+flare,Mission::setup_battle_scene
+flora_shader,Terrain_generator::build_flora_meshes_for_set
+grass,"Terrain_generator::setup_grass_entities, Terrain_gen_window::check"
+grass_no_shadow,"Terrain_generator::setup_grass_entities, Terrain_gen_window::check"
+map_bridge,Game::get_terrain_material
+map_desert,Game::get_terrain_material
+map_foam,Game::get_terrain_material
+map_legend,"Game::add_map_event_to_scene, Game::add_info_mesh, Game::add_party_to_scene"
+map_legend_outline,Game::add_party_to_scene
+map_mountain,Game::get_terrain_material
+map_mountain_forest,Game::get_terrain_material
+map_ocean,Game::get_terrain_material
+map_plain,Game::get_terrain_material
+map_reverse_foam,Game::get_terrain_material
+map_river,Game::get_terrain_material
+map_shore,Game::get_terrain_material
+map_snow,Game::get_terrain_material
+map_steppe,Game::get_terrain_material
+map_track,Game::launch
+map_trees,Game::build_map_mesh
+matte,"rglWindow_manager::add_context_menu_mesh_line, rglWindow_manager::add_overlay_mesh_line"
+river_mud,Mission::setup_battle_scene
+shadow_default,"rglStrategic_entity::build_shadow_mesh, rglStrategic_entity::render"
+shadow_shader,"rglStrategic_entity::build_shadow_texture, rglResource_manager::get_free_render_target_material, process_directx_call, rglShadowmap::build_shadows_HLSL"
+ui_cursor,Map_window::handle_mouse
+ui_font,"rglAI_mesh::build_face_mesh, rglWindow_manager::update_ping_samples_mesh, rglWindow_manager::add_context_menu_mesh_line, rglResource_manager::get_ui_font_material, rglFont::draw_text_with_image, rglHyperlink_text_widget::update_text"
+ui_font_background,"FUN_010780f0, FUN_00dcc390, rglWindow_manager::post_message_line, rglWindow_manager::post_message_line_killfeed, rglResource_manager::get_ui_font_background_material"
+ui_font_outline,rglWidget_base::set_text
+ui_gadgets_add_nodepth,Mission::setup_battle_scene
+ui_gadgets_nodepth,Mission::setup_battle_scene
+ui_item_shadow,Tactical_window::update_health
+vertex_color_add_mat,Mission::setup_battle_scene
+vertex_color_blend_mat,Mission::enter_edit_mode

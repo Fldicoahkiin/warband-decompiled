@@ -1,0 +1,25 @@
+// hkQTransformf::isOk() const  Linux 0x138cd30
+
+/* hkQTransformf::isOk() const */
+
+bool hkQTransformf::isOk(void)
+
+{
+  undefined1 auVar1 [16];
+  int iVar2;
+  undefined4 in_EDX;
+  uint uVar3;
+  long in_RDI;
+  
+  auVar1._4_4_ = -(uint)!NAN(*(float *)(in_RDI + 0x14));
+  auVar1._0_4_ = -(uint)!NAN(*(float *)(in_RDI + 0x10));
+  auVar1._8_4_ = -(uint)!NAN(*(float *)(in_RDI + 0x18));
+  auVar1._12_4_ = -(uint)!NAN(*(float *)(in_RDI + 0x1c));
+  uVar3 = movmskps(in_EDX,auVar1);
+  if ((uVar3 & 7) == 7) {
+    iVar2 = hkQuaternionf::isOk(0.001);
+    return iVar2 != 0;
+  }
+  return false;
+}
+

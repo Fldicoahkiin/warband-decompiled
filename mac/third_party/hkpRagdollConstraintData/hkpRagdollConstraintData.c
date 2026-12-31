@@ -1,0 +1,91 @@
+// hkpRagdollConstraintData::hkpRagdollConstraintData()  macOS 0x100838b50
+
+void FUN_100838b50(undefined8 *param_1)
+
+{
+  undefined4 local_c;
+  
+  *(undefined4 *)(param_1 + 1) = 0xffff0001;
+  param_1[2] = 0;
+  *param_1 = &PTR_thunk_FUN_100839460_100dc43e0;
+  *(undefined2 *)(param_1 + 4) = 2;
+  *(undefined2 *)(param_1 + 0x16) = 0x17;
+  *(undefined1 *)((long)param_1 + 0xb2) = 0;
+  *(undefined4 *)((long)param_1 + 0xb4) = 0x7f7fffee;
+  *(undefined4 *)(param_1 + 0x17) = 0x7f7fffee;
+  *(undefined4 *)((long)param_1 + 0xbc) = 0x5f7ffff0;
+  *(undefined2 *)(param_1 + 0x18) = 0x13;
+  *(undefined1 *)((long)param_1 + 0xc2) = 1;
+  *(undefined2 *)((long)param_1 + 0xc4) = 0xffff;
+  *(undefined2 *)((long)param_1 + 0xc6) = 0xffff;
+  *(undefined2 *)(param_1 + 0x24) = 0x11;
+  *(undefined1 *)((long)param_1 + 0x122) = 1;
+  *(undefined1 *)((long)param_1 + 0x124) = 1;
+  *(undefined2 *)(param_1 + 0x26) = 0xf;
+  *(undefined1 *)((long)param_1 + 0x132) = 1;
+  *(undefined2 *)(param_1 + 0x2a) = 0x10;
+  *(undefined1 *)((long)param_1 + 0x152) = 1;
+  *(undefined1 *)((long)param_1 + 0x156) = 0;
+  *(undefined2 *)(param_1 + 0x2e) = 0x10;
+  *(undefined1 *)((long)param_1 + 0x172) = 1;
+  *(undefined1 *)((long)param_1 + 0x176) = 0;
+  *(undefined2 *)(param_1 + 0x32) = 5;
+  *(undefined1 *)((long)param_1 + 0x192) = 1;
+  *(undefined1 *)((long)param_1 + 0x193) = 0;
+  local_c = 0x3f800000;
+  FUN_1007fb910((long)param_1 + 0x194,&local_c);
+  *(undefined1 *)((long)param_1 + 0x195) = 0;
+  param_1[0x33] = 0x7f7fffee;
+  param_1[6] = 0x3f800000;
+  param_1[7] = 0;
+  param_1[8] = 0x3f80000000000000;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0x3f800000;
+  param_1[0xd] = 0;
+  param_1[0xc] = 0;
+  param_1[0xe] = 0x3f800000;
+  param_1[0xf] = 0;
+  param_1[0x10] = 0x3f80000000000000;
+  param_1[0x11] = 0;
+  param_1[0x12] = 0;
+  param_1[0x13] = 0x3f800000;
+  param_1[0x15] = 0;
+  param_1[0x14] = 0;
+  *(undefined1 *)((long)param_1 + 0x123) = 0;
+  *(undefined1 *)((long)param_1 + 0x124) = 3;
+  *(undefined4 *)(param_1 + 0x25) = 0;
+  *(undefined1 *)((long)param_1 + 0xc2) = 0;
+  *(undefined2 *)((long)param_1 + 0xc4) = 0x90;
+  *(undefined2 *)((long)param_1 + 0xc6) = 0x94;
+  param_1[0x1a] = 0x3f800000;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = 0x3f80000000000000;
+  param_1[0x1d] = 0;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = 0x3f800000;
+  *(undefined1 *)((long)param_1 + 0x133) = 0;
+  param_1[0x22] = 0;
+  param_1[0x21] = 0;
+  param_1[0x20] = 0;
+  *(undefined1 *)((long)param_1 + 0x134) = 1;
+  *(undefined4 *)(param_1 + 0x27) = 0xbf060aa6;
+  *(undefined4 *)((long)param_1 + 0x13c) = 0x3f060aa6;
+  *(undefined4 *)(param_1 + 0x28) = 0x3f4ccccd;
+  *(undefined4 *)((long)param_1 + 0x144) = 0x3f800000;
+  *(undefined1 *)((long)param_1 + 0x153) = 0;
+  *(undefined1 *)((long)param_1 + 0x154) = 0;
+  *(undefined1 *)((long)param_1 + 0x155) = 0;
+  *(undefined4 *)(param_1 + 0x2b) = 0xc2c80000;
+  *(undefined4 *)((long)param_1 + 0x15c) = 0x3f800000;
+  *(undefined4 *)(param_1 + 0x2c) = 0x3f4ccccd;
+  *(undefined4 *)((long)param_1 + 0x164) = 0x3f800000;
+  *(undefined1 *)((long)param_1 + 0x156) = 0x38;
+  *(undefined1 *)((long)param_1 + 0x173) = 0;
+  *(undefined1 *)((long)param_1 + 0x174) = 1;
+  *(undefined1 *)((long)param_1 + 0x175) = 1;
+  param_1[0x2f] = 0x3ccccccdbccccccd;
+  param_1[0x30] = 0x3f8000003f4ccccd;
+  return;
+}
+

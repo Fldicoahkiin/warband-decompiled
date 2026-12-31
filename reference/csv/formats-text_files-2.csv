@@ -1,0 +1,11 @@
+﻿Step,步骤,"Files, in this order",文件，按次序,Function,函数
+1,1,"languages/<language>/ of the game, then of the module",游戏的 languages/<语言>/，再是模组的,0xec5630,0xec5630
+2,2,"game_variables.txt of the module, then of Native for what is missing",模组的 game_variables.txt，缺的再从 Native 的补,0xec1f10,0xec1f10
+3,3,"module.ini, and with it every .brf file it names; warband_compatibility.ini when the module does not declare compatible_with_warband",module.ini，同时载入它列出的每个 .brf；模组没有写 compatible_with_warband 时再读 warband_compatibility.ini,"0xf59680, 0xec10b0","0xf59680, 0xec10b0"
+4,4,music.txt,music.txt,0xf59680,0xf59680
+5,5,Textures,贴图,0xf59680,0xf59680
+6,6,"Data/item_modifiers.txt, Data/flora_kinds.txt, Data/ground_specs.txt, Data/skyboxes.txt","Data/item_modifiers.txt, Data/flora_kinds.txt, Data/ground_specs.txt, Data/skyboxes.txt",0xec5970,0xec5970
+7,7,"sounds.txt, particle_systems.txt, skins.txt, scene_props.txt, menus.txt, tableau_materials.txt, presentations.txt, scripts.txt, map_icons.txt, strings.txt, quick_strings.txt, meshes.txt, item_kinds1.txt, conversation.txt, mission_templates.txt, party_templates.txt, postfx.txt, actions.txt","sounds.txt, particle_systems.txt, skins.txt, scene_props.txt, menus.txt, tableau_materials.txt, presentations.txt, scripts.txt, map_icons.txt, strings.txt, quick_strings.txt, meshes.txt, item_kinds1.txt, conversation.txt, mission_templates.txt, party_templates.txt, postfx.txt, actions.txt",0xeca460,0xeca460
+8,8,"factions.txt, skills.txt, troops.txt, scenes.txt, quests.txt, info_pages.txt, triggers.txt, simple_triggers.txt: whenever a game is started or loaded",factions.txt、skills.txt、troops.txt、scenes.txt、quests.txt、info_pages.txt、triggers.txt、simple_triggers.txt：每次开始或载入一局游戏时,0xf2d070,0xf2d070
+9,9,map.txt: not in multiplayer,map.txt：联机时不读,0xf29450,0xf29450
+10,10,parties.txt: only for a new game,parties.txt：只在开始新游戏时,0xf45a40,0xf45a40

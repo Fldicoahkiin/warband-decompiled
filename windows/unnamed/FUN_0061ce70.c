@@ -1,0 +1,32 @@
+// FUN_0061ce70  Windows 0x61ce70
+
+undefined4 FUN_0061ce70(undefined4 param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 local_14;
+  undefined4 local_10;
+  code *local_8;
+  
+  if (((DAT_02dabe98 != (code *)0x0) && (DAT_008624c8 == (code *)0x0)) && (DAT_008624cc == '\0')) {
+    DAT_008624c8 = (code *)(*DAT_02dabe98)(0xbb2b17aa);
+    DAT_008624cc = '\x01';
+  }
+  if (DAT_008624c8 == (code *)0x0) {
+    uVar1 = 0xfffffffd;
+  }
+  else {
+    local_8 = DAT_008624c8;
+    local_14 = 0;
+    local_10 = 0;
+    if (DAT_02dabe9c != (code *)0x0) {
+      (*DAT_02dabe9c)(0xbb2b17aa,&local_14);
+    }
+    uVar1 = (*local_8)(param_1);
+    if (DAT_02dabea0 != (code *)0x0) {
+      (*DAT_02dabea0)(0xbb2b17aa,local_14,local_10,uVar1);
+    }
+  }
+  return uVar1;
+}
+

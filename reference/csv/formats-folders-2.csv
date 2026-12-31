@@ -1,0 +1,7 @@
+﻿File,文件,Windows,macOS,macOS,Linux
+"Settings rgl_config.txt, language.txt, last_module_warband",设置 rgl_config.txt、language.txt、last_module_warband,Documents\Mount&Blade Warband,~/Library/Application Support/MBWarband,~/Library/Application Support/MBWarband,~/.mbwarband
+"profiles.dat, controls.dat","profiles.dat, controls.dat",%AppData%\Mount&Blade Warband,~/Library/Application Support/MBWarband,~/Library/Application Support/MBWarband,~/.mbwarband
+Saved games,存档,Documents\Mount&Blade Warband Savegames\<module>,~/Library/Application Support/MBWarband/Savegames/<module>,~/Library/Application Support/MBWarband/Savegames/<module>,~/.mbwarband/Savegames/<module>
+Exported characters,导出的角色,Documents\Mount&Blade Warband Characters,~/Library/Application Support/MBWarband/Mount&Blade Warband Characters,~/Library/Application Support/MBWarband/Mount&Blade Warband Characters,~/.mbwarband/Mount&Blade Warband Characters
+Scenes received from servers,从服务器收到的场景,Documents\Mount&Blade Warband\SceneObj,~/Library/Application Support/MBWarband/SceneObj,~/Library/Application Support/MBWarband/SceneObj,~/.mbwarband/SceneObj
+Screenshots,截图,Documents\Mount&Blade Warband\Screenshots,none,没有,~/.mbwarband/Mount&Blade Warband/Screenshots

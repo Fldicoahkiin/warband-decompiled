@@ -1,0 +1,1 @@
+FN("w466400",{"w": "FILE * FUN_00466400(char *param_1,char *param_2)\n\n{\n  errno_t eVar1;\n  FILE *pFStack_4;\n  \n  pFStack_4 = (FILE *)0x0;\n  eVar1 = _fopen_s(&pFStack_4,param_1,param_2);\n  if ((eVar1 != 0) || (pFStack_4 == (FILE *)0x0)) {\n    pFStack_4 = (FILE *)0x0;\n  }\n  return pFStack_4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

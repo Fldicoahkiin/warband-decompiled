@@ -1,0 +1,1 @@
+FN("w498830",{"w": "void FUN_00498830(void)\n\n{\n  timeEndPeriod(1);\n                    /* WARNING: Could not recover jumptable at 0x00498838. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  Ordinal_116();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 3]})

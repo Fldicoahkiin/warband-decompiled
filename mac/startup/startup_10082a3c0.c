@@ -1,0 +1,118 @@
+// FUN_10082a3c0  macOS 0x10082a3c0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_10082a3c0(void)
+
+{
+  DAT_10145af80 = 0;
+  DAT_10145af81 = 1;
+  DAT_10145af82 = 0;
+  _DAT_10145af88 = "";
+  pcRam000000010145af90 = "";
+  _DAT_10145af98 = "";
+  DAT_10145afa0 = 0;
+  DAT_10145afa1 = 0;
+  DAT_10145afa2 = 0;
+  DAT_10145afa8 = 0;
+  DAT_10145afa9 = 1;
+  DAT_10145afaa = 0;
+  _DAT_10145afb0 = "";
+  pcRam000000010145afb8 = "";
+  _DAT_10145afc0 = "";
+  DAT_10145afc8 = 0;
+  DAT_10145afc9 = 0;
+  DAT_10145afca = 0;
+  _DAT_10145afd0 = 0;
+  _DAT_10145afd4 = 0x3f800000;
+  _DAT_10145afd8 = 0;
+  _DAT_10145afdc = 0x3f800000;
+  _DAT_10145afe0 = 0;
+  _DAT_10145afe4 = 0x3f800000;
+  _DAT_10145afe8 = 0;
+  _DAT_10145afec = 0x3f800000;
+  _DAT_10145aff0 = 0;
+  _DAT_10145aff4 = 0x3f800000;
+  _DAT_10145aff8 = 0;
+  _DAT_10145affc = 0x3f800000;
+  DAT_10145b000 = 0;
+  DAT_10145b001 = 1;
+  DAT_10145b002 = 0;
+  _DAT_10145b008 = "";
+  pcRam000000010145b010 = "";
+  _DAT_10145b018 = "";
+  DAT_10145b020 = 0;
+  DAT_10145b021 = 0;
+  DAT_10145b022 = 0;
+  DAT_10145b028 = 0;
+  DAT_10145b029 = 1;
+  DAT_10145b02a = 0;
+  _DAT_10145b030 = "";
+  pcRam000000010145b038 = "";
+  _DAT_10145b040 = "";
+  DAT_10145b048 = 0;
+  DAT_10145b049 = 0;
+  DAT_10145b04a = 0;
+  DAT_10145b050 = 0;
+  DAT_10145b051 = 1;
+  DAT_10145b052 = 0;
+  _DAT_10145b058 = "";
+  pcRam000000010145b060 = "";
+  _DAT_10145b068 = "";
+  DAT_10145b070 = 0;
+  DAT_10145b071 = 0;
+  DAT_10145b072 = 0;
+  DAT_10145b078 = 0;
+  DAT_10145b079 = 1;
+  DAT_10145b07a = 0;
+  _DAT_10145b080 = "";
+  pcRam000000010145b088 = "";
+  _DAT_10145b090 = "";
+  DAT_10145b098 = 0;
+  DAT_10145b099 = 0;
+  DAT_10145b09a = 0;
+  _DAT_10145b0a0 = 0;
+  _DAT_10145b0a4 = 0x3f800000;
+  _DAT_10145b0a8 = 0;
+  _DAT_10145b0ac = 0x3f800000;
+  _DAT_10145b0b0 = 0x3c23d70a;
+  _DAT_10145b0b4 = 0x42c80000;
+  _DAT_10145b0b8 = 0x3c23d70a;
+  _DAT_10145b0bc = 0x42c80000;
+  _DAT_10145b0c0 = 0;
+  _DAT_10145b0c4 = 0x14;
+  _DAT_10145b0c8 = 0;
+  _DAT_10145b0cc = 0x14;
+  _DAT_10145b0d0 = 0;
+  _DAT_10145b0d4 = 0x42c80000;
+  _DAT_10145b0d8 = 0;
+  _DAT_10145b0dc = 0x42c80000;
+  _DAT_10145b0e0 = 0;
+  _DAT_10145b0e4 = 0x6f7f4345;
+  _DAT_10145b0e8 = 0;
+  _DAT_10145b0ec = 0x6f7f4345;
+  _DAT_10145b0f0 = 0;
+  _DAT_10145b0f4 = 0x447a0000;
+  _DAT_10145b0f8 = 0;
+  _DAT_10145b0fc = 0x447a0000;
+  _DAT_10145b100 = 0;
+  _DAT_10145b104 = 0x3fc90fd8;
+  _DAT_10145b108 = 0;
+  _DAT_10145b10c = 0x3fc90fd8;
+  _DAT_10145b110 = 0;
+  _DAT_10145b114 = 0x41200000;
+  _DAT_10145b118 = 0;
+  _DAT_10145b11c = 0x41200000;
+  _DAT_10145b120 = 0x3200000000;
+  _DAT_10145b128 = 0x3200000000;
+  FUN_10080e1c0(&DAT_103b8bad8,"hkpCharacterProxyCinfo",&DAT_103b8aa28,0x90,0,0,0,0,
+                &PTR_s_position_100dc1850,0x13,&DAT_100b47b88,0,0,1);
+  _DAT_103b8bb28 = "hkpCharacterProxyCinfo";
+  _DAT_103b8bb30 = "!hkpCharacterProxyCinfo";
+  _DAT_103b8bb38 = FUN_10082a350;
+  _DAT_103b8bb40 = FUN_10082a360;
+  _DAT_103b8bb48 = PTR_vtable_100c103d0 + 0x10;
+  _DAT_103b8bb50 = 0x90;
+  return;
+}
+

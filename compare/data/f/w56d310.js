@@ -1,0 +1,1 @@
+FN("w56d310",{"w": "FILE * __cdecl _fopen(char *_Filename,char *_Mode)\n\n{\n  FILE *pFVar1;\n  \n  pFVar1 = __fsopen(_Filename,_Mode,0x40);\n  return pFVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 1]})

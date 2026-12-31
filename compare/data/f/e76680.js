@@ -1,0 +1,1 @@
+FN("e76680",{"l": "/* Map_event::~Map_event() */\n\nvoid __thiscall Map_event::~Map_event(Map_event *this)\n\n{\n  *(undefined ***)this = &PTR__Map_event_0141d6a0;\n  rglString::~rglString((rglString *)(this + 0x18));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

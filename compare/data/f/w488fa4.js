@@ -1,0 +1,1 @@
+FN("w488fa4",{"w": "void Catch_00488fa4(void)\n\n{\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 3]})

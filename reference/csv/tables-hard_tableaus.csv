@@ -1,0 +1,6 @@
+﻿Number 编号,Name 名字,When it is used,什么时候用,Confidence 把握,Functions 函数
+0,tab_game_character_sheet,Picture of the hero on the character screen,人物界面里的人物像,certain,"Character_window::setup_face_scene, Character_window::check"
+1,tab_game_inventory_window,Picture on the inventory screen,物品栏界面里的人物像,certain,"Inventory_window::create_character_image, Inventory_window::check"
+2,tab_game_party_window,Picture of the chosen troop on the party screen,部队界面里所选兵种的像,certain,"Party_window::update_info_board, Party_window::check"
+3,tab_game_troop_label_banner,Banner above the heads in battle,战斗中头顶上的旗帜,certain,Mission::equip_agent_entity
+4,tab_game_profile_window,Picture on the screen for multiplayer profiles,联机档案界面里的人物像,certain,"Profile_window::create_character_image, Profile_window::check"

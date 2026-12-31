@@ -1,0 +1,171 @@
+// FUN_100827c40  macOS 0x100827c40
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_100827c40(void)
+
+{
+  undefined *puVar1;
+  undefined1 local_178 [344];
+  long local_20;
+  
+  puVar1 = PTR____stack_chk_guard_100c10798;
+  local_20 = *(long *)PTR____stack_chk_guard_100c10798;
+  _DAT_10145ab90 = "bodyA";
+  _DAT_10145ab98 = &DAT_103b863e8;
+  _DAT_10145aba0 = 0;
+  DAT_10145aba8 = 0x14;
+  DAT_10145aba9 = 0x19;
+  _DAT_10145abaa = 0;
+  _DAT_10145abac = 0;
+  _DAT_10145abae = 0x10;
+  _DAT_10145abb0 = 0;
+  _DAT_10145abb8 = "bodyB";
+  _DAT_10145abc0 = &DAT_103b863e8;
+  _DAT_10145abc8 = 0;
+  DAT_10145abd0 = 0x14;
+  DAT_10145abd1 = 0x19;
+  _DAT_10145abd2 = 0;
+  _DAT_10145abd4 = 0;
+  _DAT_10145abd6 = 0x18;
+  _DAT_10145abd8 = 0;
+  _DAT_10145abe0 = "bodyAId";
+  _DAT_10145abf0 = 0;
+  _DAT_10145abe8 = 0;
+  DAT_10145abf8 = 0x1e;
+  DAT_10145abf9 = 0;
+  _DAT_10145abfa = 0;
+  _DAT_10145abfc = 0;
+  _DAT_10145abfe = 0x20;
+  _DAT_10145ac00 = 0;
+  _DAT_10145ac08 = "bodyBId";
+  _DAT_10145ac18 = 0;
+  _DAT_10145ac10 = 0;
+  DAT_10145ac20 = 0x1e;
+  DAT_10145ac21 = 0;
+  _DAT_10145ac22 = 0;
+  _DAT_10145ac24 = 0;
+  _DAT_10145ac26 = 0x28;
+  _DAT_10145ac28 = 0;
+  _DAT_10145ac30 = "useEntityIds";
+  _DAT_10145ac40 = 0;
+  _DAT_10145ac38 = 0;
+  DAT_10145ac48 = 1;
+  DAT_10145ac49 = 0;
+  _DAT_10145ac4a = 0;
+  _DAT_10145ac4c = 0;
+  _DAT_10145ac4e = 0x30;
+  _DAT_10145ac50 = 0;
+  _DAT_10145ac58 = "agentType";
+  _DAT_10145ac60 = 0;
+  _DAT_10145ac68 = PTR_PTR_1012be988;
+  DAT_10145ac70 = 0x18;
+  DAT_10145ac71 = 3;
+  _DAT_10145ac72 = 0;
+  _DAT_10145ac74 = 0;
+  _DAT_10145ac76 = 0x31;
+  _DAT_10145ac78 = 0;
+  _DAT_10145ac80 = "atom";
+  _DAT_10145ac88 = &DAT_103b85cf0;
+  _DAT_10145ac90 = 0;
+  DAT_10145ac98 = 0x19;
+  DAT_10145ac99 = 0;
+  _DAT_10145ac9a = 0;
+  _DAT_10145ac9c = 0;
+  _DAT_10145ac9e = 0x40;
+  _DAT_10145aca0 = 0;
+  _DAT_10145aca8 = "propertiesStream";
+  _DAT_10145acb8 = 0;
+  _DAT_10145acb0 = 0;
+  DAT_10145acc0 = 0x16;
+  DAT_10145acc1 = 4;
+  _DAT_10145acc2 = 0;
+  _DAT_10145acc4 = 0;
+  _DAT_10145acc6 = 0x70;
+  _DAT_10145acc8 = 0;
+  _DAT_10145acd0 = "contactPoints";
+  _DAT_10145acd8 = &DAT_103b88c10;
+  _DAT_10145ace0 = 0;
+  DAT_10145ace8 = 0x16;
+  DAT_10145ace9 = 0x19;
+  _DAT_10145acea = 0;
+  _DAT_10145acec = 0;
+  _DAT_10145acee = 0x80;
+  _DAT_10145acf0 = 0;
+  _DAT_10145acf8 = "cpIdMgr";
+  _DAT_10145ad08 = 0;
+  _DAT_10145ad00 = 0;
+  DAT_10145ad10 = 0x16;
+  DAT_10145ad11 = 4;
+  _DAT_10145ad12 = 0;
+  _DAT_10145ad14 = 0;
+  _DAT_10145ad16 = 0x90;
+  _DAT_10145ad18 = 0;
+  _DAT_10145ad20 = "nnEntryData";
+  _DAT_10145ad30 = 0;
+  _DAT_10145ad28 = 0;
+  DAT_10145ad38 = 4;
+  DAT_10145ad39 = 0;
+  _DAT_10145ad3a = 0xc0;
+  _DAT_10145ad3c = 0;
+  _DAT_10145ad3e = 0xa0;
+  _DAT_10145ad40 = 0;
+  _DAT_10145ad48 = "trackInfo";
+  _DAT_10145ad50 = &DAT_103b8b7a8;
+  _DAT_10145ad58 = 0;
+  DAT_10145ad60 = 0x19;
+  DAT_10145ad61 = 0;
+  _DAT_10145ad62 = 0;
+  _DAT_10145ad64 = 0;
+  _DAT_10145ad66 = 0x160;
+  _DAT_10145ad68 = 0;
+  _DAT_10145ad70 = "endianCheckBuffer";
+  _DAT_10145ad80 = 0;
+  _DAT_10145ad78 = 0;
+  DAT_10145ad88 = 4;
+  DAT_10145ad89 = 0;
+  _DAT_10145ad8a = 4;
+  _DAT_10145ad8c = 0;
+  _DAT_10145ad8e = 0x180;
+  _DAT_10145ad90 = 0;
+  _DAT_10145ad98 = "version";
+  _DAT_10145ada8 = 0;
+  _DAT_10145ada0 = 0;
+  DAT_10145adb0 = 8;
+  DAT_10145adb1 = 0;
+  _DAT_10145adb2 = 0;
+  _DAT_10145adb4 = 0;
+  _DAT_10145adb6 = 0x184;
+  _DAT_10145adb8 = 0;
+  FUN_10080e1c0(&DAT_103b8b6d8,"hkpSerializedAgentNnEntry",&DAT_103b89270,400,0,0,
+                &PTR_s_SerializedAgentType_100dc0d10,1,&DAT_10145ab90,0xe,0,0,0,1);
+  FUN_1007c2070(local_178,0);
+  _DAT_103b8b728 = "hkpSerializedAgentNnEntry";
+  _DAT_103b8b730 = "!hkpSerializedAgentNnEntry";
+  _DAT_103b8b738 = FUN_100827bd0;
+  _DAT_103b8b740 = FUN_100827bf0;
+  _DAT_103b8b748 = &PTR_thunk_FUN_1008188e0_100dbebf0;
+  _DAT_103b8b750 = 400;
+  FUN_10080e1c0(&DAT_103b8b758,"hkpSerializedSubTrack1nInfo",&DAT_103b8b7a8,0x28,0,0,0,0,
+                &PTR_s_sectorIndex_100dc0bd0,2,0,0,0,0);
+  _DAT_103b8b7f8 = "hkpSerializedSubTrack1nInfo";
+  _DAT_103b8b800 = "!hkpSerializedSubTrack1nInfo";
+  _DAT_103b8b808 = FUN_100827c00;
+  _DAT_103b8b810 = thunk_FUN_100818ad0;
+  _DAT_103b8b818 = 0;
+  _DAT_103b8b820 = 0x28;
+  FUN_10080e1c0(&DAT_103b8b7a8,"hkpSerializedTrack1nInfo",0,0x20,0,0,0,0,&PTR_s_sectors_100dc0c20,2,
+                0,0,0,0);
+  _DAT_103b8b828 = "hkpSerializedTrack1nInfo";
+  _DAT_103b8b830 = "!hkpSerializedTrack1nInfo";
+  _DAT_103b8b838 = FUN_100827c20;
+  _DAT_103b8b840 = thunk_FUN_100818ad0;
+  _DAT_103b8b848 = 0;
+  _DAT_103b8b850 = 0x20;
+  if (*(long *)puVar1 != local_20) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+

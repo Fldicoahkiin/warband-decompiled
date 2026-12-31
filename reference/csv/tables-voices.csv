@@ -1,0 +1,9 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0,voice_die,Death,死亡,certain,Agent::become_dead
+1,voice_hit,Being hit,被击中,certain,"Agent::handle_blows, Agent::handle_combat_actions_melee"
+2,voice_grunt,Attack,攻击,certain,Agent::handle_combat_actions_melee
+3,voice_grunt_long,Strong attack,用力攻击,certain,Agent::handle_combat_actions_melee
+4,voice_yell,Yell: bots now and then while they fight or charge,喊叫：机器人在战斗或冲锋时偶尔发出,certain,"Agent::do_ai_movement, Agent::handle_combat_actions_melee"
+5,voice_warcry,War cry. No function was found that plays it.,战吼。没有找到播放它的函数。,likely,
+6,voice_victory,Cheering after a victory,胜利后的欢呼,certain,Agent::handle_movement_actions
+7,voice_stun,Being stunned,被击晕,certain,Agent::add_stun

@@ -1,0 +1,1 @@
+FN("w587f00",{"w": "undefined4 * __fastcall FUN_00587f00(undefined4 *param_1)\n\n{\n  rglWidget_base::rglWidget_base();\n  *param_1 = rglTable_bool_cell::vftable;\n  *(undefined1 *)(param_1 + 0xb4) = 0;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

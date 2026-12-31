@@ -1,0 +1,55 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x0000000000000100,itp_force_attach_left_hand,"Attached to the left hand. Bits 8 to 11 together are a number, not single flags; 0 leaves the choice to the type: bows on the left hand, shields on the left forearm, other weapons on the right hand.",挂在左手。第 8 到 11 位合起来是一个数，不是单独的标志；为 0 时由类型决定：弓在左手，盾在左前臂，其余武器在右手。,certain,Item_kind::get_bone_no_to_attach
+0x0000000000000200,itp_force_attach_right_hand,Attached to the right hand,挂在右手,certain,Item_kind::get_bone_no_to_attach
+0x0000000000000300,itp_force_attach_left_forearm,Attached to the left forearm,挂在左前臂,certain,Item_kind::get_bone_no_to_attach
+0x0000000000000f00,itp_attach_armature,"Moves with the whole skeleton instead of a single bone, for armor. A head armor with it replaces nothing of the head by itself.",随整副骨骼变形，不挂在单独一块骨头上，用于护甲。,certain,Mission::equip_agent_entity
+0x0000000000001000,itp_unique,Not stocked by merchants and not picked as random loot; kept when room is made in a full inventory. A horse with it is never crippled in a battle.,商人不进货，不会被随机选作战利品；物品栏满时腾位置也不会丢掉它。带这个标志的马在战斗中不会变跛。,certain,"Game::get_random_item_kind, Game::add_merchandise_to_troop, Game::ensure_inventory_space, Agent::become_dead"
+0x0000000000002000,itp_always_loot,"Always taken by troop_loot_troop, before the random part begins",troop_loot_troop 一定会拿走它，在随机挑选之前,certain,troop_loot_troop
+0x0000000000004000,itp_no_parry,"The description says that the weapon cannot block, and bots do not try to block with it. Whether the player can block depends on the capabilities alone.",物品说明里写明不能格挡，机器人也不会用它格挡。玩家能否格挡只看能力。,certain,"Inventory_window::setup_slot_item_overlay, Agent::do_ai_movement"
+0x0000000000008000,itp_default_ammo,Not tested by the program,程序不检查,certain,
+0x0000000000010000,itp_merchandise,"Merchants can stock it, and it can be chosen as a random item",商人可以进货，也可以被选为随机物品,certain,"Game::add_merchandise_to_troop, Game::get_random_item_kind"
+0x0000000000020000,itp_wooden_attack,Sounds like wood when it hits or is blocked,击中或被挡住时发出木头的声音,certain,"Mission::check_attack_clsn, Agent::handle_blows"
+0x0000000000040000,itp_wooden_parry,Sounds like wood when it blocks,格挡时发出木头的声音,certain,Mission::check_attack_clsn
+0x0000000000080000,itp_food,Fits into the food slot,可以放进食物格,certain,"Troop::can_put_item_into_equipment_slot, Troop::equip_slot"
+0x0000000000100000,itp_cant_reload_on_horseback,Cannot be reloaded on horseback; bots do not choose it on horseback unless it is loaded.,骑马时不能装填；骑马的机器人只在它已装好时才选用。,certain,"Agent::handle_combat_actions_ranged, Agent::get_reload_action, Agent::weapon_mode_available"
+0x0000000000200000,itp_two_handed,"Needs both hands: the shield goes to the back while it is held. When it is a polearm or two-handed weapon used with one hand on horseback, damage is multiplied by another 0.9 and speed falls by another 0.05.",需要双手：拿着它时盾收到背上。双手或长杆武器在马上单手使用时，伤害再乘 0.9，速度再减 0.05。,certain,"Agent::update_weapons, Mission::compute_blow_magnitude, Agent::get_weapon_quality"
+0x0000000000400000,itp_primary,Can be drawn. Without it a weapon is only the second use of another one.,可以拔出来用。没有它的武器只能作为另一件武器的第二种用法。,certain,"Agent::weapon_mode_available, Agent::get_weapon_mode_rating, Agent::set_weapon_mode"
+0x0000000000800000,itp_secondary,Not tested by the program,程序不检查,certain,
+0x0000000001000000,itp_covers_legs,Body armor: hides the legs and footwear below it,身体护甲：遮住腿和鞋,certain,Mission::equip_agent_entity
+0x0000000001000000,itp_doesnt_cover_hair,Head armor: the hair stays visible. Without this flag and itp_covers_hair_partially head armor hides the hair.,头部护甲：头发仍然可见。没有它，也没有 itp_covers_hair_partially 时，头部护甲遮住头发。,certain,Mission::equip_agent_entity
+0x0000000001000000,itp_can_penetrate_shield,"Missile or the weapon that shot it: goes through a shield when the damage is greater than shield_penetration_offset + shield_penetration_factor × body armor of the shield, and flies on with 0.4 to 0.6 of its force.",投射物或发射它的武器：伤害大于 shield_penetration_offset + shield_penetration_factor × 盾的身甲 时穿过盾牌，剩下 0.4 到 0.6 的力量。,certain,Mission::check_attack_clsn
+0x0000000002000000,itp_consumable,"Comes in a quantity: the price falls with what is used up, and the description shows how much is left.",有数量：价格随用掉的部分降低，说明里显示还剩多少。,certain,"Game::get_item_price, Inventory_window::setup_slot_item_overlay"
+0x0000000004000000,itp_bonus_against_shield,"Damage to shields × 2, to props × 1.1; the description says so.",对盾牌的伤害乘 2，对场景物件乘 1.1，物品说明里会写明。,certain,"Mission::check_attack_clsn, Inventory_window::setup_slot_item_overlay"
+0x0000000008000000,itp_penalty_with_shield,Not tested by the program. The loss of damage with one hand comes from the type of the weapon.,程序不检查。单手使用时的伤害损失由武器类型决定。,certain,
+0x0000000010000000,itp_cant_use_on_horseback,"Cannot be drawn on horseback, and is put away on mounting. A shield with it goes to the back.",骑马时不能拔出，上马时收起；带它的盾背到背上。,certain,"Agent::get_weapon_wield_index, Agent::update_weapons, Agent::handle_movement_actions"
+0x0000000020000000,itp_civilian,Clothing: may be worn where an entry point has af_require_civilian.,衣服：进场点带 af_require_civilian 时可以穿。,certain,Troop::equip_slots
+0x0000000020000000,itp_next_item_as_melee,"Weapon: the next item in the list is its second use, reached with the key for changing the mode.",武器：列表里的下一件物品是它的第二种用法，用切换用法的键使用。,certain,"Agent::get_weapon_item, Agent::weapon_mode_available, Inventory_window::print_item_damage_string"
+0x0000000040000000,itp_fit_to_head,Not tested by the program for head armor,对头部护甲，程序不检查,certain,
+0x0000000040000000,itp_offset_lance,"Lance: while couched it is pushed forward along its length by min(0.5, 0.18 × length) meters.","长枪：夹枪时沿枪身向前送出 min(0.5, 0.18 × 长度) 米。",certain,Agent::update_cur_weapon_offset_for_lancer
+0x0000000080000000,itp_covers_head,Head or body armor: the head is not drawn. Not worn where an entry point has af_override_fullhelm.,头部或身体护甲：不画头。进场点带 af_override_fullhelm 时不戴。,certain,"Mission::equip_agent_entity, Troop::equip_slots"
+0x0000000080000000,itp_couchable,Lance: can be couched on horseback,长枪：骑马时可以夹枪冲刺,certain,"Agent::tick, Agent::set_human_ride_animation"
+0x0000000100000000,itp_crush_through,"Can break through a block: on foot only with a swing from above, on horseback in any direction.",可以打穿格挡：步行时只有上劈可以，骑马时各个方向都可以。,certain,"Mission::check_attack_crush_trough_block, Inventory_window::setup_slot_item_overlay"
+0x0000000200000000,itp_knock_back,Not tested by the program. The official header lists it in a comment.,程序不检查。官方头文件只在注释里列出它。,certain,
+0x0000000400000000,itp_remove_item_on_use,Not refilled after a battle: each throw or shot removes one from the inventory for good.,战斗后不补满：每次投掷或射击都从物品栏里永久扣除一个。,certain,"Agent::consume_ammo, Agent::refill_ammo, Item::assign_item_kind"
+0x0000000800000000,itp_unbalanced,"A swing can be turned into a block only later, 8 ÷ speed rating seconds after the key is pressed; the description says so.",挥动中改为格挡要更晚，按键后过 8 ÷ 速度 秒；物品说明里会写明。,certain,"Agent::handle_combat_actions_defend, Inventory_window::setup_slot_item_overlay"
+0x0000001000000000,itp_covers_beard,Head or body armor: hides the beard,头部或身体护甲：遮住胡须,certain,Mission::equip_agent_entity
+0x0000002000000000,itp_no_pick_up_from_ground,Cannot be picked up from the ground,不能从地上捡起,certain,Agent::can_equip
+0x0000004000000000,itp_can_knock_down,"A blunt hit can knock the victim down, with a chance that grows with the damage and the weight of the weapon",钝伤命中时可能将人击倒，机会随伤害和武器重量增加,certain,Agent::handle_blows
+0x0000008000000000,itp_covers_hair,Body armor: hides the hair. In first person its second mesh is not drawn.,身体护甲：遮住头发。第一人称时不画它的第二个网格。,certain,"Mission::equip_agent_entity, Agent::hide_head"
+0x0000010000000000,itp_force_show_body,Body armor: the naked body is drawn as well,身体护甲：同时画出裸露的身体,certain,Mission::equip_agent_entity
+0x0000020000000000,itp_force_show_left_hand,Gloves: the naked left hand is drawn as well,手套：同时画出裸露的左手,certain,Mission::equip_agent_entity
+0x0000040000000000,itp_force_show_right_hand,Gloves: the naked right hand is drawn as well,手套：同时画出裸露的右手,certain,Mission::equip_agent_entity
+0x0000080000000000,itp_covers_hair_partially,"Head armor: the hair stays, in the shape that fits below a hat",头部护甲：保留头发，使用适合戴帽子的形状,likely,Mission::equip_agent_entity
+0x0000100000000000,itp_extra_penetration,Uses extra_penetration_factor_soak and extra_penetration_factor_reduction against armor,对护甲使用 extra_penetration_factor_soak 和 extra_penetration_factor_reduction,certain,Agent::compute_blow_damage
+0x0000200000000000,itp_has_bayonet,"Changing to or from this use of the weapon plays the actions for the bayonet, 0.3 seconds.",切换到或切换出这种用法时播放装卸刺刀的动作，0.3 秒。,certain,"Agent::tick, Agent::set_item_alternative_usage_client"
+0x0000400000000000,itp_cant_reload_while_moving,Cannot be reloaded while walking; walking stops the reloading.,走动时不能装填，走动会中断装填。,certain,"Agent::handle_combat_actions_ranged, Agent::do_ai_movement"
+0x0000800000000000,itp_ignore_gravity,Missile: flies without falling,投射物：飞行时不下坠,certain,Missile::start_up
+0x0001000000000000,itp_ignore_friction,Missile: is not slowed down by the air,投射物：不受空气阻力,certain,Missile::start_up
+0x0002000000000000,itp_is_pike,Can be braced: a crouching man who hardly turns takes the action crouch_pike.,可以架枪：蹲下并且几乎不转身时使用动作 crouch_pike。,certain,"Agent::set_stand_action, Agent::do_ai_movement"
+0x0004000000000000,itp_offset_musket,Sits differently in the hand: moved forward along its length and turned round.,握持的位置不同：沿长度前移并掉转方向。,certain,Item_kind::get_weapon_frame
+0x0008000000000000,itp_no_blur,No trail behind the swing,挥动时没有拖影,certain,Agent::handle_combat_actions_melee
+0x0010000000000000,itp_cant_reload_while_moving_mounted,Cannot be reloaded while the horse moves faster than 0.1,马速大于 0.1 时不能装填,certain,"Agent::handle_combat_actions_ranged, Agent::do_ai_movement"
+0x0020000000000000,itp_has_upper_stab,"Its attack from above is a thrust: bots choose it by thrust damage, and it is blocked like a thrust.",上方的攻击是刺：机器人按直刺伤害选用它，格挡时也按直刺处理。,certain,"Agent::get_attack_dir, Mission::check_parry, Agent::register_parry"
+0x0040000000000000,itp_disable_agent_sounds,Horse: makes none of the sounds of an agent,马：不发出单位的声音,certain,Agent::setup_sound_sample
+0x0080000000000000,itp_is_carriage,Horse: cannot jump. The official header does not list this flag.,马：不能跳跃。官方头文件没有列出这个标志。,certain,Agent::handle_movement_actions
+0x0700000000000000,itp_kill_info_mask,Number of the icon in the list of the fallen: 1 to 7 stand for the icons custom_kill_info(1) to (7); 0 leaves the choice to the type and the damage.,阵亡提示的图标编号：1 到 7 对应 custom_kill_info(1) 到 (7)，0 表示由类型和伤害决定。,certain,Agent::fill_blow_kill_info

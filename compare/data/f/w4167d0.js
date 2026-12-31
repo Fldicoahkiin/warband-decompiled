@@ -1,0 +1,1 @@
+FN("w4167d0",{"w": "float10 FUN_004167d0(int param_1)\n\n{\n  char *_String;\n  double dVar1;\n  float local_4;\n  \n  local_4 = 1.0;\n  if (*(int *)(param_1 + 0xc) != 0) {\n    _String = (char *)rglString::char_p();\n    dVar1 = _atof(_String);\n    local_4 = (float)dVar1;\n  }\n  return (float10)local_4;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 14]})

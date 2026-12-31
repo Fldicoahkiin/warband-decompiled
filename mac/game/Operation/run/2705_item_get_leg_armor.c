@@ -1,0 +1,4 @@
+// 2705 item_get_leg_armor  macOS
+  chk_Item_Kind(P1)
+  OUT item_kind[P1].leg_armor
+  END

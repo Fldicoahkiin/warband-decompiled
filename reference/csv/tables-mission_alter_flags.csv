@@ -1,0 +1,12 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,af_override_weapon_0,"The first weapon is not taken from the troop but from the list of items of the entry point, when it holds a fitting one. The same holds for the flags below.",第一件武器不用兵种自己的，改从进场点的物品表里取合适的一件，没有就空着。下面几个标志也是这样。,certain,Mission::create_agent
+0x00000002,af_override_weapon_1,The second weapon,第二件武器,certain,Mission::create_agent
+0x00000004,af_override_weapon_2,The third weapon,第三件武器,certain,Mission::create_agent
+0x00000008,af_override_weapon_3,The fourth weapon,第四件武器,certain,Mission::create_agent
+0x00000010,af_override_head,Head armor,头部护甲,certain,Mission::create_agent
+0x00000020,af_override_body,Body armor,身体护甲,certain,Mission::create_agent
+0x00000040,af_override_foot,Footwear,鞋,certain,Mission::create_agent
+0x00000080,af_override_gloves,Gloves,手套,certain,Mission::create_agent
+0x00000100,af_override_horse,The horse. Those who come do not count as cavalry.,马。来的人不算作骑兵。,certain,"Mission::add_agent_aux, Mission::get_entry_troop"
+0x00000200,af_override_fullhelm,Only head armor with itp_covers_head,只去掉带 itp_covers_head 的头部护甲,certain,"Mission::create_agent, Troop::equip_slots"
+0x10000000,af_require_civilian,Heroes choose only armor with itp_civilian from their inventory. Without effect for soldiers.,英雄只从物品栏里选带 itp_civilian 的护甲。对士兵没有作用。,certain,"Mission::create_agent, Troop::equip_slots"

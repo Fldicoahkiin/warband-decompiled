@@ -1,0 +1,26 @@
+// rglString::convert_to_lowercase()  Linux 0xdec7e0
+
+/* rglString::convert_to_lowercase() */
+
+void __thiscall rglString::convert_to_lowercase(rglString *this)
+
+{
+  char cVar1;
+  long lVar2;
+  int iVar3;
+  
+  lVar2 = 0;
+  iVar3 = 0;
+  if (0 < *(int *)(this + 0x14)) {
+    do {
+      cVar1 = *(char *)(lVar2 + *(long *)(this + 8));
+      if ((byte)(cVar1 + 0xbfU) < 0x1a) {
+        *(char *)(lVar2 + *(long *)(this + 8)) = cVar1 + ' ';
+      }
+      iVar3 = iVar3 + 1;
+      lVar2 = lVar2 + 1;
+    } while (iVar3 < *(int *)(this + 0x14));
+  }
+  return;
+}
+

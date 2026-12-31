@@ -1,0 +1,1 @@
+FN("df10e0",{"l": "/* rglBody_part::scale_body(rglVec3 const&) */\n\nvoid rglBody_part::scale_body(rglVec3 *param_1)\n\n{\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

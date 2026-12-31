@@ -1,0 +1,1 @@
+FN("w4fd400",{"w": "undefined4 __fastcall FUN_004fd400(int param_1)\n\n{\n  if (((*(uint *)(param_1 + 0x248) & 0x10) == 0) || ((*(uint *)(param_1 + 0x248) & 0x1000) == 0)) {\n    return 0;\n  }\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 19]})

@@ -1,0 +1,1 @@
+FN("12752f0",{"l": "void FUN_012752f0(void)\n\n{\n  hkpWorldCinfo::hkpWorldCinfo();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

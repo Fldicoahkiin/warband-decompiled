@@ -1,0 +1,1 @@
+FN("df1550",{"l": "/* rglEntity::pre_tick(float const&) */\n\nvoid rglEntity::pre_tick(float *param_1)\n\n{\n  return;\n}", "m": "void rglEntity::pre_tick(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

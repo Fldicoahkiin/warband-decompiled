@@ -1,0 +1,1 @@
+FN("df1bb0",{"l": "/* rglCapsule::~rglCapsule() */\n\nvoid __thiscall rglCapsule::~rglCapsule(rglCapsule *this)\n\n{\n  ::operator_delete(this);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

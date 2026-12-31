@@ -1,0 +1,1 @@
+FN("1085260",{"l": "/* Agent::reduce_couched_lance_readiness(float const&) */\n\nvoid __thiscall Agent::reduce_couched_lance_readiness(Agent *this,float *param_1)\n\n{\n  if (*param_1 < *(float *)(this + 0x364)) {\n    *(float *)(this + 0x364) = *param_1;\n  }\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

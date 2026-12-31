@@ -1,0 +1,1 @@
+FN("w4673c0",{"w": "float10 __fastcall FUN_004673c0(int param_1)\n\n{\n  double dVar1;\n  \n  dVar1 = _atof((char *)(*(int *)(param_1 + 0x18) + 8));\n  return (float10)dVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

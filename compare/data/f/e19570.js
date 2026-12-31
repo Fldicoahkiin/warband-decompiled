@@ -1,0 +1,1 @@
+FN("e19570",{"l": "/* rglMesh::resource_type() */\n\nundefined8 rglMesh::resource_type(void)\n\n{\n  return 1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

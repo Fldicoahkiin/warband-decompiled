@@ -1,0 +1,1 @@
+FN("ec1c10",{"l": "/* change_fullscreen_size_indirect() */\n\nvoid change_fullscreen_size_indirect(void)\n\n{\n  change_fullscreen_size_requested = 1;\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

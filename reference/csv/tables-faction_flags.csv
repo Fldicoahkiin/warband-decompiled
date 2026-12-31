@@ -1,0 +1,3 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,ff_always_hide_label,"The faction is not shown in the description of a party with pf_show_faction. The program does not test this bit alone: the name is shown only when the whole number is 0, so a faction with max_player_rating is hidden as well.",带 pf_show_faction 的部队，说明里不显示这个阵营。程序不单独检查这一位，而是整个数为 0 时才显示，所以写了 max_player_rating 的阵营也不显示。,certain,Map_window::set_info
+0x0000ff00,ff_max_rating_mask,"max_player_rating(n) stores 100 − n here. The program turns it back into n ÷ 100 and keeps it at Faction+0x364, but no function reads that number.",max_player_rating(n) 把 100 − n 存在这里。程序还原成 n ÷ 100，存在 Faction+0x364，但没有函数读取这个数。,likely,Game::load_module_data

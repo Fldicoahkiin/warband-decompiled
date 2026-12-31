@@ -1,0 +1,1 @@
+FN("10e0290",{"l": "/* CD3DFont::RestoreDeviceObjects() */\n\nundefined8 CD3DFont::RestoreDeviceObjects(void)\n\n{\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

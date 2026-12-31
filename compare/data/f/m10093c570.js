@@ -1,0 +1,1 @@
+FN("m10093c570",{"m": "long FUN_10093c570(long param_1,void *param_2)\n\n{\n  _fread(param_2,1,1,*(FILE **)(param_1 + 0x148));\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 16, 0]})

@@ -1,0 +1,216 @@
+// FUN_00543000  Windows 0x543000
+
+void __thiscall FUN_00543000(int param_1,int *param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iStack_b0;
+  int iStack_ac;
+  int iStack_a8;
+  int iStack_a4;
+  int iStack_a0;
+  int iStack_9c;
+  int iStack_98;
+  int iStack_94;
+  int iStack_90;
+  int iStack_8c;
+  int iStack_88;
+  int iStack_84;
+  int iStack_80;
+  int iStack_7c;
+  int iStack_78;
+  int iStack_74;
+  int iStack_70;
+  int iStack_6c;
+  int iStack_68;
+  int *piStack_64;
+  int iStack_60;
+  int iStack_5c;
+  int iStack_58;
+  int iStack_54;
+  int iStack_50;
+  int iStack_4c;
+  int iStack_48;
+  int iStack_44;
+  int iStack_40;
+  int iStack_3c;
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  
+  iStack_1c = param_1 + 0xa0;
+  iStack_20 = 0x54301d;
+  (**(code **)(*param_2 + 0x2c))();
+  iStack_20 = param_1 + 0xc;
+  iStack_24 = 0x54302a;
+  (**(code **)(*param_2 + 0x2c))();
+  iStack_24 = param_1 + 0x238;
+  iStack_28 = 0x54303a;
+  (**(code **)(*param_2 + 0x14))();
+  iStack_28 = param_1 + 0x214;
+  iStack_2c = 0x54304a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_2c = param_1 + 0x210;
+  iStack_30 = 0x54305a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_30 = param_1 + 0x1f0;
+  iStack_34 = 0x54306a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_34 = param_1 + 500;
+  iStack_38 = 0x54307a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_38 = param_1 + 0x294;
+  iStack_3c = 0x54308a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_3c = param_1 + 0x2d0;
+  iStack_40 = 0x54309a;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_40 = param_1 + 0x298;
+  iStack_44 = 0x5430aa;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_44 = param_1 + 0x2d4;
+  iStack_48 = 0x5430ba;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_48 = param_1 + 0x29c;
+  iStack_4c = 0x5430ca;
+  piVar1 = (int *)(**(code **)(*param_2 + 0xc))();
+  iStack_4c = param_1 + 0x2a0;
+  iStack_50 = 0x5430d7;
+  (**(code **)(*piVar1 + 0xc))();
+  iStack_50 = param_1 + 0x2dc;
+  iStack_54 = 0x5430e7;
+  piVar1 = (int *)(**(code **)(*param_2 + 0xc))();
+  iStack_54 = param_1 + 0x2e0;
+  iStack_58 = 0x5430f4;
+  (**(code **)(*piVar1 + 0xc))();
+  iStack_58 = param_1 + 0x130;
+  iStack_5c = 0x543104;
+  piVar1 = (int *)(**(code **)(*param_2 + 0xc))();
+  iStack_5c = param_1 + 0x134;
+  iStack_60 = 0x543111;
+  piVar1 = (int *)(**(code **)(*piVar1 + 0xc))();
+  iStack_60 = param_1 + 0x138;
+  piStack_64 = (int *)0x54311e;
+  (**(code **)(*piVar1 + 0xc))();
+  piVar1 = (int *)(param_1 + 0x250);
+  iStack_68 = 0x54312e;
+  piStack_64 = piVar1;
+  (**(code **)(*param_2 + 0x20))();
+  iVar2 = 0;
+  iStack_50 = 0;
+  if (0 < *piVar1) {
+    do {
+      iStack_68 = iVar2 + 4 + *(int *)(param_1 + 0x244);
+      iStack_6c = 0x543154;
+      (**(code **)(*param_2 + 0x20))();
+      iStack_6c = *(int *)(param_1 + 0x244) + iVar2;
+      iStack_70 = 0x543166;
+      (**(code **)(*param_2 + 0x20))();
+      iStack_70 = iVar2 + 0x10 + *(int *)(param_1 + 0x244);
+      iStack_74 = 0x54317a;
+      (**(code **)(*param_2 + 0x20))();
+      iStack_74 = iVar2 + 8 + *(int *)(param_1 + 0x244);
+      iStack_78 = 0x54318e;
+      (**(code **)(*param_2 + 0x20))();
+      iStack_50 = iStack_50 + 1;
+      iVar2 = iVar2 + 0x20;
+    } while (iStack_50 < *piVar1);
+  }
+  iStack_68 = param_1 + 0x150;
+  iStack_6c = 0x5431af;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_6c = param_1 + 0x9c;
+  iStack_70 = 0x5431bf;
+  (**(code **)(*param_2 + 0x10))();
+  iStack_70 = param_1 + 0x154;
+  iStack_74 = 0x5431cf;
+  (**(code **)(*param_2 + 0x2c))();
+  iStack_74 = param_1 + 0x200;
+  iStack_78 = 0x5431df;
+  piVar1 = (int *)(**(code **)(*param_2 + 0xc))();
+  iStack_78 = param_1 + 0x204;
+  iStack_7c = 0x5431ef;
+  piVar1 = (int *)(**(code **)(*piVar1 + 0xc))();
+  iStack_7c = param_1 + 0x208;
+  iStack_80 = 0x5431ff;
+  (**(code **)(*piVar1 + 0xc))();
+  iStack_80 = param_1 + 0x2a4;
+  iStack_84 = 0x54320f;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_84 = param_1 + 0x310;
+  iStack_88 = 0x54321f;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_88 = param_1 + 0x314;
+  iStack_8c = 0x54322f;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_8c = param_1 + 0x1ec;
+  iStack_90 = 0x54323f;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_90 = param_1 + 0x1fc;
+  iStack_94 = 0x54324f;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_94 = param_1 + 0x254;
+  iStack_98 = 0x54325f;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_98 = param_1 + 0x5d18;
+  iStack_9c = 0x54326f;
+  (**(code **)(*param_2 + 0x18))();
+  iStack_9c = param_1 + 0x218;
+  iStack_a0 = 0x54327f;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_a0 = param_1 + 0x21c;
+  iStack_a4 = 0x54328f;
+  (**(code **)(*param_2 + 0x20))();
+  iStack_a4 = param_1 + 0x220;
+  iStack_a8 = 0x54329f;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_a8 = param_1 + 0x224;
+  iStack_ac = 0x5432af;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_ac = param_1 + 0x228;
+  iStack_b0 = 0x5432bf;
+  (**(code **)(*param_2 + 0xc))();
+  iStack_b0 = param_1 + 0x22c;
+  (**(code **)(*param_2 + 0xc))();
+  iVar2 = param_1 + 0x1f8;
+  (**(code **)(*param_2 + 0x20))();
+  (**(code **)(*param_2 + 0x20))(param_1 + 0x274);
+  (**(code **)(*param_2 + 0x10))(param_1 + 0x278);
+  iStack_a0 = *(int *)(param_1 + 0x26c) - *(int *)(param_1 + 0x268) >> 2;
+  (**(code **)(*param_2 + 0x20))(&iStack_a0);
+  iVar3 = 0;
+  if (0 < iStack_a4) {
+    do {
+      (**(code **)(*param_2 + 0x20))(*(int *)(param_1 + 0x268) + iVar3 * 4);
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iStack_a4);
+  }
+  iStack_b0 = *(int *)(param_1 + 0x53b8) - *(int *)(param_1 + 0x53b4) >> 2;
+  (**(code **)(*param_2 + 0x20))(&iStack_b0);
+  iVar3 = 0;
+  if (0 < iVar2) {
+    do {
+      (**(code **)(*param_2 + 0x20))(*(int *)(param_1 + 0x53b4) + iVar3 * 4);
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iVar2);
+  }
+  FUN_0053f690(param_2,param_1 + 0x53c4);
+  iStack_b0 = *(int *)(param_1 + 0x5398) - *(int *)(param_1 + 0x5394) >> 3;
+  (**(code **)(*param_2 + 0x20))(&iStack_b0);
+  iVar3 = 0;
+  if (0 < iVar2) {
+    do {
+      (**(code **)(*param_2 + 0x18))(*(int *)(param_1 + 0x5394) + iVar3 * 8);
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iVar2);
+  }
+  return;
+}
+

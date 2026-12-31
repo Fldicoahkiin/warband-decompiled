@@ -1,0 +1,20 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x000000ff,pf_icon_mask,Number of the map icon,地图图标的编号,certain,Party::setup_party_icon
+0x00000100,pf_disabled,"Not there: neither drawn, nor met, nor noticed by other parties. disable_party and enable_party set and remove it.",停用：不显示，不会遇到，其他部队也看不到它。disable_party、enable_party 设定和去掉它。,certain,"Party::get_visible_parties, Party::do_ai_behavior, Game::tick, disable_party, enable_party"
+0x00000200,pf_is_ship,"Moves on water at a speed of its own, 15 × the percentage of the script, whatever the terrain, the hour and the number of men.",在水面移动，速度单独计算：15 × 脚本给的百分数，与地形、时辰和人数无关。,certain,"Party::get_speed, Party::compute_path, Party::tick"
+0x00000400,pf_is_static,"Never moves: towns, castles, villages. Shows its name instead of the number of men, is met from twice the distance, and is not attacked or followed by the behavior of its own accord.",不移动：城镇、城堡、村庄。显示名字而不是人数，遇上的距离是两倍，其他部队不会自行攻击它。,certain,"Party::check_update_params, Party::get_visible_parties, Party::terminate_party, Map_window::handle_mouse"
+0x00001000,pf_label_medium,Letters of 0.75 of the full size for the name or the number of men; without either flag 0.5,名字或人数用 0.75 倍的字；两个标志都没有时为 0.5 倍,certain,"Party::check_update_params, Game::add_party_to_scene"
+0x00002000,pf_label_large,Letters of full size,名字或人数用足尺寸的字,certain,"Party::check_update_params, Game::add_party_to_scene"
+0x00004000,pf_always_visible,Drawn at any distance,在任何距离都显示,certain,Game::update_opacities
+0x00010000,pf_default_behavior,Keeps to the behavior set by scripts: it neither attacks nor flees of its own accord.,只执行脚本设定的行为，不会自行追击或躲避。,certain,Party::do_ai_behavior
+0x00020000,pf_auto_remove_in_town,Is removed when it enters the party it travelled to,进入前往的部队（例如城镇）后被删除,certain,Game::tick
+0x00040000,pf_quest_party,"The number or name on the map has a color of its own: light blue, or violet for enemies. No other effect.",地图上的人数或名字用专门的颜色：淡蓝，敌人为紫色。没有其他作用。,certain,"Party::check_update_params, Map_window::set_info"
+0x00080000,pf_no_label,Has no name or number on the map. It also counts as absent for other parties: they do not notice it and it is not met.,地图上不显示名字和人数。对其他部队来说也等于不存在：不会被注意，也不会遇到。,certain,"Game::add_party_to_scene, Party::check_update_params, Party::get_visible_parties, Game::tick, party_is_active"
+0x00100000,pf_limit_members,The number of members is limited by game_get_party_companion_limit,人数受 game_get_party_companion_limit 限制,certain,"Party::get_insertion_pos_for_member, Game::collect_attached_parties_aux, Game::party_can_join_party, Game::distribute_party_among_party_group"
+0x00200000,pf_hide_defenders,The description on the map does not show the troops,地图上的说明不显示部队的兵种,certain,Map_window::set_info
+0x00400000,pf_show_faction,"The description on the map shows the faction, when the faction has no flags at all, see faction flags",地图上的说明显示阵营，条件是该阵营没有任何标志，见阵营标志,certain,Map_window::set_info
+0x01000000,—,"Set and removed by the program while the party is inside another one: not drawn, not met. The official header reserves it.",部队在另一支部队里面时由程序设定：不显示，不会遇到。官方头文件注明由程序保留。,certain,"Party::tick, Game::tick, party_is_active"
+0x02000000,pf_dont_attack_civilians,Does not attack parties with pf_civilian,不攻击带 pf_civilian 的部队,certain,Party::do_ai_behavior
+0x04000000,pf_civilian,Is not attacked by parties with pf_dont_attack_civilians,不会被带 pf_dont_attack_civilians 的部队攻击,certain,Party::do_ai_behavior
+0x00ff000000000000,pf_carry_goods_mask,"carries_goods(n): when a new game begins, n ÷ 30 becomes the attraction for bandits, as party_set_bandit_attraction would set it.",carries_goods(n)：开始新游戏时，n ÷ 30 作为对匪徒的吸引力，与 party_set_bandit_attraction 设定的是同一个数。,certain,"Game::start_new, rglHash_vector<Party>::read"
+0xff00000000000000,pf_carry_gold_mask,"carries_gold(n), in steps of 20. Nothing reads it; add_gold_to_party only sets it to 0.",carries_gold(n)，以 20 为单位。没有地方读取；add_gold_to_party 只是把它清零。,likely,add_gold_to_party

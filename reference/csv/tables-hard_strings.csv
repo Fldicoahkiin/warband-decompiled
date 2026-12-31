@@ -1,0 +1,4 @@
+﻿Number 编号,Name in Native Native 里的名字,Text in Native Native 里的文字,Where,用在哪里,Confidence 把握,Operation 操作
+1,str_empty_string,(empty) / （空）,Title of the window of dialog_box when none is given,没有写标题时，dialog_box 的窗口标题,certain,tutorial_box
+2,str_yes,Yes.,First answer of question_box when none is given,没有写第一个答案时，question_box 的第一个答案,certain,question_box
+3,str_no,No.,Second answer of question_box,question_box 的第二个答案,certain,question_box

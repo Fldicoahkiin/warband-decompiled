@@ -1,0 +1,1 @@
+FN("ea2560",{"l": "/* Server_network::item_use_approved(int const&) */\n\nvoid __thiscall Server_network::item_use_approved(Server_network *this,int *param_1)\n\n{\n  if (*(char *)(cur_game + 0x768) == '\\0') {\n    return;\n  }\n  FUN_00e9e7f0(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

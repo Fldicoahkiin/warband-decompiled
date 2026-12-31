@@ -1,0 +1,1 @@
+FN("eb9ce0",{"l": "/* rglCritical_section::is_hold() */\n\nbool rglCritical_section::is_hold(void)\n\n{\n  int iVar1;\n  \n  iVar1 = SDL_AtomicGet();\n  return iVar1 != -1;\n}", "w": "bool __fastcall rglCritical_section::is_hold(int param_1)\n\n{\n  return *(int *)(param_1 + 4) != -1;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [6, 0, 3]})

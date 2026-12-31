@@ -1,0 +1,1 @@
+FN("w53daf0",{"w": "void __fastcall FUN_0053daf0(int *param_1)\n\n{\n  if (*param_1 == 0) {\n    param_1[0x15] = (int)(((float)param_1[2] + (float)param_1[1] + (float)param_1[3]) * 10.0);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

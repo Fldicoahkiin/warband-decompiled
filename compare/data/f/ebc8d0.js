@@ -1,0 +1,1 @@
+FN("ebc8d0",{"l": "/* get_base_path() */\n\nundefined * get_base_path(void)\n\n{\n  return &DAT_01446b80;\n}", "w": "undefined1 * get_base_path(void)\n\n{\n  return &DAT_007c0dd8;\n}"},{"d": {}, "mk": [], "wk": ["globals", "callers"], "n": [2, 0, 2]})

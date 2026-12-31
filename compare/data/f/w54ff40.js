@@ -1,0 +1,1 @@
+FN("w54ff40",{"w": "void FUN_0054ff40(undefined4 param_1,int param_2)\n\n{\n  std::vector<Party_stack, std::allocator<Party_stack>>::_M_default_append(0x20);\n  *(undefined4 *)(param_2 + 0x250) = 0;\n  FUN_0054fcf0(param_1,param_2);\n  Party::sort_heroes();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

@@ -1,0 +1,1 @@
+FN("w53f900",{"w": "void FUN_0053f900(undefined4 param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  Item::assign_item_kind(param_1);\n  Item::set_modifier(param_3);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

@@ -1,0 +1,1 @@
+FN("e690e0",{"l": "/* rglSimple_game_object::destruct_obj() */\n\nvoid rglSimple_game_object::destruct_obj(void)\n\n{\n  return;\n}", "m": "void rglSimple_game_object::destruct_obj(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

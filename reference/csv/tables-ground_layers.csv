@@ -1,0 +1,12 @@
+﻿Number 编号,Name 名字,Material 材质,Meters of one repetition 贴图重复一次的米数,Under material 底层材质,Color 颜色,Where the program uses it,程序用在哪里,Confidence 把握,Functions 函数
+0,gray_stone,stone_a,4,none,"0.70, 0.70, 0.70","Rock on steep slopes of generated terrain, by one bit of the terrain code",生成的地形里陡坡上的岩石，由地形代码的一位在它和 1 号之间选,certain,Terrain_generator::build_terrain
+1,brown_stone,patch_rock,2,none,"0.70, 0.70, 0.70",The other rock,另一种岩石,certain,Terrain_generator::build_terrain
+2,turf,grassy_ground,3.3,ground_earth_under_grass,"0.42, 0.59, 0.17","Green layer of plains, forests and every terrain without a layer of its own",平原、平原树林和没有专门安排的地形的绿色层,certain,Terrain_generator::build_terrain
+3,steppe,ground_steppe,3,ground_earth_under_steppe,"0.85, 0.73, 0.36",Green layer of the steppe and its forest,草原和草原树林的绿色层,certain,Terrain_generator::build_terrain
+4,snow,snow,5.2,none,"1.40, 1.40, 1.40",Base of snow and forests with snow,雪地和雪地树林的底层,certain,Terrain_generator::build_terrain
+5,earth,ground_earth,4.5,none,"0.70, 0.50, 0.23","Base of plains, steppe and every terrain without a layer of its own",平原、草原和没有专门安排的地形的底层,certain,Terrain_generator::build_terrain
+6,desert,ground_desert,2.5,none,"1.40, 1.20, 0.40",Base of the desert and its forest,沙漠和沙漠树林的底层,certain,Terrain_generator::build_terrain
+7,forest,ground_forest,4.2,ground_forest_under_grass,"0.60, 0.42, 0.28",Base of the forests of plains and steppe,平原树林和草原树林的底层,certain,Terrain_generator::build_terrain
+8,pebbles,pebbles,4.1,none,"0.70, 0.70, 0.70",Third layer of every generated terrain,每种生成地形的第三层,certain,Terrain_generator::build_terrain
+9,village,ground_village,7,none,"1.00, 0.90, 0.59",Only where a scene file paints it,只在场景文件里画上时出现,likely,Terrain_generator::build_terrain
+10,path,ground_path,6,none,"0.93, 0.68, 0.34",Only where a scene file paints it,只在场景文件里画上时出现,likely,Terrain_generator::build_terrain

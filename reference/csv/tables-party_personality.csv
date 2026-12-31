@@ -1,0 +1,4 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x000f,courage_…,"Courage, 0 to 15; 8 is neutral. A party only attacks when its strength compared with the other is at least 8 ÷ courage. 0 counts as 8.",勇气，0 到 15，8 为中性。己方与对方的强弱之比不小于 8 ÷ 勇气时才进攻。0 按 8 算。,certain,"Party::do_ai_behavior, party_set_courage"
+0x00f0,aggressiveness_…,"Aggressiveness, 0 to 15, divided by 8: how strongly enemies attract it. At 0 it attacks nobody, and other parties do not flee from it.",进攻性，0 到 15，除以 8：敌人对它的吸引有多强。为 0 时不攻击任何人，其他部队也不躲避它。,certain,"Party::do_ai_behavior, party_set_aggressiveness"
+0x0100,banditness,"Bandit: also weighs what the other party can be robbed of, see party_set_bandit_attraction",匪徒：还会考虑对方有多少油水，见 party_set_bandit_attraction,certain,Party::do_ai_behavior

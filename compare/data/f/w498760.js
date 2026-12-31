@@ -1,0 +1,1 @@
+FN("w498760",{"w": "void __thiscall FUN_00498760(int param_1,undefined4 param_2)\n\n{\n  if (*(int *)(param_1 + 0xf018) < 0x14) {\n    FUN_0046d480(param_2);\n    *(int *)(param_1 + 0xf018) = *(int *)(param_1 + 0xf018) + 1;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

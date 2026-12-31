@@ -1,0 +1,131 @@
+﻿Number 编号,Name 名字,Functions 函数
+0,snd_click,rglWindow_manager::play_click_sound
+1,snd_gong,"Agent::deliver_damage_to_shield, Game::add_xp_to_troop"
+2,snd_quest_taken,Game::start_quest
+3,snd_quest_completed,Game::finish_quest
+4,snd_quest_succeeded,Game::succeed_quest
+5,snd_quest_concluded,Game::conclude_quest
+6,snd_quest_failed,Game::fail_quest
+7,snd_quest_cancelled,Game::cancel_quest
+8,snd_rain,Mission::set_camera_frame
+9,snd_money_paid,Game::remove_gold_from_troop
+10,snd_money_received,Game::add_gold_to_troop
+11,snd_sword_clash_1,none found / 没有找到
+12,snd_sword_clash_2,none found / 没有找到
+13,snd_sword_clash_3,none found / 没有找到
+14,snd_sword_swing,none found / 没有找到
+15,snd_footstep_grass,none found / 没有找到
+16,snd_footstep_wood,none found / 没有找到
+17,snd_footstep_water,Agent::make_splash_sound
+18,snd_footstep_horse,none found / 没有找到
+19,snd_footstep_horse_1b,none found / 没有找到
+20,snd_footstep_horse_1f,none found / 没有找到
+21,snd_footstep_horse_2b,none found / 没有找到
+22,snd_footstep_horse_2f,none found / 没有找到
+23,snd_footstep_horse_3b,none found / 没有找到
+24,snd_footstep_horse_3f,none found / 没有找到
+25,snd_footstep_horse_4b,none found / 没有找到
+26,snd_footstep_horse_4f,none found / 没有找到
+27,snd_footstep_horse_5b,none found / 没有找到
+28,snd_footstep_horse_5f,none found / 没有找到
+29,snd_jump_begin,"Agent::handle_movement_actions, Client_network::network_client_process_received_event"
+30,snd_jump_end,Agent::do_dynamics_finish
+31,snd_jump_begin_water,"Agent::handle_movement_actions, Client_network::network_client_process_received_event"
+32,snd_jump_end_water,Agent::do_dynamics_finish
+33,snd_horse_jump_begin,"Agent::handle_movement_actions, Client_network::network_client_process_received_event"
+34,snd_horse_jump_end,Agent::do_dynamics_finish
+35,snd_horse_jump_begin_water,"Agent::handle_movement_actions, Client_network::network_client_process_received_event"
+36,snd_horse_jump_end_water,Agent::do_dynamics_finish
+37,snd_release_bow,Agent::handle_combat_actions_ranged
+38,snd_release_crossbow,Agent::handle_combat_actions_ranged
+39,snd_throw_javelin,Agent::handle_combat_actions_ranged
+40,snd_throw_axe,Agent::handle_combat_actions_ranged
+41,snd_throw_knife,Agent::handle_combat_actions_ranged
+42,snd_throw_stone,Agent::handle_combat_actions_ranged
+43,snd_reload_crossbow,Agent::handle_channel_progress
+44,snd_reload_crossbow_continue,Agent::handle_channel_progress
+45,snd_pull_bow,Agent::handle_channel_progress
+46,snd_pull_arrow,Agent::handle_channel_progress
+47,snd_arrow_pass_by,Missile::tick
+48,snd_bolt_pass_by,Missile::tick
+49,snd_javelin_pass_by,Missile::tick
+50,snd_stone_pass_by,Missile::tick
+51,snd_axe_pass_by,Missile::tick
+52,snd_knife_pass_by,Missile::tick
+53,snd_bullet_pass_by,Missile::tick
+54,snd_incoming_arrow_hit_ground,Missile::tick
+55,snd_incoming_bolt_hit_ground,Missile::tick
+56,snd_incoming_javelin_hit_ground,Missile::tick
+57,snd_incoming_stone_hit_ground,Missile::tick
+58,snd_incoming_axe_hit_ground,Missile::tick
+59,snd_incoming_knife_hit_ground,Missile::tick
+60,snd_incoming_bullet_hit_ground,Missile::tick
+61,snd_outgoing_arrow_hit_ground,Missile::tick
+62,snd_outgoing_bolt_hit_ground,Missile::tick
+63,snd_outgoing_javelin_hit_ground,Missile::tick
+64,snd_outgoing_stone_hit_ground,Missile::tick
+65,snd_outgoing_axe_hit_ground,Missile::tick
+66,snd_outgoing_knife_hit_ground,Missile::tick
+67,snd_outgoing_bullet_hit_ground,Missile::tick
+68,snd_draw_sword,Agent::update_haptic_mode
+69,snd_put_back_sword,Agent::update_haptic_mode
+70,snd_draw_greatsword,Agent::update_haptic_mode
+71,snd_put_back_greatsword,Agent::update_haptic_mode
+72,snd_draw_axe,Agent::update_haptic_mode
+73,snd_put_back_axe,Agent::update_haptic_mode
+74,snd_draw_greataxe,Agent::update_haptic_mode
+75,snd_put_back_greataxe,Agent::update_haptic_mode
+76,snd_draw_spear,Agent::update_haptic_mode
+77,snd_put_back_spear,Agent::update_haptic_mode
+78,snd_draw_crossbow,Agent::update_haptic_mode
+79,snd_put_back_crossbow,Agent::update_haptic_mode
+80,snd_draw_revolver,Agent::update_haptic_mode
+81,snd_put_back_revolver,Agent::update_haptic_mode
+82,snd_draw_dagger,Agent::update_haptic_mode
+83,snd_put_back_dagger,Agent::update_haptic_mode
+84,snd_draw_bow,Agent::update_haptic_mode
+85,snd_put_back_bow,Agent::update_haptic_mode
+86,snd_draw_shield,Agent::update_haptic_mode
+87,snd_put_back_shield,Agent::update_haptic_mode
+88,snd_draw_other,Agent::update_haptic_mode
+89,snd_put_back_other,Agent::update_haptic_mode
+90,snd_body_fall_small,Agent::handle_channel_progress
+91,snd_body_fall_big,Agent::update_entity_parameters
+92,snd_horse_body_fall_begin,none found / 没有找到
+93,snd_horse_body_fall_end,none found / 没有找到
+94,snd_shield_broken,Agent::deliver_damage_to_shield
+95,snd_hide,none found / 没有找到
+96,snd_unhide,none found / 没有找到
+97,snd_neigh,Inventory_window::check
+98,snd_gallop,none found / 没有找到
+99,snd_battle,Map_event::tick
+100,snd_arrow_hit_body,Agent::handle_blows
+101,snd_blunt_hit,Agent::handle_blows
+102,snd_player_hit_by_arrow,Agent::handle_blows
+103,snd_horse_walk,Agent::setup_sound_sample
+104,snd_horse_trot,Agent::setup_sound_sample
+105,snd_horse_canter,Agent::setup_sound_sample
+106,snd_horse_gallop,Agent::setup_sound_sample
+107,snd_horse_breath,none found / 没有找到
+108,snd_horse_snort,Agent::handle_movement_actions
+109,snd_block_fist,Mission::check_attack_clsn
+110,snd_hit_wood_wood,Mission::check_attack_clsn
+111,snd_hit_metal_metal,Mission::check_attack_clsn
+112,snd_hit_wood_metal,Mission::check_attack_clsn
+113,snd_shield_hit_wood_wood,Mission::check_attack_clsn
+114,snd_shield_hit_metal_metal,Mission::check_attack_clsn
+115,snd_shield_hit_wood_metal,Mission::check_attack_clsn
+116,snd_shield_hit_metal_wood,Mission::check_attack_clsn
+117,snd_metal_hit_low_armor_low_damage,Agent::handle_blows
+118,snd_metal_hit_low_armor_high_damage,Inventory_window::check
+119,snd_metal_hit_high_armor_low_damage,Agent::handle_blows
+120,snd_metal_hit_high_armor_high_damage,Agent::handle_blows
+121,snd_wooden_hit_low_armor_low_damage,Agent::handle_blows
+122,snd_wooden_hit_low_armor_high_damage,Agent::handle_blows
+123,snd_wooden_hit_high_armor_low_damage,Agent::handle_blows
+124,snd_wooden_hit_high_armor_high_damage,Agent::handle_blows
+125,snd_mp_arrow_hit_target,Client_network::network_client_process_received_event
+126,snd_release_crossbow_medium,none found / 没有找到
+127,snd_release_crossbow_far,none found / 没有找到
+128,snd_bullet_hit_body,Agent::handle_blows
+129,snd_player_hit_by_bullet,Agent::handle_blows

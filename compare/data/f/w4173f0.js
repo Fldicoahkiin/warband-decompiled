@@ -1,0 +1,1 @@
+FN("w4173f0",{"w": "int FUN_004173f0(undefined4 param_1,int param_2,int param_3,code *param_4)\n\n{\n  param_2 = param_2 * param_3;\n  while (param_3 = param_3 + -1, -1 < param_3) {\n    param_2 = (*param_4)();\n  }\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 23]})

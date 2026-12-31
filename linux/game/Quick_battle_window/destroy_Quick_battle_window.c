@@ -1,0 +1,22 @@
+// Quick_battle_window::~Quick_battle_window()  Linux 0xecffb0
+
+/* Quick_battle_window::~Quick_battle_window() */
+
+void __thiscall Quick_battle_window::~Quick_battle_window(Quick_battle_window *this)
+
+{
+  void *pvVar1;
+  
+  *(undefined ***)this = &PTR__Quick_battle_window_014322b8;
+  pvVar1 = *(void **)(this + 0x158);
+  cur_presentation_container = 0;
+  *(void **)(this + 0x160) = pvVar1;
+  if (pvVar1 != (void *)0x0) {
+    ::operator_delete(pvVar1);
+  }
+  *(undefined **)this = &DAT_014314b0;
+  rglString::~rglString((rglString *)(this + 0xb8));
+  rglString::~rglString((rglString *)(this + 0x20));
+  return;
+}
+

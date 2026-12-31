@@ -1,0 +1,1 @@
+FN("ed0c70",{"l": "/* Initial_window::deactivate() */\n\nvoid Initial_window::deactivate(void)\n\n{\n  rglWindow_manager::clear_all((rglWindow_manager *)&rgl_window_manager);\n  return;\n}", "m": "void Initial_window::deactivate(void)\n\n{\n  rglWindow_manager::clear_all(&DAT_10383a160);\n  return;\n}"},{"d": {}, "mk": ["callees", "vtable"], "wk": [], "n": [2, 5, 0]})

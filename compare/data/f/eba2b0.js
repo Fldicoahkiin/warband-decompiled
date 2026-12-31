@@ -1,0 +1,1 @@
+FN("eba2b0",{"l": "/* CCallback<Steam_manager, GSClientApprove_t, true>::GetCallbackSizeBytes() */\n\nundefined8 CCallback<Steam_manager,GSClientApprove_t,true>::GetCallbackSizeBytes(void)\n\n{\n  return 0x10;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

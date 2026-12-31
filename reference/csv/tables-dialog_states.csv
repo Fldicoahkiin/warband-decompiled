@@ -1,0 +1,16 @@
+﻿Number 编号,State 状态,When the program begins here,程序什么时候从这里开始,Confidence 把握,Functions 函数
+0,start,"A person in a scene is addressed with the action key, or start_mission_conversation runs",在场景里用动作键与人交谈，或执行 start_mission_conversation,certain,"Tactical_window::check, start_mission_conversation"
+1,party_encounter,Meeting a party on the map,在大地图上遇到部队,certain,Meeting_redirector::redirect
+2,prisoner_liberated,A hero was freed after a battle,战斗后解救了一名英雄,certain,Meeting_redirector::redirect
+3,enemy_defeated,A hero was beaten in a battle,战斗中击败了一名英雄,certain,Meeting_redirector::redirect
+4,party_relieved,A party was helped in a battle,战斗中援助了一支部队,certain,Meeting_redirector::redirect
+5,event_triggered,start_map_conversation was called,执行了 start_map_conversation,certain,"Map_window::check, start_map_conversation"
+6,close_window,As the next state of a line: ends the conversation,作为一句话之后的状态：结束对话,certain,Conversation_manager::get_window_change
+7,trade,An ordinary state. The name stands in the list because the program of 1.011 opened a screen on it; in 1.174 scripts do that with change_screen_….,普通的状态。1.011 的程序遇到它会打开对应界面，所以列表里保留了名字；1.174 由脚本用 change_screen_… 打开。,likely,
+8,exchange_members,The same,同上,likely,
+9,trade_prisoners,The same,同上,likely,
+10,buy_mercenaries,The same,同上,likely,
+11,view_char,The same,同上,likely,
+12,training,The same,同上,likely,
+13,member_chat,Talking to a hero of the party from the party screen,在部队界面与自己队里的英雄交谈,certain,Party_window::check
+14,prisoner_chat,Talking to a prisoner from the party screen,在部队界面与俘虏交谈,certain,Party_window::check

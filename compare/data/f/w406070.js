@@ -1,0 +1,1 @@
+FN("w406070",{"w": "void FUN_00406070(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = *(int *)(param_1 + 8);\n  if (*(char *)(iVar1 + 0x39) == '\\0') {\n    do {\n      iVar1 = *(int *)(iVar1 + 8);\n    } while (*(char *)(iVar1 + 0x39) == '\\0');\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

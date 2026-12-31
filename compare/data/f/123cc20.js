@@ -1,0 +1,1 @@
+FN("123cc20",{"l": "void FUN_0123cc20(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpLinearParametricCurve_019c72f0;\n  return;\n}", "m": "void FUN_10083eec0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_100dc4dc0;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

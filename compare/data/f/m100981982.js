@@ -1,0 +1,1 @@
+FN("m100981982",{"m": "long FUN_100981982(long param_1,undefined8 *param_2)\n\n{\n  *param_2 = *(undefined8 *)(*(long *)(param_1 + 0xb8) + (long)*(int *)(param_1 + 0xb0));\n  *(int *)(param_1 + 0xb0) = *(int *)(param_1 + 0xb0) + 8;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 10, 0]})

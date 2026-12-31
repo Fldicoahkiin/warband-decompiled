@@ -1,0 +1,1 @@
+FN("10804e0",{"l": "/* Agent::check_alarm() */\n\nvoid __thiscall Agent::check_alarm(Agent *this)\n\n{\n  if (((byte)this[0xac8] & 1) == 0) {\n    FUN_01080380();\n    return;\n  }\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

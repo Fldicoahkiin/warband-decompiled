@@ -1,0 +1,1 @@
+FN("13452c0",{"l": "void FUN_013452c0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkxVertexIntDataChannel_019d5530;\n  return;\n}", "m": "void FUN_10001f800(undefined8 *param_1)\n\n{\n  *param_1 = PTR_vtable_100c10410 + 0x10;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 4, 0]})

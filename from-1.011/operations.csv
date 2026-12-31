@@ -1,0 +1,1047 @@
+﻿number,operation,status,parameters,1.011 (en),1.174 (en),1.011 (zh),1.174 (zh),basis,1.011 source line,1.174 Linux address
+12,try_for_agents,extended,"<destination>, [<position_no>] [<radius_fixed_point>]",Walks through every agent in the mission.,"Two optional parameters were added, a position register and a radius (fixed point). With both given, only agents within the radius are visited. Position register 0 is treated as not given.",遍历场上全部单位。,增加两个可选参数：位置寄存器和半径（定点数）。两者都给出时，只遍历该半径内的单位。位置寄存器 0 视为未给出。,read,,0x1054aa0
+16,try_for_prop_instances,added,"<destination>, [<scene_prop_id>]",,"Loop over the scene props in the mission. Optional parameters: a prop kind, and an object type.",,遍历场景中的物件。可选参数：物件种类、对象类型。,read,,0x1054aa0
+17,try_for_players,added,"<destination>, [skip_server]",,Loop over the players on the server. Optional parameter: 1 skips the server itself.,,遍历服务器上的玩家。可选参数：1 表示跳过服务器自身。,read,,0x1054aa0
+30,ge,unchanged,"<value>, <value>",,,,,read,2080,0x102b4ad
+31,eq,unchanged,"<value>, <value>",,,,,read,2086,0x1042766
+32,gt,unchanged,"<value>, <value>",,,,,read,2092,0x1042750
+33,is_between,unchanged,"<value>, <lower_bound>, <upper_bound>",,,,,read,2098,0x1042720
+36,entering_town,unchanged,<town_id>,,,,,read,2105,0x10425c9
+37,map_free,unchanged,,,,,,read,2119,0x10425b5
+39,encountered_party_is_attacker,unchanged,,,,,,read,2122,0x104259c
+42,conversation_screen_is_active,unchanged,,,,,,read,2125,0x104257c
+44,in_meta_mission,unchanged,,,,,,read,2128,0x1042570
+47,set_player_troop,unchanged,<troop_id>,,,,,read,2131,0x104242e
+50,store_repeat_object,unchanged,,,,,,read,2135,0x1042402
+53,is_cheat_mode_enabled,added,,,Condition: cheats are enabled. Absent from the official header.,,条件：作弊已开启。官方头文件未列出。,read,,0x104277c
+55,get_operation_set_version,added,<destination>,,Stores 9999.,,写入 9999。,read,,0x10423e0
+58,set_physics_delta_time,added,<fixed_value>,,Sets the time step of the physics simulation. No effect on Linux and macOS.,,设定物理模拟的时间步长。在 Linux 和 macOS 上无效。,read,,0x102b430
+60,set_result_string,unchanged,<string_id>,,,,,read,2138,0x104224f
+61,is_camera_in_first_person,added,,,Condition: the camera is in first person.,,条件：镜头处于第一人称。,read,,0x1042238
+62,set_camera_in_first_person,added,<value>,,Switches between first person (1) and third person (0).,,切换第一人称（1）和第三人称（0）。,handler,,0x1042200
+65,game_key_get_mapped_key_name,added,"<string_register>, <game_key>",,Stores the name of the key bound to a game key in a string register.,,把某个游戏按键当前绑定的键名写入字符串寄存器。,handler,,0x10424a8
+70,key_is_down,changed,<key_id>,True while the key is held.,"The same, except that it is always false while the script console is open.",按键按住时为真。,相同；但脚本控制台打开期间一律为假。,read,2142,0x1042460
+71,key_clicked,changed,<key_id>,True in the frame in which the key goes down.,"The same, except that it is always false while the script console is open.",按键按下的那一帧为真。,相同；但脚本控制台打开期间一律为假。,read,2146,0x1042520
+72,game_key_is_down,changed,<game_key_id>,"37 game keys, numbers 0 to 36.","52 game keys, numbers 0 to 51. **The numbers from 8 upwards mean other keys**, see [Game keys](#keys). Always false while the script console is open.",共 37 个游戏按键，编号 0 至 36。,共 52 个游戏按键，编号 0 至 51。**自编号 8 起所指的按键已经不同**，见[游戏按键](#keys)。脚本控制台打开期间一律为假。,read,2150,0x1042190
+73,game_key_clicked,changed,<game_key_id>,"37 game keys, numbers 0 to 36.","52 game keys, numbers 0 to 51. **The numbers from 8 upwards mean other keys**, see [Game keys](#keys). Always false while the script console is open.",共 37 个游戏按键，编号 0 至 36。,共 52 个游戏按键，编号 0 至 51。**自编号 8 起所指的按键已经不同**，见[游戏按键](#keys)。脚本控制台打开期间一律为假。,read,2154,0x10420f8
+75,mouse_get_position,unchanged,<position_no>,,,,,read,2158,0x10420a0
+77,omit_key_once,added,<key_id>,,The game ignores the next press of this key.,,游戏忽略该键的下一次按下。,read,,0x1042056
+78,clear_omitted_keys,added,,,Clears the list of keys to ignore.,,清空待忽略的按键列表。,read,,0x1042043
+90,get_global_cloud_amount,unchanged,<destination>,,,,,read,2167,0x1042004
+91,set_global_cloud_amount,unchanged,<value>,,,,,read,2170,0x1041fc4
+92,get_global_haze_amount,unchanged,<destination>,,,,,read,2174,0x1041f85
+93,set_global_haze_amount,unchanged,<value>,,,,,read,2177,0x1041f45
+101,hero_can_join,changed,[party_id],Main party (0): succeeds when the companion limit leaves room and fewer than 32 companion rows are in use. Other parties: succeeds when fewer than 32 companion rows are in use.,Main party: only the companion limit counts. Other parties: always succeeds.,主队（0）：同伴上限尚有空位，且同伴行数少于 32 时成功。其他部队：同伴行数少于 32 时成功。,主队：只看同伴上限。其他部队：一律成功。,read,2183,0x1041e91
+102,hero_can_join_as_prisoner,changed,[party_id],Main party (0): succeeds when the prisoner limit leaves room and fewer than 32 prisoner rows are in use. Other parties: succeeds when fewer than 32 prisoner rows are in use.,Main party: only the prisoner limit counts. Other parties: always succeeds.,主队（0）：俘虏上限尚有空位，且俘虏行数少于 32 时成功。其他部队：俘虏行数少于 32 时成功。,主队：只看俘虏上限。其他部队：一律成功。,read,2202,0x1041de8
+103,party_can_join,changed,,"Besides the size limits, checks that the receiving party has free rows (32 for companions, 32 for prisoners) for every troop kind it does not have yet.",Checks the size limits only.,除人数上限外，还检查接收方是否有空行（同伴 32 行、俘虏 32 行）容纳它尚未拥有的兵种。,只检查人数上限。,read,2220,0x1041db0
+104,party_can_join_as_prisoner,changed,,"Besides the size limits, checks that the receiving party has free rows (32 for companions, 32 for prisoners) for every troop kind it does not have yet.",Checks the size limits only.,除人数上限外，还检查接收方是否有空行（同伴 32 行、俘虏 32 行）容纳它尚未拥有的兵种。,只检查人数上限。,read,2226,0x1041d72
+105,troops_can_join,changed,<value>,Succeeds when the companion limit has room for that many and at least one of the 32 companion rows is free.,Only the companion limit counts.,同伴上限容得下该人数，且 32 个同伴行至少空一行时成功。,只看同伴上限。,read,2232,0x1041cd0
+106,troops_can_join_as_prisoner,changed,<value>,Succeeds when the prisoner limit has room for that many and at least one of the 32 prisoner rows is free.,Only the prisoner limit counts.,俘虏上限容得下该人数，且 32 个俘虏行至少空一行时成功。,只看俘虏上限。,read,2246,0x1041c38
+107,party_can_join_party,changed,"<joiner_party_id>, <host_party_id>, [flip_prisoners]","Besides the size limits, checks that the receiving party has free rows (32 for companions, 32 for prisoners) for every troop kind it does not have yet.",Checks the size limits only.,除人数上限外，还检查接收方是否有空行（同伴 32 行、俘虏 32 行）容纳它尚未拥有的兵种。,只检查人数上限。,read,2260,0x1041be0
+108,party_end_battle,added,<party_no>,,Ends the battle the party is in on the campaign map.,,结束该部队在大地图上参与的战斗。,handler,,0x1041b4d
+110,main_party_has_troop,unchanged,<troop_id>,,,,,read,2265,0x1041ac0
+130,party_is_in_town,unchanged,"<party_id_1>, <party_id_2>",,,,,read,2273,0x1041a48
+131,party_is_in_any_town,unchanged,<party_id>,,,,,read,2282,0x1041a08
+132,party_is_active,unchanged,<party_id>,,,,,read,2286,0x10419a5
+150,player_has_item,unchanged,<item_id>,,,,,read,2295,0x1041912
+151,troop_has_item_equipped,unchanged,"<troop_id>, <item_id>",,,,,read,2303,0x10418b0
+152,troop_is_mounted,unchanged,<troop_id>,,,,,read,2316,0x1041870
+153,troop_is_guarantee_ranged,unchanged,<troop_id>,,,,,read,2321,0x1041828
+154,troop_is_guarantee_horse,unchanged,<troop_id>,,,,,read,2330,0x10417e0
+200,check_quest_active,unchanged,<quest_id>,,,,,read,2339,0x10417a0
+201,check_quest_finished,unchanged,<quest_id>,,,,,read,2343,0x1041760
+202,check_quest_succeeded,unchanged,<quest_id>,,,,,read,2347,0x1041720
+203,check_quest_failed,unchanged,<quest_id>,,,,,read,2351,0x10416d8
+204,check_quest_concluded,unchanged,<quest_id>,,,,,read,2355,0x1041695
+250,is_trial_version,added,,,Condition: the game runs as a trial version.,,条件：游戏以试用版运行。,read,,0x1041685
+255,is_edit_mode_enabled,added,,,Condition: edit mode is enabled.,,条件：编辑模式已开启。,read,,0x1041675
+260,options_get_damage_to_player,added,<destination>,,"Stores the option ""damage to player"": 0, 1, 2.",,读取选项“玩家受到的伤害”：0、1、2。,read,,0x1041650
+261,options_set_damage_to_player,added,<value>,,"Sets the option ""damage to player"".",,设定选项“玩家受到的伤害”。,read,,0x104162d
+262,options_get_damage_to_friends,added,<destination>,,"Stores the option ""damage to friends"": 0, 1, 2.",,读取选项“友军受到的伤害”：0、1、2。,read,,0x1041608
+263,options_set_damage_to_friends,added,<value>,,"Sets the option ""damage to friends"".",,设定选项“友军受到的伤害”。,read,,0x10415e5
+264,options_get_combat_ai,added,<destination>,,"Stores the option ""combat AI"": 0 good, 1 average, 2 poor.",,读取选项“战斗 AI”：0 好，1 中，2 差。,read,,0x10415c0
+265,options_set_combat_ai,added,<value>,,"Sets the option ""combat AI"".",,设定选项“战斗 AI”。,read,,0x104159d
+266,options_get_campaign_ai,added,<destination>,,"Stores the option ""campaign AI"": 0 good, 1 average, 2 poor.",,读取选项“战役 AI”：0 好，1 中，2 差。,read,,0x1041578
+267,options_set_campaign_ai,added,<value>,,"Sets the option ""campaign AI"".",,设定选项“战役 AI”。,read,,0x1041555
+268,options_get_combat_speed,added,<destination>,,"Stores the option ""combat speed"", 0 to 4.",,读取选项“战斗速度”，0 至 4。,read,,0x1041530
+269,options_set_combat_speed,added,<value>,,"Sets the option ""combat speed"".",,设定选项“战斗速度”。,read,,0x104150c
+270,options_get_battle_size,added,<destination>,,"Stores the battle size slider, 0 to 1000.",,读取战场大小滑块，0 至 1000。,read,,0x10414d8
+271,options_set_battle_size,added,<value>,,"Sets the battle size slider, 0 to 1000.",,设定战场大小滑块，0 至 1000。,read,,0x10414a3
+350,profile_get_banner_id,added,<destination>,,Stores the banner of the current multiplayer profile.,,读取当前联机档案的旗帜。,read,,0x1031f13
+351,profile_set_banner_id,added,<value>,,Sets the banner of the current multiplayer profile.,,设定当前联机档案的旗帜。,read,,0x1031eb9
+370,get_achievement_stat,added,"<destination>, <achievement_id>, <stat_index>",,Stores a counter of an achievement. Always -1 on macOS.,,读取成就的一个计数。在 macOS 上恒为 -1。,handler,,0x103228d
+371,set_achievement_stat,added,"<achievement_id>, <stat_index>, <value>",,Sets a counter of an achievement. No effect on macOS.,,设定成就的一个计数。在 macOS 上无效。,handler,,0x1031e98
+372,unlock_achievement,added,<achievement_id>,,"Unlocks an achievement, 0 to 80. No effect on macOS.",,解锁成就，编号 0 至 80。在 macOS 上无效。,handler,,0x10322fe
+380,send_message_to_url,added,"<string_id>, <encode_url>",,Sends a request to a web address in the background. `script_game_receive_url_response` receives the answer.,,在后台访问一个网址，结果交给 `script_game_receive_url_response`。,handler,,0x1032122
+388,multiplayer_send_message_to_server,added,<message_type>,,"Sends a message to the server. On the server itself, `script_game_receive_network_message` runs at once.",,向服务器发送一条消息。在服务器本机上直接运行 `script_game_receive_network_message`。,read,,0x10322c3
+389,multiplayer_send_int_to_server,added,"<message_type>, <value>",,The same with one number.,,同上，附带一个数。,read,,0x1031d78
+390,multiplayer_send_2_int_to_server,added,"<message_type>, <value>, <value>",,The same with two numbers.,,同上，附带两个数。,read,,0x1032248
+391,multiplayer_send_3_int_to_server,added,"<message_type>, <value>, <value>, <value>",,The same with three numbers.,,同上，附带三个数。,read,,0x10320d8
+392,multiplayer_send_4_int_to_server,added,"<message_type>, <value>, <value>, <value>, <value>",,The same with four numbers.,,同上，附带四个数。,read,,0x10321f8
+393,multiplayer_send_string_to_server,added,"<message_type>, <string_id>",,The same with a string.,,同上，附带一个字符串。,read,,0x1031db8
+394,multiplayer_send_message_to_player,added,"<player_id>, <message_type>",,Server: sends a message to one player.,,服务器：向一名玩家发送一条消息。,read,,0x1032038
+395,multiplayer_send_int_to_player,added,"<player_id>, <message_type>, <value>",,The same with one number.,,同上，附带一个数。,read,,0x1031f80
+396,multiplayer_send_2_int_to_player,added,"<player_id>, <message_type>, <value>, <value>",,The same with two numbers.,,同上，附带两个数。,read,,0x1031cb0
+397,multiplayer_send_3_int_to_player,added,"<player_id>, <message_type>, <value>, <value>, <value>",,The same with three numbers.,,同上，附带三个数。,read,,0x1031bd0
+398,multiplayer_send_4_int_to_player,added,"<player_id>, <message_type>, <value>, <value>, <value>, <value>",,The same with four numbers.,,同上，附带四个数。,read,,0x1031998
+399,multiplayer_send_string_to_player,added,"<player_id>, <message_type>, <string_id>",,The same with a string.,,同上，附带一个字符串。,read,,0x103186a
+400,get_max_players,added,<destination>,,"Stores 250, the size of the player table.",,写入 250，即玩家表的大小。,read,,0x1031848
+401,player_is_active,added,<player_id>,,Condition: the player is connected and ready.,,条件：该玩家已连接并就绪。,read,,0x1031808
+402,player_get_team_no,added,"<destination>, <player_id>",,Stores the player's team.,,读取玩家的队伍。,read,,0x1031b78
+403,player_set_team_no,added,"<destination>, <player_id>",,"Puts the player on a team, 0 to 3.",,把玩家分到某队，0 至 3。,handler,,0x1031a90
+404,player_get_troop_id,added,"<destination>, <player_id>",,Stores the player's troop.,,读取玩家的兵种。,read,,0x1031b20
+405,player_set_troop_id,added,"<destination>, <player_id>",,Sets the player's troop; -1 for none.,,设定玩家的兵种，-1 表示无。,handler,,0x1031758
+406,player_get_agent_id,added,"<destination>, <player_id>",,"Stores the player's agent, or -1.",,读取玩家控制的单位，没有时为 -1。,read,,0x10316b0
+407,player_get_gold,added,"<destination>, <player_id>",,Stores the player's gold.,,读取玩家的金钱。,read,,0x1031658
+408,player_set_gold,added,"<player_id>, <value>, <max_value>",,Sets the player's gold and tells the client. Optional parameter: an upper limit.,,设定玩家的金钱并通知客户端。可选参数：上限。,read,,0x1031570
+409,player_spawn_new_agent,added,"<player_id>, <entry_point>",,"Asks for a new agent for the player at an entry point, 0 to 127.",,要求在入口点（0 至 127）为玩家生成单位。,read,,0x1031520
+410,player_add_spawn_item,added,"<player_id>, <item_slot_no>, <item_id>",,Adds an item to the equipment the player spawns with.,,向玩家出生时的装备中加入一件物品。,handler,,0x1031498
+411,multiplayer_get_my_team,added,<destination>,,Stores the team of the player at this computer.,,读取本机玩家的队伍。,read,,0x1031448
+412,multiplayer_get_my_troop,added,<destination>,,Stores the troop of the player at this computer.,,读取本机玩家的兵种。,read,,0x10313f8
+413,multiplayer_set_my_troop,added,<destination>,,Sets the troop of the player at this computer.,,设定本机玩家的兵种。,read,,0x1031388
+414,multiplayer_get_my_gold,added,<destination>,,Stores the gold of the player at this computer.,,读取本机玩家的金钱。,read,,0x1031260
+415,multiplayer_get_my_player,added,<destination>,,"Stores the number of the player at this computer, or -1.",,读取本机玩家的编号，没有时为 -1。,read,,0x1031220
+416,multiplayer_clear_scene,added,,,"Removes agents and loose objects from the scene, on the clients too.",,清除场上的单位和散落物，客户端同步。,handler,,0x10311c8
+417,multiplayer_is_server,added,,,Condition: this program is a server.,,条件：本程序是服务器。,read,,0x10311b0
+418,multiplayer_is_dedicated_server,added,,,Condition: this program is a dedicated server.,,条件：本程序是专用服务器。,read,,0x10311a0
+419,game_in_multiplayer_mode,added,,,Condition: the game is in multiplayer mode.,,条件：处于联机模式。,read,,0x103117c
+420,multiplayer_make_everyone_enemy,added,,,"Makes teams 0 to 6 enemies of everyone, their own members included; team 7 becomes neutral.",,使 0 至 6 队与所有人为敌，包括本队成员；7 队变为中立。,read,,0x1031140
+421,player_control_agent,added,"<player_id>, <agent_id>",,Gives the player control of an agent.,,让玩家控制某个单位。,handler,,0x10310c5
+422,player_get_item_id,added,"<destination>, <player_id>, <item_slot_no>",,Server: stores the item a player chose for a slot.,,服务器：读取玩家为某栏位选择的物品。,read,,0x1031308
+423,player_get_banner_id,added,"<destination>, <player_id>",,Stores the player's banner.,,读取玩家的旗帜。,read,,0x10312b0
+424,game_get_reduce_campaign_ai,added,<destination>,,"Stores the option ""campaign AI""; same as 266.",,读取选项“战役 AI”，与 266 相同。,read,,0x10310a0
+425,multiplayer_find_spawn_point,added,"<destination>, <team_no>, <examine_all_spawn_points>, <is_horseman>",,"Finds a spawn point for a team, away from enemies.",,为一支队伍寻找远离敌人的出生点。,handler,,0x1030ea0
+426,set_spawn_effector_scene_prop_kind,added,<team_no> <scene_prop_kind_no>,,Names the kind of scene prop that marks spawn areas for a team.,,指定标示某队出生区域的物件种类。,read,,0x1030e50
+427,set_spawn_effector_scene_prop_id,added,<scene_prop_id>,,Names one of up to 20 scene props that influence spawn points.,,指定影响出生点的物件，最多 20 个。,read,,0x1030e10
+429,player_set_is_admin,added,"<player_id>, <value>",,"Makes the player an administrator, or takes the right away.",,授予或取消玩家的管理员权限。,read,,0x1030dc0
+430,player_is_admin,added,<player_id>,,Condition: the player is an administrator. Always true on a hosted (non-dedicated) server.,,条件：玩家是管理员。在非专用服务器上恒为真。,read,,0x1030d78
+431,player_get_score,added,"<destination>, <player_id>",,Stores the player's score.,,读取玩家的得分。,read,,0x1030d20
+432,player_set_score,added,"<player_id>, <value>",,Sets the player's score.,,设定玩家的得分。,read,,0x1030cd8
+433,player_get_kill_count,added,"<destination>, <player_id>",,Stores the player's kills.,,读取玩家的击杀数。,read,,0x1030c80
+434,player_set_kill_count,added,"<player_id>, <value>",,Sets the player's kills.,,设定玩家的击杀数。,read,,0x1030c38
+435,player_get_death_count,added,"<destination>, <player_id>",,Stores the player's deaths.,,读取玩家的死亡数。,read,,0x1030be0
+436,player_set_death_count,added,"<player_id>, <value>",,Sets the player's deaths.,,设定玩家的死亡数。,read,,0x1030b98
+437,player_get_ping,added,"<destination>, <player_id>",,Stores the player's ping.,,读取玩家的延迟。,read,,0x1030b40
+438,player_is_busy_with_menus,added,<player_id>,,Condition: the player has a menu open.,,条件：玩家正打开菜单。,read,,0x1030b08
+439,player_get_is_muted,added,"<destination>, <player_id>",,Stores whether the player is muted.,,读取玩家是否被禁言。,read,,0x1030ab0
+440,player_set_is_muted,added,"<player_id>, <value>, [mute_for_everyone]",,"Mutes the player here, or for everyone with the third parameter (server).",,在本机屏蔽该玩家的发言；第三个参数可使其对所有人禁言（服务器）。,read,,0x1030a40
+441,player_get_unique_id,added,"<destination>, <player_id>",,Server: stores the player's unique number.,,服务器：读取玩家的唯一编号。,read,,0x10309e0
+442,player_get_gender,added,"<destination>, <player_id>",,Stores the player's gender.,,读取玩家的性别。,read,,0x1030990
+450,team_get_bot_kill_count,added,"<destination>, <team_id>",,Stores the kills made by the team's bots.,,读取该队机器人的击杀数。,read,,0x1030950
+451,team_set_bot_kill_count,added,"<destination>, <team_id>",,Sets the kills made by the team's bots.,,设定该队机器人的击杀数。,read,,0x1030920
+452,team_get_bot_death_count,added,"<destination>, <team_id>",,Stores the deaths of the team's bots.,,读取该队机器人的死亡数。,read,,0x10308e0
+453,team_set_bot_death_count,added,"<destination>, <team_id>",,Sets the deaths of the team's bots.,,设定该队机器人的死亡数。,read,,0x10308a0
+454,team_get_kill_count,added,"<destination>, <team_id>",,Stores the team's kills.,,读取该队的击杀数。,read,,0x104d680
+455,team_get_score,added,"<destination>, <team_id>",,Stores the team's score.,,读取该队的得分。,read,,0x104d640
+456,team_set_score,added,"<team_id>, <value>",,Sets the team's score.,,设定该队的得分。,read,,0x104d480
+457,team_set_faction,added,"<team_id>, <faction_id>",,Sets the faction of team 0 or 1 for the next map.,,设定 0 队或 1 队在下一张地图使用的派系。,read,,0x104d430
+458,team_get_faction,added,"<destination>, <team_id>",,Stores the faction of team 0 or 1.,,读取 0 队或 1 队的派系。,read,,0x104d568
+459,player_save_picked_up_items_for_next_spawn,added,<player_id>,,Server: the player keeps picked-up items at the next spawn.,,服务器：玩家下次出生时保留捡到的物品。,handler,,0x104d510
+460,player_get_value_of_original_items,added,<player_id>,,Server: stores the value of the player's equipment without the troop's default items.,,服务器：读取玩家装备的价值，不计兵种自带的物品。,handler,,0x104d5b0
+461,player_item_slot_is_picked_up,added,"<player_id>, <item_slot_no>",,Server condition: the item in the slot was picked up.,,服务器条件：该栏位的物品是捡来的。,handler,,0x104d0e0
+465,kick_player,added,<player_id>,,Server: removes a player from the game. Administrators cannot be kicked.,,服务器：踢出玩家。管理员不能被踢出。,handler,,0x104aec0
+466,ban_player,added,"<player_id>, <value>, <player_id>",,"Server: bans a player, for a time or permanently, and kicks them.",,服务器：封禁玩家（临时或永久）并踢出。,handler,,0x104adb8
+467,save_ban_info_of_player,added,<player_id>,,Server: remembers who a player is so that they can be banned after leaving.,,服务器：记下玩家的身份，供其离开后封禁。,read,,0x104ad10
+468,ban_player_using_saved_ban_info,added,,,Server: bans the player remembered with 467 for a time.,,服务器：临时封禁由 467 记下的玩家。,handler,,0x104ac60
+470,start_multiplayer_mission,added,"<mission_template_id>, <scene_id>, <started_manually>",,Server: starts a mission on a scene.,,服务器：在指定场景开始任务。,read,,0x104abca
+473,server_add_message_to_log,added,<string_id>,,No effect on any platform.,,在所有平台上都无效。,read,,0x102b430
+475,server_get_renaming_server_allowed,added,<destination>,,Stores whether the server may be renamed.,,读取服务器是否允许改名。,read,,0x104aba5
+476,server_get_changing_game_type_allowed,added,<destination>,,Stores whether the game type may be changed.,,读取是否允许更换游戏类型。,read,,0x104ab80
+477,server_set_anti_cheat,added,<value>,,Turns Valve Anti-Cheat on or off. No effect on macOS.,,开关反作弊（VAC）。在 macOS 上无效。,read,,0x104ab50
+478,server_get_combat_speed,added,<destination>,,Stores the server's combat speed.,,读取服务器的战斗速度。,read,,0x104cfe8
+479,server_set_combat_speed,added,<value>,,"Sets the server's combat speed, 0 to 4.",,设定服务器的战斗速度，0 至 4。,handler,,0x104cfa0
+480,server_get_friendly_fire,added,<destination>,,Stores whether ranged friendly fire is on.,,读取远程友军伤害是否开启。,read,,0x104cf68
+481,server_set_friendly_fire,added,<value>,,Turns ranged friendly fire on or off.,,开关远程友军伤害。,read,,0x104cf38
+482,server_get_control_block_dir,added,<destination>,,"Stores the blocking control: 0 automatic, 1 mouse movement.",,读取格挡方式：0 自动，1 鼠标方向。,read,,0x104cf00
+483,server_set_control_block_dir,added,<value>,,Sets the blocking control.,,设定格挡方式。,handler,,0x104ceb8
+484,server_set_password,added,<string_id>,,Sets the server's password.,,设定服务器密码。,read,,0x104ce38
+485,server_get_add_to_game_servers_list,added,<destination>,,Stores whether the server appears in the public list.,,读取服务器是否列入公开列表。,read,,0x104cdfe
+486,server_set_add_to_game_servers_list,added,<value>,,Shows or hides the server in the public list.,,设定服务器是否列入公开列表。,read,,0x104d4e8
+487,server_get_ghost_mode,added,<destination>,,"Stores the spectator mode, 0 to 3.",,读取观战模式，0 至 3。,read,,0x104d4b0
+488,server_set_ghost_mode,added,<value>,,"Sets the spectator mode, 0 to 3.",,设定观战模式，0 至 3。,handler,,0x104d328
+489,server_set_name,added,<string_id>,,"Sets the server's name, if renaming is allowed.",,在允许改名时设定服务器名称。,read,,0x104d288
+490,server_get_max_num_players,added,<destination>,,Stores the highest number of players.,,读取玩家人数上限。,read,,0x1047ff0
+491,server_set_max_num_players,added,<value>,,"Sets the highest number of players, 2 to 200.",,设定玩家人数上限，2 至 200。,read,,0x1047fb0
+492,server_set_welcome_message,added,<string_id>,,Sets the welcome message.,,设定欢迎信息。,read,,0x1047f00
+493,server_get_melee_friendly_fire,added,<destination>,,Stores whether melee friendly fire is on.,,读取近战友军伤害是否开启。,read,,0x1047ec4
+494,server_set_melee_friendly_fire,added,<value>,,Turns melee friendly fire on or off.,,开关近战友军伤害。,read,,0x104a370
+495,server_get_friendly_fire_damage_self_ratio,added,<destination>,,"Stores the share of friendly-fire damage that returns to the attacker, in percent.",,读取友军伤害返还给攻击者的百分比。,read,,0x104a338
+496,server_set_friendly_fire_damage_self_ratio,added,<value>,,"Sets that share, 0 to 100.",,设定该百分比，0 至 100。,read,,0x104a308
+497,server_get_friendly_fire_damage_friend_ratio,added,<destination>,,"Stores the share of friendly-fire damage the victim takes, in percent.",,读取受害友军承受的百分比。,read,,0x104a2d0
+498,server_set_friendly_fire_damage_friend_ratio,added,<value>,,"Sets that share, 0 to 100.",,设定该百分比，0 至 100。,read,,0x104a2a0
+499,server_get_anti_cheat,added,<destination>,,Stores the anti-cheat setting.,,读取反作弊设置。,read,,0x104a268
+500,troop_set_slot,unchanged,"<troop_id>, <slot_no>, <value>",,,,,read,2361,0x104a1d8
+501,party_set_slot,unchanged,"<party_id>, <slot_no>, <value>",,,,,read,2365,0x104a148
+502,faction_set_slot,unchanged,"<faction_id>, <slot_no>, <value>",,,,,read,2369,0x104a0b8
+503,scene_set_slot,unchanged,"<scene_id>, <slot_no>, <value>",,,,,read,2373,0x104a028
+504,party_template_set_slot,changed,"<party_template_id>, <slot_no>, <value>","The slot number must be below the **number of party templates**; higher slots are silently not written. Reading (524, 544, 564) has no such limit.","Slots 0 to 1,048,575, as for every other kind of slot.",槽位号必须小于**部队模板的数量**，超过的写入被忽略且不报错。读取（524、544、564）没有这一限制。,"槽位号 0 至 1,048,575，与其他各类槽位一致。",read,2377,0x1049fa0
+505,agent_set_slot,unchanged,"<agent_id>, <slot_no>, <value>",,,,,read,2382,0x1049ef0
+506,quest_set_slot,unchanged,"<quest_id>, <slot_no>, <value>",,,,,read,2386,0x1049e60
+507,item_set_slot,unchanged,"<item_id>, <slot_no>, <value>",,,,,read,2390,0x1049dd8
+508,player_set_slot,added,"<player_id>, <slot_no>, <value>",,Writes a slot of a player.,,写入玩家的槽位。,read,,0x1049d50
+509,team_set_slot,added,"<team_id>, <slot_no>, <value>",,"Writes a slot of a team, 0 to 7.",,写入队伍（0 至 7）的槽位。,read,,0x1049cd0
+510,scene_prop_set_slot,added,"<scene_prop_instance_id>, <slot_no>, <value>",,Writes a slot of a scene prop instance.,,写入场景物件实例的槽位。,read,,0x104a764
+520,troop_get_slot,unchanged,"<destination>, <troop_id>, <slot_no>",,,,,read,2395,0x104a6e0
+521,party_get_slot,unchanged,"<destination>, <party_id>, <slot_no>",,,,,read,2401,0x104a656
+522,faction_get_slot,unchanged,"<destination>, <faction_id>, <slot_no>",,,,,read,2407,0x104a5d2
+523,scene_get_slot,unchanged,"<destination>, <scene_id>, <slot_no>",,,,,read,2413,0x104a54e
+524,party_template_get_slot,unchanged,"<destination>, <party_template_id>, <slot_no>",,,,,read,2419,0x104a4d1
+525,agent_get_slot,unchanged,"<destination>, <agent_id>, <slot_no>",,,,,read,2425,0x104a424
+526,quest_get_slot,unchanged,"<destination>, <quest_id>, <slot_no>",,,,,read,2431,0x104a3a0
+527,item_get_slot,unchanged,"<destination>, <item_id>, <slot_no>",,,,,read,2437,0x104a9bd
+528,player_get_slot,added,"<destination>, <player_id>, <slot_no>",,Reads a slot of a player.,,读取玩家的槽位。,read,,0x104a930
+529,team_get_slot,added,"<destination>, <player_id>, <slot_no>",,Reads a slot of a team.,,读取队伍的槽位。,read,,0x104a8c0
+530,scene_prop_get_slot,added,"<destination>, <scene_prop_instance_id>, <slot_no>",,Reads a slot of a scene prop instance.,,读取场景物件实例的槽位。,read,,0x104a810
+540,troop_slot_eq,unchanged,"<troop_id>, <slot_no>, <value>",,,,,read,2444,0x104aa98
+541,party_slot_eq,unchanged,"<party_id>, <slot_no>, <value>",,,,,read,2449,0x104aa3a
+542,faction_slot_eq,unchanged,"<faction_id>, <slot_no>, <value>",,,,,read,2454,0x104aaf0
+543,scene_slot_eq,unchanged,"<scene_id>, <slot_no>, <value>",,,,,read,2459,0x1040bb8
+544,party_template_slot_eq,unchanged,"<party_template_id>, <slot_no>, <value>",,,,,read,2464,0x104b858
+545,agent_slot_eq,unchanged,"<agent_id>, <slot_no>, <value>",,,,,read,2469,0x104b7d0
+546,quest_slot_eq,unchanged,"<quest_id>, <slot_no>, <value>",,,,,read,2474,0x104b770
+547,item_slot_eq,unchanged,"<item_id>, <slot_no>, <value>",,,,,read,2479,0x104b718
+548,player_slot_eq,added,"<player_id>, <slot_no>, <value>",,Condition: a player's slot equals a value.,,条件：玩家的槽位等于某值。,read,,0x104b6b8
+549,team_slot_eq,added,"<team_id>, <slot_no>, <value>",,Condition: a team's slot equals a value.,,条件：队伍的槽位等于某值。,read,,0x104b660
+550,scene_prop_slot_eq,added,"<scene_prop_instance_id>, <slot_no>, <value>",,Condition: a prop instance's slot equals a value.,,条件：物件实例的槽位等于某值。,read,,0x104b5d0
+560,troop_slot_ge,unchanged,"<troop_id>, <slot_no>, <value>",,,,,read,2485,0x104b570
+561,party_slot_ge,unchanged,"<party_id>, <slot_no>, <value>",,,,,read,2490,0x104b9c0
+562,faction_slot_ge,unchanged,"<faction_id>, <slot_no>, <value>",,,,,read,2495,0x104b960
+563,scene_slot_ge,unchanged,"<scene_id>, <slot_no>, <value>",,,,,read,2500,0x104b900
+564,party_template_slot_ge,unchanged,"<party_template_id>, <slot_no>, <value>",,,,,read,2505,0x104b8b0
+565,agent_slot_ge,unchanged,"<agent_id>, <slot_no>, <value>",,,,,read,2510,0x104bad0
+566,quest_slot_ge,unchanged,"<quest_id>, <slot_no>, <value>",,,,,read,2515,0x104ba20
+567,item_slot_ge,unchanged,"<item_id>, <slot_no>, <value>",,,,,read,2520,0x104ba80
+568,player_slot_ge,added,"<player_id>, <slot_no>, <value>",,Condition: a player's slot is at least a value.,,条件：玩家的槽位大于等于某值。,read,,0x1042da8
+569,team_slot_ge,added,"<team_id>, <slot_no>, <value>",,Condition: a team's slot is at least a value.,,条件：队伍的槽位大于等于某值。,read,,0x1042d50
+570,scene_prop_slot_ge,added,"<scene_prop_instance_id>, <slot_no>, <value>",,Condition: a prop instance's slot is at least a value.,,条件：物件实例的槽位大于等于某值。,read,,0x1042cb0
+599,play_sound_at_position,added,"<sound_id>, <position_no>, [options]",,Plays a sound at a position.,,在指定位置播放声音。,handler,,0x1042bf0
+600,play_sound,unchanged,"<sound_id>, [options]",,,,,handler,2527,0x1042b40
+601,play_track,unchanged,"<track_id>, [options]",,,,,read,2536,0x1042b00
+602,play_cue_track,unchanged,<track_id>,,,,,read,2542,0x1042ad9
+603,music_set_situation,unchanged,<situation_type>,,,,,read,2546,0x1042ac4
+604,music_set_culture,unchanged,<culture_type>,,,,,read,2549,0x1042ab2
+609,stop_all_sounds,extended,[options],Stops the looping sounds only. Takes no parameter.,"Optional parameter: 0 or absent stops the looping sounds, 1 stops every sound. Music keeps playing in both cases.",只停止循环播放的声音。没有参数。,可选参数：0 或不写，只停止循环播放的声音；1 停止全部声音。两种情况下音乐都不停。,read,2552,0x1042a94
+615,store_last_sound_channel,added,<destination>,,Stores the channel of the last sound played.,,读取最近一次播放声音所用的声道。,read,,0x1042a68
+616,stop_sound_channel,added,<sound_channel_no>,,Stops the sound on a channel.,,停止某个声道的声音。,handler,,0x1042a40
+700,copy_position,unchanged,,,,,,read,2557,0x10429e0
+701,init_position,unchanged,<position_no>,,,,,read,2561,0x1042940
+702,get_trigger_object_position,unchanged,<position_no>,,,,,read,2565,0x10428f0
+705,get_angle_between_positions,added,"<destination_fixed_point>, <position_no_1>, <position_no_2>",,"Stores the angle from one position to another, in degrees, relative to the first one's direction.",,读取一个位置相对另一位置朝向的夹角，单位为度。,read,,0x1042820
+707,position_has_line_of_sight_to_position,added,"<position_no_1>, <position_no_2>",,Condition: nothing in the scene lies between two positions.,,条件：两个位置之间没有场景遮挡。,handler,,0x104278e
+710,get_distance_between_positions,unchanged,"<destination>, <position_no_1>, <position_no_2>",,,,,read,2569,0x104d1f7
+711,get_distance_between_positions_in_meters,added,"<destination>, <position_no_1>, <position_no_2>",,Stores the distance in whole metres.,,读取距离，单位为米，取整。,read,,0x104d1c2
+712,get_sq_distance_between_positions,added,"<destination>, <position_no_1>, <position_no_2>",,Stores the squared distance: m² × 100.,,读取距离的平方：平方米 × 100。,read,,0x104d18d
+713,get_sq_distance_between_positions_in_meters,moved,"<destination>, <position_no_1>, <position_no_2>","`position_is_behind_position`: condition, true when the first position lies behind the second.",`get_sq_distance_between_positions_in_meters`: stores a squared distance into the first parameter. The old operation is now 714.,`position_is_behind_position`：条件操作，第一个位置在第二个位置背后时为真。,`get_sq_distance_between_positions_in_meters`：把距离的平方（平方米）写入第一个参数。原操作改为 714 号。,read,2575,0x104d158
+714,position_is_behind_position,added,"<position_no_1>, <position_no_2>",,Condition: the first position lies behind the second. Number 713 in 1.011.,,条件：第一个位置在第二个位置背后。在 1.011 中为 713 号。,read,,0x104c3b5
+715,get_sq_distance_between_position_heights,moved,"<destination>, <position_no_1>, <position_no_2>",`position_transform_position_to_parent`: local position to world position.,"`get_sq_distance_between_position_heights`: stores the squared difference in height, in m² × 100. The old operation is now 716.",`position_transform_position_to_parent`：局部位置换算为世界位置。,`get_sq_distance_between_position_heights`：写入高度差的平方，单位为平方米 × 100。原操作改为 716 号。,read,2582,0x104c380
+716,position_transform_position_to_parent,moved,"<dest_position_no>, <position_no>, <position_no_to_be_transformed>",`position_transform_position_to_local`: world position to local position.,"`position_transform_position_to_parent`, **the opposite direction**. The old operation is now 717.",`position_transform_position_to_local`：世界位置换算为局部位置。,`position_transform_position_to_parent`，**方向正好相反**。原操作改为 717 号。,read,2586,0x104c2e0
+717,position_transform_position_to_local,added,"<dest_position_no>, <position_no>, <position_no_to_be_transformed>",,World position to local position. Number 716 in 1.011.,,世界位置换算为局部位置。在 1.011 中为 716 号。,read,,0x104c240
+718,position_copy_rotation,unchanged,"<position_no_1>, <position_no_2>",,,,,read,2590,0x104d3d0
+719,position_copy_origin,unchanged,"<position_no_1>, <position_no_2>",,,,,read,2594,0x104d370
+720,position_move_x,unchanged,,,,,,read,2598,0x104d080
+721,position_move_y,unchanged,"<position_no>, <movement>, [value]",,,,,read,2607,0x104d020
+722,position_move_z,unchanged,"<position_no>, <movement>, [value]",,,,,read,2615,0x1049b48
+723,position_rotate_x,unchanged,"<position_no>, <angle>",,,,,read,2623,0x1049af0
+724,position_rotate_y,unchanged,"<position_no>, <angle>",,,,,read,2631,0x104d22c
+725,position_rotate_z,unchanged,"<position_no>, <angle>, [use_global_z_axis]",,,,,read,2639,0x1049a51
+726,position_get_x,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2654,0x104be90
+727,position_get_y,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2659,0x104be08
+728,position_get_z,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2664,0x104bd80
+729,position_set_x,unchanged,"<position_no>, <value_fixed_point>",,,,,read,2669,0x104bd30
+730,position_set_y,unchanged,"<position_no>, <value_fixed_point>",,,,,read,2673,0x104bce0
+731,position_set_z,unchanged,"<position_no>, <value_fixed_point>",,,,,read,2677,0x104bc90
+734,position_rotate_z_floating,added,"<position_no>, <angle>",,Rotates about the z axis by a fixed-point angle.,,绕 z 轴旋转，角度为定点数。,read,,0x104bbe0
+735,position_get_scale_x,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2681,0x104bb58
+736,position_get_scale_y,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2686,0x104c080
+737,position_get_scale_z,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2691,0x104bff8
+738,position_rotate_x_floating,added,"<position_no>, <angle>",,Rotates about the x axis by a fixed-point angle.,,绕 x 轴旋转，角度为定点数。,read,,0x104bf90
+739,position_rotate_y_floating,added,"<position_no>, <angle>",,Rotates about the y axis by a fixed-point angle.,,绕 y 轴旋转，角度为定点数。,read,,0x104bf18
+740,position_get_rotation_around_z,unchanged,"<destination>, <position_no>",,,,,read,2696,0x104c1a0
+741,position_normalize_origin,unchanged,"<destination_fixed_point>, <position_no>",,,,,read,2703,0x104c108
+742,position_get_rotation_around_x,added,"<destination>, <position_no>",,Stores the rotation about the x axis in degrees.,,读取绕 x 轴的旋转角，单位为度。,read,,0x102fe50
+743,position_get_rotation_around_y,added,"<destination>, <position_no>",,Stores the rotation about the y axis in degrees.,,读取绕 y 轴的旋转角，单位为度。,read,,0x102fd60
+744,position_set_scale_x,added,"<position_no>, <value_fixed_point>",,Writes the scale along x (the first element of the rotation).,,写入 x 方向的缩放（旋转矩阵的第一个元素）。,read,,0x1048d30
+745,position_set_scale_y,added,"<position_no>, <value_fixed_point>",,Writes the scale along y.,,写入 y 方向的缩放。,read,,0x1048ce0
+746,position_set_scale_z,added,"<position_no>, <value_fixed_point>",,Writes the scale along z.,,写入 z 方向的缩放。,read,,0x1048c90
+750,position_get_screen_projection,added,"<position_no_1>, <position_no_2>",,During a mission: stores where a position appears on the screen.,,任务中：读取某位置在屏幕上的坐标。,handler,,0x1048ba7
+751,mouse_get_world_projection,added,"<position_no_1>, <position_no_2>",,During a mission or on the campaign map: stores the camera position and the point under the mouse far behind the scene.,,任务中或大地图上：读取镜头位置，以及鼠标指向的远处一点。,handler,,0x1048a30
+791,position_set_z_to_ground_level,unchanged,<position_no>,,,,,handler,2710,0x1048978
+792,position_get_distance_to_terrain,added,"<destination_fixed_point>, <position_no>",,"Stores the height above the terrain, fixed point.",,读取高出地形的高度，定点数。,handler,,0x1048d80
+793,position_get_distance_to_ground_level,added,"<destination>, <position_no>",,"Stores the height above the ground, props included, fixed point.",,读取高出地面（含物件）的高度，定点数。,handler,,0x10488a0
+900,start_presentation,changed,<presentation_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,2720,0x1048e70
+901,start_background_presentation,unchanged,<presentation_id>,,,,,read,2726,0x1048e30
+902,presentation_set_duration,unchanged,<duration-in-1/100-seconds>,,,,,read,2731,0x1048b78
+903,is_presentation_active,added,<presentation_id,,Condition: the presentation is showing.,,条件：该界面正在显示。,read,,0x1048b10
+910,create_text_overlay,extended,"<destination>, <string_id>",The text is placed directly in the presentation.,"The text goes into the container chosen with `set_container_overlay` (945), if one is set.",文字直接放入界面。,若已用 `set_container_overlay`（945）指定容器，文字放入该容器。,handler,2735,0x104878b
+911,create_mesh_overlay,unchanged,"<destination>, <mesh_id>",,,,,handler,2740,0x1048738
+912,create_button_overlay,unchanged,"<destination>, <string_id>",,,,,handler,2744,0x1048658
+913,create_image_button_overlay,unchanged,"<destination>, <mesh_id>, <mesh_id>",,,,,handler,2749,0x10485e8
+914,create_slider_overlay,unchanged,"<destination>, <min_value>, <max_value>",,,,,handler,2753,0x10485a4
+915,create_progress_overlay,unchanged,"<destination>, <min_value>, <max_value>",,,,,handler,2757,0x1048560
+916,create_combo_button_overlay,unchanged,<destination>,,,,,handler,2761,0x1048528
+917,create_text_box_overlay,unchanged,<destination>,,,,,handler,2765,0x10484f0
+918,create_check_box_overlay,unchanged,<destination>,,,,,handler,2769,0x1048468
+919,create_simple_text_box_overlay,added,<destination>,,Creates a plain text box.,,创建简易文本框。,handler,,0x1048430
+920,overlay_set_text,changed,"<overlay_id>, <string_id>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2773,0x1048360
+921,overlay_set_color,changed,"<overlay_id>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2777,0x1048320
+922,overlay_set_alpha,changed,"<overlay_id>, <alpha>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2781,0x10482e0
+923,overlay_set_hilight_color,changed,"<overlay_id>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2785,0x10482a0
+924,overlay_set_hilight_alpha,changed,"<overlay_id>, <alpha>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2789,0x1048260
+925,overlay_set_size,changed,"<overlay_id>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2793,0x1048200
+926,overlay_set_position,changed,"<overlay_id>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2797,0x10481a0
+927,overlay_set_val,changed,"<overlay_id>, <value>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2801,0x1048158
+928,overlay_set_boundaries,changed,"<overlay_id>, <min_value>, <max_value>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2805,0x1048110
+929,overlay_set_area_size,changed,"<overlay_id>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2809,0x1048028
+930,overlay_set_mesh_rotation,changed,"<overlay_id>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2814,0x10493f0
+931,overlay_add_item,changed,"<overlay_id>, <string_id>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,handler,2818,0x1049320
+932,overlay_animate_to_color,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2822,0x1049270
+933,overlay_animate_to_alpha,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2827,0x10491c0
+934,overlay_animate_to_highlight_color,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2831,0x1049110
+935,overlay_animate_to_highlight_alpha,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <color>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2835,0x1049060
+936,overlay_animate_to_size,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2839,0x1048f90
+937,overlay_animate_to_position,changed,"<overlay_id>, <duration-in-1/1000-seconds>, <position_no>",The overlay number is used without a check.,An overlay number that does not exist raises a script error and is ignored.,不检查控件编号是否存在。,控件编号不存在时报告脚本错误，并忽略该操作。,read,2843,0x1048ec0
+938,create_image_button_overlay_with_tableau_material,unchanged,"<destination>, <mesh_id>, <tableau_material_id>, <value>",,,,,handler,2847,0x1049670
+939,create_mesh_overlay_with_tableau_material,unchanged,"<destination>, <mesh_id>, <tableau_material_id>, <value>",,,,,handler,2853,0x10495f0
+940,create_game_button_overlay,unchanged,"<destination>, <string_id>",,,,,handler,2858,0x1049518
+941,create_in_game_button_overlay,added,"<destination>, <string_id>",,Creates a button in the style of the battle screen.,,创建战场界面样式的按钮。,handler,,0x1049440
+942,create_number_box_overlay,added,"<destination>, <min_value>, <max_value>",,Creates a number box with limits.,,创建带上下限的数字框。,handler,,0x1049728
+943,create_listbox_overlay,added,<destination>,,Creates a list box.,,创建列表框。,handler,,0x10496f0
+944,create_mesh_overlay_with_item_id,added,"<destination>, <item_id>",,Shows the mesh of an item.,,显示某件物品的模型。,handler,,0x1041450
+945,set_container_overlay,added,<overlay_id>,,New overlays go into this container; -1 resets it.,,之后创建的控件放入此容器；-1 恢复。,read,,0x1041428
+946,overlay_get_position,added,"<destination>, <overlay_id>",,"Stores an overlay's position. Declared in the 1.011 header, but not implemented there.",,读取控件的位置。1.011 的头文件已声明，但程序没有实现。,read,,0x1041360
+947,overlay_set_display,added,"<overlay_id>, <value>",,Shows or hides an overlay.,,显示或隐藏控件。,read,,0x1041300
+948,create_combo_label_overlay,added,<destination>,,Creates a drop-down label.,,创建下拉标签。,handler,,0x10413f0
+949,overlay_obtain_focus,added,<overlay_id>,,Gives a text box the input focus.,,使文本框获得输入焦点。,handler,,0x1041170
+950,overlay_set_tooltip,added,"<overlay_id>, <string_id>",,Sets an overlay's tooltip.,,设定控件的提示文字。,handler,,0x1041238
+951,overlay_set_container_overlay,added,"<overlay_id>, <container_overlay_id>",,Puts an existing overlay into a container; -1 takes it out.,,把已有控件放入容器；-1 取出。,handler,,0x10411c0
+952,overlay_set_additional_render_height,added,"<overlay_id>, <height_adder>",,Raises an overlay above others by a height.,,把控件的显示层次抬高若干。,read,,0x10410b8
+956,overlay_set_material,added,"<overlay_id>, <string_no>",,Sets the material of an overlay's meshes.,,设定控件网格的材质。,handler,,0x1040fa8
+960,show_object_details_overlay,added,<value>,,Shows or hides the names of objects on the ground.,,显示或隐藏地面物品的名称。,read,,0x1040f80
+970,show_item_details,added,"<item_id>, <position_no>, <price_multiplier>",,Shows an item's description window at a position.,,在指定位置显示物品说明窗口。,handler,,0x1040efa
+971,close_item_details,added,,,Closes the description window.,,关闭说明窗口。,read,,0x1040e60
+972,show_item_details_with_modifier,added,"<item_id>, <item_modifier>, <position_no>, <price_multiplier>",,"The same as 970, with an item modifier.",,与 970 相同，附带物品前缀。,handler,,0x1040dc0
+980,context_menu_add_item,unchanged,"<string_id>, <value>",,,,,read,2863,0x1040cd7
+985,auto_save,added,,,Saves the game automatically.,,自动保存游戏。,handler,,0x1040c84
+988,allow_ironman,added,<value>,,"Allows or forbids the ""no quitting without saving"" mode.",,允许或禁止“不可不存盘退出”模式。,read,,0x1040c6b
+990,get_average_game_difficulty,unchanged,<destination>,,,,,handler,2871,0x1040c30
+991,get_level_boundary,added,"<destination>, <level_no>",,"Stores the experience needed for a level, 0 to 63, including `level_boundary_multiplier`.",,读取某等级（0 至 63）所需的经验，已计入 `level_boundary_multiplier`。,read,,0x1047e18
+1003,all_enemies_defeated,unchanged,,,,,,read,2877,0x1047d78
+1004,race_completed_by_player,none,,"Recognized, does nothing.","Recognized, does nothing.",能识别，但不做任何事。,能识别，但不做任何事。,read,2880,0x102b430
+1005,num_active_teams_le,unchanged,<value>,,,,,read,2882,0x1047c31
+1006,main_hero_fallen,unchanged,,,,,,read,2888,0x1047bf8
+1019,finish_party_battle_mode,added,,,Ends the mode set with `set_party_battle_mode` (1020).,,结束由 `set_party_battle_mode`（1020）设定的模式。,read,,0x1047bec
+1020,set_party_battle_mode,unchanged,,,,,,read,2891,0x1047be0
+1021,set_camera_follow_party,unchanged,<party_id>,,,,,read,2894,0x1047ba7
+1025,start_map_conversation,extended,<troop_id>,"One parameter, the troop to talk to.","A second, optional parameter gives the troop's dna, so that a regular soldier keeps the same face.",一个参数，即交谈的兵种。,增加可选的第二个参数，即该兵种的外貌编号（dna），使普通士兵保持同一张脸。,read,2900,0x1047b70
+1030,rest_for_hours,unchanged,"<rest_period>, [time_speed] [remain_attackable]",,,,,read,2905,0x1047af0
+1031,rest_for_hours_interactive,unchanged,"<rest_period>, [time_speed] [remain_attackable]",,,,,read,2920,0x1047a70
+1062,add_xp_to_troop,unchanged,"<value>, [troop_id]",,,,,read,2934,0x1047a40
+1063,add_gold_as_xp,unchanged,"<value>, [troop_id]",,,,,read,2939,0x10479c7
+1064,add_xp_as_reward,unchanged,<value>,,,,,read,2942,0x10479b0
+1070,add_gold_to_party,none,,Does not add gold: it sets the gold carried by the party to 0.,The same.,并不增加金钱，而是把部队携带的金钱设为 0。,相同。,read,2945,0x1047950
+1080,set_party_creation_random_limits,unchanged,"<min_value>, <max_value>",,,,,read,2950,0x10478e0
+1090,add_info_page_note_tableau_mesh,added,"<info_page_id>, <tableau_material_id>",,Sets the picture of an information page.,,设定资料页的图片。,read,,0x1047888
+1091,add_info_page_note_from_dialog,added,"<info_page_id>, <note_slot_no>, <value>",,In a dialogue: adds the sentence to an information page. Checks the page number against the number of troops.,,对话中：把当前语句加入资料页。页编号按兵种数量检查。,read,,0x10476f0
+1092,add_info_page_note_from_sreg,added,"<info_page_id>, <note_slot_no>, <string_id>, <value>",,"Adds a string to an information page, lines 0 to 15.",,把字符串加入资料页，行号 0 至 15。,read,,0x10475c0
+1095,troop_set_note_available,added,"<troop_id>, <value>",,Shows or hides a troop in the notes.,,设定兵种是否出现在笔记中。,read,,0x1047580
+1096,faction_set_note_available,added,"<faction_id>, <value>",,Shows or hides a faction in the notes.,,设定派系是否出现在笔记中。,read,,0x1047538
+1097,party_set_note_available,added,"<party_id>, <value>",,Shows or hides a party in the notes.,,设定部队是否出现在笔记中。,read,,0x10474f0
+1098,quest_set_note_available,added,"<quest_id>, <value>",,Shows or hides a quest in the notes.,,设定任务是否出现在笔记中。,read,,0x10474a8
+1100,spawn_around_party,unchanged,,,,,,handler,2967,0x10473ea
+1103,set_spawn_radius,unchanged,<value>,,,,,read,2974,0x10473d0
+1104,display_debug_message,added,"<string_id>, [hex_colour_code]",,No effect on any platform.,,在所有平台上都无效。,read,,0x102b430
+1105,display_log_message,unchanged,"<string_id>, [hex_colour_code]",,,,,read,2977,0x10470a0
+1106,display_message,unchanged,"<string_id>, [hex_colour_code]",,,,,read,3000,0x1046fb4
+1107,set_show_messages,unchanged,<value>,,,,,read,3013,0x1046fa0
+1108,add_troop_note_tableau_mesh,unchanged,"<troop_id>, <tableau_material_id>",,,,,read,3016,0x1046f48
+1109,add_faction_note_tableau_mesh,unchanged,"<faction_id>, <tableau_material_id>",,,,,read,3020,0x1046ef0
+1110,add_party_note_tableau_mesh,unchanged,"<party_id>, <tableau_material_id>",,,,,read,3024,0x1046e9b
+1111,add_quest_note_tableau_mesh,unchanged,"<quest_id>, <tableau_material_id>",,,,,read,3028,0x104c8c8
+1112,add_quest_note_from_dialog,limit,"<quest_id>, <note_slot_no>, <value>","Note lines 0 to 7. The quest number is checked against the number of troops, not of quests.",Note lines 0 to 15. The same check.,笔记行号 0 至 7。任务编号按兵种数量检查，而不是按任务数量。,笔记行号 0 至 15。检查方式相同。,read,3059,0x104c730
+1113,add_quest_note_from_sreg,limit,"<quest_id>, <note_slot_no>, <string_id>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3085,0x104c608
+1114,add_troop_note_from_dialog,limit,"<troop_id>, <note_slot_no>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3035,0x104c470
+1115,add_faction_note_from_dialog,limit,"<faction_id>, <note_slot_no>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3043,0x104cac0
+1116,add_party_note_from_dialog,limit,"<party_id>, <note_slot_no>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3051,0x104c920
+1117,add_troop_note_from_sreg,limit,"<troop_id>, <note_slot_no>, <string_id>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3067,0x104cc58
+1118,add_faction_note_from_sreg,limit,"<faction_id>, <note_slot_no>, <string_id>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3073,0x1049ba0
+1119,add_party_note_from_sreg,limit,"<party_id>, <note_slot_no>, <string_id>, <value>",Note lines 0 to 7.,Note lines 0 to 15.,笔记行号 0 至 7。,笔记行号 0 至 15。,read,3079,0x104b440
+1120,tutorial_box,unchanged,"<string_id>, <string_id>",,,,,handler,3092,0x104b270
+1121,question_box,unchanged,"<string_id>, [<yes_string_id>] [<no_string_id>]",,,,,handler,3105,0x102b1b3
+1122,tutorial_message,extended,"<string_id>, <color>, <auto_close_time>","An invalid string id such as -1 clears the message, but also reports a script error.","-1 clears the message without an error; any other invalid id leaves it unchanged. A third, optional parameter closes the message by itself after that many seconds.",传入 -1 等无效字符串编号可清除提示，但会同时报告脚本错误。,-1 清除提示且不报错；其他无效编号不改变提示。增加可选的第三个参数，即若干秒后自动关闭。,handler,3123,0x104b180
+1123,tutorial_message_set_position,added,"<position_x>, <position_y>",,"Sets the position of the tutorial message, in thousandths.",,设定教学提示的位置，单位为千分之一。,read,,0x104cdbf
+1124,tutorial_message_set_size,added,"<size_x>, <size_y>",,"Sets the size of the tutorial message, in thousandths.",,设定教学提示的大小，单位为千分之一。,read,,0x104cd80
+1125,tutorial_message_set_center_justify,added,<val>,,Centres the tutorial message or not.,,设定教学提示是否居中。,read,,0x1047eb0
+1126,tutorial_message_set_background,added,<value>,,Shows or hides the background of the tutorial message.,,设定教学提示是否有背景。,handler,,0x1047e90
+1130,set_tooltip_text,added,<string_id>,,Sets the text of the tooltip being shown.,,设定当前提示的文字。,read,,0x104b034
+1170,reset_price_rates,unchanged,,,,,,read,3137,0x104aff0
+1171,set_price_rate_for_item,unchanged,"<item_id>, <value_percentage>",,,,,read,3140,0x104afa6
+1172,set_price_rate_for_item_type,unchanged,"<item_type_id>, <value_percentage>",,,,,read,3144,0x104af38
+1201,party_join,unchanged,,,,,,read,3149,0x104b0aa
+1202,party_join_as_prisoner,unchanged,,,,,,read,3157,0x1049978
+1203,troop_join,limit,<troop_id>,A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,read,3165,0x1049870
+1204,troop_join_as_prisoner,limit,<troop_id>,A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,read,3175,0x104976c
+1210,remove_member_from_party,unchanged,"<troop_id>, [party_id]",,,,,read,3185,0x10305a8
+1211,remove_regular_prisoners,unchanged,<party_id>,,,,,handler,3200,0x1030290
+1215,remove_troops_from_companions,unchanged,"<troop_id>, <value>",,,,,read,3215,0x10304a0
+1216,remove_troops_from_prisoners,unchanged,"<troop_id>, <value>",,,,,read,3231,0x10301ac
+1225,heal_party,unchanged,<party_id>,,,,,handler,3248,0x1030040
+1230,disable_party,unchanged,<party_id>,,,,,read,3271,0x1030000
+1231,enable_party,unchanged,<party_id>,,,,,read,3275,0x102ffc0
+1232,remove_party,unchanged,<party_id>,,,,,handler,3279,0x102ff90
+1233,add_companion_party,unchanged,<troop_id_hero>,,,,,handler,3283,0x1046b88
+1250,add_troop_to_site,unchanged,"<troop_id>, <scene_id>, <entry_no>",,,,,read,3296,0x1046b38
+1251,remove_troop_from_site,unchanged,"<troop_id>, <scene_id>",,,,,read,3301,0x1046af8
+1261,modify_visitors_at_site,unchanged,<scene_id>,,,,,read,3305,0x1046ad0
+1262,reset_visitors,limit,,Clears 64 entry points.,Clears 128 entry points.,清空 64 个入口点。,清空 128 个入口点。,read,3310,0x1046ce8
+1263,set_visitor,changed,"<entry_no>, <troop_id>, [<dna>]","Entry points 0 to 63. Each entry point holds one troop, so **a second call replaces the first**.","Entry points 0 to 127. Each entry point holds a queue, so **every call adds one more visitor**. -1 empties the queue.",入口点 0 至 63。每个入口点只存一个兵种，**再次调用会取代前一次**。,入口点 0 至 127。每个入口点存一个队列，**每次调用再增加一名访客**。-1 清空队列。,read,3317,0x1045cb8
+1264,set_visitors,changed,"<entry_no>, <troop_id>, <number_of_troops>",Entry points 0 to 63. Replaces the entry point's troop and number.,Entry points 0 to 127. Adds that many visitors to the entry point's queue; different troops can share one entry point.,入口点 0 至 63。取代该入口点原有的兵种和人数。,入口点 0 至 127。向该入口点的队列追加相应人数，同一入口点可以有不同兵种。,read,3331,0x1045ba8
+1265,add_visitors_to_current_scene,changed,"<entry_no>, <troop_id>, <number_of_troops>, <team_no>, <group_no>","Entry points 0 to 63. Replaces the entry point's troop and number, and raises the number the mission still has to spawn there.","Entry points 0 to 127. Adds the visitors to the queue together with two new parameters, team and group, which count in multiplayer only.",入口点 0 至 63。取代该入口点的兵种和人数，并增加任务在此处待生成的人数。,入口点 0 至 127。把访客连同两个新参数（队伍、小组）加入队列；这两个参数只在联机时起作用。,read,3341,0x1045a10
+1266,scene_set_day_time,added,<value>,,"Sets the hour of the scene, only in `ti_before_mission_start`.",,设定场景的时刻，只能在 `ti_before_mission_start` 中使用。,read,,0x10469a8
+1270,set_relation,unchanged,"<faction_id>, <faction_id>, <value>",,,,,handler,3353,0x1046740
+1275,faction_set_name,unchanged,"<faction_id>, <string_id>",,,,,read,3391,0x1046668
+1276,faction_set_color,unchanged,"<faction_id>, <value>",,,,,read,3395,0x1046620
+1277,faction_get_color,added,"<color>, <faction_id>",,Stores a faction's colour.,,读取派系的颜色。,read,,0x1046a48
+1280,start_quest,unchanged,<quest_id>,,,,,handler,3402,0x10469f0
+1281,complete_quest,unchanged,<quest_id>,,,,,handler,3413,0x1046aa0
+1282,succeed_quest,unchanged,<quest_id>,,,,,handler,3417,0x10451f8
+1283,fail_quest,unchanged,<quest_id>,,,,,handler,3421,0x1045750
+1284,cancel_quest,unchanged,<quest_id>,,,,,handler,3425,0x1045720
+1285,set_quest_progression,unchanged,"<quest_id>, <value>",,,,,read,3429,0x10456e0
+1286,conclude_quest,unchanged,<quest_id>,,,,,handler,3433,0x10456b0
+1290,setup_quest_text,unchanged,<quest_id>,,,,,read,3437,0x1045520
+1291,setup_quest_giver,unchanged,"<quest_id>, <string_id>",,,,,read,3443,0x1045450
+1300,start_encounter,unchanged,<party_id>,,,,,handler,3450,0x1045413
+1301,leave_encounter,unchanged,,,,,,read,3454,0x1045400
+1302,encounter_attack,unchanged,,,,,,read,3457,0x1046e88
+1303,select_enemy,unchanged,<value>,,,,,handler,3460,0x1046e5b
+1304,set_passage_menu,unchanged,<value>,,,,,read,3464,0x1045e44
+1305,auto_set_meta_mission_at_end_commited,added,,,Clears the flag that ends the current mission sequence by itself.,,清除“当前任务序列自动结束”的标志。,read,,0x1045e38
+1307,end_current_battle,unchanged,,,,,,read,3468,0x1046e00
+1320,set_mercenary_source_party,unchanged,,,,,,read,3471,0x1046dd0
+1490,set_merchandise_modifier_quality,unchanged,quality = 100,,,,,read,3475,0x1046e0c
+1492,reset_item_probabilities,unchanged,,,,,,read,3483,0x1044ef0
+1493,set_item_probability_in_merchandise,unchanged,"<itm_id>, <value>",,,,,read,3491,0x10459b8
+1501,troop_set_name,added,"<troop_id>, <string_no>",,Sets a troop's name.,,设定兵种的名称。,read,,0x10458e0
+1502,troop_set_plural_name,added,"<troop_id>, <string_no>",,Sets a troop's plural name.,,设定兵种的复数名称。,read,,0x1045806
+1503,troop_set_face_key_from_current_profile,added,<troop_id>,,Copies the face of the current multiplayer profile to a troop.,,把当前联机档案的面容复制给兵种。,read,,0x1045780
+1505,troop_set_type,unchanged,"<troop_id>, <gender>",,,,,read,3505,0x1045ec8
+1506,troop_get_type,unchanged,"<destination>, <troop_id>",,,,,read,3510,0x1045e70
+1507,troop_is_hero,unchanged,<troop_id>,,,,,read,3497,0x1045f40
+1508,troop_is_wounded,unchanged,<troop_id>,,,,,read,3501,0x10451a0
+1509,troop_set_auto_equip,unchanged,"<troop_id>, <value>",,,,,read,3514,0x1045150
+1510,troop_ensure_inventory_space,unchanged,"<troop_id>, <value>",,,,,handler,3523,0x1045120
+1511,troop_sort_inventory,unchanged,<troop_id>,,,,,handler,3527,0x10450e0
+1512,troop_add_merchandise,changed,"<troop_id>, <item_type_id>, <value>","Draws item kinds at random, up to 10,000 times. Each kind of the right type comes in with a chance of abundance × probability ÷ 100 (above 1 it may come several times) and goes into a **random inventory slot, replacing what is there** unless that is a unique item.","Draws from the kinds of the right type, weighted by abundance × probability, and puts each item into the **first free slot**. Nothing is replaced.","随机抽取物品种类，最多 10,000 次。类型相符的物品以“数量权重 × 出现概率 ÷ 100”的几率入选（大于 1 时可多次入选），放入**随机的物品栏位并覆盖原有物品**，唯一物品除外。",在类型相符的物品中按“数量权重 × 出现概率”加权抽取，放入**第一个空栏位**，不覆盖任何物品。,read,3531,0x10450a0
+1513,troop_add_merchandise_with_faction,added,"<troop_id>, <faction_id>, <item_type_id>, <value>",,"Like 1512, but only with items the faction produces.",,与 1512 相同，但只取该派系出产的物品。,read,,0x1045048
+1515,troop_get_xp,unchanged,"<destination>, <troop_id>",,,,,read,3536,0x1044ff0
+1516,troop_get_class,added,"<destination>, <troop_id>",,"Stores a troop's division, 0 to 8.",,读取兵种所属的兵团，0 至 8。,read,,0x1044f98
+1517,troop_set_class,added,"<troop_id>, <value>",,Sets a troop's division.,,设定兵种所属的兵团。,read,,0x1044f53
+1520,troop_raise_attribute,unchanged,"<troop_id>, <attribute_id>, <value>",,,,,read,3540,0x10465c0
+1521,troop_raise_skill,unchanged,"<troop_id>, <skill_id>, <value>",,,,,read,3544,0x1046490
+1522,troop_raise_proficiency,unchanged,"<troop_id>, <proficiency_no>, <value>",,,,,read,3548,0x1046020
+1523,troop_raise_proficiency_linear,unchanged,,,,,,read,3552,0x1045f88
+1525,troop_add_proficiency_points,unchanged,"<troop_id>, <value>",,,,,read,3556,0x10453a0
+1528,troop_add_gold,changed,"<troop_id>, <value>",A negative amount can leave the troop with negative gold.,"The result never falls below 0. For the player it may also unlock an achievement (100,000 denars).",传入负数可能使金钱变成负数。,结果不低于 0。对玩家还会检查成就（10 万第纳尔）。,read,3562,0x1045360
+1529,troop_remove_gold,unchanged,"<troop_id>, <value>",,,,,handler,3566,0x10452e8
+1530,troop_add_item,unchanged,"<troop_id>, <item_id>, [modifier]",,,,,handler,3574,0x1045228
+1531,troop_remove_item,unchanged,"<troop_id>, <item_id>",,,,,handler,3588,0x1046328
+1532,troop_clear_inventory,unchanged,<troop_id>,,,,,read,3601,0x10462d2
+1533,troop_equip_items,unchanged,<troop_id>,,,,,handler,3605,0x1046448
+1534,troop_inventory_slot_set_item_amount,unchanged,"<troop_id>, <inventory_slot_no>, <value>",,,,,read,3609,0x1045d70
+1535,troop_add_items,unchanged,"<troop_id>, <item_id>, <number>",,,,,read,3652,0x10461c8
+1536,troop_remove_items,unchanged,,,,,,handler,3665,0x1046088
+1537,troop_inventory_slot_get_item_amount,unchanged,"<destination>, <troop_id>, <inventory_slot_no>",,,,,read,3633,0x1040b00
+1538,troop_inventory_slot_get_item_max_amount,unchanged,"<destination>, <troop_id>, <inventory_slot_no>",,,,,read,3643,0x1040a50
+1539,troop_loot_troop,changed,"<target_troop>, <source_troop_id>, <probability>","Copies items marked ""always loot"", then draws 10 times from the troop's inventory slots. A draw succeeds with probability min(1, 10 × (level + 10) ÷ value) × the given percentage.","Copies ""always loot"" items, then draws 10 times from the first 50 slots, worn equipment included. A draw succeeds with probability 20 ÷ (value^0.8 + 20) × the given percentage; the troop's level no longer matters.","先复制标有“必定掉落”的物品，再从该兵种的物品栏抽取 10 次。每次成功的概率为 min(1, 10 ×（等级 + 10）÷ 价值) × 给定的百分比。",先复制“必定掉落”的物品，再从前 50 个栏位（包括身上的装备）抽取 10 次。每次成功的概率为 20 ÷（价值^0.8 + 20）× 给定的百分比，与兵种等级无关。,read,3679,0x1043e38
+1540,troop_get_inventory_capacity,unchanged,"<destination>, <troop_id>",,,,,read,3718,0x1043dd0
+1541,troop_get_inventory_slot,unchanged,"<destination>, <troop_id>, <inventory_slot_no>",,,,,read,3724,0x1043fbc
+1542,troop_get_inventory_slot_modifier,unchanged,"<destination>, <troop_id>, <inventory_slot_no>",,,,,read,3735,0x1043c20
+1543,troop_set_inventory_slot,unchanged,"<troop_id>, <inventory_slot_no>, <value>",,,,,read,3745,0x1043b80
+1544,troop_set_inventory_slot_modifier,unchanged,"<troop_id>, <inventory_slot_no>, <value>",,,,,read,3754,0x1043ae0
+1550,troop_set_faction,unchanged,"<troop_id>, <faction_id>",,,,,read,3763,0x1043a88
+1555,troop_set_age,added,"<troop_id>, <age_slider_pos>",,"Sets the age of a troop's face, 0 to 99.",,设定兵种面容的年龄，0 至 99。,handler,,0x1043a1f
+1560,troop_set_health,unchanged,"<troop_id>, <relative health (0-100",,,,,read,3767,0x1043d40
+1561,troop_get_upgrade_troop,unchanged,"<destination>, <troop_id>, <upgrade_path>",,,,,read,3780,0x1043cd0
+1570,item_get_type,unchanged,"<destination>, <item_id>",,,,,read,3789,0x1044068
+1601,party_get_num_companions,unchanged,"<destination>, <party_id>",,,,,read,3795,0x1043998
+1602,party_get_num_prisoners,unchanged,"<destination>, <party_id>",,,,,read,3799,0x1043928
+1603,party_set_flags,unchanged,"<party_id>, <flag>, <clear_or_set>",,,,,handler,3803,0x1043890
+1604,party_set_marshall,added,"<party_id>, <value>",,"Marks a party as a marshal's or not, which changes whom it attacks.",,设定部队是否属于元帅，影响其攻击对象的选择。,read,,0x1043850
+1605,party_set_extra_text,unchanged,"<party_id>, <string>",,,,,read,3814,0x1043780
+1606,party_set_aggressiveness,added,"<party_id>, <number>",,"Sets a party's aggressiveness, 0 to 15.",,设定部队的好斗程度，0 至 15。,read,,0x1043710
+1607,party_set_courage,added,"<party_id>, <number>",,"Sets a party's courage, 0 to 15.",,设定部队的勇气，0 至 15。,read,,0x10436a8
+1608,party_get_current_terrain,unchanged,"<destination>, <party_id>",,,,,read,3818,0x1043650
+1609,party_get_template_id,unchanged,"<destination>, <party_id>",,,,,read,3822,0x10435f8
+1610,party_add_members,limit,"<party_id>, <troop_id>, <number>",A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,read,3826,0x1043590
+1611,party_add_prisoners,limit,"<party_id>, <troop_id>, <number>",A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,read,3831,0x1043528
+1612,party_add_leader,limit,"<party_id>, <troop_id>, [<number>]","A party has 64 rows. With 64 in use, the last row is lost.",Up to 512 rows.,部队共 64 行，已满时最后一行被挤掉。,最多 512 行。,read,3843,0x1043318
+1613,party_force_add_members,limit,"<party_id>, <troop_id>, <number>",A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,handler,3835,0x1043298
+1614,party_force_add_prisoners,limit,"<party_id>, <troop_id>, <number>",A party holds at most 32 companion rows and 32 prisoner rows. A new troop kind that finds no free row is not added.,"One list that grows as needed, up to 512 rows in all.",一支部队最多 32 行同伴和 32 行俘虏。新的兵种没有空行时无法加入。,改为一张按需增长的表，合计最多 512 行。,handler,3839,0x10431a0
+1615,party_remove_members,unchanged,,,,,,read,3858,0x1043130
+1616,party_remove_prisoners,unchanged,,,,,,read,3864,0x1043220
+1617,party_clear,unchanged,<party_id>,,,,,read,3869,0x1043083
+1618,party_wound_members,unchanged,"<party_id>, <troop_id>, <number>",,,,,read,3877,0x1042ff8
+1619,party_remove_members_wounded_first,unchanged,,,,,,read,3898,0x1042f80
+1620,party_set_faction,unchanged,"<party_id>, <faction_id>",,,,,read,3903,0x1042f08
+1623,party_relocate_near_party,unchanged,"<party_id>, <target_party_id>, <value_spawn_radius>",,,,,handler,3910,0x1042e10
+1625,party_get_position,changed,"<position_no>, <party_id>",Stores the position. The rotation is the default one.,Also stores the direction the party faces.,写入位置，朝向为默认值。,同时写入部队的朝向。,read,3916,0x1044c30
+1626,party_set_position,changed,"<party_id>, <position_no>",Moves the party.,Also turns the party to the direction the position faces.,移动部队。,同时使部队转向该位置的朝向。,handler,3922,0x1044af0
+1627,map_get_random_position_around_position,unchanged,"<dest_position_no>, <source_position_no>, <radius>",,,,,read,3928,0x1044a68
+1628,map_get_land_position_around_position,unchanged,"<dest_position_no>, <source_position_no>, <radius>",,,,,read,3933,0x1044a00
+1629,map_get_water_position_around_position,unchanged,"<dest_position_no>, <source_position_no>, <radius>",,,,,read,3938,0x1044970
+1630,party_count_members_of_type,unchanged,"<destination>, <party_id>, <troop_id>",,,,,handler,3943,0x10448e8
+1631,party_count_companions_of_type,unchanged,"<destination>, <party_id>, <troop_id>",,,,,handler,3949,0x1044877
+1632,party_count_prisoners_of_type,unchanged,"<destination>, <party_id>, <troop_id>",,,,,handler,3949,0x1044877
+1633,party_get_free_companions_capacity,changed,"<destination>, <party_id>",0 when the 32 companion rows are full. A party above its limit gives a negative number.,"The limit minus the number present, never below 0.",32 个同伴行已满时为 0；超过上限时为负数。,上限减去现有人数，不低于 0。,read,3955,0x10447c0
+1634,party_get_free_prisoners_capacity,changed,"<destination>, <party_id>",0 when the 32 prisoner rows are full.,The limit minus the number present; negative when the party is above its limit.,32 个俘虏行已满时为 0。,上限减去现有人数；超过上限时为负数。,read,3969,0x1044e38
+1638,party_get_ai_initiative,added,"<destination>, <party_id>",,"Stores a party's initiative, 0 to 100.",,读取部队的主动性，0 至 100。,read,,0x1044da8
+1639,party_set_ai_initiative,changed,"<party_id>, <value>","**Does not work as described**: the value stored is the party number (0 to 100, ÷ 100), not the second parameter.","Stores the second parameter, 0 to 100, ÷ 100.",**与说明不符**：写入的是部队编号（0 至 100，再除以 100），而不是第二个参数。,写入第二个参数，范围 0 至 100，再除以 100。,read,3983,0x1044310
+1640,party_set_ai_behavior,unchanged,"<party_id>, <ai_bhvr>",,,,,read,3991,0x1044240
+1641,party_set_ai_object,extended,"<party_id>, <party_id>",The object must be a valid party.,-1 is accepted and means no object.,目标必须是有效的部队。,可以传入 -1，表示没有目标。,read,4002,0x10441e0
+1642,party_set_ai_target_position,unchanged,"<party_id>, <position_no>",,,,,read,4006,0x1044180
+1643,party_set_ai_patrol_radius,unchanged,"<party_id>, <radius_in_km>",,,,,read,4010,0x1044130
+1644,party_ignore_player,unchanged,"<party_id>, <duration_in_hours>",,,,,read,4016,0x10440b8
+1645,party_set_bandit_attraction,unchanged,"<party_id>, <attaraction>",,,,,read,4025,0x10446d0
+1646,party_get_helpfulness,added,"<destination>, <party_id>",,"Stores how readily a party helps others, in percent.",,读取部队支援他人的倾向，百分比。,read,,0x1044640
+1647,party_set_helpfulness,added,"<party_id>, <number>",,"Sets that value, 0 to 9999.",,设定该值，0 至 9999。,read,,0x10445d0
+1648,party_set_ignore_with_player_party,added,"<party_id>, <value>",,Parties that ignore the player then ignore this party as well.,,使忽略玩家的部队也忽略这支部队。,read,,0x1044588
+1649,party_get_ignore_with_player_party,added,<party_id>,,Stores the value set with 1648.,,读取由 1648 设定的值。,read,,0x1044531
+1650,party_get_num_companion_stacks,unchanged,"<destination>, <party_id>",,,,,read,4031,0x10444a7
+1651,party_get_num_prisoner_stacks,unchanged,"<destination>, <party_id>",,,,,read,4035,0x1044420
+1652,party_stack_get_troop_id,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63. A row beyond the party's last one returns old contents.,Any row the party has. Beyond the last one the destination is not written.,行号 0 至 63。超过部队实际行数时，返回残留的旧内容。,部队实际拥有的任意一行。超过最后一行时不写入目标。,read,4039,0x1044380
+1653,party_stack_get_size,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63. A row beyond the party's last one returns old contents.,Any row the party has. Beyond the last one the destination is not written.,行号 0 至 63。超过部队实际行数时，返回残留的旧内容。,部队实际拥有的任意一行。超过最后一行时不写入目标。,read,4043,0x1044720
+1654,party_stack_get_num_wounded,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63. A row beyond the party's last one returns old contents.,Any row the party has. Beyond the last one the destination is not written.,行号 0 至 63。超过部队实际行数时，返回残留的旧内容。,部队实际拥有的任意一行。超过最后一行时不写入目标。,read,4047,0x102c740
+1655,party_stack_get_troop_dna,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63.,Rows 0 to 31 only.,行号 0 至 63。,仅限行号 0 至 31。,handler,4051,0x102c6c8
+1656,party_prisoner_stack_get_troop_id,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63. A row beyond the party's last one returns old contents.,Any row the party has. Beyond the last one the destination is not written.,行号 0 至 63。超过部队实际行数时，返回残留的旧内容。,部队实际拥有的任意一行。超过最后一行时不写入目标。,read,4060,0x102c5d8
+1657,party_prisoner_stack_get_size,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63. A row beyond the party's last one returns old contents.,Any row the party has. Beyond the last one the destination is not written.,行号 0 至 63。超过部队实际行数时，返回残留的旧内容。,部队实际拥有的任意一行。超过最后一行时不写入目标。,read,4068,0x102c4e8
+1658,party_prisoner_stack_get_troop_dna,limit,"<destination>, <party_id>, <stack_no>",Rows 0 to 63.,"Any row the party has. The main party stores a dna for its first 32 rows; for later rows the number is computed from party, row and troop, as for other parties.",行号 0 至 63。,部队实际拥有的任意一行。主队只为前 32 行保存外貌编号，之后的行与其他部队一样由部队、行号和兵种算出。,handler,4075,0x102c3f0
+1660,party_attach_to_party,unchanged,"<party_id>, <party_id to attach to>",,,,,handler,4088,0x102c388
+1661,party_detach,unchanged,<party_id>,,,,,handler,4094,0x102c35a
+1662,party_collect_attachments_to_party,unchanged,"<party_id>, <destination party_id>",,,,,handler,4098,0x103dd40
+1663,party_quick_attach_to_current_battle,unchanged,"<party_id>, <side (0:players side, 1:enemy side",,,,,handler,4104,0x103db90
+1665,party_get_cur_town,unchanged,"<destination>, <party_id>",,,,,read,4109,0x103db30
+1666,party_leave_cur_battle,unchanged,<party_id>,,,,,handler,4120,0x103daf0
+1667,party_set_next_battle_simulation_time,unchanged,"<party_id>, <next_simulation_time_in_hours>",,,,,read,4124,0x103dca0
+1669,party_set_name,unchanged,"<party_id>, <string_no>",,,,,read,4134,0x103dbc0
+1670,party_add_xp_to_stack,unchanged,"<party_id>, <stack_no>, <xp_amount>",,,,,handler,4140,0x103de00
+1671,party_get_morale,unchanged,"<destination>, <party_id>",,,,,read,4148,0x103da60
+1672,party_set_morale,unchanged,"<party_id>, <value>",,,,,handler,4153,0x103d930
+1673,party_upgrade_with_xp,unchanged,"<party_id>, <xp_amount>, <upgrade_path>",,,,,handler,4160,0x103d8d8
+1674,party_add_xp,unchanged,"<party_id>, <xp_amount>",,,,,handler,4165,0x103d890
+1675,party_add_template,unchanged,"<party_id>, <party_template_id>, [reverse_prisoner_status]",,,,,handler,4169,0x103d840
+1676,party_set_icon,unchanged,"<party_id>, <map_icon_id>",,,,,handler,4174,0x103d7c0
+1677,party_set_banner_icon,unchanged,"<party_id>, <map_icon_id>",,,,,handler,4180,0x103d740
+1678,party_add_particle_system,unchanged,"<party_id>, <particle_system_id>",,,,,handler,4186,0x103d6e0
+1679,party_clear_particle_systems,unchanged,<party_id>,,,,,read,4190,0x103d680
+1680,party_get_battle_opponent,unchanged,"<destination>, <party_id>",,,,,read,4194,0x103e2a8
+1681,party_get_icon,unchanged,"<destination>, <party_id>",,,,,read,4210,0x103e250
+1682,party_set_extra_icon,added,"<party_id>, <map_icon_id>, <up_down_distance_fixed_point>, <up_down_frequency_fixed_point>, <rotate_frequency_fixed_point>, <fade_in_out_frequency_fixed_point>",,"Shows a second icon above a party, with optional movement, rotation and fading.",,在部队上方显示第二个图标，可设定起伏、旋转和淡入淡出。,handler,,0x103e0f5
+1685,party_get_skill_level,unchanged,"<destination>, <party_id>, <skill_no>",,,,,handler,4214,0x103e090
+1689,agent_get_speed,added,"<position_no>, <agent_id>",,Stores an agent's speed in x and y.,,读取单位在 x、y 方向的速度。,read,,0x103dfed
+1690,get_battle_advantage,unchanged,<destination>,,,,,read,4223,0x103dfc8
+1691,set_battle_advantage,unchanged,<value>,,,,,read,4226,0x103dfa0
+1692,agent_refill_wielded_shield_hit_points,added,<agent_id>,,Repairs the shield the agent is holding.,,修复单位手持的盾牌。,handler,,0x103dea0
+1693,agent_is_in_special_mode,added,<agent_id>,,Condition: the agent follows a scripted destination.,,条件：单位正按脚本指定的目的地行动。,read,,0x103e47a
+1694,party_get_attached_to,unchanged,"<destination>, <party_id>",,,,,read,4229,0x103e440
+1695,party_get_num_attached_parties,unchanged,"<destination>, <party_id>",,,,,read,4237,0x103e4d8
+1696,party_get_attached_party_with_rank,unchanged,"<destination>, <party_id>, <attached_party_no>",,,,,read,4245,0x103e3a8
+1697,inflict_casualties_to_party_group,unchanged,"<parent_party_id>, <attack_rounds>, <party_id_to_add_causalties_to>",,,,,handler,4259,0x103e568
+1698,distribute_party_among_party_group,unchanged,"<party_to_be_distributed>, <group_root_party>",,,,,handler,4269,0x103e3e0
+1699,agent_is_routed,added,<agent_id>,,Condition: the agent has routed.,,条件：单位已溃逃。,read,,0x103e50e
+1700,get_player_agent_no,unchanged,<destination>,,,,,read,4277,0x103c7f0
+1701,get_player_agent_kill_count,unchanged,"<destination>, [get_wounded]",,,,,read,4281,0x103d500
+1702,agent_is_alive,unchanged,<agent_id>,,,,,read,4294,0x103d4a0
+1703,agent_is_wounded,unchanged,<agent_id>,,,,,read,4298,0x103d540
+1704,agent_is_human,unchanged,<agent_id>,,,,,read,4302,0x103d448
+1705,get_player_agent_own_troop_kill_count,unchanged,"<destination>, [get_wounded]",,,,,read,4288,0x103d408
+1706,agent_is_ally,unchanged,<agent_id>,,,,,handler,4306,0x103d370
+1707,agent_is_non_player,added,<agent_id>,,Condition: the agent is not controlled by a player.,,条件：单位不由玩家控制。,read,,0x103d310
+1708,agent_is_defender,unchanged,<agent_id>,,,,,handler,4315,0x103d258
+1709,agent_get_look_position,unchanged,"<position_no>, <agent_id>",,,,,read,4331,0x103d128
+1710,agent_get_position,unchanged,"<position_no>, <agent_id>",,,,,read,4344,0x103d088
+1711,agent_set_position,changed,"<agent_id>, <position_no>",Moves the agent; its direction stays.,Also turns the agent to the direction the position faces.,移动单位，朝向不变。,同时使单位转向该位置的朝向。,handler,4355,0x103cf50
+1712,agent_is_active,added,<agent_id>,,Condition: the agent number is valid. Raises no error.,,条件：单位编号有效。不会报错。,read,,0x103cf08
+1713,agent_set_look_target_agent,added,"<agent_id>, <agent_id>",,Makes an AI agent look at another agent.,,使 AI 单位注视另一单位。,read,,0x103ce50
+1714,agent_get_horse,unchanged,"<destination>, <agent_id>",,,,,read,4361,0x103cde0
+1715,agent_get_rider,unchanged,"<destination>, <agent_id>",,,,,read,4365,0x103cd70
+1716,agent_get_party_id,unchanged,"<destination>, <agent_id>",,,,,read,4369,0x103cd00
+1717,agent_get_entry_no,unchanged,"<destination>, <agent_id>",,,,,read,4373,0x103d610
+1718,agent_get_troop_id,unchanged,"<destination>, <agent_id>",,,,,read,4377,0x103d5a0
+1719,agent_get_item_id,unchanged,"<destination>, <agent_id>",,,,,read,4381,0x10399c0
+1720,store_agent_hit_points,unchanged,,,,,,read,4386,0x1039928
+1721,agent_set_hit_points,unchanged,,,,,,handler,4399,0x1039850
+1722,agent_deliver_damage_to_agent,extended,"<agent_id_deliverer>, <agent_id>, <value>, [item_id]",Two parameters. The damage is the highest of thrust and swing damage of the items in both hands.,"Optional third parameter, the damage (at most 1,000), and fourth, the item that deals it. Without them the same rule applies.",两个参数。伤害取双手所持物品的刺、砍伤害中最高的一项。,"可选的第三个参数为伤害值（最多 1,000），第四个参数为造成伤害的物品。不写时规则相同。",handler,4416,0x1039590
+1723,agent_get_kill_count,unchanged,"<destination>, <agent_id>, [get_wounded]",,,,,read,4448,0x1039510
+1724,agent_get_player_id,added,"<destination>, <agent_id>",,Stores the player who controls the agent.,,读取控制该单位的玩家。,read,,0x10394a0
+1725,agent_set_invulnerable_shield,added,<agent_id>,,Makes the agent's shield unbreakable.,,使单位的盾牌不会损坏。,read,,0x1039440
+1726,agent_get_wielded_item,unchanged,"<destination>, <agent_id>, <hand_no>",,,,,read,4457,0x10393b0
+1727,agent_get_ammo,extended,"<destination>, <agent_id>, <value>",The ammunition left in all slots.,Optional third parameter: 1 counts only the ammunition for the wielded weapon.,全部栏位剩余的弹药。,可选的第三个参数：1 只计当前武器使用的弹药。,read,4464,0x1039308
+1728,agent_refill_ammo,unchanged,<agent_id>,,,,,handler,4468,0x10392a4
+1729,agent_has_item_equipped,unchanged,"<agent_id>, <item_id>",,,,,read,4472,0x1039210
+1730,agent_set_scripted_destination,extended,"<agent_id>, <position_no>, <auto_set_z_to_ground_level>, <no_rethink>",Always makes the agent decide anew at once.,Optional fourth parameter: 1 leaves the agent's next decision at its usual time.,单位总是立即重新决策。,可选的第四个参数：1 表示不打断单位原有的决策间隔。,handler,4481,0x1039150
+1731,agent_get_scripted_destination,unchanged,"<position_no>, <agent_id>",,,,,read,4497,0x10390c0
+1732,agent_force_rethink,added,<agent_id>,,Makes an AI agent decide anew at once.,,使 AI 单位立即重新决策。,read,,0x1038ffd
+1733,agent_set_no_death_knock_down_only,added,"<agent_id>, <value>",,"The agent can only be knocked out, not killed.",,单位只会被击晕，不会死亡。,read,,0x103aef0
+1734,agent_set_horse_speed_factor,added,"<agent_id>, <speed_multiplier-in-1/100>",,Sets a horse's speed in percent.,,设定马匹的速度，百分比。,read,,0x103ae70
+1735,agent_clear_scripted_mode,unchanged,<agent_id>,,,,,read,4501,0x103ae10
+1736,agent_set_speed_limit,unchanged,"<agent_id>, <speed_limit(kilometers/hour",,,,,read,4505,0x103ada0
+1737,agent_ai_set_always_attack_in_melee,unchanged,"<agent_id>, <value>",,,,,read,4512,0x103ad40
+1738,agent_get_simple_behavior,unchanged,"<destination>, <agent_id>",,,,,read,4516,0x103acd0
+1739,agent_get_combat_state,unchanged,"<destination>, <agent_id>",,,,,read,4520,0x103ac58
+1740,agent_set_animation,extended,"<agent_id>, <anim_id>, [channel_no]",Plays on the lower-body channel and does not check the animation number.,Optional third parameter: channel 0 (lower body) or 1 (upper body). The animation number is checked; -1 stops the animation.,在下半身通道播放，不检查动作编号。,可选的第三个参数：通道 0（下半身）或 1（上半身）。检查动作编号；-1 停止动作。,handler,4524,0x103abb0
+1741,agent_set_stand_animation,unchanged,"<agent_id>, <anim_id>",,,,,read,4528,0x103b0f8
+1742,agent_set_walk_forward_animation,unchanged,"<agent_id>, <anim_id>",,,,,read,4532,0x103b098
+1743,agent_set_animation_progress,unchanged,"<agent_id>, <value_fixed_point>",,,,,read,4536,0x103b010
+1744,agent_set_look_target_position,added,"<agent_id>, <position_no>",,Makes an AI agent look at a position.,,使 AI 单位注视某个位置。,read,,0x103af50
+1745,agent_set_attack_action,added,"<agent_id>, <value>, <value>",,"Makes the agent attack in a direction: thrust, right, left, overhead; ready only, or ready and release.",,使单位以指定方向攻击：刺、右、左、上劈；可只举起或举起后击出。,read,,0x103b208
+1746,agent_set_defend_action,added,"<agent_id>, <value>, <duration-in-1/1000-seconds>",,Makes the agent block in a direction for a time.,,使单位以指定方向格挡一段时间。,read,,0x103b158
+1747,agent_set_wielded_item,added,"<agent_id>, <item_id>",,Makes the agent hold one of its weapons; -1 puts them away.,,使单位换用随身的某件武器；-1 收起武器。,handler,,0x103aa88
+1748,agent_set_scripted_destination_no_attack,added,"<agent_id>, <position_no>, <auto_set_z_to_ground_level>",,Sends the agent to a position without fighting on the way.,,使单位前往某位置，途中不作战。,handler,,0x103a9d8
+1749,agent_fade_out,added,<agent_id>,,Makes a dead or leaving agent fade out.,,使阵亡或离场的单位淡出。,handler,,0x103a938
+1750,agent_play_sound,unchanged,"<agent_id>, <sound_id>",,,,,handler,4543,0x103a8a0
+1751,agent_start_running_away,added,"<agent_id>, [position_no]",,"Makes the agent flee, to a position if one is given.",,使单位逃跑，可指定目的地。,handler,,0x103a810
+1752,agent_stop_running_away,added,<agent_id>,,Ends the flight.,,停止逃跑。,handler,,0x103a7b8
+1753,agent_ai_set_aggressiveness,added,"<agent_id>, <value>",,Sets how boldly an AI agent fights; the value is divided by 1000.,,设定 AI 单位的战斗积极程度；数值除以 1000 后保存。,read,,0x103a730
+1754,agent_set_kick_allowed,added,"<agent_id>, <value>",,Allows or forbids kicking.,,允许或禁止踢击。,read,,0x103a6c8
+1755,remove_agent,added,<agent_id>,,Removes the agent from the mission at once.,,立即把单位移出任务。,handler,,0x103a5c0
+1756,agent_get_attached_scene_prop,added,"<destination>, <agent_id>",,Stores the scene prop attached to the agent.,,读取附着在单位上的场景物件。,read,,0x103a548
+1757,agent_set_attached_scene_prop,added,"<agent_id>, <scene_prop_id>",,Attaches a scene prop to the agent.,,把场景物件附着到单位上。,read,,0x103a4e8
+1758,agent_set_attached_scene_prop_x,added,"<agent_id>, <value>",,Sets the x offset of the attached prop.,,设定附着物件的 x 偏移。,read,,0x103a480
+1759,agent_set_attached_scene_prop_z,added,"<agent_id>, <value>",,Sets the z offset of the attached prop.,,设定附着物件的 z 偏移。,read,,0x103a418
+1760,agent_get_time_elapsed_since_removed,added,"<destination>, <agent_id>",,Stores the seconds since the agent fell.,,读取单位倒下后经过的秒数。,read,,0x103a348
+1761,agent_get_number_of_enemies_following,added,"<destination>, <agent_id>",,Stores how many enemies pursue the agent.,,读取追赶该单位的敌人数。,handler,,0x103a2d0
+1762,agent_set_no_dynamics,added,"<agent_id>, <value>",,Sets whether the agent takes part in physics.,,设定单位是否参与物理模拟。,read,,0x103a270
+1763,agent_get_attack_action,added,"<destination>, <agent_id>",,"Stores the attack state, 0 to 7: free, readying, releasing, after a hit, parried, reloading, after release, cancelling.",,读取攻击状态，0 至 7：空闲、举起、击出、命中后、被格挡、装填、击出后、取消。,read,,0x103a200
+1764,agent_get_defend_action,added,"<destination>, <agent_id>",,"Stores the defence state: 0 free, 1 parrying, 2 blocking.",,读取防御状态：0 空闲，1 格挡，2 举盾。,read,,0x103a18d
+1765,agent_get_group,added,"<destination>, <agent_id>",,Stores the agent's group.,,读取单位所属的小组。,read,,0x103bec0
+1766,agent_set_group,added,"<agent_id>, <value>",,Sets the agent's group.,,设定单位所属的小组。,read,,0x103be60
+1767,agent_get_action_dir,added,"<destination>, <agent_id>",,Stores the direction of the attack or block.,,读取攻击或格挡的方向。,handler,,0x103bda8
+1768,agent_get_animation,added,"<destination>, <agent_id>, <body_part",,Stores the animation on channel 0 or 1.,,读取通道 0 或 1 的动作。,read,,0x103bd20
+1769,agent_is_in_parried_animation,added,<agent_id>,,Condition: the agent's attack was just parried or blocked.,,条件：单位的攻击刚被格挡。,handler,,0x103bc70
+1770,agent_get_team,unchanged,"<destination>, <agent_id>",,,,,read,4551,0x103bbe8
+1771,agent_set_team,changed,"<agent_id>, <value>",Accepts any number. A team without a leader takes this agent as its leader.,Accepts -1 to 7. In single player the agent's group changes to the same number. Every division of the team then listens to its leader.,接受任意数值。队伍尚无队长时，由该单位担任。,只接受 -1 至 7。单人游戏中，该单位的小组同时改为同一编号；此后该队各兵团都听从其队长。,handler,4555,0x103bb10
+1772,agent_get_class,unchanged,"<destination>, <agent_id>",,,,,handler,4569,0x103ba98
+1773,agent_get_division,added,"<destination>, <agent_id>",,Stores the agent's division.,,读取单位所属的兵团。,handler,,0x103ba20
+1774,agent_unequip_item,added,"<agent_id>, <item_id>, [weapon_slot_no]",,Takes an item from the agent.,,取下单位的一件物品。,handler,,0x103b8f8
+1775,class_is_listening_order,changed,"<team_no>, <sub_class>",Classes 0 to 2. True when the team's order is set to reach this class.,"Classes 0 to 8. In single player it reads the **player's** team, whatever team is given, and is true when the class listens to the player.",兵团编号 0 至 2。该队的命令当前发给此兵团时为真。,兵团编号 0 至 8。单人游戏中读取的始终是**玩家**所在的队伍，与传入的队伍无关；该兵团听从玩家时为真。,read,4575,0x103b838
+1776,agent_set_ammo,added,"<agent_id>, <item_id>, <value>",,Sets the ammunition of an item.,,设定某件物品的弹药数。,handler,,0x103b798
+1777,agent_add_offer_with_timeout,added,"<agent_id>, <agent_id>, <duration-in-1/1000-seconds>",,"Records an offer (such as a duel) from another agent, for a time.",,记录另一单位发出的请求（如决斗），可设时限。,handler,,0x103b6e0
+1778,agent_check_offer_from_agent,added,"<agent_id>, <agent_id>",,Condition: such an offer is still open.,,条件：该请求仍有效。,read,,0x103b600
+1779,agent_equip_item,added,"<agent_id>, <item_id>, [weapon_slot_no] [modifier]",,"Gives the agent an item to wear or carry. Optional: weapon slot, modifier.",,为单位装备一件物品。可选：武器栏位、物品前缀。,handler,,0x103b320
+1780,entry_point_get_position,limit,"<position_no>, <entry_no>",Entry points 0 to 63.,Entry points 0 to 127. A height below -100 is set to 0 first.,入口点 0 至 63。,入口点 0 至 127。高度低于 -100 时先改为 0。,read,4580,0x103b290
+1781,entry_point_set_position,added,"<entry_no>, <position_no>",,Moves an entry point.,,移动入口点。,read,,0x103c200
+1782,entry_point_is_auto_generated,added,<entry_no>,,Condition: the entry point was generated by the game.,,条件：该入口点由游戏自动生成。,read,,0x103c1c8
+1783,agent_set_division,added,"<agent_id>, <value>",,Puts the agent in a division.,,把单位编入某兵团。,handler,,0x103c158
+1784,team_get_hold_fire_order,changed,"<destination>, <team_no>, <sub_class>","Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three.","Nine divisions, 0 to 8, each with orders of its own.",三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。,九个兵团，编号 0 至 8，各自保存命令。,handler,4608,0x103c0e0
+1785,team_get_movement_order,changed,"<destination>, <team_no>, <sub_class>","Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three.","Nine divisions, 0 to 8, each with orders of its own.",三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。,九个兵团，编号 0 至 8，各自保存命令。,handler,4584,0x103c068
+1786,team_get_riding_order,changed,"<destination>, <team_no>, <sub_class>","Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three.","Nine divisions, 0 to 8, each with orders of its own.",三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。,九个兵团，编号 0 至 8，各自保存命令。,handler,4592,0x103bff0
+1787,team_get_weapon_usage_order,changed,"<destination>, <team_no>, <sub_class>","Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three.","Nine divisions, 0 to 8, each with orders of its own.",三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。,九个兵团，编号 0 至 8，各自保存命令。,handler,4600,0x103bf78
+1788,teams_are_enemies,unchanged,"<team_no>, <team_no_2>",,,,,read,4617,0x103bf30
+1789,close_order_menu,added,,,Closes the order menu.,,关闭命令菜单。,read,,0x103c660
+1790,team_give_order,extended,"<team_no>, <sub_class>, <order_id>","Orders 0 to 13. Classes 0 to 2; 3 or more means all, and a negative class means the classes chosen last.","Orders 0 to 26, see [Orders](#orders). Divisions 0 to 8; any other number, negative ones included, means all nine.",命令 0 至 13。兵团 0 至 2；大于等于 3 表示全体，负数表示上次选定的兵团。,命令 0 至 26，见[命令](#orders)。兵团 0 至 8；其他数值（包括负数）表示全部九个。,handler,4622,0x103c550
+1791,team_set_order_position,changed,"<team_no>, <sub_class>, <position_no>",Classes 0 to 2; any other number means all. The position must lie inside the scene.,Divisions 0 to 8; any other number means all. A position closer than 15 m to the border is moved to 15 m from it.,兵团 0 至 2，其他数值表示全体。位置必须在场景范围内。,兵团 0 至 8，其他数值表示全体。距边界不足 15 米的位置会移到距边界 15 米处。,handler,4632,0x103c340
+1792,team_get_leader,changed,"<destination>, <team_no>","The team's leader, or -1.","Each division has a leader of its own. Returns the first one present, or -1.",该队的队长，没有时为 -1。,每个兵团各有队长。返回第一个在场的队长，没有时为 -1。,read,4650,0x103c290
+1793,team_set_leader,changed,"<team_no>, <new_leader_agent_id>",Sets the team's leader.,Makes the agent the leader of all nine divisions of the team.,设定该队的队长。,使该单位成为该队全部九个兵团的队长。,handler,4654,0x10307f8
+1794,team_get_order_position,changed,"<position_no>, <team_no>, <sub_class>","Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three.","Nine divisions, 0 to 8, each with orders of its own.",三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。,九个兵团，编号 0 至 8，各自保存命令。,read,4658,0x1030760
+1795,team_set_order_listener,changed,"<team_no>, <sub_class>, <value>",Works for any team. Classes 0 to 2; any other number selects all.,In single player it works only for the player's team. Optional third parameter: 1 adds the division to those already listening.,对任意队伍有效。兵团 0 至 2，其他数值选定全体。,单人游戏中只对玩家所在的队伍有效。可选的第三个参数：1 表示在已听令的兵团之外追加。,handler,4669,0x103c708
+1796,team_set_relation,unchanged,"<team_no>, <team_no_2>, <value>",,,,,read,4673,0x10306f0
+1797,set_rain,unchanged,"<rain-type>, <strength>",,,,,read,4682,0x10376e9
+1798,set_fog_distance,changed,"<distance_in_meters>, [fog_color]",Applies to the current scene.,"The distance and colour are also kept in the game, and a colour is written into the sky entry in use, so later scenes with the same sky keep it.",只作用于当前场景。,距离和颜色同时保存在游戏中；给出颜色时还会写入当前使用的天空条目，之后使用同一天空的场景沿用该颜色。,read,4691,0x10375e0
+1799,get_scene_boundaries,unchanged,"<position_min>, <position_max>",,,,,read,4710,0x1037470
+1800,scene_prop_enable_after_time,added,"<scene_prop_id>, <value>",,A usable prop becomes usable after a time (value ÷ 100 seconds).,,可使用的物件在一段时间后才可用（数值 ÷ 100 秒）。,read,,0x10373d0
+1801,scene_prop_has_agent_on_it,added,"<scene_prop_id>, <agent_id>",,Condition: the agent stands on the prop.,,条件：单位站在该物件上。,handler,,0x10377c8
+1802,agent_clear_relations_with_agents,added,<agent_id>,,Deletes the agent's personal relations.,,清除单位的个人关系。,read,,0x1037750
+1803,agent_add_relation_with_agent,added,"<agent_id>, <agent_id>, <value>",,"Sets the relation between two single agents: -1, 0, 1.",,设定两个单位之间的关系：-1、0、1。,read,,0x1037848
+1804,agent_get_item_slot,added,"<destination>, <agent_id>, <value>",,Stores the item in slots 0 to 7.,,读取栏位 0 至 7 的物品。,read,,0x1037168
+1805,ai_mesh_face_group_show_hide,added,"<group_no>, <value>",,Turns a group of AI mesh faces on or off.,,开关一组 AI 网格面。,read,,0x10379a0
+1806,agent_is_alarmed,added,<agent_id>,,Condition: the AI agent is alarmed.,,条件：AI 单位处于警觉状态。,read,,0x1037360
+1807,agent_set_is_alarmed,added,"<agent_id>, <value>",,Alarms or calms an AI agent.,,使 AI 单位警觉或解除警觉。,read,,0x1037290
+1808,agent_stop_sound,added,<agent_id>,,Stops the sound the agent is making.,,停止单位正在发出的声音。,handler,,0x10371f0
+1809,agent_set_attached_scene_prop_y,added,"<agent_id>, <value>",,Sets the y offset of the attached prop.,,设定附着物件的 y 偏移。,read,,0x1037a50
+1810,scene_prop_get_num_instances,unchanged,"<destination>, <scene_prop_id>",,,,,handler,4721,0x1037958
+1811,scene_prop_get_instance,unchanged,"<destination>, <scene_prop_id>, <instance_no>",,,,,handler,4725,0x10379f7
+1812,scene_prop_get_visibility,added,"<destination>, <scene_prop_id>",,Stores whether the prop is visible.,,读取物件是否可见。,read,,0x10370e0
+1813,scene_prop_set_visibility,added,"<scene_prop_id>, <value>",,Shows or hides the prop.,,显示或隐藏物件。,read,,0x1037070
+1814,scene_prop_set_hit_points,added,"<scene_prop_id>, <value>",,Sets the prop's current and maximum hit points.,,设定物件的当前和最大耐久。,read,,0x1036ff8
+1815,scene_prop_get_hit_points,added,"<destination>, <scene_prop_id>",,Stores the prop's hit points.,,读取物件的耐久。,read,,0x1036f80
+1816,scene_prop_get_max_hit_points,added,"<destination>, <scene_prop_id>",,Stores the prop's maximum hit points.,,读取物件的最大耐久。,read,,0x1036f08
+1817,scene_prop_get_team,added,"<value>, <scene_prop_id>",,Stores the prop's team.,,读取物件所属的队伍。,read,,0x1036e90
+1818,scene_prop_set_team,added,"<scene_prop_id>, <value>",,Sets the prop's team.,,设定物件所属的队伍。,read,,0x1036e30
+1819,scene_prop_set_prune_time,added,"<scene_prop_id>, <value>",,Sets when a spawned prop disappears.,,设定生成的物件何时消失。,handler,,0x1036da0
+1820,scene_prop_set_cur_hit_points,added,"<scene_prop_id>, <value>",,Sets the current hit points and raises the maximum if needed.,,设定当前耐久，必要时提高最大值。,read,,0x1036d20
+1822,scene_prop_fade_out,added,"<scene_prop_id>, <fade_out_time>",,Fades the prop out.,,使物件淡出。,handler,,0x1036c10
+1823,scene_prop_fade_in,added,"<scene_prop_id>, <fade_in_time>",,Fades the prop in.,,使物件淡入。,handler,,0x1036b00
+1825,agent_get_ammo_for_slot,added,"<destination>, <agent_id>, <slot_no>",,Stores the ammunition in weapon slot 0 to 3.,,读取武器栏位 0 至 3 的弹药数。,read,,0x1036a68
+1826,agent_is_in_line_of_sight,added,"<agent_id>, <position_no>",,Condition: a position can see the agent.,,条件：从某位置能看到该单位。,handler,,0x10368b8
+1827,agent_deliver_damage_to_agent_advanced,added,"<destination>, <agent_id_deliverer>, <agent_id>, <value>, [item_id]",,"Like 1722, and stores the damage actually done.",,与 1722 相同，并写入实际造成的伤害。,handler,,0x10365e8
+1828,team_get_gap_distance,added,"<destination>, <team_no>, <sub_class>",,Stores the space between the soldiers of a division.,,读取兵团的间隔。,handler,,0x1036570
+1829,add_missile,added,"<agent_id>, <starting_position>, <starting_speed_fixed_point>, <weapon_item_id>, <weapon_item_modifier>, <missile_item_id>, <missile_item_modifier>",,"Launches a missile from a position, with weapon and missile items.",,从指定位置发射投射物，可指定武器和弹药。,handler,,0x10363a0
+1830,scene_item_get_num_instances,added,"<destination>, <item_id>",,Stores how many of an item were placed in the scene.,,读取场景中摆放的某物品的数量。,handler,,0x1036358
+1831,scene_item_get_instance,added,"<destination>, <item_id>, <instance_no>",,Stores the n-th of them; fails if there is none.,,读取其中第 n 个；没有时失败。,handler,,0x1038c40
+1832,scene_spawned_item_get_num_instances,added,"<destination>, <item_id>",,Stores how many of an item were dropped or spawned.,,读取掉落或生成的某物品的数量。,handler,,0x1038bf8
+1833,scene_spawned_item_get_instance,added,"<destination>, <item_id>, <instance_no>",,Stores the n-th of them; fails if there is none.,,读取其中第 n 个；没有时失败。,handler,,0x1038ba0
+1834,scene_allows_mounted_units,added,,,Condition: horses are allowed in the scene.,,条件：该场景允许骑马。,read,,0x1038b50
+1837,class_set_name,added,"<sub_class>, <string_id>",,"Sets the name of a division, 0 to 8.",,设定兵团（0 至 8）的名称。,read,,0x1038cf0
+1838,prop_instance_is_valid,added,<scene_prop_id>,,Condition: the prop instance exists. Raises no error.,,条件：物件实例存在。不会报错。,read,,0x1038c98
+1840,prop_instance_get_variation_id,added,"<destination>, <scene_prop_id>",,Stores the first variation number set in the scene editor.,,读取场景编辑器中设定的第一个变体编号。,read,,0x1038db8
+1841,prop_instance_get_variation_id_2,added,"<destination>, <scene_prop_id>",,Stores the second variation number.,,读取第二个变体编号。,read,,0x10383c8
+1850,prop_instance_get_position,changed,"<position_no>, <scene_prop_id>",The position the prop was given.,"For a prop moved by the physics engine, its actual position at that moment.",场景物件被设定的位置。,对由物理引擎驱动的物件，返回它此刻的实际位置。,read,4735,0x1038220
+1851,prop_instance_get_starting_position,unchanged,"<position_no>, <scene_prop_id>",,,,,read,4739,0x1038188
+1852,prop_instance_get_scale,unchanged,"<position_no>, <scene_prop_id>",,,,,read,4743,0x1038050
+1853,prop_instance_get_scene_prop_kind,added,"<destination>, <scene_prop_id>",,Stores the kind of a prop instance.,,读取物件实例的种类。,read,,0x1037fd0
+1854,prop_instance_set_scale,added,"<scene_prop_id>, <value_x_fixed_point>, <value_y_fixed_point>, <value_z_fixed_point>",,Sets the scale of a prop.,,设定物件的缩放。,read,,0x1037ec0
+1855,prop_instance_set_position,extended,"<scene_prop_id>, <position_no>, [dont_send_to_clients]",Moves the prop.,On a server the clients are told as well; optional third parameter 1 keeps it local.,移动物件。,在服务器上同时通知客户端；可选的第三个参数为 1 时只在本机移动。,handler,4756,0x1037db8
+1860,prop_instance_animate_to_position,unchanged,"<scene_prop_id>, position, <duration-in-1/100-seconds>",,,,,handler,4760,0x1037c38
+1861,prop_instance_stop_animating,added,<scene_prop_id>,,Stops the prop where it is.,,使物件停在当前位置。,handler,,0x1037ab8
+1862,prop_instance_is_animating,added,"<destination>, <scene_prop_id>",,Stores whether the prop is moving.,,读取物件是否正在移动。,read,,0x1038f40
+1863,prop_instance_get_animation_target_position,added,"<pos>, <scene_prop_id>",,Stores where the prop is moving to.,,读取物件移动的目标位置。,read,,0x1038ab0
+1864,prop_instance_enable_physics,added,"<scene_prop_id>, <value>",,Turns the prop's collision on or off.,,开关物件的碰撞。,read,,0x1038980
+1865,prop_instance_rotate_to_position,added,"<scene_prop_id>, position, <duration-in-1/100-seconds>, <total_rotate_angle>",,Moves the prop to a position while turning it by a total angle.,,使物件移动到某位置，同时转过指定的总角度。,handler,,0x10387e0
+1866,prop_instance_initialize_rotation_angles,added,<scene_prop_id>,,Resets the angles counted for 1865.,,重置 1865 所累计的角度。,read,,0x1038760
+1870,prop_instance_refill_hit_points,added,<scene_prop_id>,,Restores the prop's hit points and its collision.,,恢复物件的耐久和碰撞。,read,,0x1038638
+1871,prop_instance_dynamics_set_properties,added,"<scene_prop_id>, mass_friction",,Dynamic prop: sets mass and friction.,,动态物件：设定质量和摩擦。,handler,,0x1038550
+1872,prop_instance_dynamics_set_velocity,added,"<scene_prop_id>, linear_velocity",,Dynamic prop: sets the velocity.,,动态物件：设定速度。,handler,,0x1038440
+1873,prop_instance_dynamics_set_omega,added,"<scene_prop_id>, angular_velocity",,Dynamic prop: sets the angular velocity.,,动态物件：设定角速度。,handler,,0x1038e30
+1874,prop_instance_dynamics_apply_impulse,added,"<scene_prop_id>, impulse_force",,Dynamic prop: applies an impulse at a point.,,动态物件：在一点施加冲量。,handler,,0x102fc30
+1877,prop_instance_receive_damage,added,"<scene_prop_id>, <agent_id>, <damage_value>",,Damages a prop. At 0 hit points `ti_on_scene_prop_destroy` runs.,,对物件造成伤害。耐久降至 0 时触发 `ti_on_scene_prop_destroy`。,handler,,0x102fadf
+1880,prop_instance_intersects_with_prop_instance,added,"<scene_prop_id>, <scene_prop_id>",,Condition: two props touch; -1 checks all of them.,,条件：两个物件相交；-1 检查全部物件。,handler,,0x102f630
+1881,prop_instance_play_sound,added,"<scene_prop_id>, <sound_id>, [flags]",,Plays a sound from the prop.,,由物件发出声音。,handler,,0x102f5a8
+1882,prop_instance_stop_sound,added,<scene_prop_id>,,Stops the prop's sound.,,停止物件的声音。,handler,,0x102f501
+1885,prop_instance_clear_attached_missiles,added,<scene_prop_id>,,Removes the missiles stuck in the prop.,,清除插在物件上的投射物。,handler,,0x102f3c0
+1886,prop_instance_add_particle_system,added,"<scene_prop_id>, <par_sys_id>, <position_no>",,Adds a particle system to the prop.,,为物件添加粒子系统。,handler,,0x102f2a0
+1887,prop_instance_stop_all_particle_systems,added,<scene_prop_id>,,Stops all particle systems of the prop.,,停止物件的全部粒子系统。,read,,0x102f230
+1889,replace_prop_instance,added,"<scene_prop_id>, <new_scene_prop_id>",,At mission start: changes the kind of one prop.,,任务开始时：更换一个物件的种类。,read,,0x102f178
+1890,replace_scene_props,extended,"<old_scene_prop_id>, <new_scene_prop_id>",Only inside `ti_before_mission_start`.,Also inside `ti_after_mission_start`.,只能在 `ti_before_mission_start` 中使用。,在 `ti_after_mission_start` 中也可以使用。,handler,4770,0x102f120
+1891,replace_scene_items_with_scene_props,added,"<old_item_id>, <new_scene_prop_id>",,At mission start: turns placed items into props.,,任务开始时：把摆放的物品换成物件。,handler,,0x102f0ca
+1900,cast_ray,added,"<destination>, <hit_position_register>, <ray_position_register>, [<ray_length_fixed_point>]",,Casts a ray; stores the point and the prop it hits. Fails if it hits nothing.,,投射一条射线，写入命中的点和物件。未命中时失败。,handler,,0x102eb9c
+1906,set_mission_result,unchanged,<value>,,,,,read,4778,0x102eb83
+1907,finish_mission,unchanged,<delay_in_seconds>,,,,,read,4781,0x102eb38
+1910,jump_to_scene,unchanged,"<scene_id>, <entry_no>",,,,,read,4784,0x102eb07
+1911,set_jump_mission,changed,<mission_template_id>,Sets the mission template for the next scene.,Also puts the override flags and override items of all its entry points back to those in the module file.,设定下一个场景使用的任务模板。,同时把该模板所有入口点的装备替换标志和替换物品恢复为模组文件中的内容。,read,4789,0x102ea80
+1912,set_jump_entry,limit,<entry_no>,Entry points 0 to 63.,Entry points 0 to 127.,入口点 0 至 63。,入口点 0 至 127。,read,4792,0x102ea59
+1920,start_mission_conversation,unchanged,<troop_id>,,,,,handler,4796,0x102ea39
+1930,add_reinforcements_to_entry,unchanged,"<mission_template_entry_no>, <value>",,,,,handler,4802,0x102ea1c
+1935,mission_enable_talk,changed,,Two separate switches. Neither turns the other off.,Each turns the other one off.,两个独立的开关，互不影响。,打开其中一个就关闭另一个。,read,4805,0x102ea02
+1936,mission_disable_talk,changed,,Two separate switches. Neither turns the other off.,Each turns the other one off.,两个独立的开关，互不影响。,打开其中一个就关闭另一个。,read,4808,0x102e9e8
+1940,mission_tpl_entry_set_override_flags,unchanged,"<mission_template_id>, <entry_no>, <value>",,,,,read,4811,0x102e980
+1941,mission_tpl_entry_clear_override_items,unchanged,"<mission_template_id>, <entry_no>",,,,,read,4819,0x102e918
+1942,mission_tpl_entry_add_override_item,limit,"<mission_template_id>, <entry_no>, <item_kind_id>",At most 8 override items per entry point.,At most 10.,每个入口点最多 8 件替换物品。,最多 10 件。,read,4826,0x102e270
+1943,mission_tpl_are_all_agents_spawned,added,,,Condition: every entry point has spawned its agents.,,条件：全部入口点的单位都已生成。,read,,0x102e156
+1950,set_current_color,unchanged,,,,,,read,4838,0x102e0f7
+1955,set_position_delta,unchanged,,,,,,read,4850,0x102e098
+1960,add_point_light,unchanged,[flicker_magnitude] [flicker_interval],,,,,handler,4861,0x102e4f0
+1961,add_point_light_to_entity,added,[flicker_magnitude] [flicker_interval],,Adds a point light to the entity a trigger runs for.,,为触发器所属的实体添加点光源。,handler,,0x102e318
+1964,cur_item_add_mesh,added,"<mesh_name_string_no>, [<lod_begin>] [<lod_end>]",,In `ti_on_init_item`: adds a mesh to the item.,,在 `ti_on_init_item` 中：为物品添加网格。,handler,,0x102e6f0
+1965,particle_system_add_new,unchanged,"<par_sys_id>, [position_no]",,,,,handler,4883,0x102dfa0
+1968,particle_system_emit,unchanged,"<par_sys_id>, <value_num_particles>, <value_period>",,,,,handler,4905,0x102ded0
+1969,particle_system_burst,extended,"<par_sys_id>, <position_no>, [percentage_burst_strength]",Local only.,A server also shows it to the clients within (strength ÷ 2 + 20) m.,只在本机播放。,服务器还会让（强度 ÷ 2 + 20）米以内的客户端显示。,handler,4928,0x102dd80
+1970,set_spawn_position,unchanged,<position_no>,,,,,read,4937,0x102dd38
+1971,spawn_item,extended,"<item_kind_id>, <item_modifier>, [seconds_before_pruning]",The item stays until the mission ends.,"Optional third parameter: seconds until it disappears, 0 for never. A negative number spawns nothing.",物品保留到任务结束。,可选的第三个参数：多少秒后消失，0 表示不消失。负数时不生成物品。,handler,4941,0x102dcc0
+1972,spawn_agent,unchanged,<troop_id>,,,,,handler,4951,0x102dc78
+1973,spawn_horse,unchanged,"<item_kind_id>, <item_modifier>",,,,,handler,4957,0x102dbf0
+1974,spawn_scene_prop,works,<scene_prop_id>,"Recognized, but only checks the prop number. Nothing is created and `reg0` is not written.","Creates the prop at the spawn position and stores its instance number in `reg0`. Optional second parameter: a variation number, 0 to 127, read back with `prop_instance_get_variation_id` (1840).",能识别，但只检查物件编号，不生成任何东西，也不写 `reg0`。,在生成位置创建物件，并把实例编号写入 `reg0`。可选的第二个参数为变体编号，0 至 127，可用 `prop_instance_get_variation_id`（1840）读出。,read,4962,0x102db50
+1975,particle_system_burst_no_sync,added,"<par_sys_id>, <position_no>, [percentage_burst_strength]",,"Like 1969, without telling the clients.",,与 1969 相同，但不通知客户端。,handler,,0x102dd80
+1976,spawn_item_without_refill,added,"<item_kind_id>, <item_modifier>, [seconds_before_pruning]",,"Like 1971, with one use of the ammunition spent.",,与 1971 相同，但弹药已消耗一发。,handler,,0x102dad0
+1977,agent_get_item_cur_ammo,added,"<destination>, <agent_id>, <slot_no>",,Stores the ammunition of the item in slots 0 to 7.,,读取栏位 0 至 7 物品的弹药数。,read,,0x102da40
+1978,cur_item_set_material,added,"<string_no>, <sub_mesh_no>, [<lod_begin>] [<lod_end>]",,In `ti_on_init_item`: changes the material of the item's meshes.,,在 `ti_on_init_item` 中：更换物品网格的材质。,handler,,0x102d7d8
+1980,cur_tableau_add_tableau_mesh,unchanged,"<tableau_material_id>, <value>, <position_register_no>",,,,,handler,4969,0x102d730
+1981,cur_item_set_tableau_material,unchanged,"<tableau_material_id>, <instance_code>",,,,,handler,4989,0x102d6b8
+1982,cur_scene_prop_set_tableau_material,extended,"<tableau_material_id>, <instance_code>",Works for props made of one mesh.,Works for props with several meshes as well.,只对单一网格的物件有效。,对由多个网格组成的物件也有效。,handler,5005,0x102d990
+1983,cur_map_icon_set_tableau_material,unchanged,"<tableau_material_id>, <instance_code>",,,,,handler,5017,0x102d918
+1984,cur_tableau_render_as_alpha_mask,unchanged,,,,,,read,5029,0x102da10
+1985,cur_tableau_set_background_color,unchanged,<value>,,,,,read,5033,0x102d210
+1986,cur_agent_set_banner_tableau_material,added,<tableau_material_id>,,In an agent trigger: puts a tableau on the agent's banner.,,在单位触发器中：为单位的旗帜设定图案材质。,handler,,0x102d430
+1987,cur_tableau_set_ambient_light,unchanged,"<red_fixed_point>, <green_fixed_point>, <blue_fixed_point>",,,,,read,5037,0x102d3b0
+1988,cur_tableau_set_camera_position,unchanged,<position_no>,,,,,handler,5051,0x102d340
+1989,cur_tableau_set_camera_parameters,unchanged,"<is_perspective>, <camera_width_times_1000>, <camera_height_times_1000>, <camera_near_times_1000>, <camera_far_times_1000>",,,,,handler,5055,0x102d248
+1990,cur_tableau_add_point_light,unchanged,"<map_icon_id>, <position_no>, <red_fixed_point>, <green_fixed_point>, <blue_fixed_point>",,,,,handler,5069,0x102d5a0
+1991,cur_tableau_add_sun_light,unchanged,"<map_icon_id>, <position_no>, <red_fixed_point>, <green_fixed_point>, <blue_fixed_point>",,,,,handler,5081,0x102d4f0
+1992,cur_tableau_add_mesh,unchanged,"<mesh_id>, <position_no>, <value_fixed_point>, <value_fixed_point>",,,,,handler,5092,0x102d120
+1993,cur_tableau_add_mesh_with_vertex_color,unchanged,"<mesh_id>, <position_no>, <value_fixed_point>, <value_fixed_point>, <value>",,,,,handler,5115,0x102d030
+1994,cur_tableau_add_map_icon,unchanged,"<map_icon_id>, <position_no>, <value_fixed_point>",,,,,handler,5138,0x102cee0
+1995,cur_tableau_add_troop,unchanged,"<troop_id>, <position_no>, <animation_id>, <instance_no>",,,,,handler,5151,0x102ce30
+1996,cur_tableau_add_horse,unchanged,"<item_id>, <position_no>, <animation_id>",,,,,handler,5166,0x102cf90
+1997,cur_tableau_set_override_flags,unchanged,<value>,,,,,read,5177,0x102cd70
+1998,cur_tableau_clear_override_items,unchanged,,,,,,read,5181,0x102cdf8
+1999,cur_tableau_add_override_item,unchanged,<item_kind_id>,,,,,read,5185,0x102cda8
+2000,cur_tableau_add_mesh_with_scale_and_vertex_color,unchanged,"<mesh_id>, <position_no>, <position_no>, <value_fixed_point>, <value>",,,,,handler,5193,0x102cc40
+2001,mission_cam_set_mode,unchanged,"<mission_cam_mode>, <duration-in-1/1000-seconds>, <value>",,,,,handler,5214,0x102cbff
+2002,mission_get_time_speed,unchanged,<destination_fixed_point>,,,,,read,5233,0x102cb60
+2003,mission_set_time_speed,changed,<value_fixed_point>,Always allowed.,Ignored in multiplayer.,始终可用。,联机时忽略。,read,5237,0x102cb00
+2004,mission_time_speed_move_to_value,changed,"<value_fixed_point>, <duration-in-1/1000-seconds>",Always allowed.,Ignored in multiplayer.,始终可用。,联机时忽略。,read,5244,0x102ca08
+2006,mission_set_duel_mode,added,<value>,,Multiplayer: turns duel mode on or off.,,联机：开关决斗模式。,read,,0x102c9cf
+2008,mission_cam_set_screen_color,added,<value>,,Covers the screen with a colour.,,以某种颜色覆盖屏幕。,read,,0x102c9ad
+2009,mission_cam_animate_to_screen_color,added,"<value>, <duration-in-1/1000-seconds>",,Changes that colour over a time.,,在一段时间内改变该颜色。,handler,,0x102c943
+2010,mission_cam_get_position,unchanged,<position_register_no>,,,,,handler,5256,0x102c88b
+2011,mission_cam_set_position,unchanged,<position_register_no>,,,,,read,5260,0x102c7e0
+2012,mission_cam_animate_to_position,unchanged,"<position_register_no>, <duration-in-1/1000-seconds>, <value>",,,,,handler,5266,0x103f0cd
+2013,mission_cam_get_aperture,unchanged,<destination>,,,,,read,5280,0x103f03e
+2014,mission_cam_set_aperture,limit,<value>,Field of view limited to 37 to 149 degrees. The official header spells the name `aparture`.,10 to 149 degrees. The name is now spelled `aperture`.,视角限制在 37 至 149 度。官方头文件中的名称写作 `aparture`。,10 至 149 度。名称改正为 `aperture`。,read,5284,0x103eff0
+2015,mission_cam_animate_to_aperture,limit,"<value>, <duration-in-1/1000-seconds>, <value>",Field of view limited to 37 to 149 degrees. The official header spells the name `aparture`.,10 to 149 degrees. The name is now spelled `aperture`.,视角限制在 37 至 149 度。官方头文件中的名称写作 `aparture`。,10 至 149 度。名称改正为 `aperture`。,handler,5292,0x103eea8
+2016,mission_cam_animate_to_position_and_aperture,limit,"<position_register_no>, <value>, <duration-in-1/1000-seconds>, <value>",Field of view limited to 37 to 149 degrees. The official header spells the name `aparture`.,10 to 149 degrees. The name is now spelled `aperture`.,视角限制在 37 至 149 度。官方头文件中的名称写作 `aparture`。,10 至 149 度。名称改正为 `aperture`。,handler,5305,0x103ed30
+2017,mission_cam_set_target_agent,unchanged,"<agent_id>, <value>",,,,,read,5318,0x103ecdb
+2018,mission_cam_clear_target_agent,unchanged,,,,,,read,5325,0x103ecbc
+2019,mission_cam_set_animation,added,<anim_id>,,Plays a camera animation.,,播放镜头动画。,read,,0x103ec84
+2020,talk_info_show,unchanged,<hide_or_show>,,,,,read,5332,0x103fee1
+2021,talk_info_set_relation_bar,unchanged,<value>,,,,,read,5336,0x103fec8
+2022,talk_info_set_line,unchanged,"<line_no>, <string_no>",,,,,read,5340,0x103f298
+2031,set_background_mesh,unchanged,<mesh_id>,,,,,read,5347,0x103f230
+2032,set_game_menu_tableau_mesh,unchanged,"<tableau_material_id>, <value>, <position_register_no>",,,,,read,5352,0x103fdd8
+2040,change_screen_return,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5360,0x103fda3
+2041,change_screen_loot,changed,<troop_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5363,0x103fe70
+2042,change_screen_trade,changed,<troop_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5369,0x103cca8
+2043,change_screen_exchange_members,extended,"[0, 1 = exchange_leader] [party_id]",Exchanges members with the encountered party.,"Optional second parameter gives another party. Goes on the screen stack, see 900.",与遭遇的部队交换成员。,可选的第二个参数指定其他部队。界面放入栈中，见 900。,read,5376,0x103cc2e
+2044,change_screen_trade_prisoners,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5388,0x103cbf9
+2045,change_screen_buy_mercenaries,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5391,0x103cbc4
+2046,change_screen_view_character,extended,,Shows the character screen of the player.,"Optional parameter: the troop to show. Goes on the screen stack, see 900.",显示玩家的人物界面。,可选参数：要显示的兵种。界面放入栈中，见 900。,read,5394,0x103cb82
+2047,change_screen_training,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5397,0x103cb4d
+2048,change_screen_mission,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5400,0x103cb18
+2049,change_screen_map_conversation,changed,<troop_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5403,0x103cac0
+2050,change_screen_exchange_with_party,changed,<party_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5410,0x103ca68
+2051,change_screen_equip_other,changed,<troop_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5416,0x103ca0e
+2052,change_screen_map,changed,,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5422,0x103c9d9
+2053,change_screen_notes,extended,"<note_type>, <object_id>","Kinds 1 to 4: troop, faction, party, quest.","Kind 5, information pages, was added. Goes on the screen stack, see 900.",类别 1 至 4：兵种、派系、部队、任务。,增加类别 5，即资料页。界面放入栈中，见 900。,read,5425,0x103c9bd
+2055,change_screen_quit,changed,,Closes the game in progress and returns to the main menu.,"The same, and every pending screen is discarded.",结束当前游戏，返回主菜单。,相同，并丢弃所有等待打开的界面。,handler,5443,0x103c960
+2056,change_screen_give_members,extended,[party_id],Gives members to the encountered party.,"Optional parameter gives another party. Goes on the screen stack, see 900.",把成员交给遭遇的部队。,可选参数指定其他部队。界面放入栈中，见 900。,read,5384,0x103c8fa
+2057,change_screen_controls,added,,,Opens the controls screen.,,打开按键设置界面。,read,,0x103c8c5
+2058,change_screen_options,added,,,Opens the options screen.,,打开选项界面。,read,,0x103c890
+2060,jump_to_menu,changed,<menu_id>,"Remembers one pending screen. When a script asks for several, only the last one opens.",Puts the screen on a stack. The last one asked for opens first; the others stay on the stack and open after it.,只记住一个待打开的界面。一段脚本要求多个时，只打开最后一个。,把界面放入一个栈。最后要求的界面先打开，其余的留在栈中，随后依次打开。,read,5456,0x103c825
+2061,disable_menu_option,unchanged,,,,,,read,5464,0x103fd90
+2065,agent_get_damage_modifier,added,"<destination>, <agent_id>",,Stores the agent's damage modifier in percent.,,读取单位的伤害修正，百分比。,read,,0x103fd10
+2066,agent_get_accuracy_modifier,added,"<destination>, <agent_id>",,Stores the accuracy modifier.,,读取精度修正。,read,,0x103fc90
+2067,agent_get_speed_modifier,added,"<destination>, <agent_id>",,Stores the speed modifier.,,读取速度修正。,read,,0x103fc07
+2068,agent_get_reload_speed_modifier,added,"<destination>, <agent_id>",,Stores the reload speed modifier.,,读取装填速度修正。,read,,0x103ea08
+2069,agent_get_use_speed_modifier,added,"<destination>, <agent_id>",,Stores the weapon speed modifier.,,读取武器速度修正。,read,,0x103e986
+2070,store_trigger_param,added,"<destination>, <trigger_param_no>",,Stores trigger parameter 1 to 8.,,读取触发器参数 1 至 8。,read,,0x103e962
+2071,store_trigger_param_1,unchanged,<destination>,,,,,read,5467,0x103e94d
+2072,store_trigger_param_2,unchanged,<destination>,,,,,read,5470,0x103e938
+2073,store_trigger_param_3,added,<destination>,,Stores trigger parameter 3.,,读取触发器参数 3。,read,,0x103e923
+2075,set_trigger_result,unchanged,<value>,,,,,read,5473,0x103e910
+2076,agent_get_bone_position,added,"<position_no>, <agent_no>, <bone_no>, [<local_or_global>]",,"Stores the position of a bone, local or global.",,读取骨骼的位置，局部或世界坐标。,handler,,0x103e800
+2077,agent_ai_set_interact_with_player,added,"<agent_no>, <value>",,Sets whether the player can talk to the agent.,,设定玩家能否与该单位互动。,read,,0x103e7a0
+2080,agent_ai_get_look_target,added,"<destination>, <agent_id>",,Stores the agent an AI agent looks at.,,读取 AI 单位注视的对象。,read,,0x103e730
+2081,agent_ai_get_move_target,added,"<destination>, <agent_id>",,Stores the agent an AI agent walks to.,,读取 AI 单位前往的对象。,read,,0x103e6c0
+2082,agent_ai_get_behavior_target,added,"<destination>, <agent_id>",,Stores the agent an AI agent acts against.,,读取 AI 单位行动所针对的对象。,read,,0x103e650
+2083,agent_ai_set_can_crouch,added,"<agent_id>, <value>",,Lets an AI agent crouch.,,允许 AI 单位蹲下。,read,,0x103f960
+2090,agent_set_max_hit_points,added,,,"Sets the agent's maximum hit points, in percent or absolute, and fills them.",,设定单位的最大生命（百分比或绝对值），并补满。,handler,,0x103f8b0
+2091,agent_set_damage_modifier,added,"<agent_id>, <value>",,Sets the melee damage modifier in percent.,,设定近战伤害修正，百分比。,read,,0x103f830
+2092,agent_set_accuracy_modifier,added,"<agent_id>, <value>",,"Sets the accuracy modifier, 0 to 1000.",,设定精度修正，0 至 1000。,read,,0x103f738
+2093,agent_set_speed_modifier,added,"<agent_id>, <value>",,"Sets the speed modifier, 0 to 1000.",,设定速度修正，0 至 1000。,read,,0x103f640
+2094,agent_set_reload_speed_modifier,added,"<agent_id>, <value>",,"Sets the reload speed modifier, 0 to 1000.",,设定装填速度修正，0 至 1000。,read,,0x103f548
+2095,agent_set_use_speed_modifier,added,"<agent_id>, <value>",,"Sets the weapon speed modifier, 0 to 1000.",,设定武器速度修正，0 至 1000。,read,,0x103f450
+2096,agent_set_visibility,added,"<agent_id>, <value>",,Shows or hides an agent.,,显示或隐藏单位。,read,,0x103f3dd
+2097,agent_get_crouch_mode,added,"<destination>, <agent_id>",,Stores whether the agent crouches.,,读取单位是否蹲下。,read,,0x103fb10
+2098,agent_set_crouch_mode,added,"<agent_id>, <value>",,Makes the agent crouch or stand up.,,使单位蹲下或站起。,handler,,0x103fa68
+2099,agent_set_ranged_damage_modifier,added,"<agent_id>, <value>",,Sets the ranged damage modifier in percent.,,设定远程伤害修正，百分比。,read,,0x103f9ef
+2100,val_lshift,added,"<destination>, <value>",,Shifts bits to the left.,,按位左移。,read,,0x103f9c0
+2101,val_rshift,added,"<destination>, <value>",,Shifts bits to the right.,,按位右移。,read,,0x103fbac
+2105,val_add,unchanged,,,,,,read,5478,0x103fb80
+2106,val_sub,unchanged,,,,,,read,5481,0x103fbdb
+2107,val_mul,unchanged,,,,,,read,5484,0x1038fd0
+2108,val_div,changed,,"Division by zero gives 40,000,000 without a message.","The same value, and a warning on screen and in the log.","除以零时得 40,000,000，不提示。",结果相同，并在屏幕和日志中给出警告。,read,5487,0x103ec10
+2109,val_mod,unchanged,,,,,,read,5494,0x103ebc8
+2110,val_min,unchanged,operand,,,,,read,5498,0x103eb95
+2111,val_max,unchanged,operand,,,,,read,5502,0x103eb62
+2112,val_clamp,unchanged,"(dest, <upper_bound> - 1",,,,,read,5505,0x103eb1e
+2113,val_abs,unchanged,,,,,,read,5509,0x103eae8
+2114,val_or,unchanged,,,,,,read,5514,0x103eabc
+2115,val_and,unchanged,,,,,,read,5517,0x103ea90
+2116,store_or,unchanged,,,,,,read,5520,0x103ff52
+2117,store_and,unchanged,,,,,,read,5523,0x103ff26
+2119,store_mod,unchanged,,,,,,read,5526,0x103ff7e
+2120,store_add,unchanged,,,,,,read,5530,0x103ec58
+2121,store_sub,unchanged,,,,,,read,5533,0x103fefa
+2122,store_mul,unchanged,,,,,,read,5536,0x103a160
+2123,store_div,changed,,"Division by zero gives 40,000,000 without a message.","The same value, and a warning on screen and in the log.","除以零时得 40,000,000，不提示。",结果相同，并在屏幕和日志中给出警告。,read,5539,0x103a115
+2124,set_fixed_point_multiplier,unchanged,<value>,,,,,read,5545,0x103a0fa
+2125,store_sqrt,unchanged,"<destination_fixed_point>, <value_fixed_point>",,,,,read,5549,0x1039f71
+2126,store_pow,unchanged,"<destination_fixed_point>, <value_fixed_point>, <value_fixed_point",,,,,read,5556,0x1039ed9
+2127,store_sin,unchanged,"<destination_fixed_point>, <value_fixed_point>",,,,,read,5564,0x1039e50
+2128,store_cos,unchanged,"<destination_fixed_point>, <value_fixed_point>",,,,,read,5572,0x1039dc7
+2129,store_tan,unchanged,"<destination_fixed_point>, <value_fixed_point>",,,,,read,5578,0x103a035
+2130,convert_to_fixed_point,unchanged,<destination_fixed_point>,,,,,read,5584,0x103a008
+2131,convert_from_fixed_point,unchanged,<destination>,,,,,read,5587,0x103a0be
+2133,assign,unchanged,,,,,,read,5590,0x1039db0
+2134,shuffle_range,unchanged,"<reg_no>, <reg_no>",,,,,read,5593,0x1039cd5
+2135,store_random,unchanged,,,,,,read,5605,0x1039c74
+2136,store_random_in_range,unchanged,,,,,,read,5612,0x1039c08
+2140,store_asin,added,"<destination_fixed_point>, <value_fixed_point>",,"Arc sine, in degrees.",,反正弦，单位为度。,read,,0x1039bab
+2141,store_acos,added,"<destination_fixed_point>, <value_fixed_point>",,"Arc cosine, in degrees.",,反余弦，单位为度。,read,,0x1039b4e
+2142,store_atan,added,"<destination_fixed_point>, <value_fixed_point>",,"Arc tangent, in degrees.",,反正切，单位为度。,read,,0x1039af1
+2143,store_atan2,added,"<destination_fixed_point>, <value_fixed_point>, <value_fixed_point>",,"Arc tangent of y and x, in degrees.",,由 y、x 求反正切，单位为度。,read,,0x1039a80
+2149,store_troop_gold,unchanged,"<destination>, <troop_id>",,,,,read,5622,0x1039a30
+2154,store_num_free_stacks,changed,"<destination>, <party_id>","The free ones among 32 rows. The rows in use are counted in the main party, whatever party is given.",Always 10.,32 行中的空行数。已用行数总是按主队计算，与传入的部队无关。,固定为 10。,read,5626,0x10402c7
+2155,store_num_free_prisoner_stacks,changed,"<destination>, <party_id>","The free ones among 32 rows. The rows in use are counted in the main party, whatever party is given.",Always 10.,32 行中的空行数。已用行数总是按主队计算，与传入的部队无关。,固定为 10。,read,5633,0x10402a5
+2156,store_party_size,unchanged,"<destination>, [party_id]",,,,,read,5639,0x1040238
+2157,store_party_size_wo_prisoners,unchanged,"<destination>, [party_id]",,,,,read,5643,0x10401c4
+2158,store_troop_kind_count,unchanged,,,,,,read,5646,0x1040126
+2159,store_num_regular_prisoners,unchanged,"<destination>, <party_id>",,,,,read,5663,0x104003f
+2160,store_troop_count_companions,unchanged,"<destination>, <troop_id>, [party_id]",,,,,handler,5680,0x1040005
+2161,store_troop_count_prisoners,unchanged,"<destination>, <troop_id>, [party_id]",,,,,handler,5684,0x103ffc8
+2165,store_item_kind_count,unchanged,"<destination>, <item_id>, [troop_id]",,,,,handler,5687,0x1040910
+2167,store_free_inventory_capacity,unchanged,"<destination>, [troop_id]",,,,,handler,5691,0x1040400
+2170,store_skill_level,unchanged,"<destination>, <skill_id>, [troop_id]",,,,,read,5694,0x1040340
+2171,store_character_level,unchanged,"<destination>, [troop_id]",,,,,read,5699,0x10402e9
+2172,store_attribute_level,unchanged,"<destination>, <troop_id>, <attribute_id>",,,,,read,5703,0x10409e8
+2173,store_troop_faction,unchanged,"<destination>, <troop_id>",,,,,read,5711,0x10408b7
+2175,store_troop_health,unchanged,"<destination>, <troop_id>, [absolute]",,,,,read,5715,0x104094d
+2176,store_proficiency_level,unchanged,"<destination>, <troop_id>, <attribute_id>",,,,,read,5707,0x103e5e8
+2180,store_main_party_wounded,unchanged,,,,,,read,5726,0x10406a0
+2190,store_relation,unchanged,"<destination>, <faction_id_1>, <faction_id_2>",,,,,read,5751,0x10405f8
+2197,set_conversation_speaker_troop,added,<troop_id>,,Changes the speaking troop during a dialogue.,,对话中更换说话的兵种。,read,,0x10405d0
+2198,set_conversation_speaker_agent,added,<agent_id>,,Changes the speaking agent during a dialogue.,,对话中更换说话的单位。,read,,0x104059c
+2199,store_conversation_agent,unchanged,<destination>,,,,,read,5757,0x104084a
+2200,store_conversation_troop,unchanged,<destination>,,,,,read,5774,0x1040825
+2201,store_partner_faction,unchanged,<destination>,,,,,read,5777,0x103f39c
+2202,store_encountered_party,unchanged,<destination>,,,,,read,5780,0x103f370
+2203,store_encountered_party2,unchanged,<destination>,,,,,read,5783,0x10404f0
+2204,store_faction_of_party,unchanged,"<destination>, <party_id>",,,,,read,5786,0x1040498
+2205,set_encountered_party,added,<destination>,,Sets the encountered party.,,设定遭遇的部队。,read,,0x1040465
+2211,store_current_scene,unchanged,<destination>,,,,,read,5791,0x1040439
+2220,store_zoom_amount,added,<destination_fixed_point>,,Stores the zoom of the view.,,读取视野的放大程度。,read,,0x104054d
+2221,set_zoom_amount,added,<value_fixed_point>,,Sets the zoom of the view.,,设定视野的放大程度。,read,,0x104051c
+2222,is_zoom_disabled,added,,,Condition: the module switched zooming off.,,条件：模组已关闭放大功能。,read,,0x104058c
+2230,store_item_value,unchanged,"<destination>, <item_id>",,,,,read,5794,0x102ff40
+2231,store_troop_value,unchanged,"<destination>, <troop_id>",,,,,handler,5798,0x1034b4d
+2240,store_partner_quest,unchanged,<destination>,,,,,read,5802,0x1034ada
+2250,store_random_quest_in_range,unchanged,"<destination>, <lower_bound>, <upper_bound>",,,,,read,5818,0x1034a3b
+2251,store_random_troop_to_raise,unchanged,"<destination>, <lower_bound>, <upper_bound>",,,,,handler,5821,0x1034a07
+2252,store_random_troop_to_capture,unchanged,"<destination>, <lower_bound>, <upper_bound>",,,,,handler,5824,0x10349d0
+2254,store_random_party_in_range,unchanged,"<destination>, <lower_bound>, <upper_bound>",,,,,read,5827,0x1034950
+2255,store01_random_parties_in_range,unchanged,,,,,,read,5830,0x10348cb
+2257,store_random_horse,unchanged,<destination>,,,,,handler,5844,0x103488e
+2258,store_random_equipment,unchanged,<destination>,,,,,handler,5847,0x103484d
+2259,store_random_armor,unchanged,<destination>,,,,,handler,5850,0x103480c
+2261,store_quest_number,unchanged,"<destination>, <quest_id>",,,,,read,5853,0x10347ce
+2262,store_quest_item,unchanged,"<destination>, <item_id>",,,,,read,5857,0x1034790
+2263,store_quest_troop,unchanged,"<destination>, <troop_id>",,,,,read,5860,0x1034735
+2270,store_current_hours,unchanged,<destination>,,,,,read,5864,0x1034709
+2271,store_time_of_day,unchanged,<destination>,,,,,read,5867,0x103469b
+2272,store_current_day,unchanged,<destination>,,,,,read,5870,0x103466f
+2273,is_currently_night,unchanged,,,,,,read,5873,0x1034f20
+2281,store_distance_to_party_from_party,unchanged,"<destination>, <party_id>, <party_id>",,,,,read,5877,0x1034e20
+2290,get_party_ai_behavior,unchanged,"<destination>, <party_id>",,,,,read,5885,0x1034dc8
+2291,get_party_ai_object,unchanged,"<destination>, <party_id>",,,,,read,5889,0x1034d70
+2292,party_get_ai_target_position,unchanged,"<position_no>, <party_id>",,,,,read,5893,0x1034c90
+2293,get_party_ai_current_behavior,unchanged,"<destination>, <party_id>",,,,,read,5902,0x1034c38
+2294,get_party_ai_current_object,unchanged,"<destination>, <party_id>",,,,,read,5906,0x1034be2
+2300,store_num_parties_created,unchanged,"<destination>, <party_template_id>",,,,,read,5910,0x1034b98
+2301,store_num_parties_destroyed,unchanged,"<destination>, <party_template_id>",,,,,read,5918,0x1035198
+2302,store_num_parties_destroyed_by_player,unchanged,"<destination>, <party_template_id>",,,,,read,5926,0x103514e
+2310,store_num_parties_of_template,unchanged,"<destination>, <party_template_id>",,,,,read,5934,0x103508b
+2311,store_random_party_of_template,unchanged,,,,,,read,5948,0x1034f65
+2318,str_is_empty,added,<string_register>,,Condition: the string register is empty.,,条件：字符串寄存器为空。,read,,0x1033458
+2319,str_clear,unchanged,<string_register>,,,,,read,5989,0x1033420
+2320,str_store_string,unchanged,"<string_register>, <string_id>",,,,,read,5993,0x1033360
+2321,str_store_string_reg,unchanged,"<string_register>, <string_no>",,,,,read,5998,0x10332d8
+2322,str_store_troop_name,unchanged,"<string_register>, <troop_id>",,,,,read,6003,0x10331c8
+2323,str_store_troop_name_plural,unchanged,"<string_register>, <troop_id>",,,,,handler,6007,0x1033080
+2324,str_store_troop_name_by_count,unchanged,"<string_register>, <troop_id>, <number>",,,,,handler,6011,0x1033000
+2325,str_store_item_name,unchanged,"<string_register>, <item_id>",,,,,read,6020,0x1032f80
+2326,str_store_item_name_plural,unchanged,"<string_register>, <item_id>",,,,,handler,6024,0x1033160
+2327,str_store_item_name_by_count,unchanged,"<string_register>, <item_id>",,,,,handler,6028,0x10330f0
+2330,str_store_party_name,unchanged,"<string_register>, <party_id>",,,,,read,6036,0x1033258
+2332,str_store_agent_name,unchanged,"<string_register>, <agent_id>",,,,,read,6040,0x1032d80
+2335,str_store_faction_name,unchanged,"<string_register>, <faction_id>",,,,,read,6051,0x1032ef0
+2336,str_store_quest_name,unchanged,"<string_register>, <quest_id>",,,,,read,6055,0x1032e40
+2337,str_store_info_page_name,added,"<string_register>, <info_page_id>",,Stores the name of an information page.,,写入资料页的名称。,read,,0x1032cd0
+2340,str_store_date,unchanged,"<string_register>, <number_of_hours_to_add_to_the_current_date>",,,,,read,6059,0x1032c30
+2341,str_store_troop_name_link,unchanged,"<string_register>, <troop_id>",,,,,read,6064,0x1032b80
+2342,str_store_party_name_link,unchanged,"<string_register>, <party_id>",,,,,read,6071,0x1032ad0
+2343,str_store_faction_name_link,unchanged,"<string_register>, <faction_id>",,,,,read,6078,0x1032a18
+2344,str_store_quest_name_link,unchanged,"<string_register>, <quest_id>",,,,,read,6085,0x1032980
+2345,str_store_info_page_name_link,added,"<string_register>, <info_page_id>",,The same as a link.,,同上，写成链接。,read,,0x1032890
+2346,str_store_class_name,added,"<stribg_register>, <class_id>",,"Stores the name of a division, 0 to 8.",,写入兵团（0 至 8）的名称。,read,,0x1032810
+2350,str_store_player_username,added,"<string_register>, <player_id>",,Stores a player's name.,,写入玩家的名字。,read,,0x10327a0
+2351,str_store_server_password,added,<string_register>,,Stores the server's password.,,写入服务器密码。,read,,0x1032760
+2352,str_store_server_name,added,<string_register>,,Stores the server's name.,,写入服务器名称。,read,,0x1032940
+2353,str_store_welcome_message,added,<string_register>,,Stores the welcome message.,,写入欢迎信息。,read,,0x1032720
+2355,str_encode_url,added,<string_register>,,Encodes a string for use in a web address.,,把字符串编码为网址可用的形式。,read,,0x10326b3
+2360,store_remaining_team_no,unchanged,<destination>,,,,,read,6097,0x103266a
+2365,store_mission_timer_a_msec,added,<destination>,,Stores mission timer A in milliseconds.,,读取任务计时器 A，单位为毫秒。,read,,0x10325e5
+2366,store_mission_timer_b_msec,added,<destination>,,Stores mission timer B in milliseconds.,,读取任务计时器 B，单位为毫秒。,read,,0x1032560
+2367,store_mission_timer_c_msec,added,<destination>,,Stores mission timer C in milliseconds.,,读取任务计时器 C，单位为毫秒。,read,,0x10324db
+2370,store_mission_timer_a,unchanged,<destination>,,,,,read,6100,0x103245e
+2371,store_mission_timer_b,unchanged,<destination>,,,,,read,6105,0x10323e1
+2372,store_mission_timer_c,unchanged,<destination>,,,,,read,6110,0x1032364
+2375,reset_mission_timer_a,unchanged,,,,,,read,6115,0x1032342
+2376,reset_mission_timer_b,unchanged,,,,,,read,6118,0x1032320
+2377,reset_mission_timer_c,unchanged,,,,,,read,6121,0x1035f54
+2379,set_cheer_at_no_enemy,added,<value>,,Sets whether soldiers cheer when no enemy is left.,,设定没有敌人时士兵是否欢呼。,read,,0x1035f30
+2380,store_enemy_count,changed,<destination>,The number present ÷ (advantage factor × (0.833 + 2.5 × battle size slider)).,"The number present ÷ (advantage factor × (1.25 + 4 × battle size slider)). With the slider in the middle, 100 soldiers count as 31 instead of 48.",在场人数 ÷（优势系数 ×（0.833 + 2.5 × 战场大小滑块））。,在场人数 ÷（优势系数 ×（1.25 + 4 × 战场大小滑块））。滑块居中时，100 名士兵计为 31，而不是 48。,read,6124,0x1035eff
+2381,store_friend_count,changed,<destination>,The number present ÷ (advantage factor × (0.833 + 2.5 × battle size slider)).,"The number present ÷ (advantage factor × (1.25 + 4 × battle size slider)). With the slider in the middle, 100 soldiers count as 31 instead of 48.",在场人数 ÷（优势系数 ×（0.833 + 2.5 × 战场大小滑块））。,在场人数 ÷（优势系数 ×（1.25 + 4 × 战场大小滑块））。滑块居中时，100 名士兵计为 31，而不是 48。,read,6127,0x1035ed1
+2382,store_ally_count,unchanged,<destination>,,,,,read,6130,0x1035f76
+2383,store_defender_count,changed,<destination>,The number present ÷ (advantage factor × (0.833 + 2.5 × battle size slider)).,"The number present ÷ (advantage factor × (1.25 + 4 × battle size slider)). With the slider in the middle, 100 soldiers count as 31 instead of 48.",在场人数 ÷（优势系数 ×（0.833 + 2.5 × 战场大小滑块））。,在场人数 ÷（优势系数 ×（1.25 + 4 × 战场大小滑块））。滑块居中时，100 名士兵计为 31，而不是 48。,read,6146,0x1035d40
+2384,store_attacker_count,changed,<destination>,The number present ÷ (advantage factor × (0.833 + 2.5 × battle size slider)).,"The number present ÷ (advantage factor × (1.25 + 4 × battle size slider)). With the slider in the middle, 100 soldiers count as 31 instead of 48.",在场人数 ÷（优势系数 ×（0.833 + 2.5 × 战场大小滑块））。,在场人数 ÷（优势系数 ×（1.25 + 4 × 战场大小滑块））。滑块居中时，100 名士兵计为 31，而不是 48。,read,6133,0x1035ce0
+2385,store_normalized_team_count,changed,"<destination>, <team_no>",The number present ÷ (advantage factor × (0.833 + 2.5 × battle size slider)).,"The number present ÷ (advantage factor × (1.25 + 4 × battle size slider)). With the slider in the middle, 100 soldiers count as 31 instead of 48.",在场人数 ÷（优势系数 ×（0.833 + 2.5 × 战场大小滑块））。,在场人数 ÷（优势系数 ×（1.25 + 4 × 战场大小滑块））。滑块居中时，100 名士兵计为 31，而不是 48。,read,6160,0x1035c98
+2386,set_postfx,added,,,Chooses one of the post-processing settings of `postfx.txt`.,,选用 `postfx.txt` 中的一组后期处理参数。,handler,,0x1035e88
+2387,set_river_shader_to_mud,added,,,Gives the river a muddy material.,,把河流换成泥水材质。,handler,,0x1035df0
+2388,show_troop_details,added,"<troop_id>, <position>, <troop_price>",,"Shows a troop's description window at a position, with a price.",,在指定位置显示兵种说明窗口，附价格。,handler,,0x10362e5
+2389,set_skybox,added,"<non_hdr_skybox_index>, <hdr_skybox_index>",,Chooses the skies with and without high dynamic range for the next scene.,,指定下一场景使用的天空，分普通和高动态范围两种。,read,,0x1035da0
+2390,set_startup_sun_light,added,"<r>, <g>, <b>",,Sets the colour of the sunlight.,,设定阳光的颜色。,read,,0x10360bb
+2391,set_startup_ambient_light,added,"<r>, <g>, <b>",,Sets the colour of the ambient light.,,设定环境光的颜色。,read,,0x1035f98
+2392,set_startup_ground_ambient_light,added,"<r>, <g>, <b>",,Sets the colour of the ambient light from the ground.,,设定来自地面的环境光颜色。,read,,0x10361c0
+2393,rebuild_shadow_map,added,,,Draws the environment shadows again.,,重新绘制环境阴影。,read,,0x1034640
+2394,get_startup_sun_light,added,<position_no>,,Stores the colour of the sunlight in a position.,,把阳光颜色写入位置寄存器。,read,,0x1034570
+2395,get_startup_ambient_light,added,<position_no>,,Stores the colour of the ambient light in a position.,,把环境光颜色写入位置寄存器。,read,,0x10344c0
+2396,get_startup_ground_ambient_light,added,<position_no>,,Stores the colour of the ground light in a position.,,把地面环境光颜色写入位置寄存器。,read,,0x1034410
+2400,set_shader_param_int,added,"<parameter_name>, <value>",,Sets an integer shader parameter.,,设定着色器的整数参数。,read,,0x1034348
+2401,set_shader_param_float,added,"<parameter_name>, <value>",,Sets a decimal shader parameter.,,设定着色器的小数参数。,read,,0x1034260
+2402,set_shader_param_float4,added,"<parameter_name>, <valuex>, <valuey>, <valuez>, <valuew>",,Sets a shader parameter of four numbers.,,设定由四个数组成的着色器参数。,read,,0x1034100
+2403,set_shader_param_float4x4,added,"<parameter_name>, [0][0] [0][1] [0][2] [1][0] [1][1] [1][2] [2][0] [2][1] [2][2] [3][0] [3][1] [3][2]",,Sets a shader matrix.,,设定着色器的矩阵参数。,read,,0x1033e50
+2610,prop_instance_deform_to_time,added,"<prop_instance_no>, <value>",,Shows one frame of the prop's vertex animation.,,显示物件顶点动画的某一帧。,handler,,0x1033cf8
+2611,prop_instance_deform_in_range,added,"<prop_instance_no>, <start_frame>, <end_frame>, <duration-in-1/1000-seconds>",,Plays the prop's vertex animation once.,,播放一次物件的顶点动画。,handler,,0x1033bc8
+2612,prop_instance_deform_in_cycle_loop,added,,,Repeats the prop's vertex animation.,,循环播放物件的顶点动画。,handler,,0x1033a98
+2615,prop_instance_get_current_deform_progress,added,"<destination>, <prop_instance_no>",,"Stores the progress of the vertex animation, 0 to 100.",,读取顶点动画的进度，0 至 100。,handler,,0x1033970
+2616,prop_instance_get_current_deform_frame,added,"<destination>, <prop_instance_no>",,Stores the current frame of the vertex animation.,,读取顶点动画的当前帧。,handler,,0x1033828
+2617,prop_instance_set_material,added,"<prop_instance_no>, <sub_mesh_no>, <string_register>",,Changes the material of a prop's meshes.,,更换物件网格的材质。,handler,,0x1033630
+2670,agent_ai_get_num_cached_enemies,added,"<destination>, <agent_no>",,Stores how many nearby enemies the AI agent tracks (at most 16).,,读取 AI 单位正在关注的附近敌人数（最多 16）。,read,,0x10335c0
+2671,agent_ai_get_cached_enemy,added,"<destination>, <agent_no>, <cache_index>",,"Stores the n-th of them, nearest first.",,读取其中第 n 个，由近到远。,read,,0x10334e8
+2700,item_get_weight,added,"<destination_fixed_point>, <item_kind_no>",,"Stores an item kind's weight, fixed point.",,读取物品种类的重量，定点数。,read,,0x1033488
+2701,item_get_value,added,"<destination>, <item_kind_no>",,Stores its value.,,读取其价值。,read,,0x10356e0
+2702,item_get_difficulty,added,"<destination>, <item_kind_no>",,Stores its difficulty.,,读取其使用难度。,read,,0x1035690
+2703,item_get_head_armor,added,"<destination>, <item_kind_no>",,Stores its head armour.,,读取其头部护甲。,read,,0x1035640
+2704,item_get_body_armor,added,"<destination>, <item_kind_no>",,Stores its body armour.,,读取其身体护甲。,read,,0x10355f0
+2705,item_get_leg_armor,added,"<destination>, <item_kind_no>",,Stores its leg armour.,,读取其腿部护甲。,read,,0x10355a0
+2706,item_get_hit_points,added,"<destination>, <item_kind_no>",,Stores its hit points.,,读取其耐久。,read,,0x1035550
+2707,item_get_weapon_length,added,"<destination>, <item_kind_no>",,Stores its length.,,读取其长度。,read,,0x1035500
+2708,item_get_speed_rating,added,"<destination>, <item_kind_no>",,Stores its speed rating.,,读取其速度。,read,,0x10354b0
+2709,item_get_missile_speed,added,"<destination>, <item_kind_no>",,Stores its missile speed.,,读取其投射物速度。,read,,0x1035460
+2710,item_get_max_ammo,added,"<destination>, <item_kind_no>",,Stores its ammunition.,,读取其弹药数。,read,,0x1035410
+2711,item_get_accuracy,added,"<destination>, <item_kind_no>",,"Stores its accuracy, which shares the field of leg armour.",,读取其精度，与腿部护甲共用一个字段。,read,,0x10353c0
+2712,item_get_shield_height,added,"<destination_fixed_point>, <item_kind_no>",,"Stores a shield's height, which shares the field of missile speed.",,读取盾牌的高度，与投射物速度共用一个字段。,read,,0x1035350
+2713,item_get_horse_scale,added,"<destination_fixed_point>, <item_kind_no>",,"Stores a horse's scale, which shares the field of length; 1 when it is 0.",,读取马匹的大小，与长度共用一个字段；为 0 时返回 1。,read,,0x10352d0
+2714,item_get_horse_speed,added,"<destination>, <item_kind_no>",,"Stores a horse's speed, which shares the field of missile speed.",,读取马匹的速度，与投射物速度共用一个字段。,read,,0x1035280
+2715,item_get_horse_maneuver,added,"<destination>, <item_kind_no>",,"Stores a horse's manoeuvrability, which shares the field of speed rating.",,读取马匹的灵活度，与武器速度共用一个字段。,read,,0x1035230
+2716,item_get_food_quality,added,"<destination>, <item_kind_no>",,"Stores a food's quality, which shares the field of head armour.",,读取食物的品质，与头部护甲共用一个字段。,read,,0x10351e2
+2717,item_get_abundance,added,"<destination>, <item_kind_no>",,Stores its abundance.,,读取其出现数量的权重。,read,,0x1035940
+2718,item_get_thrust_damage,added,"<destination>, <item_kind_no>",,Stores its thrust damage.,,读取其刺击伤害。,read,,0x10358f0
+2719,item_get_thrust_damage_type,added,"<destination>, <item_kind_no>",,"Stores its thrust damage type: 0 cut, 1 pierce, 2 blunt.",,读取其刺击伤害类型：0 砍，1 刺，2 钝。,read,,0x10358a0
+2720,item_get_swing_damage,added,"<destination>, <item_kind_no>",,Stores its swing damage.,,读取其挥砍伤害。,read,,0x1035850
+2721,item_get_swing_damage_type,added,"<destination>, <item_kind_no>",,Stores its swing damage type.,,读取其挥砍伤害类型。,read,,0x1035800
+2722,item_get_horse_charge_damage,added,"<destination>, <item_kind_no>",,"Stores a horse's charge damage, which shares the field of thrust damage.",,读取马匹的冲撞伤害，与刺击伤害共用一个字段。,read,,0x10357b0
+2723,item_has_property,added,"<item_kind_no>, <property>",,Condition: the item kind has a property flag.,,条件：物品种类具有某个属性标志。,read,,0x1035770
+2724,item_has_capability,added,"<item_kind_no>, <capability>",,Condition: it has a capability flag.,,条件：具有某个能力标志。,read,,0x1035730
+2725,item_has_modifier,added,"<item_kind_no>, <item_modifier_no>",,Condition: it can have a modifier.,,条件：可以带有某个前缀。,read,,0x1035c50
+2726,item_has_faction,added,"<item_kind_no>, <faction_no>",,Condition: the faction is in its list; also true when the list is empty.,,条件：派系在其列表中；列表为空时也成立。,read,,0x1035ad0
+2747,str_store_player_face_keys,added,"<string_no>, <player_id>",,Stores a player's face code in a string.,,把玩家的面容代码写入字符串。,read,,0x1035a50
+2748,player_set_face_keys,added,"<player_id>, <string_no>",,Sets a player's face from a string.,,用字符串设定玩家的面容。,read,,0x1035990
+2749,str_store_agent_face_keys,added,,,Stores an agent's face code in a string. Absent from the official header.,,把单位的面容代码写入字符串。官方头文件未列出。,handler,,0x102c110
+2750,str_store_troop_face_keys,added,"<string_no>, <troop_no>, [<alt>]",,Stores a troop's face code in a string; the third parameter picks the second face.,,把兵种的面容代码写入字符串；第三个参数选择第二张脸。,read,,0x102c080
+2751,troop_set_face_keys,added,"<troop_no>, <string_no>, [<alt>]",,Sets a troop's face from a string.,,用字符串设定兵种的面容。,read,,0x1035b60
+2752,face_keys_get_hair,added,"<destination>, <string_no>",,Reads the hair number from a face code.,,从面容代码中读取发型编号。,read,,0x102bfa8
+2753,face_keys_set_hair,added,"<string_no>, <value>",,Writes the hair number.,,写入发型编号。,read,,0x102bce0
+2754,face_keys_get_beard,added,"<destination>, <string_no>",,Reads the beard number.,,读取胡须编号。,read,,0x102bc00
+2755,face_keys_set_beard,added,"<string_no>, <value>",,Writes the beard number.,,写入胡须编号。,read,,0x102beb8
+2756,face_keys_get_face_texture,added,"<destination>, <string_no>",,Reads the skin texture number.,,读取面部贴图编号。,read,,0x102bb20
+2757,face_keys_set_face_texture,added,"<string_no>, <value>",,Writes the skin texture number.,,写入面部贴图编号。,read,,0x102ba30
+2758,face_keys_get_hair_texture,added,"<destination>, <string_no>",,Reads the hair texture number.,,读取头发贴图编号。,read,,0x102b950
+2759,face_keys_set_hair_texture,added,"<string_no>, <value>",,Writes the hair texture number.,,写入头发贴图编号。,read,,0x102bdc8
+2760,face_keys_get_hair_color,added,"<destination>, <string_no>",,Reads the hair colour.,,读取头发颜色。,read,,0x102b870
+2761,face_keys_set_hair_color,added,"<string_no>, <value>",,Writes the hair colour.,,写入头发颜色。,read,,0x102b780
+2762,face_keys_get_age,added,"<destination>, <string_no>",,Reads the age.,,读取年龄。,read,,0x102b6a0
+2763,face_keys_set_age,added,"<string_no>, <value>",,Writes the age.,,写入年龄。,read,,0x102b5b0
+2764,face_keys_get_skin_color,added,"<destination>, <string_no>",,Reads the skin colour.,,读取肤色。,read,,0x102b4d0
+2765,face_keys_set_skin_color,added,"<string_no>, <value>",,Writes the skin colour.,,写入肤色。,read,,0x10422f0
+2766,face_keys_get_morph_key,added,"<destination>, <string_no>, <key_no>",,"Reads one of eight shape values, 0 to 7.",,读取八个形状参数之一，0 至 7。,read,,0x10472d8
+2767,face_keys_set_morph_key,added,"<string_no>, <key_no>, <value>",,Writes one of the eight shape values.,,写入八个形状参数之一。,read,,0x1047c70

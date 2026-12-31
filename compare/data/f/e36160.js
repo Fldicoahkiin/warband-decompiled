@@ -1,0 +1,1 @@
+FN("e36160",{"l": "/* rglResource_manager::return_render_target_material(rglMaterial*) */\n\nvoid __thiscall\nrglResource_manager::return_render_target_material(rglResource_manager *this,rglMaterial *param_1)\n\n{\n  *(undefined4 *)(param_1 + 0xa0) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

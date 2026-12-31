@@ -1,0 +1,1 @@
+FN("m10095571c",{"m": "undefined8 FUN_10095571c(long param_1,long param_2)\n\n{\n  return CONCAT71((int7)(*(ulong *)(param_2 + 0x318) >> 8),\n                  *(ulong *)(param_1 + 0x318) < *(ulong *)(param_2 + 0x318));\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 7, 0]})

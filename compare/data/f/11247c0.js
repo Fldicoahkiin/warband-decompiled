@@ -1,0 +1,1 @@
+FN("11247c0",{"l": "void FUN_011247c0(undefined8 *param_1)\n\n{\n  param_1[2] = 0;\n  *param_1 = &PTR__hkcdPlanarEntity_0196da30;\n  return;\n}", "m": "void FUN_1007a8c80(undefined8 *param_1)\n\n{\n  *param_1 = PTR_vtable_100c10268 + 0x10;\n  param_1[2] = 0;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [5, 5, 0]})

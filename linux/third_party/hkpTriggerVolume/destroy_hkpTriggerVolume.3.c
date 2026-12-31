@@ -1,0 +1,11 @@
+// non-virtual thunk to hkpTriggerVolume::~hkpTriggerVolume()  Linux 0x132e840
+
+/* non-virtual thunk to hkpTriggerVolume::~hkpTriggerVolume() */
+
+void __thiscall hkpTriggerVolume::~hkpTriggerVolume(hkpTriggerVolume *this)
+
+{
+  ~hkpTriggerVolume(this + -0x18);
+  return;
+}
+

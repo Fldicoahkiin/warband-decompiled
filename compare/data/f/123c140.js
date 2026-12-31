@@ -1,0 +1,1 @@
+FN("123c140",{"l": "void FUN_0123c140(long param_1)\n\n{\n  *(undefined2 *)(param_1 + 4) = 0xffff;\n  *(undefined2 *)(param_1 + 6) = 0xffff;\n  return;\n}", "m": "void FUN_10083fab0(long param_1)\n\n{\n  *(undefined4 *)(param_1 + 4) = 0xffffffff;\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [3, 2, 0]})

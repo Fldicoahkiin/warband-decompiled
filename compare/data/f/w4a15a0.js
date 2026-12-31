@@ -1,0 +1,1 @@
+FN("w4a15a0",{"w": "int __fastcall FUN_004a15a0(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = *(int *)(param_1 + 0x2040);\n  if (iVar1 < 0) {\n    iVar1 = -1;\n  }\n  else if (*(char *)(iVar1 * 0xc38 + 0xbd0 + item_kinds) != '\\n') {\n    return *(int *)(param_1 + 0x2048);\n  }\n  return iVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

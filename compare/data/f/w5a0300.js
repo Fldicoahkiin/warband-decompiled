@@ -1,0 +1,1 @@
+FN("w5a0300",{"w": "undefined4 FUN_005a0300(void)\n\n{\n  undefined4 uVar1;\n  \n  if (*(int *)(cur_game + 0x1938c) == 0) {\n    uVar1 = FUN_005a02b0();\n    return uVar1;\n  }\n  return CONCAT31((int3)((uint)cur_game >> 8),1);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

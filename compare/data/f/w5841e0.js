@@ -1,0 +1,1 @@
+FN("w5841e0",{"w": "undefined4 * __fastcall FUN_005841e0(undefined4 *param_1)\n\n{\n  *param_1 = Game_window::vftable;\n  rglString::rglString();\n  rglString::rglString();\n  param_1[1] = 0;\n  param_1[2] = 99;\n  *param_1 = Profile_window::vftable;\n  rglString::rglString();\n  param_1[0x80] = 0;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 16]})

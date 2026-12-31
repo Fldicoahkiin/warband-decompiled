@@ -1,0 +1,1 @@
+FN("ece910",{"l": "/* Group_window::deactivate() */\n\nvoid Group_window::deactivate(void)\n\n{\n  DAT_020b5079 = 1;\n  return;\n}", "m": "void Group_window::deactivate(void)\n\n{\n  DAT_10383eff9 = 1;\n  return;\n}"},{"d": {}, "mk": ["globals", "vtable"], "wk": [], "n": [2, 5, 0]})

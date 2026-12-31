@@ -1,0 +1,25 @@
+// hkRecallAllocator::~hkRecallAllocator()  Linux 0x111f4d0
+
+/* hkRecallAllocator::~hkRecallAllocator() */
+
+void __thiscall hkRecallAllocator::~hkRecallAllocator(hkRecallAllocator *this)
+
+{
+  code *pcVar1;
+  int iVar2;
+  
+  *(undefined ***)this = &PTR__hkRecallAllocator_0196d650;
+  iVar2 = pthread_mutex_destroy((pthread_mutex_t *)(this + 8));
+  if (iVar2 == 0) {
+    hkMemoryAllocator::~hkMemoryAllocator((hkMemoryAllocator *)this);
+    return;
+  }
+  __printf_chk(1,"%s:%d:%s\n",
+               "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",0x1c,
+               "~hkCriticalSection");
+  perror("pthread_mutex_destroy(&m_mutex)");
+  pcVar1 = (code *)swi(3);
+  (*pcVar1)();
+  return;
+}
+

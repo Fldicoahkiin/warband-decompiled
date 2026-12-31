@@ -1,0 +1,15 @@
+﻿Offset,偏移,Type,类型,Content,内容
+0x00,0x00,4 letters,4 个字母,DDS ,DDS 
+0x04,0x04,u32,u32,"124, size of the header",124，文件头的大小
+0x08,0x08,u32,u32,Flags; 0x20000: the number of mipmaps is valid,标志；0x20000 表示 mipmap 数有效
+"0x0c, 0x10","0x0c, 0x10",u32,u32,"Height, width",高、宽
+0x14,0x14,u32,u32,"Bytes per line, or bytes of the whole picture when compressed",每行字节数，压缩格式为整张图的字节数
+0x18,0x18,u32,u32,"Depth, not used",深度，不用
+0x1c,0x1c,u32,u32,Number of mipmaps,mipmap 的层数
+0x4c,0x4c,u32,u32,"32, size of the pixel format",32，像素格式的大小
+0x50,0x50,u32,u32,"0x4 compressed, 0x40 RGB, 0x41 RGBA, 0x20000 gray",0x4 压缩，0x40 RGB，0x41 RGBA，0x20000 灰度
+0x54,0x54,4 letters,4 个字母,"DXT1, DXT3, DXT5","DXT1, DXT3, DXT5"
+0x58,0x58,u32,u32,Bits per pixel,每像素位数
+0x5c … 0x68,0x5c … 0x68,u32,u32,"Masks of red, green, blue and alpha",红、绿、蓝、透明度的掩码
+0x70,0x70,u32,u32,0x200: a cube with six faces,0x200：六个面的立方体贴图
+0x80,0x80,bytes,字节,"The pictures: for each face the whole one, then each mipmap at half the size",图像：每个面先是完整的一张，再是逐层减半的 mipmap

@@ -1,0 +1,1 @@
+FN("m10090c26a",{"m": "void FUN_10090c26a(void *param_1)\n\n{\n  operator_delete(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 4, 0]})

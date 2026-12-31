@@ -1,0 +1,10 @@
+﻿Ending,词尾,Meaning,含义
+"_position_x, _position_y","_position_x, _position_y","Place of the lower left corner. The screen is 1 wide and 0.75 high, whatever its real size; 0, 0 is at the lower left.",左下角的位置。不论实际大小，屏幕宽 1、高 0.75，原点在左下。
+"_size_x, _size_y","_size_x, _size_y",Width and height in the same units,宽和高，单位相同
+"_text_position_x, _text_position_y","_text_position_x, _text_position_y",Shift of the text inside the part,文字在元素里的偏移
+"_text_size_x, _text_size_y","_text_size_x, _text_size_y",Size of the letters,字的大小
+_text_color,_text_color,"Color of the text AARRGGBB, hexadecimal",文字颜色 AARRGGBB，十六进制
+_highlight_text_color,_highlight_text_color,Color while the mouse is on it,鼠标停在上面时的颜色
+_text_flags,_text_flags,"Text flags, hexadecimal",文字标志，十六进制
+_width,_width,Greatest width of the text before a new line starts,文字换行前的最大宽度
+_frame_thickness,_frame_thickness,Thickness of the frame,边框的粗细

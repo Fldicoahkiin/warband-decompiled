@@ -1,0 +1,1 @@
+FN("w488620",{"w": "void __thiscall FUN_00488620(int *param_1,undefined4 param_2)\n\n{\n  int iVar1;\n  \n  iVar1 = 0;\n  if (0 < *param_1) {\n    do {\n      Trigger::tick(param_2);\n      iVar1 = iVar1 + 1;\n    } while (iVar1 < *param_1);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 23]})

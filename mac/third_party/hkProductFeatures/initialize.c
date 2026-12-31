@@ -1,0 +1,74 @@
+// hkProductFeatures::initialize()  macOS 0x100a644e4
+
+void FUN_100a644e4(void)
+
+{
+  long lVar1;
+  
+  FUN_1007f1320(&DAT_103b0be40);
+  if (0 < *(int *)(DAT_103b8ebe0 + 0x20)) {
+    FUN_100860150(DAT_103b8ebe0);
+  }
+  lVar1 = DAT_103b8ebe0;
+  FUN_10038b640(DAT_103b8ebe0);
+  FUN_1000be880(lVar1);
+  FUN_1000ddee0(lVar1);
+  FUN_100123450(lVar1);
+  FUN_10003e200(lVar1);
+  FUN_10020f5e0(lVar1);
+  FUN_10052bee0(lVar1);
+  FUN_100416700(lVar1);
+  FUN_1001541e0(lVar1);
+  FUN_10008f830(lVar1);
+  FUN_100355440(lVar1);
+  FUN_100249340(lVar1);
+  FUN_100113b20(lVar1);
+  FUN_1006f1770(lVar1);
+  FUN_10018f590(lVar1);
+  FUN_100435780(lVar1);
+  FUN_100052700(lVar1);
+  FUN_100594b40(lVar1);
+  FUN_1005dbe70(lVar1);
+  FUN_10059fc80(lVar1);
+  FUN_100210b80(lVar1);
+  FUN_1005a0150(lVar1);
+  FUN_100548ab0(lVar1);
+  FUN_1005a17d0(lVar1);
+  FUN_100051400(lVar1);
+  FUN_10062cda0(lVar1);
+  FUN_1000bd270(lVar1);
+  FUN_1002f1fa0(lVar1);
+  FUN_100248890(lVar1);
+  FUN_100415c30(lVar1);
+  FUN_1002f2520(lVar1);
+  FUN_100694e20(lVar1);
+  FUN_100051d40(lVar1);
+  FUN_10058f200(lVar1);
+  FUN_100364660(lVar1);
+  FUN_10062cac0(lVar1);
+  FUN_1006f1410(lVar1);
+  FUN_100211ba0(lVar1);
+  FUN_100248d00(lVar1);
+  FUN_1005a1d00(lVar1);
+  FUN_10018e5e0(lVar1);
+  FUN_100503ec0(lVar1);
+  FUN_100050e40(lVar1);
+  FUN_100202b70(lVar1);
+  FUN_1002492c0(lVar1);
+  FUN_10058faa0(lVar1);
+  FUN_10008f3e0(lVar1);
+  FUN_10003e780(lVar1);
+  FUN_100050ca0(lVar1);
+  FUN_100860340(DAT_103b8ebe0);
+  FUN_1007f1320(&DAT_103b8f750);
+  FUN_1007f1320(&DAT_103b86480);
+  FUN_1007f1320(&DAT_103b86900);
+  FUN_1007f1320(&DAT_103b864b0);
+  FUN_1007f1320(&DAT_103b8b628);
+  FUN_1007f1320(&DAT_103b8ed08);
+  FUN_1007f1320(&DAT_103b84c58);
+  FUN_1007f1320(&DAT_103b84750);
+  FUN_1007f1320(&DAT_103b8f550);
+  return;
+}
+

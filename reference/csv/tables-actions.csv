@@ -1,0 +1,9 @@
+﻿Numbers,编号,Rule,规律
+26 … 121,26 … 121,"Running and walking. Six for each direction, by what the hands hold: nothing, one-handed weapon, polearm or staff, two-handed weapon; then hips turned right, hips turned left (0x1098c60).",跑和走。每个方向 6 个，按手里的东西：空手、单手武器、长杆、双手武器，然后是髋向右转、髋向左转（0x1098c60）。
+143 … 174,143 … 174,"Drawing and putting away, two for each place where a weapon is carried (0x1097d20).",拔出和收起，每种携带位置两个（0x1097d20）。
+200 … 309,200 … 309,"Attacks. Five for each: ready, release, what follows the release, blocked, parried (0x1086cd0, 0x10d5ff0, 0x1086070).",攻击。每种 5 个：举起、打出、打出之后、打在盾上、被格挡（0x1086cd0、0x10d5ff0、0x1086070）。
+310 … 383,310 … 383,"Blocks. Five for each: raise, hold, and three for the moment a blow is caught (0x1087a30, 0x109e6d0).",格挡。每种 5 个：举起、保持，以及三个挡住瞬间的动作（0x1087a30、0x109e6d0）。
+384 … 427,384 … 427,"Being hit: three strengths, for each the four parts head, chest, abdomen and legs, and for each part the sides left, right, front and back (0x10940f0).",被击中：三种强度，每种分头、胸、腹、腿四个部位，每个部位分左、右、前、后（0x10940f0）。
+428 … 438,428 … 438,Falling (0x1094a50).,倒下（0x1094a50）。
+478 … 493,478 … 493,"Three more attacks, in the order ready, release, what follows, parried, blocked.",另外三种攻击，次序是举起、打出、打出之后、被格挡、打在盾上。
+553 … 569,553 … 569,Horses.,马。

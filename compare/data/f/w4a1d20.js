@@ -1,0 +1,1 @@
+FN("w4a1d20",{"w": "undefined4 FUN_004a1d20(void)\n\n{\n  float10 fVar1;\n  \n  fVar1 = (float10)FUN_00626f5a((float)((float10)_DAT_008b84d0 / (float10)100000.0));\n  if ((4.0 <= (float)fVar1) && ((float)fVar1 < 20.0)) {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 26]})

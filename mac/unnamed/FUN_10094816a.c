@@ -1,0 +1,100 @@
+// FUN_10094816a  macOS 0x10094816a
+
+void FUN_10094816a(undefined4 *param_1)
+
+{
+  long lVar1;
+  
+  lVar1 = 0;
+  *param_1 = 0;
+  *(undefined8 *)(param_1 + 0x11) = 0x3f80000000000000;
+  param_1[0x13] = 0;
+  *(undefined8 *)(param_1 + 0x2085) = 0;
+  param_1[0x2048] = 0;
+  *(undefined8 *)(param_1 + 0x2046) = 0;
+  *(undefined8 *)(param_1 + 10) = 0;
+  *(undefined8 *)(param_1 + 0xf) = 0x3f800000;
+  param_1[0x16] = 0;
+  *(undefined1 *)(param_1 + 0x21) = 0;
+  param_1[0x20] = 0x3dcccccd;
+  *(undefined8 *)(param_1 + 0x1a) = (&DAT_101843d90)[(int)param_1[0x18]];
+  *(undefined8 *)(param_1 + 0x1e) = (&DAT_101843d90)[(int)param_1[0x1c]];
+  *(undefined8 *)(param_1 + 0x34) = (&DAT_101843d90)[(int)param_1[0x32]];
+  *(undefined8 *)(param_1 + 0x3a) = (&DAT_101843d90)[(int)param_1[0x38]];
+  *(undefined8 *)(param_1 + 0x3e) = (&DAT_101843d90)[(int)param_1[0x3c]];
+  *(undefined8 *)(param_1 + 0x30) = (&DAT_101843d90)[(int)param_1[0x2e]];
+  *(undefined8 *)(param_1 + 0x205c) = (&DAT_101843d90)[(int)param_1[0x205a]];
+  *(undefined8 *)(param_1 + 0x2060) = (&DAT_101843d90)[(int)param_1[0x205e]];
+  param_1[0x22] = 0;
+  param_1[0x29] = 0;
+  param_1[0x23] = 0;
+  param_1[0x2c] = 0x3f800000;
+  param_1[0x36] = 0x3dcccccd;
+  param_1[0x2a] = 0;
+  param_1[0x2b] = 0xfffe7960;
+  param_1[0x41] = 0;
+  param_1[0x204b] = 0;
+  param_1[0x204c] = 0;
+  param_1[1] = 0xc0400000;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  param_1[0x2051] = 0;
+  param_1[0x2052] = 0;
+  param_1[0x2053] = 0;
+  param_1[0x42] = 0xffffffff;
+  param_1[0x43] = 0xffffffff;
+  param_1[0x44] = 0xffffffff;
+  param_1[0x2055] = 0;
+  param_1[0x2056] = 0;
+  *(undefined8 *)(param_1 + 0x2064) = 0;
+  *(undefined8 *)(param_1 + 0x2062) = 0;
+  param_1[0x2068] = 0;
+  *(undefined8 *)(param_1 + 0x206e) = 0;
+  *(undefined8 *)(param_1 + 0x206c) = 0;
+  param_1[0x2069] = 0x3f800000;
+  param_1[0x206a] = 0;
+  param_1[0x2067] = 0;
+  param_1[0x207f] = 0;
+  *(undefined8 *)(param_1 + 0x2085) = 0;
+  *(undefined8 *)(param_1 + 0x2083) = 0;
+  param_1[0x2080] = 0x3f800000;
+  param_1[0x2081] = 0;
+  param_1[0x207e] = 0;
+  param_1[0x2071] = 0;
+  param_1[0x15] = 0x3f000000;
+  param_1[0x216a] = 0x3f800000;
+  param_1[0x217b] = 0;
+  param_1[0x217c] = 0xffffffff;
+  param_1[0x216b] = 0x3f800000;
+  param_1[0x216c] = 0;
+  param_1[0x216d] = 0;
+  param_1[0x216f] = 0;
+  param_1[0x2170] = 0x3f800000;
+  param_1[0x2171] = 0;
+  param_1[0x2173] = 0;
+  param_1[0x2174] = 0;
+  param_1[0x2175] = 0x3f800000;
+  param_1[0x2177] = 0;
+  param_1[0x2178] = 0;
+  param_1[0x2179] = 0;
+  param_1[0x217d] = 0;
+  *(undefined8 *)(param_1 + 0x2057) = 0;
+  param_1[0x217e] = 0xffffffff;
+  param_1[0xe] = 0;
+  param_1[0x2180] = 0x41700000;
+  param_1[0x2181] = 0x3f800000;
+  param_1[0x2066] = 0;
+  param_1[0x2168] = 0;
+  do {
+    *(undefined8 *)((long)param_1 + lVar1 + 0x8250) = 0;
+    *(undefined1 *)((long)param_1 + lVar1 + 0x8230) = 0;
+    lVar1 = lVar1 + 0x38;
+  } while (lVar1 != 0x380);
+  *(undefined2 *)(param_1 + 0x2182) = 0x100;
+  *(undefined1 *)(param_1 + 0x40) = 1;
+  return;
+}
+

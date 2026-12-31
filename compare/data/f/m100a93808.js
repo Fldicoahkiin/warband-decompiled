@@ -1,0 +1,1 @@
+FN("m100a93808",{"m": "void FUN_100a93808(long param_1)\n\n{\n  *(undefined4 *)(param_1 + 0x1c) = 0;\n  *(undefined4 *)(param_1 + 8) = 0x7f7fffee;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 6, 0]})

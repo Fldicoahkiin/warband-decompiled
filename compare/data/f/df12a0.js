@@ -1,0 +1,1 @@
+FN("df12a0",{"l": "/* rglCapsule::refresh_min_max() */\n\nvoid rglCapsule::refresh_min_max(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [1, 0, 0]})

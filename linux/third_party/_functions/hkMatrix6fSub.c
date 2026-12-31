@@ -1,0 +1,96 @@
+// _hkMatrix6fSub  Linux 0x1414c60
+
+void hkMatrix6fSub(float *param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  
+  fVar1 = param_2[1];
+  fVar2 = param_2[2];
+  fVar3 = param_2[3];
+  *param_1 = *param_1 - *param_2;
+  param_1[1] = param_1[1] - fVar1;
+  param_1[2] = param_1[2] - fVar2;
+  param_1[3] = param_1[3] - fVar3;
+  fVar1 = param_2[5];
+  fVar2 = param_2[6];
+  fVar3 = param_2[7];
+  param_1[4] = param_1[4] - param_2[4];
+  param_1[5] = param_1[5] - fVar1;
+  param_1[6] = param_1[6] - fVar2;
+  param_1[7] = param_1[7] - fVar3;
+  fVar1 = param_2[9];
+  fVar2 = param_2[10];
+  fVar3 = param_2[0xb];
+  param_1[8] = param_1[8] - param_2[8];
+  param_1[9] = param_1[9] - fVar1;
+  param_1[10] = param_1[10] - fVar2;
+  param_1[0xb] = param_1[0xb] - fVar3;
+  fVar1 = param_2[0xd];
+  fVar2 = param_2[0xe];
+  fVar3 = param_2[0xf];
+  param_1[0xc] = param_1[0xc] - param_2[0xc];
+  param_1[0xd] = param_1[0xd] - fVar1;
+  param_1[0xe] = param_1[0xe] - fVar2;
+  param_1[0xf] = param_1[0xf] - fVar3;
+  fVar1 = param_2[0x11];
+  fVar2 = param_2[0x12];
+  fVar3 = param_2[0x13];
+  param_1[0x10] = param_1[0x10] - param_2[0x10];
+  param_1[0x11] = param_1[0x11] - fVar1;
+  param_1[0x12] = param_1[0x12] - fVar2;
+  param_1[0x13] = param_1[0x13] - fVar3;
+  fVar1 = param_2[0x15];
+  fVar2 = param_2[0x16];
+  fVar3 = param_2[0x17];
+  param_1[0x14] = param_1[0x14] - param_2[0x14];
+  param_1[0x15] = param_1[0x15] - fVar1;
+  param_1[0x16] = param_1[0x16] - fVar2;
+  param_1[0x17] = param_1[0x17] - fVar3;
+  fVar1 = param_2[0x19];
+  fVar2 = param_2[0x1a];
+  fVar3 = param_2[0x1b];
+  param_1[0x18] = param_1[0x18] - param_2[0x18];
+  param_1[0x19] = param_1[0x19] - fVar1;
+  param_1[0x1a] = param_1[0x1a] - fVar2;
+  param_1[0x1b] = param_1[0x1b] - fVar3;
+  fVar1 = param_2[0x1d];
+  fVar2 = param_2[0x1e];
+  fVar3 = param_2[0x1f];
+  param_1[0x1c] = param_1[0x1c] - param_2[0x1c];
+  param_1[0x1d] = param_1[0x1d] - fVar1;
+  param_1[0x1e] = param_1[0x1e] - fVar2;
+  param_1[0x1f] = param_1[0x1f] - fVar3;
+  fVar1 = param_2[0x21];
+  fVar2 = param_2[0x22];
+  fVar3 = param_2[0x23];
+  param_1[0x20] = param_1[0x20] - param_2[0x20];
+  param_1[0x21] = param_1[0x21] - fVar1;
+  param_1[0x22] = param_1[0x22] - fVar2;
+  param_1[0x23] = param_1[0x23] - fVar3;
+  fVar1 = param_2[0x25];
+  fVar2 = param_2[0x26];
+  fVar3 = param_2[0x27];
+  param_1[0x24] = param_1[0x24] - param_2[0x24];
+  param_1[0x25] = param_1[0x25] - fVar1;
+  param_1[0x26] = param_1[0x26] - fVar2;
+  param_1[0x27] = param_1[0x27] - fVar3;
+  fVar1 = param_2[0x29];
+  fVar2 = param_2[0x2a];
+  fVar3 = param_2[0x2b];
+  param_1[0x28] = param_1[0x28] - param_2[0x28];
+  param_1[0x29] = param_1[0x29] - fVar1;
+  param_1[0x2a] = param_1[0x2a] - fVar2;
+  param_1[0x2b] = param_1[0x2b] - fVar3;
+  fVar1 = param_2[0x2d];
+  fVar2 = param_2[0x2e];
+  fVar3 = param_2[0x2f];
+  param_1[0x2c] = param_1[0x2c] - param_2[0x2c];
+  param_1[0x2d] = param_1[0x2d] - fVar1;
+  param_1[0x2e] = param_1[0x2e] - fVar2;
+  param_1[0x2f] = param_1[0x2f] - fVar3;
+  return;
+}
+

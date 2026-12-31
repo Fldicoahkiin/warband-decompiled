@@ -1,0 +1,13 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000020,shf_specular_enable,Color and strength of the highlights are taken from the material,高光的颜色和强度取自材质,certain,rglRenderer::process_render_record_main
+0x00000080,shf_static_lighting,Point lights are left out,不计算点光源,certain,rglRenderer::process_render_record_main
+0x00000100,shf_water_reflections,"Uses the picture of the reflections on water, which has to be drawn first; without that picture the mesh is not drawn.",使用水面反射的画面，需要先绘制它；没有时不画这个模型。,certain,rglRenderer::process_render_record_main
+0x00001000,shf_preshaded,"Uses the variant without a shadow map of its own, unless the quality of shadows is at its highest",使用不单独计算阴影贴图的变体，阴影质量为最高时除外,likely,rglRenderer::process_render_record_main
+0x00002000,shf_uses_instancing,"Many copies of a mesh are drawn in one go. Ignored, with a warning in the log, for skinned shaders.",同一模型的许多份一次画出。用于带骨骼变形的着色器时忽略，并在日志里警告。,certain,"rglShader::read, rglRenderer::render_rc_hlsl"
+0x00008000,shf_biased,"Uses render_to_depth_biased_shader for its depth, for surfaces that lie on others",计算深度时使用 render_to_depth_biased_shader，用于贴在别的表面上的模型,certain,rglRenderer::process_render_record_main
+0x00010000,shf_always_fail,No function was found that tests it,没有找到检查它的函数,likely,
+0x00020000,shf_special,No function was found that tests it,没有找到检查它的函数,likely,
+0x10000000,shf_uses_pixel_shader,No function was found that tests it,没有找到检查它的函数,likely,
+0x20000000,shf_uses_hlsl,A shader of its own instead of the old fixed drawing; decides the layout of the vertices,使用独立的着色器，不用旧的固定绘制；决定顶点的排列,certain,"rglMesh::set_material, rglRenderer::prepare_render_contexts, rglResource_manager::create_hlsl_techniques"
+0x40000000,shf_uses_normal_map,The vertices carry tangents for a normal map,顶点带切线，供法线贴图使用,certain,"rglMesh::set_material, rglRenderer::prepare_render_contexts"
+0x80000000,shf_uses_skinning,Moves with a skeleton,随骨骼变形,certain,"rglMesh::set_material, rglRenderer::process_render_record_main, rglShader::read"

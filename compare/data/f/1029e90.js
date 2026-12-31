@@ -1,0 +1,1 @@
+FN("1029e90",{"l": "/* start_new_operation_block() */\n\nvoid start_new_operation_block(void)\n\n{\n  DAT_044df094 = 0;\n  return;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

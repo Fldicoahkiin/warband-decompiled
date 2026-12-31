@@ -1,0 +1,1 @@
+FN("w543710",{"w": "int __fastcall FUN_00543710(int param_1)\n\n{\n  int iVar1;\n  \n  if ((*(char *)(param_1 + 0x90) == '\\0') && (iVar1 = FUN_004a5860(param_1 + 0x94), iVar1 != 0)) {\n    return iVar1;\n  }\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

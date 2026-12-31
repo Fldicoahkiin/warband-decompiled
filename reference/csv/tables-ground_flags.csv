@@ -1,0 +1,4 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,gtf_overlay,Read and kept with the layer; no function was found that tests it.,随地面层一起保存，没有找到检查它的函数。,likely,Terrain_generator::build_terrain
+0x00000002,gtf_dusty,Hooves raise dust where layers with this flag cover more than half of the ground.,带这个标志的地面层占一半以上的地方，马蹄会扬起尘土。,certain,"Terrain_generator::build_manifold, Agent::handle_channel_progress"
+0x00000004,gtf_has_color,The line goes on with three numbers for the color,这一行后面还有三个颜色值,certain,restore_common_data

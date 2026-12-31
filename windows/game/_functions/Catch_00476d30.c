@@ -1,0 +1,14 @@
+// Catch@00476d30  Windows 0x476d30
+
+void Catch_00476d30(void)
+
+{
+  int iVar1;
+  int unaff_EBP;
+  
+  iVar1 = *(int *)(unaff_EBP + 0xc) * 0x600;
+  FUN_004758c0(iVar1 + *(int *)(unaff_EBP + 8),*(int *)(*(int *)(unaff_EBP + -0x1c) + 8) + iVar1);
+                    /* WARNING: Subroutine does not return */
+  __CxxThrowException_8(0,0);
+}
+

@@ -1,0 +1,17 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000002,bf_no_collision,"Does not count as ground, and other props do not touch it",不算作地面，与其他物件也不相碰,certain,"rglScene::get_ground_height_at, Agent::check_ray_intersection"
+0x00000004,bf_invisible,"Does not block the view and casts no shadow. Does not count as ground, unless bf_barrier_2d is set as well.",不挡视线，不产生影子。除非同时有 bf_barrier_2d，否则不算作地面。,certain,"rglScene::check_point_can_see_point, rglStrategic_entity::get_shadow_quads, rglScene::get_ground_height_at"
+0x00000008,bf_indestructible,Set by the program for all props without sokf_destructible,由程序设定：所有没有 sokf_destructible 的物件,certain,Mission::add_mob_entity_to_scene
+0x00000010,bf_terrain_quad,A piece of the ground: movement follows its slope,地面的一块，走动时随它的坡度,certain,"Terrain_generator::build_manifold, Agent::get_ideal_speed_human, Agent::do_dynamics_havok"
+0x00000100,bf_barrier_ai,"Stops only what the computer controls. Not seen by rays for view, height and missiles.",只挡电脑控制的人和马。视线、地面高度和射线都忽略它。,certain,"Mission::add_mob_entity_to_scene, rglScene::get_ground_height_at, rglScene::check_point_can_see_point, world_raycast_closest"
+0x00000200,bf_tree,Set by the program for plants that are not rocks: does not count as ground,由程序设定：石头以外的植物，不算作地面,certain,"Terrain_generator::add_flora_bodies, rglScene::get_ground_height_at"
+0x00004000,bf_dusty,Hooves raise dust here. Set by the program on ground where layers with gtf_dusty prevail.,马蹄在这里扬起尘土。由程序设定：以带 gtf_dusty 的地面层为主的地方。,certain,"Terrain_generator::build_manifold, Agent::handle_channel_progress"
+0x00008000,—,"Not seen by rays, and other props do not touch it; what sets it was not found.",射线忽略它，其他物件也不与它相碰；没有找到设定它的地方。,unknown,"world_raycast_closest, Agent::check_ray_intersection"
+0x00010000,bf_barrier_2d,Stops from one side only,只从一面挡,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint"
+0x00020000,bf_dynamic_physics,Moves by the rules of physics,按物理规则运动,certain,Mission::add_mob_entity_to_scene
+0x00040000,bf_moveable,Can be moved by scripts; left out of the fixed shadow of the scene,可以由脚本移动；不产生场景的固定影子,certain,"Mission::add_mob_entity_to_scene, rglStrategic_entity::get_shadow_quads"
+0x00080000,bf_ladder,Ladder,梯子,certain,"Mission::add_mob_entity_to_scene, MyAgentPointCollector::addCdPoint, Agent::get_ideal_speed_human"
+0x00100000,bf_barrier_3d,Stops from all sides,从各个方向挡,certain,Mission::add_mob_entity_to_scene
+0x00200000,—,Stops only what the computer does not control (sokf_type_player_limiter),只挡不是电脑控制的人（sokf_type_player_limiter）,certain,"Mission::add_mob_entity_to_scene, rglScene::get_ground_height_at"
+0x00800000,—,Moves without pushing (sokf_static_movement),移动时不把人推开（sokf_static_movement）,certain,"Mission::add_mob_entity_to_scene, Agent::do_dynamics_havok"
+0x01000000,—,"Stops only what the computer controls, from all sides (sokf_type_ai_limiter3d)",只挡电脑控制的人和马，从各个方向挡（sokf_type_ai_limiter3d）,certain,"Mission::add_mob_entity_to_scene, rglScene::get_ground_height_at"

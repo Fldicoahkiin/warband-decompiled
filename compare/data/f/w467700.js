@@ -1,0 +1,1 @@
+FN("w467700",{"w": "int FUN_00467700(undefined4 param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = FUN_00467540(param_1);\n  if (iVar1 == 0) {\n    return 0;\n  }\n  return *(int *)(iVar1 + 0x18) + 8;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

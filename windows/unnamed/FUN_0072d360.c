@@ -1,0 +1,45 @@
+// FUN_0072d360  Windows 0x72d360
+
+void __fastcall FUN_0072d360(int param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  char cVar4;
+  int iVar5;
+  int iVar6;
+  
+  uVar1 = *(int *)(param_1 + 0x10) - *(int *)(param_1 + 0xc);
+  uVar2 = *(int *)(param_1 + 0x18) - *(int *)(param_1 + 0x14);
+  if ((int)uVar1 <= (int)uVar2) {
+    uVar1 = uVar2;
+  }
+  uVar2 = *(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c);
+  if ((int)uVar1 <= (int)uVar2) {
+    uVar1 = uVar2;
+  }
+  cVar4 = '\0';
+  for (uVar2 = uVar1; uVar2 != 0; uVar2 = uVar2 >> 1) {
+    cVar4 = cVar4 + '\x01';
+  }
+  iVar6 = -1;
+  iVar5 = 3;
+  do {
+    iVar3 = 0;
+    for (uVar2 = (1 << (cVar4 - 4U & 0x1f)) + uVar1; uVar2 != 0; uVar2 = uVar2 >> 1) {
+      iVar3 = iVar3 + 1;
+    }
+    if (iVar6 < iVar3) {
+      iVar6 = iVar3;
+    }
+    iVar5 = iVar5 + -1;
+  } while (iVar5 != 0);
+  if (iVar6 < 0x19) {
+    *(int *)(param_1 + 8) = iVar6;
+    return;
+  }
+  *(undefined4 *)(param_1 + 8) = 0x18;
+  return;
+}
+

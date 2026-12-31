@@ -1,0 +1,1 @@
+FN("deb700",{"l": "/* rglSound::get_culture() const */\n\nint __thiscall rglSound::get_culture(rglSound *this)\n\n{\n  return (int)(*(uint *)(this + 4) & 0xff000) >> 0xc;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [4, 0, 0]})

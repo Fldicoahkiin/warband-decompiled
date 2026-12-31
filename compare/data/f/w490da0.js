@@ -1,0 +1,1 @@
+FN("w490da0",{"w": "float10 __thiscall FUN_00490da0(int param_1,float param_2)\n\n{\n  return (float10)(float)((-(float10)0 +\n                          (float10)(*(uint *)(param_1 + 0x90) >> 0x1c |\n                                   (*(uint *)(param_1 + 0x94) & 0xf) << 4)) / (float10)param_2);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 22]})

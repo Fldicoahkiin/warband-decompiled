@@ -1,0 +1,1 @@
+FN("deb690",{"l": "/* rglSound::get_duration() const */\n\nundefined4 __thiscall rglSound::get_duration(rglSound *this)\n\n{\n  return *(undefined4 *)(this + 8);\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

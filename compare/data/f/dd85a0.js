@@ -1,0 +1,1 @@
+FN("dd85a0",{"l": "/* rglNumber_box::get_type() */\n\nundefined8 rglNumber_box::get_type(void)\n\n{\n  return 0xb;\n}", "m": "undefined8 rglNumber_box::get_type(void)\n\n{\n  return 0xb;\n}", "w": "undefined4 rglNumber_box::get_type(void)\n\n{\n  return 0xb;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": ["vtable", "too short to tell apart"], "n": [2, 5, 2]})

@@ -1,0 +1,32 @@
+// hkpCogWheelConstraintData::hkpCogWheelConstraintData()  macOS 0x100835d00
+
+void FUN_100835d00(undefined8 *param_1)
+
+{
+  *(undefined4 *)(param_1 + 1) = 0xffff0001;
+  param_1[2] = 0;
+  *param_1 = &PTR_FUN_100dc3410;
+  *(undefined2 *)(param_1 + 4) = 2;
+  *(undefined2 *)(param_1 + 0x16) = 0x16;
+  param_1[6] = 0x3f800000;
+  param_1[7] = 0;
+  param_1[8] = 0x3f80000000000000;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0x3f800000;
+  param_1[0xd] = 0;
+  param_1[0xc] = 0;
+  param_1[0xe] = 0x3f800000;
+  param_1[0xf] = 0;
+  param_1[0x10] = 0x3f80000000000000;
+  param_1[0x11] = 0;
+  param_1[0x12] = 0;
+  param_1[0x13] = 0x3f800000;
+  param_1[0x15] = 0;
+  param_1[0x14] = 0;
+  *(undefined4 *)((long)param_1 + 0xb4) = 0x3f800000;
+  *(undefined4 *)(param_1 + 0x17) = 0x3f800000;
+  *(undefined4 *)((long)param_1 + 0xbc) = 0x18100800;
+  return;
+}
+

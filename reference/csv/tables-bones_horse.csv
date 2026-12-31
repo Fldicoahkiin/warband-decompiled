@@ -1,0 +1,29 @@
+﻿Number 编号,Name 名字,Name in the skeleton resource 骨骼资源里的名字,Hangs on 连接到,Part of the body,身体部位,"Weight, kg 质量（千克）"
+0,hrsb_pelvis,abdomen,,Pelvis,骨盆,100
+1,hrsb_spine_1,thorax,0,"Spine, first part",脊柱第一节,
+2,hrsb_spine_2,spine_2,1,"Spine, second part",脊柱第二节,120
+3,hrsb_spine_3,spine_3,2,"Spine, third part",脊柱第三节,
+4,hrsb_neck_1,neck,3,"Neck, first part",颈第一节,30
+5,hrsb_neck_2,neck2,4,"Neck, second part",颈第二节,20
+6,hrsb_neck_3,neck3,5,"Neck, third part",颈第三节,40
+7,hrsb_head,head,6,Head,头,15
+8,hrsb_l_clavicle,uarm.L,3,Left shoulder,左肩,
+9,hrsb_l_upper_arm,forearm.L,8,"Left foreleg, upper part",左前腿上段,15
+10,hrsb_l_forearm,f_foot.L,9,"Left foreleg, lower part",左前腿下段,12
+11,hrsb_l_hand,f_hoof.L,10,"Left foreleg, pastern",左前腿管部,8
+12,hrsb_l_front_hoof,clavicle.L,11,Left fore hoof,左前蹄,
+13,hrsb_r_clavicle,uarm.R,3,Right shoulder,右肩,
+14,hrsb_r_upper_arm,forearm.R,13,"Right foreleg, upper part",右前腿上段,15
+15,hrsb_r_forearm,f_foot.R,14,"Right foreleg, lower part",右前腿下段,12
+16,hrsb_r_hand,f_hoof.R,15,"Right foreleg, pastern",右前腿管部,8
+17,hrsb_r_front_hoof,clavicle.R,16,Right fore hoof,右前蹄,
+18,hrsb_l_thigh,thigh.L,0,"Left hind leg, upper part",左后腿上段,20
+19,hrsb_l_calf,calf.L,18,"Left hind leg, lower part",左后腿下段,12
+20,hrsb_l_foot,h_foot.L,19,"Left hind leg, pastern",左后腿管部,8
+21,hrsb_l_back_hoof,h_hoof.L,20,Left hind hoof,左后蹄,
+22,hrsb_r_thigh,thigh.R,0,"Right hind leg, upper part",右后腿上段,20
+23,hrsb_r_calf,calf.R,22,"Right hind leg, lower part",右后腿下段,12
+24,hrsb_r_foot,h_foot.R,23,"Right hind leg, pastern",右后腿管部,8
+25,hrsb_r_back_hoof,h_hoof.R,24,Right hind hoof,右后蹄,
+26,hrsb_tail_1,tail1,0,"Tail, first part",尾第一节,2
+27,hrsb_tail_2,tail2,26,"Tail, second part",尾第二节,1

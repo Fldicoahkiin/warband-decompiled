@@ -1,0 +1,1 @@
+FN("w417a20",{"w": "void __fastcall FUN_00417a20(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = rglResource_manager::get_working_shader(param_1 + 0xa8);\n  *(undefined4 *)(param_1 + 0x14c) = uVar1;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

@@ -1,0 +1,1 @@
+FN("w4a16d0",{"w": "void __fastcall FUN_004a16d0(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = hkpCharacterProxy::getShapePhantom();\n  rglPhysicsManager::remove_phantom(uVar1);\n  FUN_00644830();\n  *(undefined4 *)(param_1 + 0x6b0) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

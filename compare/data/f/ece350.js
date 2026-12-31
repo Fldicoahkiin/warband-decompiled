@@ -1,0 +1,1 @@
+FN("ece350",{"l": "void FUN_00ece350(float *param_1)\n\n{\n  if (cur_mission == (Mission *)0x0) {\n    return;\n  }\n  Mission::tick(cur_mission,*param_1,true);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [8, 0, 0]})

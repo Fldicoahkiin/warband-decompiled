@@ -1,0 +1,11 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x000000ff,arf_blend_in_…,"arf_blend_in_n is n + 1: the pose is reached in (0.1 × n) ÷ speed + 0.01 seconds. 0, not written, counts as n = 15.",arf_blend_in_n 写作 n + 1：过渡时间为 (0.1 × n) ÷ 速度系数 + 0.01 秒。没有写时为 0，按 n = 15 算。,certain,Agent::setup_anim_parameters
+0x00000100,arf_make_walk_sound,Plays a step at each of the four points written behind the sequence,到达这一段后面写的四个时刻时各响一次脚步声,certain,Agent::handle_channel_progress
+0x00000200,arf_make_custom_sound,"Plays a sound at these points; which one depends on the number of the action, for example the parts of loading a crossbow.",在这些时刻播放声音，播放哪一个由动作的编号决定，例如给弩上弦的几个步骤。,certain,Agent::handle_channel_progress
+0x01000000,arf_two_handed_blade,"For two hands on a sword: preferred then, and passed over otherwise, when an action has several sequences",用于双手拿剑：一个动作有多段时，拿法相符则优先选，不符则排除,certain,Agent::select_action_alternative
+0x02000000,arf_lancer,"For a rider with a lance, chosen in the same way",用于骑马拿长枪，选法相同,certain,Agent::select_action_alternative
+0x04000000,arf_stick_item_to_left_hand,"The weapon of the right hand is held by the left one, for example while a musket is loaded",右手的武器改由左手拿着，例如装填步枪时,certain,"Agent::tick_action_channels, Agent::update_weapon_meshes"
+0x10000000,arf_cyclic,Begins again when it is over; another sequence of the action may follow.,播完后重新开始，可能换成该动作的另一段。,certain,Agent::setup_anim_parameters
+0x20000000,arf_use_walk_progress,Begins at the point where the feet stand closest to where they are now,从双脚位置与当前最接近的时刻开始,certain,Agent::setup_anim_parameters
+0x40000000,arf_use_stand_progress,No function was found that tests it,没有找到检查它的函数,likely,
+0x80000000,arf_use_inv_walk_progress,"Like arf_use_walk_progress, for movements with the other foot in front",与 arf_use_walk_progress 相同，用于另一只脚在前的动作,certain,Agent::setup_anim_parameters

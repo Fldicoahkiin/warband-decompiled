@@ -1,0 +1,13 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0,ai_bhvr_hold,Stands still. Every behavior becomes this one when its goal is gone.,停在原地。其他行为的目标不存在时变成这一种。,certain,Party::do_ai_movement
+1,ai_bhvr_travel_to_party,Goes to a party. When it arrives it enters it and the behavior becomes 8.,前往一支部队，到达后进入，行为变成 8。,certain,"Party::do_ai_movement, Party::tick"
+2,ai_bhvr_patrol_location,"Patrols around a point; the further from it, the more strongly it is drawn back",在一点周围巡逻，离得越远，被拉回的趋势越强,certain,Party::do_ai_movement
+3,ai_bhvr_patrol_party,Patrols around the present place of a party,在一支部队现在的位置周围巡逻,certain,Party::do_ai_movement
+4,ai_bhvr_attack_party,Follows and attacks a party. The older name is ai_bhvr_track_party.,追击一支部队，旧名为 ai_bhvr_track_party。,certain,"Party::do_ai_movement, Party::do_ai_behavior"
+5,ai_bhvr_avoid_party,Flees from a party,躲避一支部队,certain,"Party::do_ai_movement, Party::do_ai_behavior"
+6,ai_bhvr_travel_to_point,Goes to a point; within 0.01 of it the behavior becomes 0,前往一点，离它不到 0.01 时变成 0,certain,Party::do_ai_movement
+7,ai_bhvr_negotiate_party,Stands still and makes no decisions of its own,停在原地，不自行决定行动,certain,"Party::do_ai_movement, Party::do_ai_behavior"
+8,ai_bhvr_in_town,"Is inside a party, usually a town: stands still, is not drawn, makes no decisions",在一支部队里（通常是城镇）：不动，不显示，不自行决定行动,certain,"Party::do_ai_movement, Party::do_ai_behavior, Game::tick"
+9,ai_bhvr_travel_to_ship,Goes to the ship,前往船所在的位置,certain,Party::do_ai_movement
+10,ai_bhvr_escort_party,"Escorts a party at a distance of its own, fixed when the party was made",护送一支部队，保持建立时就固定的距离,certain,Party::do_ai_movement
+11,ai_bhvr_driven_by_party,"Is driven by a party, like cattle: moves away from it",被一支部队驱赶，例如牛群：朝远离它的方向走,certain,Party::do_ai_movement

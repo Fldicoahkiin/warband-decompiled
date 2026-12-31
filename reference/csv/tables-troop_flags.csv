@@ -1,0 +1,22 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x0000000f,troop_type_mask,"Number of the skin in skins.txt; a number beyond the last skin counts as the last one. troop_set_type changes it, troop_get_type reads it.",skins.txt 里的外形编号；超出最后一种时按最后一种算。troop_set_type 修改它，troop_get_type 读取它。,certain,"Mission::equip_agent_entity, troop_set_type, troop_get_type"
+0,tf_male,"Skin 0, man",外形 0，男性,by name,
+1,tf_female,"Skin 1, woman",外形 1，女性,by name,
+2,tf_undead,"Skin 2, undead",外形 2，亡灵,by name,
+0x00000010,tf_hero,"A single, named character: keeps hit points, equipment and experience, is asked once in a stack, and is knocked out instead of killed.",单独的、有名字的角色：保留生命、装备和经验，在部队里只占一人，倒下时昏迷而不死亡。,certain,"Party::count_members_in_stack, Agent::become_dead, troop_is_hero"
+0x00000020,tf_inactive,"Puts on nothing from the inventory by itself, for example a chest",不会自动穿戴物品栏里的东西，例如箱子,certain,Troop::equip_slots
+0x00000040,tf_unkillable,Not tested by the program,程序不检查,certain,
+0x00000080,tf_allways_fall_dead,"Always dies and is never knocked out, except in a mission with mtf_arena_fight",总是死亡，不会昏倒；战斗模板带 mtf_arena_fight 时除外,certain,Agent::become_dead
+0x00000100,tf_no_capture_alive,Not tested by the program,程序不检查,certain,
+0x00000400,tf_mounted,Counts as a rider for the speed of the party on the map: base 1.2 and the riding skill. Together with tf_guarantee_horse it puts the troop into the class of cavalry when a new game begins.,计算行军速度时算作骑兵：底数 1.2，技能取骑术。与 tf_guarantee_horse 同时有时，开始新游戏时编入骑兵分队。,certain,"FUN_00e6b1f0, Game::start_new"
+0x00001000,tf_is_merchant,Hero: does not put on what is in the inventory. troop_set_auto_equip sets it (0) and removes it (1). Without tf_hero it has no effect.,英雄：不会穿戴物品栏里的东西。troop_set_auto_equip 设定（0）或去掉（1）它。没有 tf_hero 时不起作用。,certain,"Mission::create_agent, Inventory_window::check, troop_set_auto_equip"
+0x00008000,tf_randomize_face,When a new game begins the face is picked at random between the two face codes.,开始新游戏时，在两个面部代码之间随机取一张脸。,certain,Game::start_new
+0x00100000,tf_guarantee_boots,Always wears footwear when the inventory holds any. Without such a flag a soldier may go without the item.,物品栏里有鞋时一定穿上。没有这类标志时，士兵可能不穿戴对应的物品。,certain,Troop::equip_slots
+0x00200000,tf_guarantee_armor,Always wears body armor,一定穿身体护甲,certain,Troop::equip_slots
+0x00400000,tf_guarantee_helmet,Always wears head armor,一定戴头部护甲,certain,Troop::equip_slots
+0x00800000,tf_guarantee_gloves,Always wears gloves,一定戴手套,certain,Troop::equip_slots
+0x01000000,tf_guarantee_horse,"Always has a horse. Counts as cavalry when mtef_cavalry_first picks who comes, and a soldier on foot with it looks for a horse.",一定有马。mtef_cavalry_first 挑人时算作骑兵；带它的士兵步行时会去找马。,certain,"Troop::equip_slots, Agent::decide_ai_simple_behavior, troop_is_guarantee_horse"
+0x02000000,tf_guarantee_shield,"Always has a shield, once a weapon for one hand is chosen",选中了单手使用的武器后，一定有盾,certain,Troop::equip_slots
+0x04000000,tf_guarantee_ranged,"Always has a ranged weapon. Counts as an archer when classes are assigned, and bots with it prefer to shoot.",一定有远程武器。分配分队时算作弓手，机器人更倾向于射击。,certain,"Troop::equip_slots, Game::start_new, Agent::get_default_class, Agent::decide_ai_simple_behavior, troop_is_guarantee_ranged"
+0x08000000,tf_guarantee_polearm,Always has a polearm,一定有长杆武器,certain,Troop::equip_slots
+0x10000000,tf_unmoveable_in_party_window,Cannot be moved on the party screen,在部队界面里不能移动,certain,Party_window::update_info_board

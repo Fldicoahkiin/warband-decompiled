@@ -1,0 +1,24 @@
+// rglText_box::render(rglRender_context*, float&, rglVec2 const&, rglVec2 const&)  Windows 0x45b010
+
+void __fastcall FUN_0045b010(int param_1)
+
+{
+  if (*(char *)(param_1 + 0x2e9) == '\0') {
+    *(undefined4 *)(param_1 + 0x2d0) = 1;
+  }
+  else {
+    *(undefined4 *)(param_1 + 0x2d0) = 0;
+  }
+  *(undefined1 *)(param_1 + 0x1ed) = 0;
+  if (*(int *)(param_1 + 0x2d0) == 0) {
+    *(undefined1 *)(param_1 + 0x1ec) = 0;
+    *(undefined1 *)(param_1 + 0x1eb) = 1;
+    FUN_00459ca0();
+    return;
+  }
+  *(undefined1 *)(param_1 + 0x1ec) = 1;
+  *(undefined1 *)(param_1 + 0x1eb) = 0;
+  FUN_00459ca0();
+  return;
+}
+

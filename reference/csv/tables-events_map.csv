@@ -1,0 +1,6 @@
+﻿Number 编号,Name 名字,When,什么时候,Parameters,参数,What the answer does,结果怎样用,Confidence 把握,Functions 函数
+-5,ti_simulate_battle,"A round of a battle between other parties. The first comes 0.1 hours after its beginning, the others every 0.36 to 0.72 hours.",其他部队之间的战斗每一轮。第一轮在开始后 0.1 小时，之后每隔 0.36 到 0.72 小时。,"1 defender, 2 attacker",1 防守方，2 进攻方,Other than 0: the script game_event_simulate_battle is left out and the battle ends.,不为 0 时不再叫脚本 game_event_simulate_battle，战斗结束。,certain,Map_event::simulate_battle
+-6,ti_on_party_encounter,"The main party meets another party, before the script game_event_party_encounter",主队遇到其他部队，在脚本 game_event_party_encounter 之前,—,—,—,—,certain,Map_window::check
+-8,ti_question_answered,"A window of question_box was answered: on the map in the first picture afterwards, in a scene at once",question_box 的窗口已回答：在大地图上是之后的第一帧，在场景里立即,"1 answer: 0 the first, 1 the second",1 答案：0 是第一个，1 是第二个,—,—,certain,"Map_window::check, Tactical_window::check"
+-70,ti_on_init_map_icon,The icon of a party is made or made again; also for its extra icon and its banner. Stands with the icon.,部队的图标生成或重新生成；附加图标和旗帜也各触发一次。写在图标里。,1 party,1 部队,—,—,certain,Party::setup_party_icon
+-75,ti_on_switch_to_map,"The map is shown, each time it is entered, after everything stands in its place",每次进入大地图界面，一切就绪以后,—,—,—,—,certain,Map_window::activate

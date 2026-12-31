@@ -1,0 +1,1 @@
+FN("dec340",{"l": "/* is_white_space(unsigned char) */\n\nbool is_white_space(uchar param_1)\n\n{\n  return param_1 < 0x21;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [3, 0, 0]})

@@ -1,0 +1,1 @@
+FN("w58e460",{"w": "float10 FUN_0058e460(float param_1)\n\n{\n  float fVar1;\n  \n  fVar1 = param_1 * 700.0 + 140.0;\n  if (fVar1 < 0.0) {\n    return (float10)0.0;\n  }\n  if (840.0 <= fVar1) {\n    fVar1 = 840.0;\n  }\n  return (float10)fVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

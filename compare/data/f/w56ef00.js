@@ -1,0 +1,1 @@
+FN("w56ef00",{"w": "void FUN_0056ef00(void)\n\n{\n  SetDlgItemTextA(DAT_02dabba4,0x4b3,\"Debug\");\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "note": {"en": "Script debugger: sets the title of the button.", "zh": "脚本调试器：设定按钮上的文字。"}, "only": ["SetDlgItemTextA"], "n": [0, 0, 6]})

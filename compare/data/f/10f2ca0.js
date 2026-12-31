@@ -1,0 +1,1 @@
+FN("10f2ca0",{"l": "void FUN_010f2ca0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkReferencedObject_0196c630;\n  return;\n}", "m": "void FUN_10080c570(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_100dbae10;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

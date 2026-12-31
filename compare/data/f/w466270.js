@@ -1,0 +1,1 @@
+FN("w466270",{"w": "undefined4 * FUN_00466270(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)\n\n{\n  *param_1 = &TiXmlString::nullrep_;\n  TiXmlString::reserve(*(int *)*param_3 + *(int *)*param_2);\n  FUN_004663b0(param_2);\n  FUN_004663b0(param_3);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 26]})

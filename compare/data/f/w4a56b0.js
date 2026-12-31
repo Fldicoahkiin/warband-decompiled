@@ -1,0 +1,1 @@
+FN("w4a56b0",{"w": "float10 FUN_004a56b0(float param_1)\n\n{\n  undefined4 local_4;\n  \n  FUN_0042a180(param_1,&param_1,&local_4);\n  return (float10)param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

@@ -1,0 +1,1 @@
+FN("w49b350",{"w": "void FUN_0049b350(byte param_1,uint *param_2)\n\n{\n  *param_2 = *param_2 >> 8 ^ *(uint *)(&DAT_00860768 + (*param_2 & 0xff ^ (uint)param_1) * 4);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

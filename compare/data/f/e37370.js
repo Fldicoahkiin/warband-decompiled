@@ -1,0 +1,1 @@
+FN("e37370",{"l": "/* rglResource_manager::new_mesh(rglString const&) */\n\nundefined8 rglResource_manager::new_mesh(rglString *param_1)\n\n{\n  return 0;\n}"},{"x": {"m": {"un": 1}, "w": {"un": 1}}, "d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

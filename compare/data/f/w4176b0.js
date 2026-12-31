@@ -1,0 +1,1 @@
+FN("w4176b0",{"w": "int __fastcall FUN_004176b0(int param_1)\n\n{\n  int iVar1;\n  \n  iVar1 = 0xfff;\n  do {\n    rglString::rglString();\n    rglString::rglString();\n    iVar1 = iVar1 + -1;\n  } while (-1 < iVar1);\n  *(undefined4 *)(param_1 + 0x120000) = 0;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 20]})

@@ -1,0 +1,84 @@
+// void std::deque<int, std::allocator<int>>::_M_push_back_aux<int const&>(int const&)  Linux 0xf33fe0
+
+/* void std::deque<int, std::allocator<int> >::_M_push_back_aux<int const&>(int const&) */
+
+void __thiscall
+std::deque<int,std::allocator<int>>::_M_push_back_aux<int_const&>
+          (deque<int,std::allocator<int>> *this,int *param_1)
+
+{
+  long lVar1;
+  long *__src;
+  void *pvVar2;
+  long lVar3;
+  size_t sVar4;
+  long *plVar5;
+  ulong uVar6;
+  long *__dest;
+  
+  plVar5 = *(long **)(this + 0x48);
+  uVar6 = *(ulong *)(this + 8);
+  if (uVar6 - ((long)plVar5 - *(long *)this >> 3) < 2) {
+    __src = *(long **)(this + 0x28);
+    lVar3 = (long)plVar5 - (long)__src >> 3;
+    lVar1 = lVar3 + 2;
+    if ((ulong)(lVar1 * 2) < uVar6) {
+      __dest = (long *)(*(long *)this + (uVar6 - lVar1 >> 1) * 8);
+      if (__dest < __src) {
+        sVar4 = (long)plVar5 + (8 - (long)__src);
+        if ((long)sVar4 >> 3 != 0) {
+          memmove(__dest,__src,sVar4);
+        }
+      }
+      else {
+        sVar4 = (long)plVar5 + (8 - (long)__src);
+        if ((long)sVar4 >> 3 != 0) {
+          memmove((void *)(((lVar3 + 1) * 8 - sVar4) + (long)__dest),__src,sVar4);
+        }
+      }
+    }
+    else {
+      if (uVar6 == 0) {
+        uVar6 = 3;
+      }
+      else {
+        uVar6 = uVar6 * 2 + 2;
+        if (0x1fffffffffffffff < uVar6) {
+                    /* WARNING: Subroutine does not return */
+          std::__throw_bad_alloc();
+        }
+      }
+      pvVar2 = ::operator_new(uVar6 * 8);
+      __dest = (long *)((long)pvVar2 + (uVar6 - lVar1 >> 1) * 8);
+      sVar4 = (*(long *)(this + 0x48) + 8) - (long)*(void **)(this + 0x28);
+      if ((long)sVar4 >> 3 != 0) {
+        memmove(__dest,*(void **)(this + 0x28),sVar4);
+      }
+      ::operator_delete(*(void **)this);
+      *(void **)this = pvVar2;
+      *(ulong *)(this + 8) = uVar6;
+    }
+    *(long **)(this + 0x28) = __dest;
+    lVar1 = *__dest;
+    plVar5 = __dest + lVar3;
+    *(long **)(this + 0x48) = plVar5;
+    *(long *)(this + 0x18) = lVar1;
+    *(long *)(this + 0x20) = lVar1 + 0x200;
+    lVar1 = *plVar5;
+    *(long *)(this + 0x38) = lVar1;
+    *(long *)(this + 0x40) = lVar1 + 0x200;
+  }
+  pvVar2 = ::operator_new(0x200);
+  plVar5[1] = (long)pvVar2;
+  if (*(int **)(this + 0x30) != (int *)0x0) {
+    **(int **)(this + 0x30) = *param_1;
+  }
+  lVar1 = *(long *)(this + 0x48);
+  *(long *)(this + 0x48) = lVar1 + 8;
+  lVar1 = *(long *)(lVar1 + 8);
+  *(long *)(this + 0x38) = lVar1;
+  *(long *)(this + 0x30) = lVar1;
+  *(long *)(this + 0x40) = lVar1 + 0x200;
+  return;
+}
+

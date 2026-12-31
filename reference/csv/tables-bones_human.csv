@@ -1,0 +1,21 @@
+﻿Number 编号,Name 名字,Name in the skeleton resource 骨骼资源里的名字,Hangs on 连接到,Part of the body,身体部位,"Weight, kg 质量（千克）"
+0,hb_abdomen,abdomen,,Hips,胯,10
+1,hb_thigh_l,thigh.L,0,Left thigh,左大腿,10
+2,hb_calf_l,calf.L,1,Left calf,左小腿,6
+3,hb_foot_l,foot.L,2,Left foot,左脚,3
+4,hb_thigh_r,thigh.R,0,Right thigh,右大腿,10
+5,hb_calf_r,calf.R,4,Right calf,右小腿,6
+6,hb_foot_r,foot.R,5,Right foot,右脚,3
+7,hb_spine,spine,0,Spine,脊柱,10
+8,hb_thorax,thorax,7,Chest,胸,10
+9,hb_head,head,8,Head,头,5
+10,hb_shoulder_l,shoulder.L,8,Left shoulder,左肩,3
+11,hb_upperarm_l,upperarm.L,10,Left upper arm,左上臂,4
+12,hb_forearm_l,forearm.L,11,Left forearm; shields are attached here,左前臂，盾挂在这里,2
+13,hb_hand_l,hand.L,12,Left hand,左手,
+14,hb_item_l,item.L,13,Item in the left hand: bows and what has itp_force_attach_left_hand,左手的物品：弓和带 itp_force_attach_left_hand 的物品,
+15,hb_shoulder_r,shoulder.R,8,Right shoulder,右肩,3
+16,hb_upperarm_r,upperarm.R,15,Right upper arm,右上臂,4
+17,hb_forearm_r,forearm.R,16,Right forearm,右前臂,2
+18,hb_hand_r,hand.R,17,Right hand,右手,
+19,hb_item_r,item.R,18,Item in the right hand: all other weapons,右手的物品：其他武器,

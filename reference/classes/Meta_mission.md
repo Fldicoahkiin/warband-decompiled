@@ -1,0 +1,69 @@
+# Meta_mission
+
+**English** · [简体中文](Meta_mission.zh-CN.md) · [Manual](../README.md) · [Disclaimer](../../DISCLAIMER.md)
+
+[Structure](#structure) · [Fields](#fields)
+
+<a id="structure"></a>
+## Structure
+
+The encounter around the current mission: which parties met, which menu and which scene belong to it, and what happens when it is over. One global object, `cur_meta_mission`.
+
+| Item | Value |
+|---|---|
+| Size | `0x2d0` (720) bytes on Linux and macOS; `0x2d0` (720) on Windows |
+| Base class | none |
+| Virtual table | no |
+| Fields | 44: 26 certain, 0 likely, 18 unknown |
+
+<a id="fields"></a>
+### Fields
+
+Offsets and sizes in bytes. The columns and the levels of confidence are explained in [Classes and structures](../structures.md#reading).
+
+| Offset | Windows | Size | Type | Field | Meaning | Confidence | Basis |
+|---|---|---:|---|---|---|---|---|
+| `0x0` | `0x0` | 8 | int[2] | <a id="f-encountered_parties"></a>`encountered_parties` | Party that was met and the party attached to it, or −1 (`$g_encountered_party`). | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::finish_mission`](../../linux/game/Meta_mission/finish_mission.c) |
+| `0x8` | `0x8` | 4 | int | <a id="f-event_no"></a>`event_no` | Battle on the campaign map it belongs to, or −1. | certain | written by [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c), [`Map_window::check`](../../linux/game/Map_window/check.c); read by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0xc` | `0xc` | 4 | int | <a id="f-unknown_0xc"></a>`unknown_0xc` | Set to −1 at the start and when the map is shown again. | unknown | written by [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c), [`Map_window::check`](../../linux/game/Map_window/check.c) |
+| `0x10` | `0x10` | 4 | int | <a id="f-flags"></a>`flags` | Flags of the encounter. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x14` | `0x14` | 4 | int | <a id="f-type"></a>`type` | Kind of the encounter. | certain | written by [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c), [`Map_window::check`](../../linux/game/Map_window/check.c); read by [`Meta_mission::finish_mission`](../../linux/game/Meta_mission/finish_mission.c) |
+| `0x18` | `0x18` | 4 | int | <a id="f-unknown_0x18"></a>`unknown_0x18` | Set to 0 or 1 at the start. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x1c` | `0x1c` | 4 | int | <a id="f-battle_advantage"></a>`battle_advantage` | Advantage of the player's side (`set_battle_advantage`). | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x20` | `0x20` | 1 | bool | <a id="f-ended"></a>`ended` | Whether the encounter is over. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x21` | `0x21` | 1 | bool | <a id="f-end_committed"></a>`end_committed` | Whether its results have been applied. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x24` | `0x24` | 4 | int | <a id="f-main_party_role"></a>`main_party_role` | Side of the player: 0 defender, 1 attacker. | certain | written by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x28` | `0x28` | 4 | int | <a id="f-enemy_strength"></a>`enemy_strength` | Strength of the enemy. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x2c` | `0x2c` | 4 | int | <a id="f-mission_type"></a>`mission_type` | Kind of mission to start next. | certain | read by [`Meeting_redirector::redirect`](../../linux/game/Meeting_redirector/redirect.c) |
+| `0x30` | `0x30` | 4 | int | <a id="f-unknown_0x30"></a>`unknown_0x30` | Not seen in use. | unknown |  |
+| `0x34` | `0x34` | 1 | bool | <a id="f-unknown_0x34"></a>`unknown_0x34` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x35` | `0x35` | 1 | bool | <a id="f-unknown_0x35"></a>`unknown_0x35` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x38` | `0x38` | 4 | int | <a id="f-unknown_0x38"></a>`unknown_0x38` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x3c` | `0x3c` | 4 | int | <a id="f-result_flags"></a>`result_flags` | Result of the last mission: won, lost, retreated. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x40` | `0x40` | 1 | bool | <a id="f-in_event"></a>`in_event` | Whether the player takes part in a battle on the campaign map. | certain | written by [`Meta_mission::finalize_meta_mission`](../../linux/game/Meta_mission/finalize_meta_mission.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::finalize_meta_mission`](../../linux/game/Meta_mission/finalize_meta_mission.c) |
+| `0x44` | `0x44` | 4 | int | <a id="f-prev_mission_type"></a>`prev_mission_type` | Kind of the mission before. | certain | written by [`Meeting_redirector::redirect`](../../linux/game/Meeting_redirector/redirect.c) |
+| `0x48` | `0x48` | 240 | int[60] | <a id="f-unknown_0x48"></a>`unknown_0x48` | Not seen in use. | unknown |  |
+| `0x138` | `0x138` | 4 | int | <a id="f-enemy_side"></a>`enemy_side` | Side of the enemy: 0 or 1. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Map_event::terminate`](../../linux/game/Map_event/terminate.c) |
+| `0x13c` | `0x13c` | 4 | int | <a id="f-conversation_party_no"></a>`conversation_party_no` | Party the player is talking to, or −1. | certain | written by [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c), [`Map_window::check`](../../linux/game/Map_window/check.c); read by [`Meeting_redirector::redirect`](../../linux/game/Meeting_redirector/redirect.c) |
+| `0x140` | `0x140` | 4 | int | <a id="f-conversation_troop_no"></a>`conversation_troop_no` | Troop the player is talking to, or −1. | certain | written by [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c), [`Map_window::check`](../../linux/game/Map_window/check.c); read by [`Meeting_redirector::redirect`](../../linux/game/Meeting_redirector/redirect.c) |
+| `0x144` | `0x144` | 4 | int | <a id="f-enemies_present"></a>`enemies_present` | Whether there are enemies. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x148` | `0x148` | 4 | int | <a id="f-unknown_0x148"></a>`unknown_0x148` | Not seen in use. | unknown |  |
+| `0x14c` | `0x14c` | 4 | int | <a id="f-unknown_0x14c"></a>`unknown_0x14c` | Not seen in use. | unknown |  |
+| `0x150` | `0x150` | 4 | int | <a id="f-unknown_0x150"></a>`unknown_0x150` | Not seen in use. | unknown |  |
+| `0x154` | `0x154` | 4 | int | <a id="f-mission_template_no"></a>`mission_template_no` | Mission template to be used (`jump_to_scene`, `set_jump_mission`). | certain | written by [`Multiplayer_client_window::check`](../../linux/game/Multiplayer_client_window/check.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::finish_mission`](../../linux/game/Meta_mission/finish_mission.c) |
+| `0x158` | `0x158` | 4 | int | <a id="f-site_no"></a>`site_no` | Scene to be used. | certain | written by [`Multiplayer_client_window::check`](../../linux/game/Multiplayer_client_window/check.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c) |
+| `0x15c` | `0x15c` | 4 | int | <a id="f-entry_point_no"></a>`entry_point_no` | Entry point of the player (`set_jump_entry`). | certain | written by [`Multiplayer_client_window::check`](../../linux/game/Multiplayer_client_window/check.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c) |
+| `0x160` | `0x160` | 4 | int | <a id="f-unknown_0x160"></a>`unknown_0x160` | Not seen in use. | unknown |  |
+| `0x164` | `0x164` | 4 | int | <a id="f-battle_flags"></a>`battle_flags` | Flags of the battle. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c); read by [`Meta_mission::finalize_meta_mission`](../../linux/game/Meta_mission/finalize_meta_mission.c) |
+| `0x168` | `0x168` | 4 | int | <a id="f-num_upgradeable_troops"></a>`num_upgradeable_troops` | Number of troops that can be upgraded after the battle. | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::finalize_meta_mission`](../../linux/game/Meta_mission/finalize_meta_mission.c) |
+| `0x16c` | `0x16c` | 4 | float | <a id="f-unknown_0x16c"></a>`unknown_0x16c` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x170` | `0x170` | 4 | float | <a id="f-unknown_0x170"></a>`unknown_0x170` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x174` | `0x174` | 256 | int[64] | <a id="f-unknown_0x174"></a>`unknown_0x174` | Not seen in use. | unknown |  |
+| `0x274` | `0x274` | 4 | int | <a id="f-unknown_0x274"></a>`unknown_0x274` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x278` | `0x278` | 4 | int | <a id="f-unknown_0x278"></a>`unknown_0x278` | Set to 0 at the start; no other use was found. | unknown | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c) |
+| `0x27c` | `0x27c` | 4 | int | <a id="f-battle_advantage_delta"></a>`battle_advantage_delta` | Change of the advantage during the battle. | certain | written by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c) |
+| `0x280` | `0x280` | 64 | int[16] | <a id="f-unknown_0x280"></a>`unknown_0x280` | Not seen in use. | unknown |  |
+| `0x2c0` | `0x2c0` | 4 | int | <a id="f-sequence_no"></a>`sequence_no` | Counts the encounters; a mission compares it with its own copy. | certain | written by [`FUN_00ec3900`](../../linux/unnamed/FUN_00ec3900.c), [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c); read by [`FUN_00ec3900`](../../linux/unnamed/FUN_00ec3900.c) |
+| `0x2c4` | `0x2c4` | 4 | int | <a id="f-passage_menu_no"></a>`passage_menu_no` | Menu whose passages the scene uses (`set_passage_menu`). | certain | written by [`Meta_mission::start_encounter_2`](../../linux/game/Meta_mission/start_encounter_2.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Tactical_window::update_focus_object`](../../linux/game/Tactical_window/update_focus_object.c) |
+| `0x2c8` | `0x2c8` | 1 | bool | <a id="f-party_battle_mode"></a>`party_battle_mode` | Whether the battle uses the parties of the campaign map (`set_party_battle_mode`). | certain | written by [`Meta_mission::apply_mission_result`](../../linux/game/Meta_mission/apply_mission_result.c), [`Loading_window::do_load`](../../linux/game/Loading_window/do_load.c); read by [`Meta_mission::finish_mission`](../../linux/game/Meta_mission/finish_mission.c) |
+| `0x2cc` | `0x2cc` | 4 | int | <a id="f-unknown_0x2cc"></a>`unknown_0x2cc` | Not seen in use. | unknown |  |

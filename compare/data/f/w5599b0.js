@@ -1,0 +1,1 @@
+FN("w5599b0",{"w": "undefined4 FUN_005599b0(int param_1)\n\n{\n  if ((((param_1 == 0xb) || (param_1 == 0xc)) || (param_1 == 10)) || (param_1 == 0xd)) {\n    return 1;\n  }\n  return 0;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

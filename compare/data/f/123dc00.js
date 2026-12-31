@@ -1,0 +1,1 @@
+FN("123dc00",{"l": "void FUN_0123dc00(void)\n\n{\n  return;\n}", "m": "void hkpRagdollConstraintData::Atoms::Atoms(void)\n\n{\n  hkpRagdollConstraintData::Atoms::Atoms();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})

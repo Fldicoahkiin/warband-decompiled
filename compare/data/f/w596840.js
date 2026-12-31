@@ -1,0 +1,1 @@
+FN("w596840",{"w": "void FUN_00596840(int param_1)\n\n{\n  if (*(int *)(param_1 + 0xa0) != 0) {\n    FUN_00624159(*(int *)(param_1 + 0xa0));\n  }\n  *(undefined4 *)(param_1 + 0xa0) = 0;\n  *(undefined4 *)(param_1 + 0xa4) = 0;\n  *(undefined4 *)(param_1 + 0xa8) = 0;\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

@@ -1,0 +1,1 @@
+FN("13232a0",{"l": "void FUN_013232a0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpPoweredChainMapper_019d17d0;\n  return;\n}", "m": "void FUN_1008197e0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_thunk_FUN_10082a160_100dc1800;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

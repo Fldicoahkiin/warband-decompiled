@@ -1,0 +1,18 @@
+﻿Number 编号,Message 消息,When,什么时候,Content,内容,Confidence 把握,Function that makes it 生成它的函数
+0,map_joined,The scene has been loaded,场景已载入,"the two check numbers of its own scene, seed, mission template, factions of both teams",自己这边场景的两个校验值，种子，战斗模板，两队的阵营,certain,Network_manager::get_map_joined_event
+1,—,"Keys, when they change",按键改变时,"32 bits, one for each action key",32 位，每个动作键一位,certain,Server_network::network_server_process_received_event
+2,pick_up_item,The player picks an item up,玩家捡起物品,prop,物件,certain,Network_manager::get_pick_up_item_event
+3,drop_item,The player drops the item in the hand,玩家丢下手里的物品,—,—,certain,Network_manager::get_drop_item_event
+4,shoot_missile,The player shoots,玩家射击,seed for the spread of the shot,散布用的随机种子,certain,Network_manager::get_shoot_missile_event
+5,change_graphics_options,The player's settings change,玩家更改设置,"setting for blood stains (0 when blood is off), whether particles are on",血迹的设置（关闭血腥效果时为 0），是否开启粒子效果,certain,Network_manager::get_change_graphics_options_event
+6 … 10,"module_client_message, _int, _2_int, _3_int, _4_int","A script uses multiplayer_send_message_to_server or multiplayer_send_int_to_server, …_2_int_…, …_3_int_…, …_4_int_…",脚本执行 multiplayer_send_message_to_server，或 multiplayer_send_int_to_server、…_2_int_…、…_3_int_…、…_4_int_…,"number of the message, none to four numbers",消息编号，0 到 4 个数,certain,"Network_manager::get_module_client_message, Network_manager::get_module_client_int, Network_manager::get_module_client_2_int, Network_manager::get_module_client_3_int, Network_manager::get_module_client_4_int"
+11,module_client_string,A script uses multiplayer_send_string_to_server,脚本执行 multiplayer_send_string_to_server,"number of the message, text of up to 300 characters",消息编号，最多 300 字符的文字,certain,Network_manager::get_module_client_string
+12,send_message_team,The player writes to the team,玩家在队内发言,text of up to 300 characters,最多 300 字符的文字,certain,Network_manager::get_send_message_team_event
+13,send_message_all,The player writes to everybody,玩家对全体发言,text,文字,certain,Network_manager::get_send_message_all_event
+14,order_hold_position,The player as commander sends soldiers to a place,玩家作为指挥官命令士兵守住某处,place,位置,certain,Network_manager::get_order_hold_position
+15,viewing_presentation,A presentation opens or closes in front of the player,玩家打开或关闭界面,open or not,是否打开,certain,Network_manager::get_viewing_presentation_event
+16,start_stop_using_item,The use key is pressed on a prop or let go,对物件按下或松开使用键,"prop, begins or ends",物件，开始或结束,certain,Network_manager::get_start_stop_using_item_event
+17,request_to_join,The player wants to come in,玩家请求加入,"the two numbers TaleWorlds’ server gave when it checked the license key, name, password, gender, banner, face code, setting for blood stains, whether particles are on, Steam number and Steam ticket",TaleWorlds 的服务器检查授权时给出的两个数，名字，密码，性别，旗帜，面部代码，血迹的设置，是否开启粒子效果，Steam 编号和 Steam 票据,certain,Network_manager::get_request_to_join_event
+"18, 20",request_server_info,The server list asks a server,服务器列表查询服务器,a number below 250 under which the server sends its answer,一个小于 250 的数，服务器回答时以它为编号,certain,Network_manager::get_request_server_info_event
+19,client_disconnect,The player leaves,玩家离开,—,—,certain,Network_manager::get_client_disconnect_event
+21,request_scene,A piece of the scene file is asked for,请求场景文件的一段,"scene, which piece",场景，第几段,certain,Network_manager::get_request_scene_event

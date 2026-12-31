@@ -1,0 +1,27 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000fff,amf_priority_…,"Priority, 0 to 4095. A new action replaces the present one of the same channel when its priority is not lower. The names in the module system (amf_priority_attack 10, amf_priority_die 95 and so on) are definitions of that file, not of the program.",优先级，0 到 4095。新动作的优先级不低于同一条轨上的当前动作时才能替换它。模块系统里的名字（amf_priority_attack 为 10、amf_priority_die 为 95 等）是那个文件自己定义的，不是程序里的。,certain,Agent::set_action_channel
+0x0000f000,amf_rider_rot_…,How a rider turns the trunk; the values follow.,骑手怎样扭转躯干，取值见下。,certain,"Agent::handle_body_rotation_horseback, Agent::ai_target_clear"
+0x00001000,amf_rider_rot_bow,Bow,弓,certain,Agent::handle_body_rotation_horseback
+0x00002000,amf_rider_rot_throw,Throwing,投掷,certain,Agent::handle_body_rotation_horseback
+0x00003000,amf_rider_rot_crossbow,Crossbow,弩,certain,Agent::handle_body_rotation_horseback
+0x00004000,amf_rider_rot_pistol,Pistol,手枪,certain,Agent::handle_body_rotation_horseback
+0x00005000,amf_rider_rot_overswing,Swing from above,上劈,certain,Agent::handle_body_rotation_horseback
+0x00006000,amf_rider_rot_thrust,Thrust,直刺,certain,Agent::handle_body_rotation_horseback
+0x00007000,amf_rider_rot_swing_right,Swing from the right,右挥,certain,Agent::handle_body_rotation_horseback
+0x00008000,amf_rider_rot_swing_left,Swing from the left,左挥,certain,Agent::handle_body_rotation_horseback
+0x00009000,amf_rider_rot_couched_lance,Couched lance,夹枪,certain,Agent::handle_body_rotation_horseback
+0x0000a000,amf_rider_rot_shield,Shield,盾,certain,Agent::handle_body_rotation_horseback
+0x0000b000,amf_rider_rot_defend,Blocking with a weapon,用武器格挡,certain,Agent::handle_body_rotation_horseback
+0x00010000,amf_start_instantly,Takes the new pose in one picture instead of gliding into it,一帧内换到新姿势，不作过渡,certain,Agent::tick_action_channels
+0x00100000,amf_use_cycle_period,One round lasts as long as the steps take at the present speed; the seconds in the file are not used.,一遍的时间由当前速度下的步伐决定，不用文件里的秒数。,certain,Agent::tick_action_channels
+0x00200000,amf_use_weapon_speed,"The time is divided by the speed of the weapon in the right hand, 0.1 to 10.",时间除以右手武器的速度系数，限制在 0.1 到 10。,certain,"Agent::set_action_channel, Agent::set_next_action_client"
+0x00400000,amf_use_defend_speed,"The same with the item in the left hand, when there is one",同上，左手有东西时用左手的,certain,"Agent::set_action_channel, Agent::set_next_action_client"
+0x00800000,amf_accurate_body,No function was found that tests it,没有找到检查它的函数,likely,
+0x01000000,amf_client_prediction,"Multiplayer: not sent; every computer decides for itself (walking, standing, turning).",联机：不发送，每台电脑自行判断（走、站、转身）。,certain,Agent::set_action_channel
+0x02000000,amf_play,Keeps its priority until one round is over,优先级保持到播完一遍,certain,Agent::tick_action_channels
+0x04000000,amf_keep,Keeps its priority until another action takes its place,优先级保持到被别的动作替换,certain,Agent::tick_action_channels
+0x08000000,amf_restart,Begins again even when it is the present action,即使已经是当前动作，也从头开始,certain,Agent::set_action_channel
+0x10000000,amf_hide_weapon,The weapon in the hand is not drawn while the action lasts,动作期间不画手里的武器,certain,Agent::set_action_channel
+0x20000000,amf_client_owner_prediction,Multiplayer: the computer of the player shows it at once and does not repeat it when the server sends the same action.,联机：玩家自己的电脑立即播放，收到服务器发来的同一动作时不重播。,certain,Agent::set_action_channel
+0x40000000,amf_use_inertia,No function was found that tests it,没有找到检查它的函数,likely,
+0x80000000,amf_continue_to_next,"When the priority is given up, the action with the next number follows",优先级放开时，接着播放编号加 1 的动作,certain,Agent::tick_action_channels

@@ -1,0 +1,124 @@
+// FUN_1004348d0  macOS 0x1004348d0
+
+void FUN_1004348d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
+                  undefined1 param_5,undefined1 param_6,undefined1 param_7)
+
+{
+  short sVar1;
+  undefined8 uVar2;
+  short *psVar3;
+  undefined1 *puVar4;
+  undefined4 *puVar5;
+  undefined4 local_d0;
+  undefined4 uStack_cc;
+  undefined4 uStack_c8;
+  undefined4 uStack_c4;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  undefined4 local_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  undefined4 local_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  undefined4 local_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 local_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  short local_3c [2];
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  if (DAT_1010a3e2a == -1) {
+    FUN_1007f31a0(&local_38,param_4,"type");
+    local_50 = local_38;
+    uStack_4c = uStack_34;
+    uStack_48 = uStack_30;
+    uStack_44 = uStack_2c;
+    uVar2 = FUN_1007f3370(&local_50);
+    uVar2 = FUN_1007fcdd0(uVar2);
+    FUN_10080ce50(uVar2,"TYPE_CONE_LIMIT",local_3c);
+    DAT_1010a3e2a = local_3c[0];
+  }
+  sVar1 = DAT_1010a3e2a;
+  FUN_1007f31a0(&local_38,param_4,"type");
+  local_60 = local_38;
+  uStack_5c = uStack_34;
+  uStack_58 = uStack_30;
+  uStack_54 = uStack_2c;
+  psVar3 = (short *)FUN_1007f32c0(&local_60,0);
+  *psVar3 = sVar1;
+  FUN_1007f31a0(&local_38,param_4,"isEnabled");
+  local_70 = local_38;
+  uStack_6c = uStack_34;
+  uStack_68 = uStack_30;
+  uStack_64 = uStack_2c;
+  puVar4 = (undefined1 *)FUN_1007f32f0(&local_70,0);
+  *puVar4 = 1;
+  FUN_1007f31a0(&local_38,param_4,"twistAxisInA");
+  local_80 = local_38;
+  uStack_7c = uStack_34;
+  uStack_78 = uStack_30;
+  uStack_74 = uStack_2c;
+  puVar4 = (undefined1 *)FUN_1007f32f0(&local_80,0);
+  *puVar4 = param_5;
+  FUN_1007f31a0(&local_38,param_4,"refAxisInB");
+  local_90 = local_38;
+  uStack_8c = uStack_34;
+  uStack_88 = uStack_30;
+  uStack_84 = uStack_2c;
+  puVar4 = (undefined1 *)FUN_1007f32f0(&local_90,0);
+  *puVar4 = param_6;
+  FUN_1007f31a0(&local_38,param_4,"angleMeasurementMode");
+  local_a0 = local_38;
+  uStack_9c = uStack_34;
+  uStack_98 = uStack_30;
+  uStack_94 = uStack_2c;
+  puVar4 = (undefined1 *)FUN_1007f32f0(&local_a0,0);
+  *puVar4 = param_7;
+  FUN_1007f31a0(&local_38,param_4,"minAngle");
+  local_b0 = local_38;
+  uStack_ac = uStack_34;
+  uStack_a8 = uStack_30;
+  uStack_a4 = uStack_2c;
+  puVar5 = (undefined4 *)FUN_1007f3280(&local_b0,0);
+  *puVar5 = param_1;
+  FUN_1007f31a0(&local_38,param_4,"maxAngle");
+  local_c0 = local_38;
+  uStack_bc = uStack_34;
+  uStack_b8 = uStack_30;
+  uStack_b4 = uStack_2c;
+  puVar5 = (undefined4 *)FUN_1007f3280(&local_c0,0);
+  *puVar5 = param_2;
+  FUN_1007f31a0(&local_38,param_4,"angularLimitsTauFactor");
+  local_d0 = local_38;
+  uStack_cc = uStack_34;
+  uStack_c8 = uStack_30;
+  uStack_c4 = uStack_2c;
+  puVar5 = (undefined4 *)FUN_1007f3280(&local_d0,0);
+  *puVar5 = param_3;
+  return;
+}
+

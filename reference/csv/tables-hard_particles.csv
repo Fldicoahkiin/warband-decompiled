@@ -1,0 +1,11 @@
+﻿Number 编号,Name 名字,When it is used,什么时候用,Confidence 把握,Functions 函数
+0,psys_game_rain,Rain in a scene,场景里的雨,certain,Mission::setup_battle_scene
+1,psys_game_snow,Snow in a scene,场景里的雪,certain,Mission::setup_battle_scene
+2,psys_game_blood,"Blood of a blow, unless the skin names systems of its own",受伤时的血，外形自带粒子系统时用外形的,certain,Agent::create_blood_burst
+3,psys_game_blood_2,Second system of the same,同上，第二个,certain,Agent::create_blood_burst
+4,psys_game_hoof_dust,"Dust under the hooves, out of doors and in dry weather",马蹄扬起的尘土，只在室外、没有雨雪时,certain,"Mission::add_particle_systems, Mission::create_agent, Agent::handle_channel_progress"
+5,psys_game_hoof_dust_snow,The same on snow (terrain 4),同上，雪地（地形 4）,certain,"Mission::add_particle_systems, Mission::create_agent"
+6,psys_game_hoof_dust_mud,The same while it rains,同上，下雨时,certain,"Mission::add_particle_systems, Mission::create_agent"
+7,psys_game_water_splash_1,Splashes of feet and hooves in water,脚和马蹄在水里溅起的水花,certain,"Mission::add_particle_systems, Mission::create_agent"
+8,psys_game_water_splash_2,Second system of the same,同上，第二个,certain,"Mission::add_particle_systems, Mission::create_agent"
+9,psys_game_water_splash_3,Third system of the same,同上，第三个,certain,"Mission::add_particle_systems, Mission::create_agent"

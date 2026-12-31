@@ -1,0 +1,1 @@
+FN("1341540",{"l": "void FUN_01341540(void)\n\n{\n  hkxEnvironment::hkxEnvironment();\n  return;\n}", "m": "void hkxEnvironment::hkxEnvironment(void)\n\n{\n  hkxEnvironment::hkxEnvironment();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

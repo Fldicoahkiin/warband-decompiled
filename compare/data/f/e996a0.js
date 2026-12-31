@@ -1,0 +1,1 @@
+FN("e996a0",{"l": "/* rglOutput_text_file_stream::TEMPNAMEPLACEHOLDERVALUE(rglStream_manip const&) */\n\nrglOutput_text_file_stream * __thiscall\nrglOutput_text_file_stream::operator>>(rglOutput_text_file_stream *this,rglStream_manip *param_1)\n\n{\n  return this;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

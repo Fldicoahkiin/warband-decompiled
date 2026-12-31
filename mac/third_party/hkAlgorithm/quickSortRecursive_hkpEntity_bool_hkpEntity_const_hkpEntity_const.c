@@ -1,0 +1,65 @@
+// hkAlgorithm::quickSortRecursive<hkpEntity*,bool(*)(hkpEntity_const*,hkpEntity_const*)>  macOS 0x1007e2af0
+
+/* void hkAlgorithm::quickSortRecursive<hkpEntity*, bool (*)(hkpEntity const*, hkpEntity
+   const*)>(hkpEntity**, int, int, bool (*)(hkpEntity const*, hkpEntity const*)) */
+
+void hkAlgorithm::quickSortRecursive<hkpEntity*,bool(*)(hkpEntity_const*,hkpEntity_const*)>
+               (hkpEntity **param_1,int param_2,int param_3,
+               _func_bool_hkpEntity_ptr_hkpEntity_ptr *param_4)
+
+{
+  hkpEntity **pphVar1;
+  hkpEntity *phVar2;
+  hkpEntity *phVar3;
+  int iVar4;
+  ulong uVar5;
+  bool bVar6;
+  int iVar7;
+  int iVar8;
+  ulong uVar9;
+  int iVar10;
+  hkpEntity **pphVar11;
+  
+  uVar9 = (ulong)(uint)param_2;
+  do {
+    iVar4 = (int)uVar9;
+    phVar2 = param_1[iVar4 + param_3 >> 1];
+    iVar8 = param_3;
+    do {
+      uVar5 = (long)(int)uVar9;
+      iVar7 = ((int)uVar9 + -1) - iVar8;
+      do {
+        iVar10 = iVar7;
+        uVar9 = uVar5;
+        bVar6 = (*param_4)(param_1[uVar9],phVar2);
+        uVar5 = uVar9 + 1;
+        iVar7 = iVar10 + 1;
+      } while (bVar6);
+      iVar7 = -iVar8;
+      pphVar11 = param_1 + (long)iVar8 + 1;
+      do {
+        pphVar1 = pphVar11 + -1;
+        pphVar11 = pphVar11 + -1;
+        bVar6 = (*param_4)(phVar2,*pphVar1);
+        iVar10 = iVar10 + 1;
+        iVar7 = iVar7 + 1;
+      } while (bVar6);
+      iVar8 = 1 - iVar7;
+      if ((int)uVar9 <= iVar8) {
+        if (iVar10 != 0) {
+          phVar3 = *pphVar11;
+          *pphVar11 = param_1[uVar9];
+          param_1[uVar9] = phVar3;
+        }
+        uVar9 = (ulong)((int)uVar9 + 1);
+        iVar8 = -iVar7;
+      }
+    } while ((int)uVar9 <= iVar8);
+    if (iVar4 < iVar8) {
+      quickSortRecursive<hkpEntity*,bool(*)(hkpEntity_const*,hkpEntity_const*)>
+                (param_1,iVar4,iVar8,param_4);
+    }
+  } while ((int)uVar9 < param_3);
+  return;
+}
+

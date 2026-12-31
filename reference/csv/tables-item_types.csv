@@ -1,0 +1,21 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x01,itp_type_horse,Horse. Goes into the horse slot; its skill requirement is riding.,马，放在马的格子里，要求的是骑术。,certain,"Troop::can_put_item_into_equipment_slot, Item::get_difficulty"
+0x02,itp_type_one_handed_wpn,One-handed weapon,单手武器,certain,"Inventory_window::get_item_type_string, Agent::get_hand_mode"
+0x03,itp_type_two_handed_wpn,"Two-handed weapon. Held with one hand (a shield in the left, or on horseback) it is slower and does less damage.",双手武器。单手使用（左手有盾或骑马）时变慢，伤害也降低。,certain,"Inventory_window::get_item_type_string, Mission::compute_blow_magnitude"
+0x04,itp_type_polearm,Polearm. Held with one hand it is slower and does even less damage than a two-handed weapon.,长杆武器。单手使用时变慢，伤害比双手武器降得更多。,certain,"Inventory_window::get_item_type_string, Mission::compute_blow_magnitude"
+0x05,itp_type_arrows,"Arrows, ammunition for bows",箭，弓的弹药,certain,Agent::can_equip
+0x06,itp_type_bolts,"Bolts, ammunition for crossbows",弩箭，弩的弹药,certain,Agent::can_equip
+0x07,itp_type_shield,"Shield, held in the left hand",盾，拿在左手,certain,"Item_kind::get_bone_no_to_attach, Agent::get_weapon_wield_index"
+0x08,itp_type_bow,"Bow, held in the left hand; the skill requirement is power draw.",弓，拿在左手，要求的是强弓。,certain,"Item_kind::get_bone_no_to_attach, Agent::can_equip"
+0x09,itp_type_crossbow,Crossbow,弩,certain,Agent::get_hand_mode
+0x0a,itp_type_thrown,Throwing weapon; the skill requirement is power throw.,投掷武器，要求的是强掷。,certain,Agent::can_equip
+0x0b,itp_type_goods,Trade goods and food. Only those with itp_food go into the food slot.,货物和食物。只有带 itp_food 的能放进食物格。,certain,"Troop::can_put_item_into_equipment_slot, Game::get_item_price"
+0x0c,itp_type_head_armor,Head armor,头部护甲,certain,Troop::equip_slot
+0x0d,itp_type_body_armor,Body armor,身体护甲,certain,Troop::equip_slot
+0x0e,itp_type_foot_armor,Footwear,鞋,certain,Troop::equip_slot
+0x0f,itp_type_hand_armor,Gloves,手套,certain,Troop::equip_slot
+0x10,itp_type_pistol,Pistol,手枪,certain,"Agent::can_equip, Agent::fill_blow_kill_info"
+0x11,itp_type_musket,"Musket, held like a crossbow",步枪，握法与弩相同,certain,"Agent::get_hand_mode, Agent::can_equip"
+0x12,itp_type_bullets,"Bullets, ammunition for pistols and muskets",子弹，手枪和步枪的弹药,certain,"Agent::can_equip, Missile::start_up"
+0x13,itp_type_animal,Animal. No function of the program compares the type with this number.,动物。程序里没有函数把类型与这个数比较。,likely,
+0x14,itp_type_book,Book. No function of the program compares the type with this number; books are the work of scripts.,书。程序里没有函数把类型与这个数比较，书的效果由脚本完成。,likely,

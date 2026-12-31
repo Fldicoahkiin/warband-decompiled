@@ -1,0 +1,1 @@
+FN("df13f0",{"l": "/* rglQuad::type_name() */\n\nchar * rglQuad::type_name(void)\n\n{\n  return \"face\";\n}", "m": "char * rglQuad::type_name(void)\n\n{\n  return \"face\";\n}", "w": "undefined * rglQuad::type_name(void)\n\n{\n  return &DAT_007c1368;\n}"},{"d": {}, "mk": ["strings", "other pair agrees"], "wk": ["strings", "vtable", "other pair agrees"], "n": [2, 5, 2]})

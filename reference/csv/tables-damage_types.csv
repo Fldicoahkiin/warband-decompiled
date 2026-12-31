@@ -1,0 +1,4 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0,cut,Cutting,砍,certain,"Inventory_window::print_item_damage_string, Agent::compute_blow_damage"
+1,pierce,Piercing,刺,certain,"Inventory_window::print_item_damage_string, Agent::compute_blow_damage"
+2,blunt,"Blunt: the victim is knocked out instead of killed, and can be knocked down by a weapon with itp_can_knock_down",钝：受害者昏倒而不死亡，带 itp_can_knock_down 的武器还可能将人击倒,certain,"Inventory_window::print_item_damage_string, Agent::become_dead"

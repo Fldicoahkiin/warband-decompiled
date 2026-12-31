@@ -1,0 +1,1 @@
+FN("m10090d122",{"m": "long FUN_10090d122(undefined8 param_1,long param_2,long param_3)\n\n{\n  long lVar1;\n  \n  param_2 = param_2 * param_3;\n  if (param_2 != 0) {\n    lVar1 = param_2;\n    do {\n      std::string::push_back(-0x68);\n      lVar1 = lVar1 + -1;\n    } while (lVar1 != 0);\n  }\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 26, 0]})

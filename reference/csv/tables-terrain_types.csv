@@ -1,0 +1,17 @@
+﻿Number 编号,Name 名字,On the world map,在大地图上,Who can go there 谁能走,Speed 速度,Trees 树,Ground of a generated scene 生成场景的地面,Confidence 把握,Functions 函数
+0,rt_water,Sea,海,ships / 船,—,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::compute_path"
+1,rt_mountain,Mountain,山,nobody / 不能通过,—,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::compute_path"
+2,rt_steppe,Steppe,草原,parties on land / 陆上的部队,× 1,—,"earth, steppe",certain,"Terrain_generator::build_terrain, Party::get_speed"
+3,rt_plain,Plain,平原,parties on land / 陆上的部队,× 1,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::get_speed"
+4,rt_snow,Snow,雪地,parties on land / 陆上的部队,× 1,—,snow,certain,"Terrain_generator::build_terrain, Party::get_speed"
+5,rt_desert,Desert,沙漠,parties on land / 陆上的部队,× 1,—,desert,certain,"Terrain_generator::build_terrain, Party::get_speed"
+6,—,"Not used by the module system; passable, and nothing is drawn for it.",模块系统不使用；可以通过，但不绘制。,parties on land / 陆上的部队,× 1,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::get_speed"
+7,rt_bridge,Bridge or ford; drawn as river,桥或浅滩，按河绘制,"parties on land, ships / 陆上的部队和船",× 1,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::get_speed"
+8,rt_river,River,河,ships / 船,—,—,"earth, turf",certain,"Terrain_generator::build_terrain, Party::compute_path"
+9,rt_mountain_forest,"Mountain forest, a drawing of its own",山林，有单独的绘制,nobody / 不能通过,× 1,none / 没有,"earth, turf",certain,"Terrain_generator::build_terrain, Party::compute_path"
+10,rt_steppe_forest,Forest of the steppe,草原树林,parties on land / 陆上的部队,× 0.7,map_steppe_tree_types,"forest, steppe",certain,"Terrain_generator::build_terrain, Party::get_speed"
+11,rt_forest,Forest,树林,parties on land / 陆上的部队,× 0.7,map_tree_types,"forest, turf",certain,"Terrain_generator::build_terrain, Party::get_speed"
+12,rt_snow_forest,Forest with snow,雪地树林,parties on land / 陆上的部队,× 0.7,map_snow_tree_types,snow,certain,"Terrain_generator::build_terrain, Party::get_speed"
+13,rt_desert_forest,Forest of the desert,沙漠树林,parties on land / 陆上的部队,× 0.7,map_desert_tree_types,desert,certain,"Terrain_generator::build_terrain, Party::get_speed"
+14,—,Not used by the module system,模块系统不使用,parties on land / 陆上的部队,× 1,—,"earth, turf",likely,Terrain_generator::build_terrain
+15,—,"Deep water, drawn like the sea",深水，按海绘制,ships / 船,—,—,"earth, turf",likely,Terrain_generator::build_terrain

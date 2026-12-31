@@ -1,0 +1,1 @@
+FN("ebab70",{"l": "/* CMyD3DApplication::Render() */\n\nundefined8 CMyD3DApplication::Render(void)\n\n{\n  neosmart::SetEvent(hEvent_directx);\n  return 0;\n}", "m": "undefined8 CMyD3DApplication::Render(void)\n\n{\n  neosmart::SetEvent(hEvent_directx);\n  return 0;\n}"},{"d": {}, "mk": ["globals", "callees"], "wk": [], "n": [6, 7, 0]})

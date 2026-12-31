@@ -1,0 +1,1 @@
+FN("m1009ffcc2",{"m": "void FUN_1009ffcc2(long param_1)\n\n{\n  if (*(void **)(param_1 + 8) == (void *)(param_1 + 0x18)) {\n    return;\n  }\n  _free(*(void **)(param_1 + 8));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 11, 0]})

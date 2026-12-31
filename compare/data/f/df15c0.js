@@ -1,0 +1,1 @@
+FN("df15c0",{"l": "/* rglEntity::write(rglIO_Stream&) const */\n\nvoid rglEntity::write(rglIO_Stream *param_1)\n\n{\n  return;\n}", "m": "void rglEntity::write(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

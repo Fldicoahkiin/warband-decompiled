@@ -1,0 +1,1 @@
+FN("12622d0",{"l": "void FUN_012622d0(void)\n\n{\n  hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom();\n  return;\n}", "m": "void hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom(void)\n\n{\n  hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

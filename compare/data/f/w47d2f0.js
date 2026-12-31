@@ -1,0 +1,1 @@
+FN("w47d2f0",{"w": "undefined4\nFUN_0047d2f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,\n            undefined4 param_5)\n\n{\n  Network_buffer::read_vec3(param_1,param_3,param_4,param_5);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

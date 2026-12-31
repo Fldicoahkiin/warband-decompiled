@@ -1,0 +1,1 @@
+FN("dd9e70",{"l": "/* rglSimple_button::~rglSimple_button() */\n\nvoid __thiscall rglSimple_button::~rglSimple_button(rglSimple_button *this)\n\n{\n  *(undefined ***)this = &PTR__rglButton_base_01417368;\n  rglWidget_base::~rglWidget_base((rglWidget_base *)this);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

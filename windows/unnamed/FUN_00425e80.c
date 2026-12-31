@@ -1,0 +1,113 @@
+// FUN_00425e80  Windows 0x425e80
+
+void FUN_00425e80(float param_1,float *param_2,float *param_3)
+
+{
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  uint uVar18;
+  int iVar19;
+  uint uVar20;
+  uint uVar21;
+  
+  param_3[2] = 0.0;
+  param_3[1] = 0.0;
+  *param_3 = 0.0;
+  if (param_1 == 0.0) {
+    return;
+  }
+  fVar6 = (*param_2 + 1.0) / param_1;
+  fVar5 = (param_2[1] + 1.0) / param_1;
+  param_1 = (param_2[2] + 1.0) / param_1;
+  FUN_00626f90((double)fVar6);
+  uVar18 = FUN_00624870();
+  fVar6 = fVar6 - (float)(int)uVar18;
+  FUN_00626f90((double)fVar5);
+  iVar19 = FUN_00624870();
+  fVar5 = fVar5 - (float)iVar19;
+  FUN_00626f90((double)param_1);
+  uVar20 = FUN_00624870();
+  param_1 = param_1 - (float)(int)uVar20;
+  fVar14 = fVar6 - 1.0;
+  fVar13 = fVar5 - 1.0;
+  fVar12 = param_1 - 1.0;
+  fVar10 = fVar6 * fVar6;
+  fVar9 = fVar5 * fVar5;
+  fVar7 = param_1 * param_1;
+  fVar8 = fVar14 * fVar14;
+  fVar15 = fVar13 * fVar13;
+  fVar16 = fVar12 * fVar12;
+  bVar1 = (&DAT_0085e1a8)[(byte)(&DAT_0085e1a8)[uVar18 + 1 & 0xff] + 1 + iVar19 & 0xff];
+  bVar2 = (&DAT_0085e1a8)[(byte)(&DAT_0085e1a8)[uVar18 & 0xff] + 1 + iVar19 & 0xff];
+  bVar3 = (&DAT_0085e1a8)[(uint)(byte)(&DAT_0085e1a8)[uVar18 & 0xff] + iVar19 & 0xff];
+  fVar11 = (fVar10 + fVar10) * fVar6 + (1.0 - fVar10 * 3.0);
+  bVar4 = (&DAT_0085e1a8)[(uint)(byte)(&DAT_0085e1a8)[uVar18 + 1 & 0xff] + iVar19 & 0xff];
+  uVar21 = uVar20 & 0xff;
+  fVar10 = (fVar9 + fVar9) * fVar5 + (1.0 - fVar9 * 3.0);
+  fVar7 = (fVar7 + fVar7) * param_1 + (1.0 - fVar7 * 3.0);
+  fVar9 = (1.0 - fVar8 * 3.0) - (fVar8 + fVar8) * fVar14;
+  fVar15 = (1.0 - fVar15 * 3.0) - (fVar15 + fVar15) * fVar13;
+  fVar8 = (1.0 - fVar16 * 3.0) - fVar12 * (fVar16 + fVar16);
+  fVar16 = fVar10 * fVar11;
+  fVar17 = fVar7 * fVar16;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar21 + (uint)bVar3 & 0xff] * 0xc;
+  uVar18 = uVar20 + 1 & 0xff;
+  *param_3 = *(float *)(&DAT_0085e2a8 + iVar19) * fVar6 * fVar17 + *param_3;
+  param_3[1] = *(float *)(&DAT_0085e2ac + iVar19) * fVar5 * fVar17 + param_3[1];
+  param_3[2] = *(float *)(&DAT_0085e2b0 + iVar19) * param_1 * fVar17 + param_3[2];
+  fVar16 = fVar16 * fVar8;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar18 + (uint)bVar3 & 0xff] * 0xc;
+  *param_3 = *param_3 + fVar16 * *(float *)(&DAT_0085e2a8 + iVar19) * fVar6;
+  param_3[1] = *(float *)(&DAT_0085e2ac + iVar19) * fVar5 * fVar16 + param_3[1];
+  param_3[2] = *(float *)(&DAT_0085e2b0 + iVar19) * fVar12 * fVar16 + param_3[2];
+  fVar11 = fVar15 * fVar11;
+  fVar16 = fVar11 * fVar7;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar21 + (uint)bVar2 & 0xff] * 0xc;
+  *param_3 = *(float *)(&DAT_0085e2a8 + iVar19) * fVar6 * fVar16 + *param_3;
+  param_3[1] = param_3[1] + fVar16 * fVar13 * *(float *)(&DAT_0085e2ac + iVar19);
+  param_3[2] = *(float *)(&DAT_0085e2b0 + iVar19) * param_1 * fVar16 + param_3[2];
+  fVar11 = fVar8 * fVar11;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar18 + (uint)bVar2 & 0xff] * 0xc;
+  *param_3 = *param_3 + fVar11 * *(float *)(&DAT_0085e2a8 + iVar19) * fVar6;
+  param_3[1] = *(float *)(&DAT_0085e2ac + iVar19) * fVar13 * fVar11 + param_3[1];
+  param_3[2] = param_3[2] + *(float *)(&DAT_0085e2b0 + iVar19) * fVar12 * fVar11;
+  fVar10 = fVar9 * fVar10;
+  fVar6 = fVar7 * fVar10;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar21 + (uint)bVar4 & 0xff] * 0xc;
+  *param_3 = *(float *)(&DAT_0085e2a8 + iVar19) * fVar14 * fVar6 + *param_3;
+  param_3[1] = *(float *)(&DAT_0085e2ac + iVar19) * fVar5 * fVar6 + param_3[1];
+  param_3[2] = *(float *)(&DAT_0085e2b0 + iVar19) * param_1 * fVar6 + param_3[2];
+  fVar10 = fVar10 * fVar8;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar18 + (uint)bVar4 & 0xff] * 0xc;
+  *param_3 = *param_3 + fVar10 * *(float *)(&DAT_0085e2a8 + iVar19) * fVar14;
+  param_3[1] = param_3[1] + fVar10 * *(float *)(&DAT_0085e2ac + iVar19) * fVar5;
+  param_3[2] = param_3[2] + *(float *)(&DAT_0085e2b0 + iVar19) * fVar12 * fVar10;
+  fVar15 = fVar15 * fVar9;
+  fVar7 = fVar7 * fVar15;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar21 + (uint)bVar1 & 0xff] * 0xc;
+  *param_3 = *param_3 + fVar7 * *(float *)(&DAT_0085e2a8 + iVar19) * fVar14;
+  param_3[1] = *(float *)(&DAT_0085e2ac + iVar19) * fVar13 * fVar7 + param_3[1];
+  param_3[2] = param_3[2] + fVar7 * *(float *)(&DAT_0085e2b0 + iVar19) * param_1;
+  fVar15 = fVar15 * fVar8;
+  iVar19 = (uint)(byte)(&DAT_0085e1a8)[DAT_0086bb48 + uVar18 + (uint)bVar1 & 0xff] * 0xc;
+  *param_3 = *param_3 + fVar15 * fVar14 * *(float *)(&DAT_0085e2a8 + iVar19);
+  param_3[1] = param_3[1] + fVar15 * *(float *)(&DAT_0085e2ac + iVar19) * fVar13;
+  param_3[2] = fVar12 * *(float *)(&DAT_0085e2b0 + iVar19) * fVar15 + param_3[2];
+  return;
+}
+

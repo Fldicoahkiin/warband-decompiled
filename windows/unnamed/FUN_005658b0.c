@@ -1,0 +1,107 @@
+// FUN_005658b0  Windows 0x5658b0
+
+int __thiscall FUN_005658b0(int param_1,int param_2,uint param_3,undefined4 param_4)
+
+{
+  uint uVar1;
+  undefined1 *puVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int extraout_ECX;
+  uint uVar6;
+  undefined1 local_2bc [2];
+  undefined1 auStack_2ba [662];
+  undefined4 local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
+  undefined1 *local_14;
+  void *local_10;
+  code *pcStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  pcStack_c = FUN_007b5920;
+  local_10 = ExceptionList;
+  local_14 = local_2bc + -0xc;
+  if (*(int *)(param_1 + 4) == 0) {
+    uVar6 = 0;
+    iVar5 = 0;
+  }
+  else {
+    iVar3 = *(int *)(param_1 + 0xc) - *(int *)(param_1 + 4);
+    iVar5 = iVar3 * 0x3159721f;
+    uVar6 = iVar3 / 0x298;
+  }
+  if (param_3 != 0) {
+    iVar5 = *(int *)(param_1 + 8);
+    iVar3 = (iVar5 - *(int *)(param_1 + 4)) / 0x298;
+    ExceptionList = &local_10;
+    local_20 = param_1;
+    puVar2 = local_2bc + -0xc;
+    if (0x62b2e4U - iVar3 < param_3) {
+      ExceptionList = &local_10;
+      iVar3 = FUN_004144f0();
+      iVar5 = extraout_ECX;
+      puVar2 = local_14;
+    }
+    local_14 = puVar2;
+    uVar1 = iVar3 + param_3;
+    if (uVar6 < uVar1) {
+      if (0x62b2e4 - (uVar6 >> 1) < uVar6) {
+        uVar6 = 0;
+      }
+      else {
+        uVar6 = uVar6 + (uVar6 >> 1);
+      }
+      if (uVar6 < uVar1) {
+        uVar6 = uVar1;
+      }
+      local_18 = FUN_005652b0(uVar6,0);
+      local_1c = (param_2 - *(int *)(param_1 + 4)) / 0x298;
+      local_24 = 0;
+      local_8 = 0;
+      FUN_00565840(local_1c * 0x298 + local_18,param_3,param_4);
+      local_24 = 1;
+      FUN_00565880(*(undefined4 *)(param_1 + 4),param_2,local_18);
+      local_24 = 2;
+      FUN_00565880(param_2,*(undefined4 *)(param_1 + 8),(local_1c + param_3) * 0x298 + local_18);
+      local_8 = 0xffffffff;
+      iVar5 = *(int *)(param_1 + 4);
+      iVar3 = *(int *)(param_1 + 8);
+      if (iVar5 != 0) {
+        FUN_0046be70(iVar5,*(undefined4 *)(param_1 + 8));
+        FUN_00624159(*(undefined4 *)(param_1 + 4));
+      }
+      *(uint *)(param_1 + 0xc) = uVar6 * 0x298 + local_18;
+      *(uint *)(param_1 + 8) = (param_3 + (iVar3 - iVar5) / 0x298) * 0x298 + local_18;
+      *(int *)(param_1 + 4) = local_18;
+      ExceptionList = local_10;
+      return local_18;
+    }
+    if ((uint)((iVar5 - param_2) / 0x298) < param_3) {
+      FUN_00565310(param_4);
+      FUN_00565880(param_2,*(undefined4 *)(param_1 + 8),param_3 * 0x298 + param_2);
+      local_8 = 2;
+      FUN_00565840(*(undefined4 *)(param_1 + 8),param_3 - (*(int *)(param_1 + 8) - param_2) / 0x298,
+                   local_2bc);
+      local_8 = 0xffffffff;
+      *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + param_3 * 0x298;
+      FUN_005656d0(param_2,*(int *)(param_1 + 8) + param_3 * -0x298,local_2bc);
+    }
+    else {
+      FUN_00565310(param_4);
+      iVar5 = *(int *)(param_1 + 8);
+      iVar3 = iVar5 + param_3 * -0x298;
+      uVar4 = FUN_00565880(iVar3,iVar5,iVar5);
+      *(undefined4 *)(param_1 + 8) = uVar4;
+      FUN_00565700(param_2,iVar3,iVar5);
+      FUN_005656d0(param_2,param_3 * 0x298 + param_2,local_2bc);
+    }
+    iVar5 = FUN_0046c060();
+  }
+  ExceptionList = local_10;
+  return iVar5;
+}
+

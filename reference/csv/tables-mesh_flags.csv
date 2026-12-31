@@ -1,0 +1,4 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00010000,—,The file holds tangents for a normal map,文件里带有法线贴图用的切线,certain,rglMesh::read
+0x00020000,—,The file holds one pair of texture coordinates for each vertex instead of two,文件里每个顶点只存一组贴图坐标，而不是两组,certain,rglMesh::read
+0x01000000,msf_gamma_corrected,Set by the program when it has converted the vertex colors for HDR,由程序设定：顶点颜色已经为 HDR 换算过,certain,rglResource_manager::remove_gamma_from_mesh_vertex_colors

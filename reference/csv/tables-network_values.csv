@@ -1,0 +1,12 @@
+﻿Value,数值,Importance 重要程度
+Crouching,蹲下,500
+What the four items at the body are,身上的四件物品是什么,200
+Which item is in the hand,手里拿的是哪件,150
+Score of a player; counts as if it were near,玩家的得分，按距离很近计算,150
+"Walking or running and in which direction, turning of the horse, use of the weapon, couched lance, division",走跑的状态和方向，马的转向，武器的用法，夹枪，分队,100
+Position,位置,95
+"Direction of the body, direction of the view to the sides",身体的朝向，视线的左右方向,90
+Speed of a horse,马的速度,80
+Action of the lower body,下半身的动作,50
+Ammunition and hit points of the items,物品的弹药和耐久,30
+"Action of the upper body, view up and down, hit points",上半身的动作，视线的上下方向，生命,10

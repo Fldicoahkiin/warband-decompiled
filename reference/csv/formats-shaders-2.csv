@@ -1,0 +1,7 @@
+﻿Name,名字,Content,内容
+inPosition,inPosition,Position,位置
+inNormal,inNormal,Normal,法线
+"inColor0, inColor1","inColor0, inColor1",Colors,颜色
+inTexCoord,inTexCoord,Texture coordinates,贴图坐标
+"inTangent, inBinormal","inTangent, inBinormal",Tangent and binormal,切线和副法线
+"inBlendWeight, inBlendIndices","inBlendWeight, inBlendIndices",Weights and numbers of the bones,骨头的权重和编号

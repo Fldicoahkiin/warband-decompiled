@@ -1,0 +1,1 @@
+FN("1256ac0",{"l": "void FUN_01256ac0(void)\n\n{\n  hkpGenericConstraintDataScheme::hkpGenericConstraintDataScheme();\n  return;\n}", "m": "void hkpGenericConstraintDataScheme::hkpGenericConstraintDataScheme(void)\n\n{\n  hkpGenericConstraintDataScheme::hkpGenericConstraintDataScheme();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

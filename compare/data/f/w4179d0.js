@@ -1,0 +1,1 @@
+FN("w4179d0",{"w": "float10 FUN_004179d0(int *param_1)\n\n{\n  longlong lVar1;\n  \n  lVar1 = __allrem((&DAT_008b84c8)[*param_1 * 2],(&DAT_008b84cc)[*param_1 * 2],1000000000,0);\n  return (float10)(float)((float10)lVar1 / (float10)100000.0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

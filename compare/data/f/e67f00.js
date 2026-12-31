@@ -1,0 +1,1 @@
+FN("e67f00",{"l": "/* rgl_increment_cur_tick_no() */\n\nvoid rgl_increment_cur_tick_no(void)\n\n{\n  _DAT_020c2268 = _DAT_020c2268 + 1;\n  return;\n}", "w": "void rgl_increment_cur_tick_no(void)\n\n{\n  _DAT_0086c2a0 = _DAT_0086c2a0 + 1;\n  return;\n}"},{"d": {}, "mk": [], "wk": ["callers", "too short to tell apart"], "n": [2, 0, 2]})

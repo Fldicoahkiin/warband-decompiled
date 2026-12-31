@@ -1,0 +1,1 @@
+FN("ece800",{"l": "/* Game_window::reset() */\n\nvoid Game_window::reset(void)\n\n{\n  return;\n}", "m": "void Game_window::reset(void)\n\n{\n  return;\n}"},{"d": {}, "mk": ["vtable", "too short to tell apart"], "wk": [], "n": [1, 4, 0]})

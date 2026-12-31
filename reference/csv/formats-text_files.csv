@@ -1,0 +1,7 @@
+﻿In these pages,本手册的写法,How it is read,读法,Function,函数
+word,词,The bytes as they are.,原样取用。,0xe44600,0xe44600
+whole number,整数,"At most 15 characters, decimal, a leading - allowed. Letters are not refused, they give a wrong number. Kept in 32 bits.",最多 15 个字符，十进制，可以带 -。混入字母不会报错，只会得到错误的数。按 32 位保存。,0xe45640,0xe45640
+"whole number, 32 bits",整数，32 位,"The same, for flags.",同上，用于标志。,0xe45740,0xe45740
+"whole number, 64 bits",整数，64 位,"All digits, a leading - allowed.",读全部数字，可以带 -。,0xe45840,0xe45840
+"unsigned, 64 bits",无符号整数，64 位,"All digits, no sign.",读全部数字，不能带符号。,0xe45570,0xe45570
+number,小数,"strtod of the C library, kept as a 32-bit float.",用 C 语言库的 strtod，按 32 位小数保存。,0xe45380,0xe45380

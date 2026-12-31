@@ -1,0 +1,1 @@
+FN("w540f90",{"w": "void FUN_00540f90(undefined4 param_1,undefined4 param_2)\n\n{\n  rglString::operator=(param_2);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

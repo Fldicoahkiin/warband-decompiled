@@ -1,0 +1,33 @@
+// hkpBvTreeStreamAgent::registerAgent(hkpCollisionDispatcher*)  Linux 0x11f30f0
+
+/* hkpBvTreeStreamAgent::registerAgent(hkpCollisionDispatcher*) */
+
+void hkpBvTreeStreamAgent::registerAgent(hkpCollisionDispatcher *param_1)
+
+{
+  code *local_38;
+  code *local_30;
+  code *local_28;
+  code *local_20;
+  undefined1 local_18;
+  undefined1 local_17;
+  
+  local_18 = 1;
+  local_17 = 1;
+  local_38 = createBvTreeShapeAgent;
+  local_30 = hkpSymmetricAgentLinearCast<hkpBvTreeAgent>::staticGetPenetrations;
+  local_28 = hkpSymmetricAgentLinearCast<hkpBvTreeAgent>::staticGetClosestPoints;
+  local_20 = hkpSymmetricAgentLinearCast<hkpBvTreeAgent>::staticLinearCast;
+  hkpCollisionDispatcher::registerCollisionAgent(param_1,&local_38,0x16,0x17);
+  hkpCollisionDispatcher::registerCollisionAgent(param_1,&local_38,7,0x17);
+  local_18 = 0;
+  local_17 = 1;
+  local_38 = createShapeBvAgent;
+  local_30 = hkpBvTreeAgent::staticGetPenetrations;
+  local_28 = hkpBvTreeAgent::staticGetClosestPoints;
+  local_20 = hkpBvTreeAgent::staticLinearCast;
+  hkpCollisionDispatcher::registerCollisionAgent(param_1,&local_38,0x17,0x16);
+  hkpCollisionDispatcher::registerCollisionAgent(param_1,&local_38,0x17,7);
+  return;
+}
+

@@ -1,0 +1,1 @@
+FN("ea24c0",{"l": "/* Server_network::process_viewing_presentation_event(int const&, unsigned int const&) */\n\nvoid __thiscall\nServer_network::process_viewing_presentation_event(Server_network *this,int *param_1,uint *param_2)\n\n{\n  (&DAT_031274d0)[(long)*param_1 * 0x103c8] = *param_2 != 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [6, 0, 0]})

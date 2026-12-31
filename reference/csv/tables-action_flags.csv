@@ -1,0 +1,17 @@
+﻿Value 值,Name 名字,Meaning,含义,Confidence 把握,Functions 函数
+0x00000001,acf_synch_with_horse,Takes the progress of the movement of the horse the agent rides,进度与所骑的马的动作一致,certain,Agent::tick_action_channels
+0x00000002,acf_align_with_ground,Not tested by the program,程序不检查,certain,
+0x00000100,acf_enforce_lowerbody,Claims the bones of the lower body for this action. Bones nobody claims belong to the upper channel when it plays something.,占用下半身的骨头。没有动作占用的骨头，在上身那条轨有动作时归它。,certain,Agent::tick_action_channels
+0x00000200,acf_enforce_rightside,Claims the bones of the right side,占用右侧的骨头,certain,Agent::tick_action_channels
+0x00000400,acf_enforce_all,"Claims all bones, and ends the action of the upper body unless that has a higher priority",占用全部骨头；上身的动作优先级不更高时会被中断,certain,"Agent::tick_action_channels, Agent::set_action_channel"
+0x00001000,acf_parallels_for_look_slope,"The animation resource holds two more versions as long as the action, before it for looking down and after it for looking up; they are blended in by the angle of the view.",动画资源里在动作前后各有一段同样长的版本，前面的用于向下看，后面的用于向上看，按视线角度混合。,certain,Agent::tick_action_channels
+0x00002000,acf_lock_camera,The camera follows the head of the skeleton and the mouse does not move it,镜头跟着头骨走，鼠标不起作用,certain,Tactical_window::update_camera
+0x00004000,acf_displace_position,The movement of the hips in the animation moves the agent itself,动画里胯部的位移带动单位本身,certain,"Agent::tick_action_channels, Agent::do_dynamics, Agent::do_dynamics_havok"
+0x00008000,acf_ignore_slope,Horse: the body does not follow the slope of the ground,马：身体不随地面坡度倾斜,certain,Agent::tick_action_channels
+0x00010000,acf_thrust,Not tested by the program,程序不检查,certain,
+0x00020000,acf_right_cut,Not tested by the program,程序不检查,certain,
+0x00040000,acf_left_cut,Not tested by the program,程序不检查,certain,
+0x00080000,acf_overswing,Not tested by the program,程序不检查,certain,
+0x00100000,acf_rot_vertical_bow,"The trunk bends up and down with the view, the way of a bow. Bits 20 and 21 together are a number.",躯干随视线上下弯曲，按弓的方式。第 20、21 位合起来是一个数。,certain,Agent::tick_action_channels
+0x00200000,acf_rot_vertical_sword,"The trunk bends with the view, the way of a sword",躯干随视线上下弯曲，按剑的方式,certain,Agent::tick_action_channels
+0xff000000,acf_anim_length(n),"Number of frames of one version, for acf_parallels_for_look_slope; 0 counts as 100.",一个版本的帧数，供 acf_parallels_for_look_slope 使用；0 按 100 算。,certain,Agent::tick_action_channels

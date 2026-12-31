@@ -1,0 +1,1 @@
+FN("13349f0",{"l": "void FUN_013349f0(undefined8 *param_1)\n\n{\n  *param_1 = &PTR__hkpVehicleDefaultTransmission_019d3910;\n  return;\n}", "m": "void FUN_100023d20(undefined8 *param_1)\n\n{\n  *param_1 = &PTR_FUN_100c15680;\n  return;\n}"},{"d": {}, "mk": ["globals", "callers"], "wk": [], "n": [4, 4, 0]})

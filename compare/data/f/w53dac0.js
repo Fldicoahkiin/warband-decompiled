@@ -1,0 +1,1 @@
+FN("w53dac0",{"w": "float10 FUN_0053dac0(float *param_1)\n\n{\n  return (float10)(param_1[2] * param_1[2] + *param_1 * *param_1 + param_1[1] * param_1[1]);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

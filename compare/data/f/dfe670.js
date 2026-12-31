@@ -1,0 +1,1 @@
+FN("dfe670",{"l": "/* rglTexture::get_cube_handle() */\n\nundefined4 __thiscall rglTexture::get_cube_handle(rglTexture *this)\n\n{\n  return *(undefined4 *)(this + 0xe8);\n}"},{"d": {}, "mk": [], "wk": [], "n": [2, 0, 0]})

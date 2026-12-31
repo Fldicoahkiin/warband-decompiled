@@ -400,7 +400,7 @@ void __thiscall Multiplayer_client_window::activate(Multiplayer_client_window *t
   pcVar2 = *(code **)(**(long **)(this + 0x348) + 0x198);
   rglString::rglString(local_178,":");
                     /* try { // try from 00f7bbb7 to 00f7bbbb has its CatchHandler @ 00f7c3cc */
-  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x348) + 0x230));
+  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x348) + 0x230),local_178);
                     /* try { // try from 00f7bbca to 00f7bbcb has its CatchHandler @ 00f7c507 */
   (*pcVar2)(*(undefined8 *)(this + 0x348),local_d8);
   rglString::~rglString(local_d8);
@@ -423,7 +423,7 @@ void __thiscall Multiplayer_client_window::activate(Multiplayer_client_window *t
   pcVar2 = *(code **)(**(long **)(this + 0x350) + 0x198);
   rglString::rglString(local_178,":");
                     /* try { // try from 00f7bcdf to 00f7bce3 has its CatchHandler @ 00f7c4d2 */
-  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x350) + 0x230));
+  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x350) + 0x230),local_178);
                     /* try { // try from 00f7bcf2 to 00f7bcf3 has its CatchHandler @ 00f7c4ca */
   (*pcVar2)(*(undefined8 *)(this + 0x350),local_d8);
   rglString::~rglString(local_d8);

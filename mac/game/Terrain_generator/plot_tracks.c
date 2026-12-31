@@ -766,7 +766,7 @@ void FUN_100972744(uint *param_1,undefined8 param_2,int *param_3,undefined4 para
       lVar31 = 0;
       local_a8 = uVar15;
       do {
-        lVar22 = FUN_100a45afc(*(undefined8 *)(local_a0 + 0x3e486a),9);
+        lVar22 = FUN_100a45afc(*(long *)(local_a0 + 0x3e486a),9);
         *(long *)(puVar19 + lVar31 * 2) = lVar22;
         *(undefined4 *)(lVar22 + 0xd4) = 0x4cbebc20;
         *(undefined8 *)(lVar22 + 0xd8) = 0x4cbebc204cbebc20;

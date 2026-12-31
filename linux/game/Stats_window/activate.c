@@ -61,7 +61,9 @@ void __thiscall Stats_window::activate(Stats_window *this)
   rglString::~rglString((rglString *)local_c8);
   rglString::rglString((rglString *)((long)&local_16c + 4),"_text");
                     /* try { // try from 00f6f72e to 00f6f732 has its CatchHandler @ 00f6fa24 */
-  rglString::operator+((rglString *)local_c8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (local_c8,(rglString *)(*(long *)(this + 0x150) + 0x318),
+             (rglString *)((long)&local_16c + 4));
                     /* try { // try from 00f6f738 to 00f6f73c has its CatchHandler @ 00f6fa1f */
   this_01 = ::operator_new(0x3d0);
                     /* try { // try from 00f6f74b to 00f6f74f has its CatchHandler @ 00f6fa53 */

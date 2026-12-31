@@ -1,6 +1,6 @@
 // FUN_100807140  macOS 0x100807140
 
-void FUN_100807140(long param_1,undefined8 *param_2)
+undefined8 FUN_100807140(long param_1,undefined8 *param_2)
 
 {
   long lVar1;
@@ -18,6 +18,6 @@ void FUN_100807140(long param_1,undefined8 *param_2)
   param_2[3] = lVar2;
   param_2[5] = 0xffffffffffffffff;
   param_2[4] = 0xffffffffffffffff;
-  return;
+  return 0;
 }
 

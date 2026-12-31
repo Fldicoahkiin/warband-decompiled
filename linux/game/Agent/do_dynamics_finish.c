@@ -129,7 +129,7 @@ LAB_0109fc1a:
       if ((uVar5 & 1) != 0) {
         local_278 = *(undefined8 *)(this + 0x9210);
         local_270 = *(undefined8 *)(this + 0x9218);
-        fVar12 = (float)rglVec3::normalize((rglVec3 *)&local_278);
+        fVar12 = rglVec3::normalize((rglVec3 *)&local_278);
         fVar12 = (float)((uint)fVar12 & -(uint)(fVar12 <= 50.0) |
                         ~-(uint)(fVar12 <= 50.0) & 0x42480000);
         if (!param_8) {
@@ -401,7 +401,7 @@ LAB_0109f77b:
         goto LAB_0109f77b;
       }
       local_268 = *(long *)(this + 0x2f4);
-      fVar12 = (float)rglVec2::normalize((rglVec2 *)&local_268);
+      fVar12 = rglVec2::normalize((rglVec2 *)&local_268);
       fVar17 = *(float *)(local_2a0 + 0xd8) * 1.6 +
                (float)(~-(uint)(0.0 < fVar18) & 0x3f19999a | -(uint)(0.0 < fVar18) & 0x40000000);
       if (fVar12 <= fVar17) goto LAB_0109f77b;

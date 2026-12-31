@@ -22,7 +22,7 @@ int * FUN_005c3910(undefined4 param_1,undefined4 param_2,float param_3,float par
   int *piStack_1c;
   undefined4 uStack_10;
   
-  piVar2 = (int *)FUN_00624936();
+  piVar2 = (int *)FUN_00624936(0x2e0);
   if (piVar2 == (int *)0x0) {
     piVar2 = (int *)0x0;
   }

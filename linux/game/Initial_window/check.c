@@ -2,7 +2,7 @@
 
 /* Initial_window::check(float) */
 
-void Initial_window::check(float param_1)
+void __thiscall Initial_window::check(Initial_window *this,float param_1)
 
 {
   uint uVar1;
@@ -10,10 +10,9 @@ void Initial_window::check(float param_1)
   long *plVar3;
   long lVar4;
   byte bVar5;
-  long in_RDI;
   
-  Presentation_container::tick((float *)(in_RDI + 0x158));
-  plVar3 = *(long **)(in_RDI + 0x1a0);
+  Presentation_container::tick((float *)(this + 0x158));
+  plVar3 = *(long **)(this + 0x1a0);
   if (plVar3 != (long *)0x0) {
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
@@ -33,7 +32,7 @@ void Initial_window::check(float param_1)
       return;
     }
   }
-  plVar3 = *(long **)(in_RDI + 0x1a8);
+  plVar3 = *(long **)(this + 0x1a8);
   if (plVar3 != (long *)0x0) {
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
@@ -45,7 +44,7 @@ void Initial_window::check(float param_1)
     }
     lVar4 = DAT_040f3f98;
     if (bVar5 != 0) {
-      uVar2 = *(undefined4 *)(in_RDI + 0x1f8);
+      uVar2 = *(undefined4 *)(this + 0x1f8);
       basic_game._32304_4_ = 0;
       *(undefined4 *)(DAT_040f3f98 + 8) = 0;
       *(undefined4 *)(lVar4 + 0x368) = uVar2;
@@ -53,7 +52,7 @@ void Initial_window::check(float param_1)
       return;
     }
   }
-  plVar3 = *(long **)(in_RDI + 0x1b0);
+  plVar3 = *(long **)(this + 0x1b0);
   if (plVar3 != (long *)0x0) {
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
@@ -72,7 +71,7 @@ void Initial_window::check(float param_1)
       return;
     }
   }
-  plVar3 = *(long **)(in_RDI + 0x1b8);
+  plVar3 = *(long **)(this + 0x1b8);
   if (plVar3 != (long *)0x0) {
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
@@ -89,7 +88,7 @@ void Initial_window::check(float param_1)
       return;
     }
   }
-  plVar3 = *(long **)(in_RDI + 0x1c0);
+  plVar3 = *(long **)(this + 0x1c0);
   if (plVar3 != (long *)0x0) {
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
@@ -109,7 +108,7 @@ void Initial_window::check(float param_1)
       return;
     }
   }
-  plVar3 = *(long **)(in_RDI + 0x1c8);
+  plVar3 = *(long **)(this + 0x1c8);
   if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
     uVar1 = *(uint *)(plVar3 + 0x1b);
     *(uint *)(plVar3 + 0x1b) = uVar1 & 0xfffeffff;
@@ -119,7 +118,7 @@ void Initial_window::check(float param_1)
     bVar5 = (**(code **)(*plVar3 + 0xb8))(plVar3,0x10000);
   }
   if (bVar5 == 0) {
-    plVar3 = *(long **)(in_RDI + 0x1d0);
+    plVar3 = *(long **)(this + 0x1d0);
     if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar3 + 0x1b);
       *(uint *)(plVar3 + 0x1b) = uVar1 & 0xfffeffff;
@@ -129,7 +128,7 @@ void Initial_window::check(float param_1)
       bVar5 = (**(code **)(*plVar3 + 0xb8))(plVar3,0x10000);
     }
     if (bVar5 == 0) {
-      plVar3 = *(long **)(in_RDI + 0x1d8);
+      plVar3 = *(long **)(this + 0x1d8);
       if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
         uVar1 = *(uint *)(plVar3 + 0x1b);
         *(uint *)(plVar3 + 0x1b) = uVar1 & 0xfffeffff;

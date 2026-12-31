@@ -439,8 +439,8 @@ LAB_10084c526:
               local_7e8._0_4_ = 0xffffffff;
               if ((cVar10 != '\x18') && (cVar10 != '\x1f')) {
                 if (cVar10 == '\x19') {
-                  uVar26 = FUN_100863710(plVar8,"numelements",0);
-                  local_7e8._0_4_ = FUN_10080c3b0(uVar26,0);
+                  pcVar30 = (char *)FUN_100863710(plVar8,"numelements",0);
+                  local_7e8._0_4_ = FUN_10080c3b0(pcVar30,0);
                   lVar15 = FUN_1007fcdc0(lVar18);
                   if (lVar15 == 0) {
                     local_6a8 = (long *)0x0;
@@ -511,8 +511,8 @@ LAB_10084c526:
                 else {
                   iVar25 = FUN_1007fcd70();
                   if ((iVar25 == 0x1d) || (iVar25 = FUN_1007fcd70(lVar18), iVar25 == 0x21)) {
-                    uVar26 = FUN_100863710(plVar8,"numelements",0);
-                    local_7e8._0_4_ = FUN_10080c3b0(uVar26);
+                    pcVar30 = (char *)FUN_100863710(plVar8,"numelements",0);
+                    local_7e8._0_4_ = FUN_10080c3b0(pcVar30,0);
                     plVar20 = (long *)*param_3;
                     iVar25 = (int)plVar20[1];
                     uVar29 = iVar25 + 0xf + (uint)local_7e8 * 8 & 0xfffffff0;
@@ -1014,8 +1014,8 @@ LAB_10084cfec:
               }
               break;
             case '\x1b':
-              uVar26 = FUN_100863710(plVar8,"numelements",0);
-              iVar11 = FUN_10080c3b0(uVar26,0);
+              pcVar30 = (char *)FUN_100863710(plVar8,"numelements",0);
+              iVar11 = FUN_10080c3b0(pcVar30,0);
               local_728 = 0;
               (**(code **)(*param_5 + 0x28))(param_5,&local_728,param_6);
               (**(code **)(*param_5 + 0x30))(param_5);

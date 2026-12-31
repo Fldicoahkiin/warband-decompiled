@@ -68,7 +68,7 @@ void __thiscall FUN_00512510(int param_1,int param_2,float *param_3,uint param_4
   local_6c = 0.0;
   local_68 = 1.0;
   local_78 = local_90[1] * 0.0 - local_90[0] * 0.0;
-  FUN_0040f340();
+  FUN_0040f340(&local_80);
   local_a8 = local_68 * local_7c - local_6c * local_78;
   local_a4 = local_70 * local_78 - local_80 * local_68;
   local_a0 = local_80 * local_6c - local_70 * local_7c;

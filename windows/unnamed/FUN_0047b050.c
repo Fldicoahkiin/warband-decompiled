@@ -1,6 +1,6 @@
 // FUN_0047b050  Windows 0x47b050
 
-void FUN_0047b050(void)
+undefined4 FUN_0047b050(void)
 
 {
   undefined1 local_44 [4];

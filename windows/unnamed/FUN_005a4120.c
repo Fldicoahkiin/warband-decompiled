@@ -12,7 +12,7 @@ void FUN_005a4120(uint param_1)
   
   iVar2 = DAT_008b82a0;
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= param_1) {
-    FUN_00455da0("Hash vector failed at index %d",param_1);
+    FUN_00455da0("Hash vector failed at index %d",(char)param_1);
   }
   uVar1 = FUN_004a1f70(param_1);
   iVar2 = (uVar1 & 0xf) * 0x5d28 + *(int *)(*(int *)(iVar2 + 0x140b8) + ((int)uVar1 >> 4) * 4);

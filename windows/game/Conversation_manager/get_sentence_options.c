@@ -5,7 +5,7 @@ void __thiscall FUN_004dfe10(int *param_1,int param_2,int param_3,int *param_4,u
 {
   char cVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined4 *puVar3;
   uint uVar4;
   int iVar5;
   int iVar6;
@@ -66,8 +66,8 @@ void __thiscall FUN_004dfe10(int *param_1,int param_2,int param_3,int *param_4,u
               if (iVar2 == 0) {
                 iVar2 = iVar6 + iVar5;
               }
-              uVar3 = FUN_004de1b0(local_90,iVar2,&local_9d);
-              FUN_00452fb0(uVar3);
+              puVar3 = (undefined4 *)FUN_004de1b0(local_90,iVar2,&local_9d);
+              FUN_00452fb0((void *)(*param_4 * 0x9c + 0xc + param_2),puVar3);
               FUN_00452ed0();
               *(undefined4 *)(*param_4 * 0x9c + 8 + param_2) =
                    *(undefined4 *)(iVar5 + 0x120 + param_1[1]);

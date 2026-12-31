@@ -1,6 +1,6 @@
 // FUN_00411560  Windows 0x411560
 
-void __fastcall FUN_00411560(int *param_1)
+int * __fastcall FUN_00411560(int *param_1)
 
 {
   int *piVar1;
@@ -11,6 +11,6 @@ void __fastcall FUN_00411560(int *param_1)
   param_1[10] = piVar1[1];
   param_1[0xb] = piVar1[2];
   param_1[0xc] = piVar1[3];
-  return;
+  return param_1 + 9;
 }
 

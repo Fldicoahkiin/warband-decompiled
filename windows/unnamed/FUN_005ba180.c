@@ -2,7 +2,7 @@
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_005ba180(undefined4 param_1,int *param_2)
+void FUN_005ba180(void *param_1,int *param_2)
 
 {
   char cVar1;
@@ -13,7 +13,8 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
   char *pcVar5;
   char *pcVar6;
   uint uVar7;
-  longlong lVar8;
+  undefined4 *puVar8;
+  longlong lVar9;
   undefined1 uStack_3dc1;
   int iStack_3dc0;
   undefined1 auStack_3dbc [4];
@@ -22,7 +23,7 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
   undefined4 auStack_3c8c [63];
   char cStack_3b8d;
   char acStack_3b8c [260];
-  undefined1 auStack_3a88 [4608];
+  undefined4 auStack_3a88 [1152];
   undefined1 auStack_2888 [9776];
   undefined1 auStack_258 [16];
   undefined8 uStack_248;
@@ -46,7 +47,7 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
                   (auStack_3c8c[iVar2 * 2],auStack_3c8c[iVar2 * 2 + 1],auStack_3dbc,acStack_3b8c,
                    0x104,&uStack_3dc1);
         piVar3 = (int *)SteamUGC();
-        lVar8 = (**(code **)(*piVar3 + 0x38))
+        lVar9 = (**(code **)(*piVar3 + 0x38))
                           (*(undefined4 *)(_Stack_3db4.name + iVar2 * 8 + 0xec),
                            *(undefined4 *)(_Stack_3db4.name + iVar2 * 8 + 0xf0),0x3c);
         if (uStack_248 != 0) {
@@ -54,9 +55,9 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
         }
         puStack_240 = auStack_2888;
         pcStack_23c = FUN_00566e20;
-        uStack_248 = lVar8;
-        if (lVar8 != 0) {
-          SteamAPI_RegisterCallResult(auStack_258,lVar8);
+        uStack_248 = lVar9;
+        if (lVar9 != 0) {
+          SteamAPI_RegisterCallResult(auStack_258,lVar9);
         }
         while (cStack_218 == '\0') {
           SteamAPI_RunCallbacks();
@@ -75,9 +76,11 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
     }
   }
   *param_2 = 0;
+  puVar8 = auStack_3a88;
   iVar2 = 0x1f;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar8);
+    puVar8 = puVar8 + 0x24;
     iVar2 = iVar2 + -1;
   } while (-1 < iVar2);
   _FindHandle = __findfirst64i32("Modules/*",&_Stack_3db4);
@@ -127,8 +130,9 @@ void FUN_005ba180(undefined4 param_1,int *param_2)
   iVar2 = 0;
   if (0 < *param_2) {
     do {
-      FUN_00452fb0(auStack_3a88 + ((*param_2 - iVar2) + -1) * 0x90);
+      FUN_00452fb0(param_1,auStack_3a88 + ((*param_2 - iVar2) + -1) * 0x24);
       iVar2 = iVar2 + 1;
+      param_1 = (void *)((int)param_1 + 0x90);
     } while (iVar2 < *param_2);
   }
   iVar2 = 0x1f;

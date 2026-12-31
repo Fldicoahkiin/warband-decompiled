@@ -1,6 +1,6 @@
 // FUN_0067f3f0  Windows 0x67f3f0
 
-int __thiscall FUN_0067f3f0(int param_1,uint param_2,int param_3)
+int __thiscall FUN_0067f3f0(int param_1,uint param_2,void *param_3)
 
 {
   int iVar1;
@@ -16,24 +16,24 @@ int __thiscall FUN_0067f3f0(int param_1,uint param_2,int param_3)
   int local_220;
   int local_21c;
   int iStack_218;
-  int local_214;
+  int *local_214;
   undefined1 local_210 [524];
   
   local_220 = param_1;
-  if (param_3 == 0) {
+  if (param_3 == (void *)0x0) {
     iVar3 = 0;
   }
   else {
-    iVar3 = FUN_0069eff0(*(undefined4 *)(param_1 + 0x10));
+    iVar3 = FUN_0069eff0(param_3,*(undefined4 *)(param_1 + 0x10));
   }
   *(undefined4 *)(iVar3 + 0x20) = *(undefined4 *)(param_1 + 0xc);
   iVar4 = *(int *)(param_1 + 8);
   if (param_2 < *(uint *)(iVar4 + 0x18)) {
     iVar1 = *(int *)(*(int *)(iVar4 + 0x14) + param_2 * 4);
     iVar2 = *(int *)(*(int *)(iVar4 + 8) + iVar1 * 4);
-    local_214 = *(int *)(iVar4 + 8) + iVar1 * 4;
-    *(int *)(iVar3 + 0x24) = local_214 + 4;
-    puVar6 = (undefined4 *)(param_3 + 0x3bU & 0xfffffff0);
+    local_214 = (int *)(*(int *)(iVar4 + 8) + iVar1 * 4);
+    *(int **)(iVar3 + 0x24) = local_214 + 1;
+    puVar6 = (undefined4 *)((int)param_3 + 0x3bU & 0xfffffff0);
     *(int *)(iVar3 + 0x28) = iVar2;
     *(undefined4 **)(iVar3 + 0x18) = puVar6;
     *(undefined4 *)(iVar3 + 0x1c) = 0;
@@ -75,7 +75,7 @@ int __thiscall FUN_0067f3f0(int param_1,uint param_2,int param_3)
              (*(int *)(*(int *)(param_1 + 8) + 0x20) +
              (param_2 - *(int *)(*(int *)(param_1 + 8) + 0x18)) * 4);
     *(undefined4 **)(iVar3 + 0x24) = puVar6;
-    puVar8 = (undefined4 *)(param_3 + 0x3bU & 0xfffffff0);
+    puVar8 = (undefined4 *)((int)param_3 + 0x3bU & 0xfffffff0);
     *(undefined4 **)(iVar3 + 0x18) = puVar8;
     *(undefined4 *)(iVar3 + 0x1c) = 3;
     iVar4 = (**(code **)(*(int *)(*(int *)(local_220 + 0xc) + 0x10) + 0x14))(*puVar6,local_210);

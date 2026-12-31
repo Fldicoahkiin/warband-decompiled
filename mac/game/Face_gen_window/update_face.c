@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_100930e60(long param_1)
+float FUN_100930e60(long param_1)
 
 {
   int iVar1;
@@ -16,6 +16,9 @@ void FUN_100930e60(long param_1)
   ulong uVar9;
   undefined8 *puVar10;
   undefined4 uVar11;
+  float extraout_XMM0_Da;
+  float fVar12;
+  float extraout_XMM0_Da_00;
   char local_2d3 [3];
   undefined1 local_2d0 [8];
   undefined1 *local_2c8;
@@ -71,21 +74,23 @@ void FUN_100930e60(long param_1)
     lVar5 = lVar5 + 1;
     lVar7 = lVar7 + 0x28;
   } while (lVar5 != 4);
+  fVar12 = extraout_XMM0_Da;
   if (*(long *)(param_1 + 0x2c0) != 0) {
     FUN_1008ee48e(local_238,0x200,"k=%s%s%s%s",param_1 + 0x790,param_1 + 0x7b8,param_1 + 0x7e0,
                   param_1 + 0x808);
     plVar2 = *(long **)(param_1 + 0x2c0);
     pcVar3 = *(code **)(*plVar2 + 0x198);
     FUN_100ab16ee(local_2d0,local_238);
-    (*pcVar3)(plVar2,local_2d0);
+    fVar12 = (float)(*pcVar3)(plVar2,local_2d0);
     if (local_2c8 != local_2b8) {
       _free(local_2c8);
+      fVar12 = extraout_XMM0_Da_00;
     }
   }
   if (*(long *)PTR____stack_chk_guard_100c10798 != local_38) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();
   }
-  return;
+  return fVar12;
 }
 

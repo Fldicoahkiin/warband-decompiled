@@ -116,7 +116,7 @@ void FUN_006f0920(int param_1,int *param_2,int param_3,int param_4,int param_5,i
       iVar10 = iVar9;
       iVar2 = *(int *)(iVar9 + 0xc);
     }
-    FUN_0069e700(*(undefined4 *)(iVar10 + 8),local_3b0);
+    FUN_0069e700(*(int *)(iVar10 + 8),local_3b0);
   }
   iVar10 = 0;
   if (0 < param_5) {

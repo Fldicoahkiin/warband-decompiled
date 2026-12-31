@@ -93,8 +93,8 @@ void FUN_1008cce10(long param_1,long *param_2,long *param_3,long param_4,long *p
   fStack_bc = fVar1;
   fStack_9c = fVar1;
   fStack_7c = fVar1;
-  FUN_100808c00(*(undefined4 *)(lVar7 + 0x18),*(undefined4 *)(lVar6 + 0x18),&local_58,&local_78,
-                &local_d8);
+  FUN_100808c00(*(float *)(lVar7 + 0x18),*(float *)(lVar6 + 0x18),&local_58,&local_78,
+                (float *)&local_d8);
   sVar10 = *(short *)(param_1 + 0x18);
   if (fVar1 <= fStack_bc) {
     uVar12 = 0;

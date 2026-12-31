@@ -235,7 +235,7 @@ LAB_00efd2d0:
       afStack_100c0[0] = fStack_20fe0 - (float)uStack_21020;
       uStack_100c8._4_4_ = fStack_20fe4 - uStack_21028._4_4_;
       uStack_100c8._0_4_ = fStack_20fe8 - (float)uStack_21028;
-      fVar26 = (float)rglVec3::normalize((rglVec3 *)&uStack_100c8);
+      fVar26 = rglVec3::normalize((rglVec3 *)&uStack_100c8);
       if (fStack_21098 <= fVar26) goto LAB_00efd2d0;
       iVar18 = iVar18 + 1;
       pprVar17 = pprVar17 + 1;
@@ -862,7 +862,7 @@ LAB_00efe084:
                     /* try { // try from 00efeb12 to 00efeb16 has its CatchHandler @ 00efef10 */
           rglString::rglString(arStack_20208,"_door");
                     /* try { // try from 00efeb2e to 00efeb32 has its CatchHandler @ 00eff007 */
-          rglString::operator+((rglString *)&uStack_20168,(rglString *)(lVar12 + 0x130));
+          rglString::operator+(&uStack_20168,(rglString *)(lVar12 + 0x130),arStack_20208);
                     /* try { // try from 00efeb40 to 00efeb44 has its CatchHandler @ 00eff002 */
           prVar13 = (rglString *)
                     Language_Manager::get_data_text

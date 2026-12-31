@@ -7,6 +7,7 @@ rglSound_manager::play_sound(rglSound_manager *this,int param_1,rglSound_propert
 
 {
   long in_FS_OFFSET;
+  int local_2c;
   Channel *local_28;
   long local_20;
   
@@ -14,15 +15,16 @@ rglSound_manager::play_sound(rglSound_manager *this,int param_1,rglSound_propert
   FMOD::System::playSound
             (*(undefined8 *)(this + 0x1018),0xffffffff,
              *(undefined8 *)(*(long *)(this + 0x1020) + (long)param_1 * 8),1,&local_28);
+  local_2c = -1;
   if (local_28 == (Channel *)0x0) {
     if (*(undefined4 **)param_2 != (undefined4 *)0x0) {
       **(undefined4 **)param_2 = 0xffffffff;
     }
   }
   else {
-    FMOD::Channel::getIndex((int *)local_28);
-    if (*(undefined4 **)param_2 != (undefined4 *)0x0) {
-      **(undefined4 **)param_2 = 0xffffffff;
+    FMOD::Channel::getIndex(local_28,&local_2c);
+    if (*(int **)param_2 != (int *)0x0) {
+      **(int **)param_2 = local_2c;
     }
     set_channel_properties_and_play(this,local_28,param_2);
   }

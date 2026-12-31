@@ -1,6 +1,6 @@
 // hkAabbUtil::initOffsetAabbInput(hkMotionState const*, hkAabbUtil::OffsetAabbInput&)  Windows 0x69e700
 
-void FUN_0069e700(int param_1,int *param_2)
+undefined4 FUN_0069e700(int param_1,int *param_2)
 
 {
   float *pfVar1;
@@ -10,7 +10,10 @@ void FUN_0069e700(int param_1,int *param_2)
   float fVar5;
   float fVar6;
   int iVar7;
-  float10 fVar8;
+  undefined2 extraout_var;
+  undefined4 uVar8;
+  undefined2 extraout_var_00;
+  float10 fVar9;
   float local_58;
   undefined8 local_40;
   float local_38;
@@ -35,8 +38,8 @@ void FUN_0069e700(int param_1,int *param_2)
   if (local_34 * local_34 +
       local_38 * local_38 + (float)local_40 * (float)local_40 + local_40._4_4_ * local_40._4_4_ !=
       0.0) {
-    fVar8 = (float10)FUN_00623ff0();
-    fVar4 = 1.0 / (float)fVar8;
+    fVar9 = (float10)FUN_00623ff0();
+    fVar4 = 1.0 / (float)fVar9;
   }
   local_40 = (double)CONCAT44(local_40._4_4_ * fVar4,fVar4 * (float)local_40);
   local_38 = local_38 * fVar4;
@@ -59,20 +62,23 @@ void FUN_0069e700(int param_1,int *param_2)
   param_2[0x55] = (int)((float)param_2[0x55] - local_2c);
   param_2[0x56] = (int)((float)param_2[0x56] - local_28);
   param_2[0x57] = (int)((float)param_2[0x57] - 0.0);
-  fVar2 = 0.0;
-  if (*(float *)(param_1 + 0x5c) == 0.0) {
+  fVar3 = 0.0;
+  fVar2 = *(float *)(param_1 + 0x5c);
+  if (fVar2 == 0.0) {
     param_2[0x44] = 0;
-    return;
+    return CONCAT22(extraout_var,
+                    (ushort)(0.0 < fVar2) << 8 | (ushort)NAN(fVar2) << 10 |
+                    (ushort)(fVar2 == 0.0) << 0xe);
   }
   fVar4 = 1.0 / *(float *)(param_1 + 0x5c);
-  fVar3 = *(float *)(param_1 + 0x9c);
-  if (fVar3 <= 0.3926991) {
-    FUN_00648be0(param_2 + 0x48);
-    param_2[0x13] = (int)(1.0 / (1.0 - fVar3 * fVar3 * 0.5));
+  fVar2 = *(float *)(param_1 + 0x9c);
+  if (fVar2 <= 0.3926991) {
+    uVar8 = FUN_00648be0(param_2 + 0x48);
+    param_2[0x13] = (int)(1.0 / (1.0 - fVar2 * fVar2 * 0.5));
     param_2[0x44] = 1;
-    return;
+    return uVar8;
   }
-  if (!(NAN(fVar3) || fVar3 < 0.7853982 == (fVar3 == 0.7853982))) {
+  if (!(NAN(fVar2) || fVar2 < 0.7853982 == (fVar2 == 0.7853982))) {
     fVar5 = ((fVar4 * 0.5 + *(float *)(param_1 + 0x4c)) - *(float *)(param_1 + 0x4c)) *
             *(float *)(param_1 + 0x5c);
     fVar4 = 1.0 - fVar5;
@@ -83,42 +89,42 @@ void FUN_0069e700(int param_1,int *param_2)
     if (local_34 * local_34 +
         local_38 * local_38 + (float)local_40 * (float)local_40 + local_40._4_4_ * local_40._4_4_ !=
         0.0) {
-      fVar8 = (float10)FUN_00623ff0();
-      fVar2 = 1.0 / (float)fVar8;
+      fVar9 = (float10)FUN_00623ff0();
+      fVar3 = 1.0 / (float)fVar9;
     }
-    local_40 = (double)CONCAT44(local_40._4_4_ * fVar2,fVar2 * (float)local_40);
-    local_38 = local_38 * fVar2;
-    local_34 = fVar2 * local_34;
-    FUN_006484d0(&local_40);
+    local_40 = (double)CONCAT44(local_40._4_4_ * fVar3,fVar3 * (float)local_40);
+    local_38 = local_38 * fVar3;
+    local_34 = fVar3 * local_34;
+    uVar8 = FUN_006484d0(&local_40);
     param_2[0x10] = (int)(fVar5 * *(float *)(param_1 + 0x50) + fVar4 * *(float *)(param_1 + 0x40));
     param_2[0x11] = (int)(*(float *)(param_1 + 0x44) * fVar4 + *(float *)(param_1 + 0x54) * fVar5);
     param_2[0x12] = (int)(*(float *)(param_1 + 0x48) * fVar4 + *(float *)(param_1 + 0x58) * fVar5);
     param_2[0x13] = (int)(fVar5 * *(float *)(param_1 + 0x5c) + *(float *)(param_1 + 0x4c) * fVar4);
-    fVar2 = *(float *)(param_1 + 0x80);
+    fVar3 = *(float *)(param_1 + 0x80);
     fVar4 = *(float *)(param_1 + 0x84);
     fVar5 = *(float *)(param_1 + 0x88);
     param_2[0x10] =
          (int)((float)param_2[0x10] -
-              (fVar2 * (float)param_2[4] + fVar4 * (float)param_2[8] + fVar5 * (float)param_2[0xc]))
+              (fVar3 * (float)param_2[4] + fVar4 * (float)param_2[8] + fVar5 * (float)param_2[0xc]))
     ;
     param_2[0x11] =
          (int)((float)param_2[0x11] -
-              ((float)param_2[0xd] * fVar5 + (float)param_2[5] * fVar2 + (float)param_2[9] * fVar4))
+              ((float)param_2[0xd] * fVar5 + (float)param_2[5] * fVar3 + (float)param_2[9] * fVar4))
     ;
     param_2[0x12] =
          (int)((float)param_2[0x12] -
-              (fVar2 * (float)param_2[6] + (float)param_2[10] * fVar4 + (float)param_2[0xe] * fVar5)
+              (fVar3 * (float)param_2[6] + (float)param_2[10] * fVar4 + (float)param_2[0xe] * fVar5)
               );
     param_2[0x13] = (int)((float)param_2[0x13] - 0.0);
-    param_2[0x13] = (int)(1.0 / (1.0 - fVar3 * fVar3 * 0.25 * 0.5));
+    param_2[0x13] = (int)(1.0 / (1.0 - fVar2 * fVar2 * 0.25 * 0.5));
     param_2[0x44] = 1;
-    return;
+    return uVar8;
   }
   param_2[0x44] = 0;
-  fVar2 = (fVar3 + 0.3926991) / 0.3926991;
+  fVar2 = (fVar2 + 0.3926991) / 0.3926991;
   local_58 = 1.0;
   local_40 = (double)fVar2;
-  if (1.0 < fVar2) {
+  if (!(fVar2 < 1.0 || (fVar2 == 1.0) != 0)) {
     do {
       fVar5 = 0.0;
       fVar3 = *(float *)(param_1 + 0x4c);
@@ -134,8 +140,8 @@ void FUN_0069e700(int param_1,int *param_2)
       local_24 = fVar3 * *(float *)(param_1 + 0x6c) + *(float *)(param_1 + 0x7c) * fVar6;
       if (local_24 * local_24 + local_28 * local_28 + local_30 * local_30 + local_2c * local_2c !=
           0.0) {
-        fVar8 = (float10)FUN_00623ff0();
-        fVar5 = 1.0 / (float)fVar8;
+        fVar9 = (float10)FUN_00623ff0();
+        fVar5 = 1.0 / (float)fVar9;
       }
       local_30 = fVar5 * local_30;
       local_2c = local_2c * fVar5;
@@ -158,9 +164,14 @@ void FUN_0069e700(int param_1,int *param_2)
       pfVar1[0xf] = pfVar1[0xf] - 0.0;
       pfVar1[0xf] = 1.0824;
       local_58 = local_58 + 2.0;
-    } while (local_58 < (float)local_40);
-    return;
+      fVar3 = (float)local_40;
+    } while (local_58 < fVar3);
+    return CONCAT22(extraout_var_00,
+                    (ushort)(local_58 < fVar3) << 8 | (ushort)(NAN(local_58) || NAN(fVar3)) << 10 |
+                    (ushort)(local_58 == fVar3) << 0xe);
   }
-  return;
+  return CONCAT22(extraout_var,
+                  (ushort)(fVar2 < 1.0) << 8 | (ushort)NAN(fVar2) << 10 |
+                  (ushort)(fVar2 == 1.0) << 0xe);
 }
 

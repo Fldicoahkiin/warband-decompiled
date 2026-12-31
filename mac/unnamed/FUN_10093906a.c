@@ -43,7 +43,7 @@ void FUN_10093906a(long param_1)
   if ((*(int *)(param_1 + 0x170) < 0) || (plVar1[0x39] == 0)) {
     pcVar2 = *(code **)(*plVar1 + 0x120);
     FUN_100ab16ee(local_c8,"load_window");
-    uVar5 = FUN_100a5d7b0(&DAT_10384ba20,local_c8);
+    uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_c8);
     uVar5 = FUN_1008d7db0(uVar5);
     (*pcVar2)(plVar1,0,uVar5);
     if (local_c0 != local_b0) {

@@ -14,11 +14,11 @@ void FUN_00546630(int *param_1)
   uint uVar7;
   int iVar8;
   bool bVar9;
-  undefined1 *puVar10;
-  undefined1 local_440 [144];
-  undefined1 local_3b0 [144];
-  undefined1 local_320 [144];
-  undefined1 local_290 [144];
+  undefined4 *puVar10;
+  undefined4 local_440 [36];
+  undefined4 local_3b0 [36];
+  undefined4 local_320 [36];
+  undefined4 local_290 [36];
   undefined1 local_200 [512];
   
   iVar8 = *param_1 * 0xc38 + DAT_008b8554;
@@ -65,7 +65,7 @@ void FUN_00546630(int *param_1)
       FUN_00452ed0();
     }
     FUN_00452e60(local_200);
-    FUN_004633c0(local_440,0x3cc49ba6,0xffffb0a0,1);
+    FUN_004633c0(&DAT_0086c2a8,local_440,0.024,-NAN,1.4013e-45);
     FUN_00452ed0();
   }
   iVar3 = FUN_004e1270(1);
@@ -186,7 +186,7 @@ void FUN_00546630(int *param_1)
       FUN_00452ed0();
     }
     FUN_00452e60(local_200);
-    FUN_004633c0(local_440,0x3cc49ba6,0xffffb0a0,1);
+    FUN_004633c0(&DAT_0086c2a8,local_440,0.024,-NAN,1.4013e-45);
     FUN_00452ed0();
   }
   return;

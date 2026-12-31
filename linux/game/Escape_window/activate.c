@@ -185,7 +185,7 @@ void __thiscall Escape_window::activate(Escape_window *this)
     *(int *)(this + 0x170) = iVar1;
     rglString::rglString((rglString *)&local_c8,"_presentation");
                     /* try { // try from 00fa55d9 to 00fa55dd has its CatchHandler @ 00fa5a92 */
-    rglString::operator+((rglString *)&local_168,(rglString *)(plVar2 + 99));
+    rglString::operator+(&local_168,(rglString *)(plVar2 + 99),(rglString *)&local_c8);
                     /* try { // try from 00fa55e3 to 00fa55e7 has its CatchHandler @ 00fa5a90 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa55f5 to 00fa55f9 has its CatchHandler @ 00fa5a33 */

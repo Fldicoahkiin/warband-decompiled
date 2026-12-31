@@ -11,6 +11,7 @@ void hkpMultithreadedVehicleManager::stepVehicleArraySynchronously
   hkLifoAllocator *phVar1;
   int iVar2;
   ulong uVar3;
+  void *extraout_RAX;
   void *pvVar4;
   uint uVar5;
   undefined8 *in_FS_OFFSET;
@@ -21,7 +22,8 @@ void hkpMultithreadedVehicleManager::stepVehicleArraySynchronously
   pvVar4 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < (int)uVar5) ||
      (uVar3 = (long)(int)uVar5 + (long)pvVar4, *(ulong *)(phVar1 + 0x20) < uVar3)) {
-    pvVar4 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar5);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,uVar5);
+    pvVar4 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = uVar3;

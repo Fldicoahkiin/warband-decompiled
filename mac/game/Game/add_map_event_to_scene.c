@@ -85,7 +85,7 @@ void FUN_10091953a(long param_1,uint param_2)
     *(uint *)(lVar11 + 0x230) = param_2;
     if (pfVar1[-0x27] == 1.4013e-45) {
       FUN_100ab16ee(local_d0,"battle_icon");
-      uVar12 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+      uVar12 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
       uVar12 = FUN_1008d7db0(uVar12);
       FUN_1009018aa(lVar8,uVar12);
       if (local_c8 != local_b8) {

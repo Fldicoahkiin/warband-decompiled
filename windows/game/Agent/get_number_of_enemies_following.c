@@ -17,7 +17,7 @@ int __fastcall FUN_004b5cc0(int param_1)
   iVar5 = DAT_008b829c;
   piVar1 = (int *)(DAT_008b829c + 4);
   local_c = 0;
-  uVar7 = FUN_0040f7b0();
+  uVar7 = FUN_0040f7b0(piVar1);
   if (*piVar1 <= (int)uVar7) {
     return 0;
   }

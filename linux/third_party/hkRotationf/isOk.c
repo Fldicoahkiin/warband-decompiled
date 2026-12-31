@@ -12,7 +12,7 @@ undefined8 __thiscall hkRotationf::isOk(hkRotationf *this)
   if (cVar1 == '\0') {
     return 0;
   }
-  uVar2 = hkMatrix3f::isOk();
+  uVar2 = hkMatrix3f::isOk((hkMatrix3f *)this);
   return uVar2;
 }
 

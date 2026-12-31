@@ -10,6 +10,10 @@ hkpTreeBroadPhase::querySingleAabb
 {
   hkLifoAllocator *phVar1;
   undefined4 uVar2;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
+  void *extraout_RAX_02;
   void *pvVar3;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
@@ -42,7 +46,8 @@ hkpTreeBroadPhase::querySingleAabb
   local_90 = param_3;
   local_88 = param_2;
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)local_68 + 0x80U)) {
-    local_68 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    local_68 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)local_68 + 0x80U;
@@ -87,7 +92,8 @@ hkpTreeBroadPhase::querySingleAabb
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   pvVar3 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar3 + 0x80U)) {
-    pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    pvVar3 = extraout_RAX_00;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar3 + 0x80U;
@@ -133,7 +139,8 @@ hkpTreeBroadPhase::querySingleAabb
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   pvVar3 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar3 + 0x80U)) {
-    pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    pvVar3 = extraout_RAX_01;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar3 + 0x80U;
@@ -179,7 +186,8 @@ hkpTreeBroadPhase::querySingleAabb
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   pvVar3 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar3 + 0x80U)) {
-    pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    pvVar3 = extraout_RAX_02;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar3 + 0x80U;

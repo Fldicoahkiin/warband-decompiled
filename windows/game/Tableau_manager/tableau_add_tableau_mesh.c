@@ -4,25 +4,25 @@ void FUN_00555ea0(undefined1 param_1,undefined1 param_2,undefined4 *param_3,floa
 
 {
   float fVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
+  void *this;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 *puVar4;
   
-  iVar2 = FUN_0044b400(9);
-  uVar3 = FUN_00555dc0(&param_1,&param_2);
+  this = (void *)FUN_0044b400(9);
+  uVar2 = FUN_00555dc0(&param_1,&param_2);
   fVar1 = *param_4;
   if ((((NAN(fVar1) || 0.99999 < fVar1 == (fVar1 == 0.99999)) || (1.00001 <= *param_4)) ||
       (param_4[1] < 0.99999)) ||
      (((1.00001 <= param_4[1] || (param_4[2] < 0.99999)) || (1.00001 <= param_4[2])))) {
     FUN_00444180(param_4,0,0x3f800000);
   }
-  FUN_0050d4b0(uVar3);
-  puVar5 = (undefined4 *)(iVar2 + 0x58);
-  for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
-    *puVar5 = *param_3;
+  FUN_0050d4b0(this,uVar2);
+  puVar4 = (undefined4 *)((int)this + 0x58);
+  for (iVar3 = 0x10; iVar3 != 0; iVar3 = iVar3 + -1) {
+    *puVar4 = *param_3;
     param_3 = param_3 + 1;
-    puVar5 = puVar5 + 1;
+    puVar4 = puVar4 + 1;
   }
   return;
 }

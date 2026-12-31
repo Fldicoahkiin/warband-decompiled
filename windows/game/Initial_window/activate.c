@@ -32,7 +32,7 @@ void __fastcall FUN_005ca2b0(int param_1)
   
   local_444 = 0;
   FUN_00450920(0x400000);
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   FUN_00452e60("initial");
   uVar3 = FUN_005beb10(local_3b0,0);
   *(undefined4 *)(param_1 + 0x13c) = uVar3;

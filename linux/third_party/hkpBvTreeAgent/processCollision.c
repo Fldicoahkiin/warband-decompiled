@@ -28,6 +28,7 @@ hkpBvTreeAgent::processCollision
   uint *puVar15;
   long lVar16;
   long *plVar17;
+  uint *extraout_RAX;
   undefined8 uVar18;
   int iVar19;
   uint uVar20;
@@ -304,7 +305,8 @@ hkpBvTreeAgent::processCollision
       local_4b8 = *(uint **)(phVar6 + 0x18);
       if ((*(int *)(phVar6 + 0x10) < (int)uVar25) ||
          (*(ulong *)(phVar6 + 0x20) < (ulong)((long)(int)uVar25 + (long)local_4b8))) {
-        local_4b8 = (uint *)hkLifoAllocator::allocateFromNewSlab(phVar6,uVar25);
+        hkLifoAllocator::allocateFromNewSlab(phVar6,uVar25);
+        local_4b8 = extraout_RAX;
       }
       else {
         *(long *)(phVar6 + 0x18) = (long)(int)uVar25 + (long)local_4b8;

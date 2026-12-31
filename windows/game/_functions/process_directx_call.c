@@ -6,39 +6,41 @@ int FUN_005fb000(undefined4 *param_1,undefined1 *param_2)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  char *pcVar2;
+  undefined4 uVar3;
+  char unaff_DI;
+  int iVar4;
   
-  iVar3 = 0;
+  iVar4 = 0;
   if ((_DAT_02dabdc8 & 1) == 0) {
     _DAT_02dabdc8 = _DAT_02dabdc8 | 1;
-    FUN_00452e40();
+    FUN_00452e40((undefined4 *)&DAT_02dabd38);
     _atexit(FUN_007bd5a0);
   }
   switch(*param_1) {
   case 0:
-    iVar3 = FUN_00594c50();
+    iVar4 = FUN_00594c50();
     *param_2 = 0;
     break;
   case 1:
-    iVar3 = FUN_00594e20();
+    iVar4 = FUN_00594e20();
     break;
   case 2:
-    iVar3 = FUN_00402230();
-    if (-1 < iVar3) {
-      return iVar3;
+    iVar4 = FUN_00402230();
+    if (-1 < iVar4) {
+      return iVar4;
     }
     FUN_00453000("unable to initialize 3d environment!");
     break;
   case 3:
-    iVar3 = FUN_00586f80();
-    if (iVar3 < 0) {
+    iVar4 = FUN_00586f80();
+    if (iVar4 < 0) {
       FUN_00453000("unable to initialize effect!");
     }
     *param_2 = 0;
     break;
   default:
-    FUN_00455da0("unhandled directx_call_type!?");
+    FUN_00455da0("unhandled directx_call_type!?",unaff_DI);
     return 0;
   case 5:
     FUN_00454b80(param_1[0x27],&DAT_0086c134);
@@ -51,8 +53,8 @@ int FUN_005fb000(undefined4 *param_1,undefined1 *param_2)
     *param_2 = 0;
     return 0;
   case 8:
-    uVar2 = FUN_00452f30(param_1[0x25]);
-    cVar1 = FUN_0056f560(uVar2);
+    uVar3 = FUN_00452f30(param_1[0x25]);
+    cVar1 = FUN_0056f560(uVar3);
     if (cVar1 == '\0') {
       FUN_00453000("unable to take screenshot!");
       return 0;
@@ -87,11 +89,11 @@ int FUN_005fb000(undefined4 *param_1,undefined1 *param_2)
   case 0x11:
     goto switchD_005fb03a_caseD_11;
   }
-  if (iVar3 < 0) {
-    uVar2 = FUN_00452f30();
-    FUN_00455da0(uVar2);
+  if (iVar4 < 0) {
+    pcVar2 = (char *)FUN_00452f30();
+    FUN_00455da0(pcVar2,unaff_DI);
   }
 switchD_005fb03a_caseD_11:
-  return iVar3;
+  return iVar4;
 }
 

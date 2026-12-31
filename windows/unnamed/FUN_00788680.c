@@ -1,6 +1,6 @@
 // FUN_00788680  Windows 0x788680
 
-void FUN_00788680(int param_1,undefined4 *param_2,float param_3,undefined1 param_4)
+float * FUN_00788680(int param_1,undefined4 *param_2,float param_3,undefined1 param_4)
 
 {
   float *pfVar1;
@@ -20,6 +20,6 @@ void FUN_00788680(int param_1,undefined4 *param_2,float param_3,undefined1 param
   *(undefined1 *)pfVar1 = 1;
   *(undefined1 *)((int)pfVar1 + 1) = param_4;
   *param_2 = pfVar1 + 4;
-  return;
+  return pfVar1 + 4;
 }
 

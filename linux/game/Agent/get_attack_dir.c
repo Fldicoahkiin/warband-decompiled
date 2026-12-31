@@ -113,7 +113,7 @@ LAB_010881f1:
   else {
     local_58 = *(undefined8 *)(this + 0x9478);
     uVar6 = 0;
-    fVar13 = (float)get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)&local_58);
+    fVar13 = get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)&local_58);
     uVar10 = (0.0 <= fVar13) + 1;
   }
   if ((*(int *)(this + 0xc) == *(int *)(cur_mission + 0xd0)) &&

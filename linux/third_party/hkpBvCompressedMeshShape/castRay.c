@@ -17,6 +17,7 @@ hkpBvCompressedMeshShape::castRay
   float fVar7;
   uint uVar8;
   undefined4 uVar9;
+  void *extraout_RAX;
   undefined8 *in_FS_OFFSET;
   float fVar10;
   float fVar11;
@@ -164,7 +165,8 @@ hkpBvCompressedMeshShape::castRay
   local_68 = this;
   local_60 = param_1;
   if ((*(int *)(phVar3 + 0x10) < 0xc00) || (*(ulong *)(phVar3 + 0x20) < (long)local_158 + 0xc00U)) {
-    local_158 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    local_158 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar3 + 0x18) = (long)local_158 + 0xc00U;

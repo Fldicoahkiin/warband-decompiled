@@ -73,7 +73,7 @@ undefined1 __fastcall FUN_005104d0(int param_1)
                 }
                 *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x58) + 1;
                 *(int **)(param_1 + 0x50) = piVar13;
-                iVar15 = FUN_004107d0();
+                iVar15 = FUN_004107d0((int *)(param_1 + 0x3c));
                 *(undefined4 *)(iVar12 + 0x44) = 3;
                 piVar13[0x11] = 3;
                 if (*(char *)(*piVar11 + 0x10) == '\0') {
@@ -307,7 +307,7 @@ LAB_005106fc:
                 piVar13[10] = (int)(fVar6 * fVar8 - fVar5 * fVar9);
                 piVar13[0xb] = (int)(fVar4 * fVar9 - fVar7 * fVar6);
                 piVar13[0xc] = (int)(fVar7 * fVar5 - fVar4 * fVar8);
-                FUN_0040f340();
+                FUN_0040f340((float *)(piVar13 + 10));
                 local_31 = 1;
               }
             }

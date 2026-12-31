@@ -17,7 +17,8 @@ undefined4 FUN_00683530(undefined4 param_1,int *param_2,undefined4 param_3,undef
   
   piVar1 = (int *)(**(code **)(*param_2 + 0x10))();
   iVar2 = (**(code **)(*piVar1 + 0x14))(param_1,auStack_210);
-  pcVar3 = (char *)FUN_00683e60(&uStack_221,iVar2 + 0x20,iVar2 + 0x30,iVar2 + 0x40,_DAT_00867490);
+  pcVar3 = (char *)FUN_00683e60(&uStack_221,(float *)(iVar2 + 0x20),(float *)(iVar2 + 0x30),
+                                (float *)(iVar2 + 0x40),_DAT_00867490);
   if (*pcVar3 != '\0') {
     *param_4 = 0;
     return 1;

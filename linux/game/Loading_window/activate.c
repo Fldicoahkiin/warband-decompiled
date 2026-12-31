@@ -200,7 +200,7 @@ void __thiscall Loading_window::activate(Loading_window *this)
                     /* try { // try from 00fa357f to 00fa3583 has its CatchHandler @ 00fa398f */
   rglString::rglString((rglString *)&local_2a8,"mesh_");
                     /* try { // try from 00fa3595 to 00fa3599 has its CatchHandler @ 00fa3958 */
-  rglString::operator+((rglString *)&local_168,(rglString *)&local_2a8);
+  rglString::operator+(&local_168,(rglString *)&local_2a8,(rglString *)&local_208);
   if (0 < DAT_0215b308) {
     lVar9 = 0;
     iVar3 = 0;

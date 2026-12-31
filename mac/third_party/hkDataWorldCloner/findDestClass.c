@@ -18,7 +18,7 @@ long FUN_10084a4a0(undefined8 *param_1,long param_2)
   int iVar13;
   undefined8 local_98;
   undefined8 uStack_90;
-  undefined8 local_88;
+  long local_88;
   undefined8 uStack_80;
   undefined8 local_70;
   undefined4 local_68;

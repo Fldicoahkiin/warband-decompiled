@@ -20,7 +20,9 @@ hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs
   hkpEntity *phVar8;
   undefined8 uVar9;
   uint uVar10;
+  int *extraout_RAX;
   ulong uVar11;
+  long *extraout_RAX_00;
   uint uVar12;
   uint uVar13;
   hkpBroadPhase *this_00;
@@ -50,10 +52,11 @@ hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs
     if ((iVar18 < (int)uVar10) ||
        (plVar15 = (long *)((long)local_88 + (long)(int)uVar10), *(long **)(phVar14 + 0x20) < plVar15
        )) {
-      local_88 = (int *)hkLifoAllocator::allocateFromNewSlab(phVar14,uVar10);
+      hkLifoAllocator::allocateFromNewSlab(phVar14,uVar10);
       phVar14 = *(hkLifoAllocator **)*in_FS_OFFSET;
       plVar15 = *(long **)(phVar14 + 0x18);
       iVar18 = *(int *)(phVar14 + 0x10);
+      local_88 = extraout_RAX;
     }
     else {
       *(long **)(phVar14 + 0x18) = plVar15;
@@ -61,7 +64,8 @@ hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs
     uVar12 = param_2 * 8 + 0x7fU & 0xffffff80;
     if ((iVar18 < (int)uVar12) ||
        (uVar11 = (long)(int)uVar12 + (long)plVar15, *(ulong *)(phVar14 + 0x20) < uVar11)) {
-      plVar15 = (long *)hkLifoAllocator::allocateFromNewSlab(phVar14,uVar12);
+      hkLifoAllocator::allocateFromNewSlab(phVar14,uVar12);
+      plVar15 = extraout_RAX_00;
     }
     else {
       *(ulong *)(phVar14 + 0x18) = uVar11;

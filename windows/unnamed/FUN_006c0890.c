@@ -1,36 +1,37 @@
 // FUN_006c0890  Windows 0x6c0890
 
-void __thiscall FUN_006c0890(int param_1,int *param_2)
+undefined4 * __thiscall FUN_006c0890(void *this,int *param_1)
 
 {
   uint uVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int iVar4;
+  LPVOID pvVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int iVar5;
   
-  iVar4 = *(int *)(param_1 + 0x18);
-  uVar1 = param_2[2];
-  if ((int)(uVar1 & 0x3fffffff) < *(int *)(iVar4 + 0x3c)) {
+  iVar5 = *(int *)((int)this + 0x18);
+  uVar1 = param_1[2];
+  if ((int)(uVar1 & 0x3fffffff) < *(int *)(iVar5 + 0x3c)) {
     if (-1 < (int)uVar1) {
-      TlsGetValue(DAT_02dad240);
-      FUN_00645b20(*param_2,uVar1 * 4,0x18);
+      pvVar2 = TlsGetValue(DAT_02dad240);
+      FUN_00645b20(pvVar2,(undefined4 *)*param_1,uVar1 * 4,0x18);
     }
-    TlsGetValue(DAT_02dad240);
-    iVar2 = FUN_00645ab0(*(int *)(iVar4 + 0x3c) * 4,0x18);
-    *param_2 = iVar2;
-    param_2[2] = param_2[2] & 0x40000000U | *(uint *)(iVar4 + 0x3c);
+    pvVar2 = TlsGetValue(DAT_02dad240);
+    iVar3 = FUN_00645ab0(pvVar2,*(int *)(iVar5 + 0x3c) * 4,0x18);
+    *param_1 = iVar3;
+    param_1[2] = param_1[2] & 0x40000000U | *(uint *)(iVar5 + 0x3c);
   }
-  iVar2 = *(int *)(iVar4 + 0x3c);
-  puVar3 = (undefined4 *)*param_2;
-  param_2[1] = iVar2;
-  if (0 < iVar2) {
-    iVar4 = *(int *)(iVar4 + 0x38) - (int)puVar3;
+  iVar3 = *(int *)(iVar5 + 0x3c);
+  puVar4 = (undefined4 *)*param_1;
+  param_1[1] = iVar3;
+  if (0 < iVar3) {
+    iVar5 = *(int *)(iVar5 + 0x38) - (int)puVar4;
     do {
-      *puVar3 = *(undefined4 *)(iVar4 + (int)puVar3);
-      puVar3 = puVar3 + 1;
-      iVar2 = iVar2 + -1;
-    } while (iVar2 != 0);
+      *puVar4 = *(undefined4 *)(iVar5 + (int)puVar4);
+      puVar4 = puVar4 + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
   }
-  return;
+  return puVar4;
 }
 

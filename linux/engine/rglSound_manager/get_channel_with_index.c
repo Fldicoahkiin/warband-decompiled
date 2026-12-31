@@ -2,16 +2,16 @@
 
 /* rglSound_manager::get_channel_with_index(int const&) */
 
-undefined8 __thiscall rglSound_manager::get_channel_with_index(rglSound_manager *this,int *param_1)
+Channel * __thiscall rglSound_manager::get_channel_with_index(rglSound_manager *this,int *param_1)
 
 {
-  long lVar1;
   long in_FS_OFFSET;
-  undefined8 local_18;
+  Channel *local_18;
+  long local_10;
   
-  lVar1 = *(long *)(in_FS_OFFSET + 0x28);
-  FMOD::System::getChannel((int)*(undefined8 *)(this + 0x1018),(Channel **)(ulong)(uint)*param_1);
-  if (lVar1 != *(long *)(in_FS_OFFSET + 0x28)) {
+  local_10 = *(long *)(in_FS_OFFSET + 0x28);
+  FMOD::System::getChannel(*(void **)(this + 0x1018),*param_1,&local_18);
+  if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }

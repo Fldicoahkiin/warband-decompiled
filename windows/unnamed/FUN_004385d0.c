@@ -1,7 +1,7 @@
 // FUN_004385d0  Windows 0x4385d0
 
-void FUN_004385d0(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,uint param_4,
-                 int param_5,int param_6,code *param_7)
+void FUN_004385d0(undefined4 *param_1,undefined4 *param_2,int param_3,uint param_4,int param_5,
+                 int param_6,code *param_7)
 
 {
   undefined4 uVar1;
@@ -58,14 +58,14 @@ void FUN_004385d0(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,uin
     if (iVar7 < (int)uVar2) {
       iVar8 = (int)uVar2 / 2;
       puVar6 = param_1 + iVar8;
-      puVar5 = (undefined4 *)FUN_00436570(&local_18,param_2,param_3,puVar6,param_7);
+      puVar5 = (undefined4 *)FUN_00436570(&local_18,(int)param_2,param_3,puVar6,param_7);
       puVar5 = (undefined4 *)*puVar5;
       iVar7 = (int)puVar5 - (int)param_2 >> 2;
     }
     else {
       iVar7 = iVar7 / 2;
       puVar5 = param_2 + iVar7;
-      puVar6 = (undefined4 *)FUN_004365e0(&local_18,param_1,param_2,puVar5,param_7,0);
+      puVar6 = (undefined4 *)FUN_004365e0(&local_18,(int)param_1,(int)param_2,puVar5,param_7);
       puVar6 = (undefined4 *)*puVar6;
       iVar8 = (int)puVar6 - (int)param_1 >> 2;
     }

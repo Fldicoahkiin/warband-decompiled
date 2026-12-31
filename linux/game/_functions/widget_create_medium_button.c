@@ -38,9 +38,9 @@ widget_create_medium_button
   if ((param_4 == -1.0 && param_5 == -1.0) && (param_6 == 0.0)) {
     rglString::rglString(local_208,"_");
                     /* try { // try from 00f5fb44 to 00f5fb48 has its CatchHandler @ 00f5fc1d */
-    rglString::operator+(local_168,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_168,(rglString *)(param_1 + 0x318),local_208);
                     /* try { // try from 00f5fb5f to 00f5fb63 has its CatchHandler @ 00f5fc22 */
-    rglString::operator+((rglString *)&local_c8,local_168);
+    rglString::operator+((rglString *)&local_c8,local_168,param_2);
                     /* try { // try from 00f5fb6a to 00f5fb6e has its CatchHandler @ 00f5fc27 */
     FUN_00ebb570(this,(rglString *)&local_c8);
     rglString::~rglString((rglString *)&local_c8);

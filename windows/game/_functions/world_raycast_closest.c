@@ -22,7 +22,7 @@ float10 FUN_004b78b0(float *param_1,undefined4 param_2,undefined4 *param_3,int *
   float fStack_80d8;
   float fStack_80d4;
   undefined1 local_80c8 [136];
-  undefined1 local_8040 [64];
+  undefined4 local_8040 [16];
   int local_8000 [8191];
   undefined4 uStack_4;
   

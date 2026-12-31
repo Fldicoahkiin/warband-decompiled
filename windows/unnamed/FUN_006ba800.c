@@ -1,6 +1,6 @@
 // FUN_006ba800  Windows 0x6ba800
 
-void FUN_006ba800(int param_1,int param_2)
+undefined4 * FUN_006ba800(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -19,6 +19,6 @@ void FUN_006ba800(int param_1,int param_2)
     puVar2 = puVar2 + 4;
     puVar1 = puVar1 + 4;
   } while (0 < iVar3);
-  return;
+  return puVar1;
 }
 

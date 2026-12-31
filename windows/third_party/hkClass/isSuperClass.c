@@ -1,6 +1,6 @@
 // hkClass::isSuperClass(hkClass const&) const  Windows 0x648ce0
 
-void FUN_00648ce0(undefined1 *param_1,int param_2)
+undefined1 * FUN_00648ce0(undefined1 *param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -9,7 +9,7 @@ void FUN_00648ce0(undefined1 *param_1,int param_2)
   while( true ) {
     if (param_2 == 0) {
       *param_1 = 0;
-      return;
+      return param_1;
     }
     uVar1 = FUN_00648ca0();
     uVar1 = FUN_00648ca0(uVar1);
@@ -18,6 +18,6 @@ void FUN_00648ce0(undefined1 *param_1,int param_2)
     param_2 = FUN_00648cb0();
   }
   *param_1 = 1;
-  return;
+  return param_1;
 }
 

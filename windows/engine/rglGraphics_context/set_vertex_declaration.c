@@ -10,7 +10,9 @@ FUN_00570270(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *par
   int iVar2;
   undefined4 uVar3;
   undefined2 *puVar4;
+  char unaff_DI;
   undefined4 *unaff_retaddr;
+  int *piVar5;
   undefined1 auStack_1de [22];
   undefined2 local_1c8;
   undefined2 local_1c6;
@@ -694,32 +696,37 @@ FUN_00570270(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *par
     iVar2 = param_1;
   }
   else {
+    piVar5 = DAT_00a6ed00;
     iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,&local_1a0,param_1 + 4);
     if (iVar2 < 0) {
-      FUN_00455da0("Unable to create vertex declaration.");
+      FUN_00455da0("Unable to create vertex declaration.",(char)piVar5);
     }
+    piVar5 = DAT_00a6ed00;
     iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,&local_144,param_1 + 8);
     if (iVar2 < 0) {
-      FUN_00455da0("Unable to create vertex declaration.");
+      FUN_00455da0("Unable to create vertex declaration.",(char)piVar5);
     }
+    piVar5 = DAT_00a6ed00;
     iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,&local_188,param_1 + 0xc);
     if (iVar2 < 0) {
-      FUN_00455da0("Unable to create vertex declaration.");
+      FUN_00455da0("Unable to create vertex declaration.",(char)piVar5);
     }
+    piVar5 = DAT_00a6ed00;
     iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,&local_11c,param_1 + 0x10);
     if (iVar2 < 0) {
-      FUN_00455da0("Unable to create vertex declaration.");
+      FUN_00455da0("Unable to create vertex declaration.",(char)piVar5);
     }
     iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,&local_e0,param_1 + 0x14);
     if (iVar2 < 0) {
-      FUN_00455da0("Unable to create vertex declaration.");
+      FUN_00455da0("Unable to create vertex declaration.",unaff_DI);
     }
     puVar4 = &local_60;
     iVar2 = param_1 + 0x18;
   }
+  piVar5 = DAT_00a6ed00;
   iVar2 = (**(code **)(*DAT_00a6ed00 + 0x158))(DAT_00a6ed00,puVar4,iVar2);
   if (iVar2 < 0) {
-    FUN_00455da0("Unable to create vertex declaration.");
+    FUN_00455da0("Unable to create vertex declaration.",(char)piVar5);
   }
   _memset((undefined4 *)(param_1 + 0x180230),0,0x30);
   if (DAT_008b8270 == 0) {

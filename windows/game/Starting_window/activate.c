@@ -20,7 +20,7 @@ void __fastcall FUN_005ce600(int param_1)
   undefined1 auStack_9c [156];
   
   local_160 = (char *)0x5ce614;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   local_160 = "starting";
   *(undefined4 *)(param_1 + 0x1e8) = 10;
   *(undefined4 *)(param_1 + 0x1ec) = 0;

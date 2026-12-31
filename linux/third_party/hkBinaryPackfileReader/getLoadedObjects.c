@@ -12,9 +12,9 @@ long __thiscall hkBinaryPackfileReader::getLoadedObjects(hkBinaryPackfileReader 
   long lVar5;
   long *plVar6;
   char *pcVar7;
-  long lVar8;
-  undefined8 *puVar9;
-  undefined8 uVar10;
+  undefined8 uVar8;
+  long lVar9;
+  undefined8 *puVar10;
   hkClass *phVar11;
   void *pvVar12;
   uint uVar13;
@@ -47,8 +47,8 @@ long __thiscall hkBinaryPackfileReader::getLoadedObjects(hkBinaryPackfileReader 
     pcVar7 = (char *)(**(code **)(*(long *)this + 0x60))(this);
     ppuVar16 = &PTR_s_Havok_5_0_0_r1_01960568;
     do {
-      iVar2 = hkString::strLen(pcVar14);
-      iVar2 = hkString::strNcmp(pcVar7,pcVar14,iVar2);
+      uVar8 = hkString::strLen(pcVar14);
+      iVar2 = hkString::strNcmp(pcVar7,pcVar14,(int)uVar8);
       if (iVar2 == 0) {
         local_ac = (**(code **)(*(long *)this + 0x88))(this,"__types__");
         goto LAB_011c87b2;
@@ -68,16 +68,16 @@ LAB_011c87b2:
       do {
         if (*(long *)(*(long *)(this + 0x48) + local_b8) != 0) {
           iVar17 = 0;
-          lVar8 = SectionHeaderArray::operator[]((SectionHeaderArray *)(this + 0x38),local_b0);
-          iVar2 = *(int *)(lVar8 + 0x24);
+          lVar9 = SectionHeaderArray::operator[]((SectionHeaderArray *)(this + 0x38),local_b0);
+          iVar2 = *(int *)(lVar9 + 0x24);
           lVar5 = *(long *)(*(long *)(this + 0x48) + local_b8);
-          piVar15 = (int *)(*(int *)(lVar8 + 0x20) + lVar5);
-          if (3 < iVar2 - *(int *)(lVar8 + 0x20)) {
+          piVar15 = (int *)(*(int *)(lVar9 + 0x20) + lVar5);
+          if (3 < iVar2 - *(int *)(lVar9 + 0x20)) {
             do {
               iVar3 = *piVar15;
               if (iVar3 != -1) {
-                uVar10 = (**(code **)(*(long *)this + 0x90))(this,piVar15[1],piVar15[2]);
-                phVar11 = (hkClass *)(**(code **)(*plVar6 + 0x30))(plVar6,uVar10);
+                uVar8 = (**(code **)(*(long *)this + 0x90))(this,piVar15[1],piVar15[2]);
+                phVar11 = (hkClass *)(**(code **)(*plVar6 + 0x30))(plVar6,uVar8);
                 if (local_ac != iVar17) {
                   pcVar14 = (char *)hkClass::getName(phVar11);
                   iVar2 = hkString::strCmp(pcVar14,"hkClass");
@@ -89,16 +89,16 @@ LAB_011c87b2:
                               ((hkMapBase<unsigned_long,unsigned_long,hkMapOperations<unsigned_long>>
                                 *)&local_88,(hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,
                                iVar3 + lVar5,(ulong)phVar11);
-                    iVar2 = *(int *)(lVar8 + 0x24);
+                    iVar2 = *(int *)(lVar9 + 0x24);
                     goto LAB_011c8874;
                   }
                 }
-                iVar2 = *(int *)(lVar8 + 0x24);
+                iVar2 = *(int *)(lVar9 + 0x24);
               }
 LAB_011c8874:
               iVar17 = iVar17 + 3;
               piVar15 = piVar15 + 3;
-              iVar3 = iVar2 - *(int *)(lVar8 + 0x20);
+              iVar3 = iVar2 - *(int *)(lVar9 + 0x20);
               if (iVar3 < 0) {
                 iVar3 = iVar3 + 3;
               }
@@ -111,13 +111,13 @@ LAB_011c8874:
       } while (local_b0 < *(int *)(lVar5 + 0x14));
     }
     local_98 = (hkMapBase<unsigned_long,unsigned_long,hkMapOperations<unsigned_long>> *)&local_88;
-    puVar9 = (undefined8 *)
-             (**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
-                       (*(long **)(*(long *)*in_FS_OFFSET + 0x58),0x10);
-    *puVar9 = 0;
-    *(undefined4 *)(puVar9 + 1) = 0;
-    *(undefined4 *)((long)puVar9 + 0xc) = 0x80000000;
-    *(undefined8 **)(this + 0xe0) = puVar9;
+    puVar10 = (undefined8 *)
+              (**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
+                        (*(long **)(*(long *)*in_FS_OFFSET + 0x58),0x10);
+    *puVar10 = 0;
+    *(undefined4 *)(puVar10 + 1) = 0;
+    *(undefined4 *)((long)puVar10 + 0xc) = 0x80000000;
+    *(undefined8 **)(this + 0xe0) = puVar10;
     local_48 = (**(code **)(*(long *)this + 0x60))(this);
     local_70 = *(void **)(this + 0xe0);
     local_78 = &PTR_FUN_01960530;
@@ -138,8 +138,8 @@ LAB_011c8874:
                 ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,local_70,uVar13,0x10);
     }
     pcVar1 = *(code **)(*plVar6 + 0x30);
-    uVar10 = getOriginalContentsClassName(this);
-    phVar11 = (hkClass *)(*pcVar1)(plVar6,uVar10);
+    uVar8 = getOriginalContentsClassName(this);
+    phVar11 = (hkClass *)(*pcVar1)(plVar6,uVar8);
     pvVar12 = (void *)getOriginalContents(this);
     hkObjectInspector::walkPointers(pvVar12,phVar11,(ObjectListener *)&local_78);
     local_78 = &PTR_FUN_01960530;

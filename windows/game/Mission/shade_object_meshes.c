@@ -15,7 +15,7 @@ void __fastcall FUN_00514510(int param_1)
   int local_4c;
   undefined1 local_40 [64];
   
-  local_54 = FUN_00475010();
+  local_54 = FUN_00475010((int *)(param_1 + 0xc75c));
   if ((int)local_54 < *(int *)(param_1 + 0xc75c)) {
     do {
       iVar5 = (local_54 & 0xf) * 0x298;

@@ -52,7 +52,7 @@ void FUN_100a1f4d0(long param_1)
   plVar1 = *(long **)(param_1 + 0x3e0);
   pcVar2 = *(code **)(*plVar1 + 0x120);
   FUN_100ab16ee(&local_d0,"cb_ui_title_panel");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar3 = FUN_1008d7db0(uVar3);
   (*pcVar2)(plVar1,4,uVar3);
   if (local_c8 != local_b8) {

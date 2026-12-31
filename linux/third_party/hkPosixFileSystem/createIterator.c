@@ -6,13 +6,13 @@ undefined8 * __thiscall
 hkPosixFileSystem::createIterator(hkPosixFileSystem *this,char *param_1,char *param_2)
 
 {
-  int iVar1;
+  undefined8 uVar1;
   DIR *pDVar2;
   undefined8 *puVar3;
   undefined8 *in_FS_OFFSET;
   
-  iVar1 = hkString::strLen(param_1);
-  if (iVar1 == 0) {
+  uVar1 = hkString::strLen(param_1);
+  if ((int)uVar1 == 0) {
     param_1 = ".";
   }
   pDVar2 = opendir(param_1);

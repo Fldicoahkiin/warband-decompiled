@@ -470,8 +470,11 @@ LAB_00e28938:
   get_world_matrix(this,param_1,prVar3,(rglMatrix_frame *)&local_108);
   if (((*(byte *)(*(long *)(*(long *)(*(long *)(prVar3 + 0x938) + 8) + 0x168) + 0xad) & 1) != 0) &&
      (*(long *)(param_1 + 0x68) != 0)) {
-    rglMatrix_frame::operator*((rglMatrix_frame *)&local_88,(rglMatrix_frame *)&local_108);
-    rglMatrix_frame::operator*((rglMatrix_frame *)&local_c8,(rglMatrix_frame *)&local_88);
+    rglMatrix_frame::operator*
+              ((rglMatrix_frame *)&local_88,(rglMatrix_frame *)&local_108,
+               (rglMatrix_frame *)(param_1 + 0x2e0));
+    rglMatrix_frame::operator*
+              (&local_c8,(rglMatrix_frame *)&local_88,(rglMatrix_frame *)(param_1 + 0x2a0));
     if (DAT_044909d8 == (undefined8 *)0x0) {
       DAT_044909d8 = operator_new__(0x100);
     }
@@ -497,7 +500,7 @@ LAB_00e28938:
   puVar15[5] = local_e0;
   puVar15[6] = local_d8;
   puVar15[7] = local_d0;
-  rglMatrix_frame::operator*((rglMatrix_frame *)&local_c8,(rglMatrix_frame *)&local_108);
+  rglMatrix_frame::operator*((rglMatrix_frame *)&local_c8,(rglMatrix_frame *)&local_108,param_3);
   if (DAT_04490858 == (undefined8 *)0x0) {
     DAT_04490858 = operator_new__(0x100);
   }
@@ -510,7 +513,7 @@ LAB_00e28938:
   puVar15[5] = local_a0;
   puVar15[6] = local_98;
   puVar15[7] = local_90;
-  rglMatrix_frame::operator*((rglMatrix_frame *)&local_88,(rglMatrix_frame *)&local_c8);
+  rglMatrix_frame::operator*(&local_88,(rglMatrix_frame *)&local_c8,param_4);
   if (DAT_04490818 == (undefined8 *)0x0) {
     DAT_04490818 = operator_new__(0x100);
   }

@@ -32,7 +32,7 @@ void FUN_1008df6bc(void)
   local_d8 = local_c8;
   if (DAT_1038398b8 < DAT_1038398c0) {
     *DAT_1038398b8 = 0x1a;
-    FUN_100ab1754(puVar1 + 2,&local_e8.tv_nsec);
+    FUN_100ab1754(puVar1 + 2,(long)&local_e8.tv_nsec);
     puVar1[0x2c] = local_38;
     *(undefined8 *)(puVar1 + 0x2a) = local_40;
     *(undefined8 *)(puVar1 + 0x28) = local_48;

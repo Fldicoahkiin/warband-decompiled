@@ -1,11 +1,11 @@
 // create_scrollbar(rglContainer_widget*, rglString const&)  macOS 0x100934f77
 
-void * FUN_100934f77(long *param_1,undefined8 param_2)
+void * FUN_100934f77(long *param_1,long param_2)
 
 {
   void *pvVar1;
   undefined4 local_464;
-  undefined1 local_460 [8];
+  undefined4 local_460 [2];
   undefined1 *local_458;
   undefined1 local_448 [128];
   undefined1 local_3c8 [8];

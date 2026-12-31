@@ -117,7 +117,7 @@ LAB_0102ab0e:
   if (uVar3 < 0x7f) {
     *(uint *)(param_2 + (long)(int)uVar3 * 8 + 4) = local_50;
   }
-  cVar2 = check_loop_condition((longlong *)this,(Try_stack *)param_1);
+  cVar2 = check_loop_condition(this,param_1,param_2);
   if (cVar2 == '\0') {
     if (0 < *(int *)(param_2 + 0x400)) {
       *(int *)(param_2 + 0x400) = *(int *)(param_2 + 0x400) + -1;

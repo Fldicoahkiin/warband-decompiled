@@ -7,10 +7,12 @@ void __fastcall FUN_005816f0(int param_1)
   int iVar2;
   int local_244;
   undefined **local_240;
+  undefined4 local_23c [36];
   undefined4 local_1ac;
   undefined1 local_1a8;
   undefined4 local_1a4;
   undefined1 local_1a0;
+  undefined4 local_19c [35];
   FILE *pFStack_110;
   undefined1 local_10c;
   char cStack_10b;
@@ -19,8 +21,8 @@ void __fastcall FUN_005816f0(int param_1)
   undefined1 local_104 [260];
   
   local_240 = rglIO_Stream::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(local_23c);
+  FUN_00452e40(local_19c);
   local_1a4 = 0;
   local_107 = 0;
   local_1ac = 0;

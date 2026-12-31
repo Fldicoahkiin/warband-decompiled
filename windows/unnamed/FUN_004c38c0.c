@@ -10,7 +10,7 @@ undefined4 * __fastcall FUN_004c38c0(undefined4 *param_1)
   param_1[0x66] = 2;
   param_1[0x68] = DAT_008b84d8;
   param_1[0x69] = DAT_008b84dc;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x6d);
   param_1[0x9c] = 2;
   param_1[0x9e] = DAT_008b84d8;
   param_1[0x9f] = DAT_008b84dc;

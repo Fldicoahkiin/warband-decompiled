@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Character_window.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 13 个函数，其中 11 个在 macOS 版、9 个在 Windows 版中找到对应。
+共 13 个函数，其中 11 个在 macOS 版、8 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -13,7 +13,7 @@
 | `check(float)` | [`0xfc5370`](../../linux/game/Character_window/check.c) 7,731 | [`0x100999316`](../../mac/game/Character_window/check.c) 3,052 | [`0x60d7c0`](../../windows/game/Character_window/check.c) 4,207 |
 | `deactivate()` | [`0xeda930`](../../linux/game/Character_window/deactivate.c) 65 | [`0x100995c20`](../../mac/game/Character_window/deactivate.c) 66 | [`0x598380`](../../windows/game/Character_window/deactivate.c) 53 |
 | `full_screen()` | [`0xece960`](../../linux/game/Character_window/full_screen.c) 6 | [`0x100999f02`](../../mac/game/Character_window/full_screen.c) 8 ? |  |
-| `restore_stats()` | [`0xf00900`](../../linux/game/Character_window/restore_stats.c) 190 | [`0x10099c7a8`](../../mac/game/Character_window/restore_stats.c) 185 | [`0x58b7a0`](../../windows/game/Character_window/restore_stats.c) 644 ? |
+| `restore_stats()` | [`0xf00900`](../../linux/game/Character_window/restore_stats.c) 190 | [`0x10099c7a8`](../../mac/game/Character_window/restore_stats.c) 185 |  |
 | `setup_face_scene()` | [`0xf82c20`](../../linux/game/Character_window/setup_face_scene.c) 2,211 |  | [`0x5e6060`](../../windows/game/Character_window/setup_face_scene.c) 1,835 |
 | `update_attribs()` | [`0xf02210`](../../linux/game/Character_window/update_attribs.c) 2,805 | [`0x10099b480`](../../mac/game/Character_window/update_attribs.c) 3,118 | [`0x58cbe0`](../../windows/game/Character_window/update_attribs.c) 2,505 |
 | `update_skill_desc()` | [`0xf009c0`](../../linux/game/Character_window/update_skill_desc.c) 3,522 | [`0x10099a064`](../../mac/game/Character_window/update_skill_desc.c) 3,746 | [`0x58bcc0`](../../windows/game/Character_window/update_skill_desc.c) 2,907 |

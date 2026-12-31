@@ -1,6 +1,6 @@
 // FUN_100945a12  macOS 0x100945a12
 
-void FUN_100945a12(int *param_1)
+uint FUN_100945a12(int *param_1)
 
 {
   uint uVar1;
@@ -24,6 +24,6 @@ void FUN_100945a12(int *param_1)
   if (*param_1 <= (int)uVar1) {
     *param_1 = uVar1 + 1;
   }
-  return;
+  return uVar1;
 }
 

@@ -12,6 +12,7 @@ void hkMonitorStreamAnalyzer::writeStatisticsDetails
   hkLifoAllocator *phVar1;
   int iVar2;
   undefined8 *puVar3;
+  undefined8 *extraout_RAX;
   Node *pNVar4;
   undefined8 *puVar5;
   undefined1 *puVar6;
@@ -442,7 +443,8 @@ LAB_0111bf85:
           puVar3 = *(undefined8 **)(phVar1 + 0x18);
           if ((*(int *)(phVar1 + 0x10) < (int)uVar13) ||
              (*(ulong *)(phVar1 + 0x20) < (ulong)((long)(int)uVar13 + (long)puVar3))) {
-            puVar3 = (undefined8 *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar13);
+            hkLifoAllocator::allocateFromNewSlab(phVar1,uVar13);
+            puVar3 = extraout_RAX;
           }
           else {
             *(long *)(phVar1 + 0x18) = (long)(int)uVar13 + (long)puVar3;

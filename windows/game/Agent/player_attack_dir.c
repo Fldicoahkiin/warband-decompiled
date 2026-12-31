@@ -65,21 +65,21 @@ LAB_004b0179:
         puVar8 = puVar8 + 1;
         puVar9 = puVar9 + 1;
       }
-      FUN_00423c90(&param_2);
+      FUN_00423c90(local_40,&param_2);
       local_60 = *(float *)(iVar7 + 0x40);
       local_5c = *(float *)(iVar7 + 0x44);
       local_58 = *(float *)(iVar7 + 0x48) + 0.7;
       local_54 = *(float *)(iVar7 + 0x4c);
       if (*(int *)(iVar7 + 0x28) == 0) {
         param_2 = 1.26117e-44;
-        iVar7 = FUN_004accb0(&param_2);
-        pfVar5 = (float *)FUN_0040f400(&local_50,iVar7 + 0x30);
+        iVar6 = FUN_004accb0(&param_2);
+        pfVar5 = (float *)FUN_0040f400((void *)(iVar7 + 0xc4),&local_50,(float *)(iVar6 + 0x30));
         local_60 = *pfVar5;
         local_5c = pfVar5[1];
         local_58 = pfVar5[2];
         local_54 = pfVar5[3];
       }
-      FUN_00410d10(&local_50,&local_60);
+      FUN_00410d10(local_40,&local_50,&local_60);
       param_2 = 1.0 / local_4c;
       local_60 = param_2 * local_50;
       local_5c = param_2 * local_48;

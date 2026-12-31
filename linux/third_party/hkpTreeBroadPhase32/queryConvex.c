@@ -11,6 +11,10 @@ hkpTreeBroadPhase32::queryConvex
 {
   hkLifoAllocator *phVar1;
   undefined4 uVar2;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
+  void *extraout_RAX_02;
   void *pvVar3;
   hkArray *phVar4;
   uint uVar5;
@@ -45,7 +49,8 @@ hkpTreeBroadPhase32::queryConvex
     local_70 = phVar6;
     if ((*(int *)(phVar1 + 0x10) < 0x100) ||
        (phVar4 = (hkArray *)((long)local_48 + 0x100), *(hkArray **)(phVar1 + 0x20) < phVar4)) {
-      local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      local_48 = extraout_RAX;
     }
     else {
       *(hkArray **)(phVar1 + 0x18) = phVar4;
@@ -94,7 +99,8 @@ hkpTreeBroadPhase32::queryConvex
        (param_3 = (hkArray *)((long)pvVar3 + 0x100), *(hkArray **)(phVar1 + 0x20) < param_3)) {
       local_68 = param_1;
       local_60 = param_2;
-      pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      pvVar3 = extraout_RAX_00;
     }
     else {
       *(hkArray **)(phVar1 + 0x18) = param_3;
@@ -145,7 +151,8 @@ hkpTreeBroadPhase32::queryConvex
        (param_3 = (hkArray *)((long)pvVar3 + 0x100), *(hkArray **)(phVar1 + 0x20) < param_3)) {
       local_68 = param_1;
       local_60 = param_2;
-      pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      pvVar3 = extraout_RAX_01;
     }
     else {
       *(hkArray **)(phVar1 + 0x18) = param_3;
@@ -199,7 +206,8 @@ joined_r0x0130723d:
        (param_3 = (hkArray *)((long)pvVar3 + 0x100), *(hkArray **)(phVar1 + 0x20) < param_3)) {
       local_68 = param_1;
       local_60 = param_2;
-      pvVar3 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+      pvVar3 = extraout_RAX_02;
     }
     else {
       *(hkArray **)(phVar1 + 0x18) = param_3;

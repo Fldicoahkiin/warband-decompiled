@@ -58,9 +58,9 @@ widget_create_combo_button
   if (((local_d8 == -1.0) && (fStack_d4 == -1.0)) && (*param_5 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00f57903 to 00f57907 has its CatchHandler @ 00f579eb */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00f57919 to 00f5791d has its CatchHandler @ 00f57a63 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00f57924 to 00f57928 has its CatchHandler @ 00f57a5e */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

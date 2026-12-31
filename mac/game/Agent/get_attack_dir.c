@@ -86,6 +86,7 @@ ulong FUN_100a824a0(long param_1)
         DAT_1012c4b10 = uVar7 * 0x343fd + 0x269ec3;
         iVar3 = (int)((long)(ulong)(DAT_1012c4b10 >> 0x10 & 0x7fff) % (long)iVar10);
       }
+      uVar5 = 0;
       uVar7 = iVar6 - local_54;
       uVar11 = 0;
       if (-1 < (int)uVar7) {
@@ -100,7 +101,6 @@ ulong FUN_100a824a0(long param_1)
         } while (-1 < (int)uVar7);
       }
       uVar7 = iVar3 - local_54;
-      uVar5 = 0;
       if (-1 < (int)uVar7) {
         uVar5 = 0;
         do {
@@ -120,7 +120,7 @@ ulong FUN_100a824a0(long param_1)
   }
   else {
     local_48 = *(undefined8 *)(param_1 + 0x9458);
-    fVar12 = (float)FUN_100a73383(param_1 + 0x14);
+    fVar12 = FUN_100a73383();
     uVar11 = (ulong)(2 - (fVar12 < 0.0));
     uVar7 = 0;
   }

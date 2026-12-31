@@ -1,6 +1,6 @@
 // TurkceEkler::ilkHarf(rglString const&)  macOS 0x100a045a8
 
-void FUN_100a045a8(undefined8 param_1,long param_2)
+void FUN_100a045a8(undefined4 *param_1,long param_2)
 
 {
   char cVar1;
@@ -56,7 +56,7 @@ LAB_100a046e8:
     else {
       puVar2 = &DAT_103839d68;
     }
-    FUN_100ab1754(param_1,puVar2);
+    FUN_100ab1754(param_1,(long)puVar2);
     if (local_b8 != local_a8) {
       _free(local_b8);
     }

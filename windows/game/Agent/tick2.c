@@ -17,7 +17,7 @@ void __fastcall FUN_004dbc30(int param_1)
   float local_20;
   float local_1c;
   float local_18;
-  undefined1 local_10 [16];
+  float local_10 [4];
   
   if (*(int *)(param_1 + 0x868) != 0) {
     FUN_004caad0(_DAT_008613b0);
@@ -52,7 +52,8 @@ void __fastcall FUN_004dbc30(int param_1)
       local_18 = *(float *)(iVar2 + 0x38) + local_28;
       iVar2 = (*(uint *)(param_1 + 0x6180) & 0xf) * 0x298 +
               *(int *)(*(int *)(DAT_008b829c + 0xc778) + (*(uint *)(param_1 + 0x6180) >> 4) * 4);
-      puVar3 = (undefined4 *)FUN_0040f400(local_10,&local_20);
+      puVar3 = (undefined4 *)
+               FUN_0040f400((void *)(*(int *)(param_1 + 0x868) + 0x58),local_10,&local_20);
       *(undefined4 *)(iVar2 + 0x48) = *puVar3;
       *(undefined4 *)(iVar2 + 0x4c) = puVar3[1];
       *(undefined4 *)(iVar2 + 0x50) = puVar3[2];

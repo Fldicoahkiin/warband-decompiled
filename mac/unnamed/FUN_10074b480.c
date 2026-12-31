@@ -1,7 +1,7 @@
 // FUN_10074b480  macOS 0x10074b480
 
-void FUN_10074b480(float param_1,hkpBvCompressedMeshShapeTree *param_2,float *param_3,float *param_4
-                  ,undefined8 param_5)
+float FUN_10074b480(float param_1,hkpBvCompressedMeshShapeTree *param_2,float *param_3,
+                   float *param_4,undefined8 param_5)
 
 {
   undefined *puVar1;
@@ -133,8 +133,8 @@ LAB_10074b796:
   }
   if (*(long *)puVar1 != local_28) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(local_5c);
+    ___stack_chk_fail();
   }
-  return;
+  return local_5c;
 }
 

@@ -38,9 +38,9 @@ widget_create_slider_hor
   if (((local_d8 == -1.0) && (fStack_d4 == -1.0)) && (*param_5 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00f59295 to 00f59299 has its CatchHandler @ 00f5935e */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00f592b0 to 00f592b4 has its CatchHandler @ 00f59332 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00f592bb to 00f592bf has its CatchHandler @ 00f5932d */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

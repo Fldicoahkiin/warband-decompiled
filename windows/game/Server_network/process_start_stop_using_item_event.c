@@ -29,7 +29,7 @@ void FUN_0048c4b0(uint *param_1,uint *param_2,int *param_3)
       if (((float10)0.0 <= fVar7) && (cVar4 = FUN_004b7ad0(uVar5), cVar4 != '\0')) {
         piVar1 = (int *)(DAT_008b829c + 4);
         bVar3 = false;
-        local_230[0] = FUN_0040f7b0();
+        local_230[0] = FUN_0040f7b0(piVar1);
         if (local_230[0] < *piVar1) {
           do {
             uVar5 = FUN_0049f2b0();

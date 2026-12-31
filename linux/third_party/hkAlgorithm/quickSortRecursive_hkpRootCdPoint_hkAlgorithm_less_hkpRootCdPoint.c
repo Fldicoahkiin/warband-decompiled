@@ -3,104 +3,108 @@
 /* void hkAlgorithm::quickSortRecursive<hkpRootCdPoint, hkAlgorithm::less<hkpRootCdPoint>
    >(hkpRootCdPoint*, int, int, hkAlgorithm::less<hkpRootCdPoint>) */
 
-void hkAlgorithm::quickSortRecursive<hkpRootCdPoint,hkAlgorithm::less<hkpRootCdPoint>>
-               (long param_1,ulong param_2,uint param_3)
+undefined4
+hkAlgorithm::quickSortRecursive<hkpRootCdPoint,hkAlgorithm::less<hkpRootCdPoint>>
+          (long param_1,ulong param_2,uint param_3)
 
 {
-  undefined8 *puVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined8 uVar5;
-  undefined8 uVar6;
-  uint uVar7;
-  float fVar8;
-  undefined4 uVar9;
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  float fVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  float fVar9;
   undefined4 uVar10;
   undefined4 uVar11;
-  float fVar12;
+  undefined4 uVar12;
   undefined4 uVar13;
   undefined4 uVar14;
-  undefined4 uVar15;
-  undefined4 uVar16;
-  undefined8 *puVar17;
-  uint uVar18;
-  long lVar19;
-  uint uVar20;
+  undefined8 *puVar15;
+  undefined8 *puVar16;
+  uint uVar17;
+  long lVar18;
+  uint uVar19;
+  undefined8 *puVar20;
   undefined8 *puVar21;
-  undefined8 *puVar22;
-  uint uVar23;
+  uint uVar22;
   
 LAB_011e81f4:
-  uVar7 = (uint)param_2;
-  puVar21 = (undefined8 *)((long)(int)uVar7 * 0x40 + param_1);
-  fVar8 = *(float *)(param_1 + (long)((int)(uVar7 + param_3) >> 1) * 0x40 + 0x1c);
-  lVar19 = (long)(int)uVar7 * -0x40 - param_1;
-  puVar22 = puVar21;
-  uVar23 = uVar7;
-  uVar20 = param_3;
+  uVar5 = (uint)param_2;
+  puVar20 = (undefined8 *)((long)(int)uVar5 * 0x40 + param_1);
+  fVar6 = *(float *)(param_1 + (long)((int)(uVar5 + param_3) >> 1) * 0x40 + 0x1c);
+  lVar18 = (long)(int)uVar5 * -0x40 - param_1;
+  puVar21 = puVar20;
+  uVar22 = uVar5;
+  uVar19 = param_3;
   do {
-    uVar18 = uVar23 + 1;
-    if (fVar8 <= *(float *)((long)puVar21 + (long)puVar22 + lVar19 + 0x1c)) {
-      puVar17 = (undefined8 *)(param_1 + 0x10 + (long)(int)uVar20 * 0x40);
+    uVar17 = uVar22 + 1;
+    if (fVar6 <= *(float *)((long)puVar20 + (long)puVar21 + lVar18 + 0x1c)) {
+      puVar15 = (undefined8 *)(param_1 + 0x10 + (long)(int)uVar19 * 0x40);
       while( true ) {
-        uVar9 = *(undefined4 *)puVar17;
-        uVar10 = *(undefined4 *)((long)puVar17 + 4);
-        uVar11 = *(undefined4 *)(puVar17 + 1);
-        fVar12 = *(float *)((long)puVar17 + 0xc);
-        if (fVar12 <= fVar8) break;
-        uVar20 = uVar20 - 1;
-        puVar17 = puVar17 + -8;
+        uVar14 = *(undefined4 *)puVar15;
+        uVar7 = *(undefined4 *)((long)puVar15 + 4);
+        uVar8 = *(undefined4 *)(puVar15 + 1);
+        fVar9 = *(float *)((long)puVar15 + 0xc);
+        puVar16 = puVar15 + -8;
+        if (fVar9 <= fVar6) break;
+        uVar19 = uVar19 - 1;
+        puVar15 = puVar16;
       }
-      if ((int)uVar20 < (int)uVar23) break;
-      if (uVar20 != uVar23) {
-        uVar5 = puVar22[1];
-        uVar13 = *(undefined4 *)(puVar17 + -2);
-        uVar14 = *(undefined4 *)((long)puVar17 + -0xc);
-        uVar15 = *(undefined4 *)(puVar17 + -1);
-        uVar16 = *(undefined4 *)((long)puVar17 + -4);
-        puVar17[-2] = *puVar22;
-        puVar17[-1] = uVar5;
-        uVar5 = puVar17[2];
-        puVar1 = (undefined8 *)((long)puVar21 + (long)puVar22 + lVar19 + 0x10);
-        uVar6 = puVar1[1];
-        uVar3 = *(undefined4 *)(puVar17 + 3);
-        *puVar17 = *puVar1;
-        puVar17[1] = uVar6;
-        uVar6 = puVar17[4];
-        uVar4 = *(undefined4 *)(puVar17 + 5);
-        puVar17[2] = puVar22[4];
-        *(undefined4 *)(puVar17 + 3) = *(undefined4 *)(puVar22 + 5);
-        puVar17[4] = puVar22[6];
-        *(undefined4 *)(puVar17 + 5) = *(undefined4 *)(puVar22 + 7);
-        *(undefined4 *)puVar22 = uVar13;
-        *(undefined4 *)((long)puVar22 + 4) = uVar14;
-        *(undefined4 *)(puVar22 + 1) = uVar15;
-        *(undefined4 *)((long)puVar22 + 0xc) = uVar16;
-        puVar2 = (undefined4 *)((long)puVar21 + (long)puVar22 + lVar19 + 0x10);
-        *puVar2 = uVar9;
-        puVar2[1] = uVar10;
-        puVar2[2] = uVar11;
-        puVar2[3] = fVar12;
-        puVar22[4] = uVar5;
-        *(undefined4 *)(puVar22 + 5) = uVar3;
-        puVar22[6] = uVar6;
-        *(undefined4 *)(puVar22 + 7) = uVar4;
+      if ((int)uVar19 < (int)uVar22) break;
+      if (uVar19 != uVar22) {
+        uVar3 = puVar21[1];
+        uVar10 = *(undefined4 *)(puVar15 + -2);
+        uVar11 = *(undefined4 *)((long)puVar15 + -0xc);
+        uVar12 = *(undefined4 *)(puVar15 + -1);
+        uVar13 = *(undefined4 *)((long)puVar15 + -4);
+        puVar15[-2] = *puVar21;
+        puVar15[-1] = uVar3;
+        uVar3 = puVar15[2];
+        puVar16 = (undefined8 *)((long)puVar20 + (long)puVar21 + lVar18 + 0x10);
+        uVar4 = puVar16[1];
+        uVar2 = *(undefined4 *)(puVar15 + 3);
+        *puVar15 = *puVar16;
+        puVar15[1] = uVar4;
+        uVar4 = puVar15[4];
+        uVar22 = *(uint *)(puVar15 + 5);
+        puVar16 = (undefined8 *)(ulong)uVar22;
+        puVar15[2] = puVar21[4];
+        *(undefined4 *)(puVar15 + 3) = *(undefined4 *)(puVar21 + 5);
+        puVar15[4] = puVar21[6];
+        *(undefined4 *)(puVar15 + 5) = *(undefined4 *)(puVar21 + 7);
+        *(undefined4 *)puVar21 = uVar10;
+        *(undefined4 *)((long)puVar21 + 4) = uVar11;
+        *(undefined4 *)(puVar21 + 1) = uVar12;
+        *(undefined4 *)((long)puVar21 + 0xc) = uVar13;
+        puVar1 = (undefined4 *)((long)puVar20 + (long)puVar21 + lVar18 + 0x10);
+        *puVar1 = uVar14;
+        puVar1[1] = uVar7;
+        puVar1[2] = uVar8;
+        puVar1[3] = fVar9;
+        puVar21[4] = uVar3;
+        *(undefined4 *)(puVar21 + 5) = uVar2;
+        puVar21[6] = uVar4;
+        *(uint *)(puVar21 + 7) = uVar22;
       }
-      uVar20 = uVar20 - 1;
-      uVar23 = uVar18;
-      if ((int)uVar20 < (int)uVar18) break;
+      uVar19 = uVar19 - 1;
+      uVar22 = uVar17;
+      if ((int)uVar19 < (int)uVar17) break;
     }
-    puVar22 = puVar22 + 8;
-    uVar23 = uVar18;
+    puVar21 = puVar21 + 8;
+    uVar22 = uVar17;
   } while( true );
-  if ((int)uVar7 < (int)uVar20) {
-    quickSortRecursive<hkpRootCdPoint,hkAlgorithm::less<hkpRootCdPoint>>(param_1,param_2,uVar20);
+  uVar14 = SUB84(puVar16,0);
+  if ((int)uVar5 < (int)uVar19) {
+    uVar14 = quickSortRecursive<hkpRootCdPoint,hkAlgorithm::less<hkpRootCdPoint>>
+                       (param_1,param_2,uVar19);
   }
-  if ((int)param_3 <= (int)uVar23) {
-    return;
+  if ((int)param_3 <= (int)uVar22) {
+    return uVar14;
   }
-  param_2 = (ulong)uVar23;
+  param_2 = (ulong)uVar22;
   goto LAB_011e81f4;
 }
 

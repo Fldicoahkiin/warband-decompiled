@@ -38,9 +38,9 @@ widget_create_text(rglContainer_widget *param_1,rglString *param_2,rglString *pa
   if (((*param_4 == -1.0) && (fVar1 == -1.0)) && (*param_6 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ddf548 to 00ddf54c has its CatchHandler @ 00ddf715 */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ddf564 to 00ddf568 has its CatchHandler @ 00ddf71a */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00ddf56f to 00ddf573 has its CatchHandler @ 00ddf710 */
     FUN_00dcc390(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

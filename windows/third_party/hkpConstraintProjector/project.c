@@ -27,7 +27,7 @@ FUN_006e0af0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined
     puVar4[1] = (int)uVar1;
     *(undefined4 **)((int)pvVar2 + 4) = puVar4 + 3;
   }
-  FUN_006e0a70(0);
+  FUN_006e0a70(local_64,0);
   local_24 = 0;
   local_20 = 0;
   local_18 = 0;

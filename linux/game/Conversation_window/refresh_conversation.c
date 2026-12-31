@@ -129,7 +129,7 @@ Conversation_window::refresh_conversation(Conversation_window *this,int param_1,
   pcVar6 = *(code **)(**(long **)(this + 0x2b0) + 0x198);
   rglString::rglString(local_21e8,(rglString *)(conversation_man + 0x54038));
                     /* try { // try from 00f88d46 to 00f88d4a has its CatchHandler @ 00f8b3f1 */
-  rglString::remove_capped_parts();
+  rglString::remove_capped_parts(&local_2148,local_21e8);
                     /* try { // try from 00f88d5a to 00f88d5b has its CatchHandler @ 00f8b3e7 */
   (*pcVar6)(*(undefined8 *)(this + 0x2b0),&local_2148);
   pCVar26 = this + 0x2e0;
@@ -187,9 +187,10 @@ LAB_00f88dc7:
         else {
           (*pcVar6)();
         }
-        Conversation_manager::get_sentence_option_text((int)&local_2148);
+        Conversation_manager::get_sentence_option_text
+                  (&local_2148,(Conversation_manager *)conversation_man,iVar10);
                     /* try { // try from 00f88e89 to 00f88e8d has its CatchHandler @ 00f8b3d0 */
-        rglString::remove_capped_parts();
+        rglString::remove_capped_parts(local_2648,(rglString *)&local_2148);
         rglString::~rglString((rglString *)&local_2148);
                     /* try { // try from 00f88ea3 to 00f88ebd has its CatchHandler @ 00f8b3c3 */
         uVar11 = Conversation_manager::get_sentence_option_flags

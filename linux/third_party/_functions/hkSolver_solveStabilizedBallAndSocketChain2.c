@@ -29,7 +29,10 @@ void hkSolver_solveStabilizedBallAndSocketChain2
   undefined1 auVar19 [16];
   uint uVar20;
   hkpVelocityAccumulatorOffset *phVar21;
+  hkVector4f *extraout_RAX;
   hkp1Lin2AngJacobian *phVar22;
+  hkpConstraintChainMatrixTriple *extraout_RAX_00;
+  hkp1Lin2AngJacobian *extraout_RAX_01;
   int iVar23;
   hkpJacobianStabilizedBallSocketChainSchema *phVar24;
   long lVar25;
@@ -159,7 +162,8 @@ void hkSolver_solveStabilizedBallAndSocketChain2
     local_68 = *(hkp1Lin2AngJacobian **)(phVar32 + 0x18);
     if ((*(int *)(phVar32 + 0x10) < (int)uVar29) ||
        (*(hkp1Lin2AngJacobian **)(phVar32 + 0x20) < local_68 + (int)uVar29)) {
-      local_68 = (hkp1Lin2AngJacobian *)hkLifoAllocator::allocateFromNewSlab(phVar32,uVar29);
+      hkLifoAllocator::allocateFromNewSlab(phVar32,uVar29);
+      local_68 = extraout_RAX_01;
     }
     else {
       *(hkp1Lin2AngJacobian **)(phVar32 + 0x18) = local_68 + (int)uVar29;
@@ -183,7 +187,8 @@ void hkSolver_solveStabilizedBallAndSocketChain2
   local_70 = uVar29;
   if ((*(int *)(phVar32 + 0x10) < (int)uVar20) ||
      (*(hkVector4f **)(phVar32 + 0x20) < local_b0 + (int)uVar20)) {
-    local_b0 = (hkVector4f *)hkLifoAllocator::allocateFromNewSlab(phVar32,uVar20);
+    hkLifoAllocator::allocateFromNewSlab(phVar32,uVar20);
+    local_b0 = extraout_RAX;
   }
   else {
     *(hkVector4f **)(phVar32 + 0x18) = local_b0 + (int)uVar20;
@@ -615,8 +620,8 @@ void hkSolver_solveStabilizedBallAndSocketChain2
     local_40 = uVar26;
     if ((*(int *)(phVar32 + 0x10) < (int)uVar29) ||
        (*(hkpConstraintChainMatrixTriple **)(phVar32 + 0x20) < local_48 + (int)uVar29)) {
-      local_48 = (hkpConstraintChainMatrixTriple *)
-                 hkLifoAllocator::allocateFromNewSlab(phVar32,uVar29);
+      hkLifoAllocator::allocateFromNewSlab(phVar32,uVar29);
+      local_48 = extraout_RAX_00;
     }
     else {
       *(hkpConstraintChainMatrixTriple **)(phVar32 + 0x18) = local_48 + (int)uVar29;

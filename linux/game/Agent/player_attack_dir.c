@@ -150,7 +150,7 @@ int __thiscall Agent::player_attack_dir(Agent *this,int param_1)
     }
     if (-1 < *(int *)(this + 0x120)) {
       local_28 = *(undefined8 *)(this + 0x9478);
-      fVar18 = (float)get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)&local_28);
+      fVar18 = get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)&local_28);
       if (*(float *)((ulong)(*(uint *)(this + 0x120) & 0xf) * 0x94c0 +
                      *(long *)(*(long *)(cur_mission + 0x28) +
                               (ulong)(*(uint *)(this + 0x120) >> 4) * 8) + 0x2f8) <= 1.0) {

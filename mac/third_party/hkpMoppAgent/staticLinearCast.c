@@ -46,7 +46,7 @@ void FUN_100893c50(undefined8 *param_1,long param_2,long param_3,undefined8 para
     *(int *)(puVar4 + 1) = (int)uVar6;
     *(undefined8 **)((long)pvVar7 + 8) = puVar4 + 2;
   }
-  FUN_100804800(&local_88,*(undefined8 *)(param_2 + 0x10),param_1[2]);
+  FUN_100804800(&local_88,*(float **)(param_2 + 0x10),(float *)param_1[2]);
   (**(code **)(*(long *)*param_1 + 0x30))
             (*(undefined4 *)(param_3 + 0x10),(long *)*param_1,&local_88,&local_a8);
   pfVar5 = *(float **)(param_2 + 0x10);

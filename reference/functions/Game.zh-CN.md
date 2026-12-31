@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Game.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md) · [这个类的数据](../classes/Game.zh-CN.md)
 
-共 92 个函数，其中 57 个在 macOS 版、84 个在 Windows 版中找到对应。
+共 92 个函数，其中 57 个在 macOS 版、85 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -41,7 +41,7 @@
 | `get_accessible_point_near_pos(rglVec2, float, rglVec2&)` | [`0x105b130`](../../linux/game/Game/get_accessible_point_near_pos.c) 696 | [`0x100ae52a6`](../../mac/game/Game/get_accessible_point_near_pos.c) 408 | [`0x547680`](../../windows/game/Game/get_accessible_point_near_pos.c) 441 |
 | `get_all_attached_parties_aux(int, int*, int&)` | [`0xe77d40`](../../linux/game/Game/get_all_attached_parties_aux.c) 166 | [`0x10090e06e`](../../mac/game/Game/get_all_attached_parties_aux.c) 181 | [`0x548a20`](../../windows/game/Game/get_all_attached_parties_aux.c) 286 |
 | `get_color_from_stance(float, int)` | [`0xeea0a0`](../../linux/game/Game/get_color_from_stance.c) 369 | [`0x100913186`](../../mac/game/Game/get_color_from_stance.c) 268 | [`0x559a60`](../../windows/game/Game/get_color_from_stance.c) 495 |
-| `get_height_at_point(rglScene*, rglVec2 const&, float&)` | [`0xeeabd0`](../../linux/game/Game/get_height_at_point.c) 730 | [`0x1009fee5c`](../../mac/game/Game/get_height_at_point.c) 306 |  |
+| `get_height_at_point(rglScene*, rglVec2 const&, float&)` | [`0xeeabd0`](../../linux/game/Game/get_height_at_point.c) 730 | [`0x1009fee5c`](../../mac/game/Game/get_height_at_point.c) 306 | [`0x503a80`](../../windows/game/Game/get_height_at_point.c) 445 ? |
 | `get_instance_no_by_party_id(int, int, int, int)` | [`0x105b6b0`](../../linux/game/Game/get_instance_no_by_party_id.c) 337 |  | [`0x5479f0`](../../windows/game/Game/get_instance_no_by_party_id.c) 124 |
 | `get_item_price(Item const&, int, bool, bool, bool)` | [`0x106a910`](../../linux/game/Game/get_item_price.c) 839 |  |  |
 | `get_money_string(int)` | [`0xeebd00`](../../linux/game/Game/get_money_string.c) 211 | [`0x1009c730c`](../../mac/game/Game/get_money_string.c) 250 | [`0x545d10`](../../windows/game/Game/get_money_string.c) 166 |

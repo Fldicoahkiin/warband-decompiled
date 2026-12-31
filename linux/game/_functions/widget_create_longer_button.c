@@ -38,9 +38,9 @@ widget_create_longer_button
   if ((param_4 == -1.0 && param_5 == -1.0) && (param_6 == 0.0)) {
     rglString::rglString(local_208,"_");
                     /* try { // try from 00f68be4 to 00f68be8 has its CatchHandler @ 00f68cbd */
-    rglString::operator+(local_168,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_168,(rglString *)(param_1 + 0x318),local_208);
                     /* try { // try from 00f68bff to 00f68c03 has its CatchHandler @ 00f68cc2 */
-    rglString::operator+((rglString *)&local_c8,local_168);
+    rglString::operator+((rglString *)&local_c8,local_168,param_2);
                     /* try { // try from 00f68c0a to 00f68c0e has its CatchHandler @ 00f68cc7 */
     FUN_00ebb570(this,(rglString *)&local_c8);
     rglString::~rglString((rglString *)&local_c8);

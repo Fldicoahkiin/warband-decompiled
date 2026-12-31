@@ -3,7 +3,7 @@
 /* hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle, 32,
    hkContainerHeapAllocator>::allocate(hkgpMeshBase::Triangle const&) */
 
-void __thiscall
+undefined8 * __thiscall
 hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator>::allocate
           (PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator> *this,Triangle *param_1
           )
@@ -40,6 +40,6 @@ LAB_013f0921:
   *(undefined4 *)(puVar3 + 0xb) = *(undefined4 *)(param_1 + 0x58);
   puVar3[0xc] = *(undefined8 *)(param_1 + 0x60);
   puVar3[0xd] = *(undefined8 *)(param_1 + 0x68);
-  return;
+  return puVar3;
 }
 

@@ -2,7 +2,7 @@
 
 /* Banner_selection_window::check(float) */
 
-void Banner_selection_window::check(float param_1)
+void __thiscall Banner_selection_window::check(Banner_selection_window *this,float param_1)
 
 {
   int iVar1;
@@ -12,17 +12,16 @@ void Banner_selection_window::check(float param_1)
   long lVar5;
   long *plVar6;
   long *plVar7;
-  long in_RDI;
   float fVar8;
   
-  Presentation_container::tick((float *)(in_RDI + 0x158));
-  fVar8 = (float)((&rgl_cur_msec)[*(int *)(in_RDI + 0x178)] - *(long *)(in_RDI + 0x180)) / 100000.0;
-  if (fVar8 < *(float *)(in_RDI + 0x188) || fVar8 == *(float *)(in_RDI + 0x188)) {
+  Presentation_container::tick((float *)(this + 0x158));
+  fVar8 = (float)((&rgl_cur_msec)[*(int *)(this + 0x178)] - *(long *)(this + 0x180)) / 100000.0;
+  if (fVar8 < *(float *)(this + 0x188) || fVar8 == *(float *)(this + 0x188)) {
     return;
   }
-  plVar2 = *(long **)(in_RDI + 400);
+  plVar2 = *(long **)(this + 400);
   cur_presentation_container = 0;
-  *(undefined8 *)(in_RDI + 0x160) = *(undefined8 *)(in_RDI + 0x158);
+  *(undefined8 *)(this + 0x160) = *(undefined8 *)(this + 0x158);
   if (plVar2 != (long *)0x0) {
     if (*(code **)(*plVar2 + 0x1e0) == rglContainer_widget::clear_all) {
       plVar7 = (long *)plVar2[0x76];
@@ -49,11 +48,10 @@ void Banner_selection_window::check(float param_1)
     return;
   }
   iVar1 = *(int *)(lVar3 + -4);
-  prVar4 = *(rglPopup **)(in_RDI + 0x150);
-  *(int *)(in_RDI + 8) = iVar1;
+  prVar4 = *(rglPopup **)(this + 0x150);
+  *(int *)(this + 8) = iVar1;
   *(long *)(lVar5 + 0x820) = lVar3 + -8;
-  Presentation_container::init
-            ((Presentation_container *)(in_RDI + 0x158),prVar4,iVar1,(vector *)0x0);
+  Presentation_container::init((Presentation_container *)(this + 0x158),prVar4,iVar1,(vector *)0x0);
   return;
 }
 

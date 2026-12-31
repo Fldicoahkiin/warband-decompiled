@@ -27,7 +27,10 @@ void __thiscall Language_Manager::load_csv_file(Language_Manager *this,rglString
   ulong local_1c88;
   int local_1c7c;
   long local_1c78;
+  int local_1c68;
+  uint local_1c64;
   uint local_1c60;
+  uint local_1c5c;
   long local_1c58;
   rglString *local_1c50;
   rglString *local_1c48;
@@ -67,8 +70,9 @@ void __thiscall Language_Manager::load_csv_file(Language_Manager *this,rglString
       rglString::operator=(local_1c38,local_13d8);
       pcVar8 = (char *)rglString::operator[](local_1c38,local_1c24 - 1);
       if (*pcVar8 == '\n') {
+        local_1c5c = 0;
         local_1c58 = CONCAT44(local_1c58._4_4_,local_1c24 + -1);
-        rglString::get_substring((int *)local_1af8,(int *)local_1c38);
+        rglString::get_substring(local_1af8,local_1c38,(int *)&local_1c5c,(int *)&local_1c58);
                     /* try { // try from 00f2c5d8 to 00f2c5dc has its CatchHandler @ 00f2c618 */
         rglString::operator=(this_00,local_1af8);
         rglString::~rglString(local_1af8);
@@ -163,7 +167,9 @@ LAB_00f2c420:
             (pcVar8 = (char *)rglString::operator[](local_1b98,0), *pcVar8 == -0x11)) &&
            ((pcVar8 = (char *)rglString::operator[](local_1b98,1), *pcVar8 == -0x45 &&
             (pcVar8 = (char *)rglString::operator[](local_1b98,2), *pcVar8 == -0x41)))) {
-          rglString::get_substring((int *)local_19b8,(int *)local_1b98);
+          local_1c60 = 3;
+          local_1c5c = local_1b84;
+          rglString::get_substring(local_19b8,local_1b98,(int *)&local_1c60,(int *)&local_1c5c);
                     /* try { // try from 00f2ca02 to 00f2ca06 has its CatchHandler @ 00f2cb8f */
           rglString::operator=(local_1b98,local_19b8);
           rglString::~rglString(local_19b8);
@@ -175,27 +181,38 @@ LAB_00f2c488:
           pcVar8 = (char *)rglString::operator[](local_1b98,uVar12);
           if (*pcVar8 != '|') goto code_r0x00f2c4a0;
           local_1c60 = uVar12 + 1;
+          local_1c5c = uVar5 - 1;
+          local_1c68 = 0;
+          local_1c64 = uVar12;
+          if (1 < (int)uVar12) {
                     /* try { // try from 00f2c649 to 00f2c6f5 has its CatchHandler @ 00f2cb42 */
-          if ((1 < (int)uVar12) &&
-             (pcVar8 = (char *)rglString::operator[](local_1b98,0),
-             1 < (int)(uVar12 - (*pcVar8 == '\"')))) {
-            rglString::operator[](local_1b98,uVar12 - 1);
+            pcVar8 = (char *)rglString::operator[](local_1b98,0);
+            if (*pcVar8 == '\"') {
+              local_1c68 = local_1c68 + 1;
+            }
+            if ((1 < (int)(local_1c64 - local_1c68)) &&
+               (pcVar8 = (char *)rglString::operator[](local_1b98,local_1c64 - 1), *pcVar8 == '\"'))
+            {
+              local_1c64 = local_1c64 - 1;
+            }
           }
-          if (1 < (int)((uVar5 - 1) - local_1c60)) {
+          if (1 < (int)(local_1c5c - local_1c60)) {
             pcVar8 = (char *)rglString::operator[](local_1b98,local_1c60);
             if (*pcVar8 == '\"') {
-              local_1c60 = uVar12 + 2;
+              local_1c60 = local_1c60 + 1;
             }
-            if (1 < (int)((uVar5 - 1) - local_1c60)) {
-              rglString::operator[](local_1b98,uVar5 - 2);
+            if ((1 < (int)(local_1c5c - local_1c60)) &&
+               (pcVar8 = (char *)rglString::operator[](local_1b98,local_1c5c - 1), *pcVar8 == '\"'))
+            {
+              local_1c5c = local_1c5c - 1;
             }
           }
-          rglString::get_substring((int *)local_1918,(int *)local_1b98);
+          rglString::get_substring(local_1918,local_1b98,&local_1c68,(int *)&local_1c64);
                     /* try { // try from 00f2c706 to 00f2c70a has its CatchHandler @ 00f2caf5 */
           rglString::operator=(local_1af8,local_1918);
           rglString::~rglString(local_1918);
                     /* try { // try from 00f2c732 to 00f2c736 has its CatchHandler @ 00f2cb42 */
-          rglString::get_substring((int *)local_1878,(int *)local_1b98);
+          rglString::get_substring(local_1878,local_1b98,(int *)&local_1c60,(int *)&local_1c5c);
                     /* try { // try from 00f2c747 to 00f2c74b has its CatchHandler @ 00f2caf0 */
           rglString::operator=(local_1a58,local_1878);
           rglString::~rglString(local_1878);

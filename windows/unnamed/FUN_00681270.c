@@ -1,6 +1,6 @@
 // FUN_00681270  Windows 0x681270
 
-void FUN_00681270(undefined1 *param_1,int param_2,int param_3)
+undefined1 * FUN_00681270(undefined1 *param_1,int param_2,int param_3)
 
 {
   byte bVar1;
@@ -61,11 +61,11 @@ void FUN_00681270(undefined1 *param_1,int param_2,int param_3)
       }
       if ((byte)(bVar3 | bVar1 | bVar2) == 0xe) {
         *param_1 = 1;
-        return;
+        return param_1;
       }
     }
   }
   *param_1 = 0;
-  return;
+  return param_1;
 }
 

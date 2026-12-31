@@ -115,7 +115,7 @@ LAB_00490183:
   else {
     cVar4 = FUN_00490b60();
     if (cVar4 == '\0') goto LAB_00490183;
-    FUN_0040f340();
+    FUN_0040f340(&local_8c);
   }
   local_d0 = 4.48416e-44;
   local_c8 = 0.0;

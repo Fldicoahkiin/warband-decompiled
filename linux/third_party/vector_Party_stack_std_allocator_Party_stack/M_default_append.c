@@ -2,13 +2,15 @@
 
 /* std::vector<Party_stack, std::allocator<Party_stack> >::_M_default_append(unsigned long) */
 
-void __thiscall
+undefined8 * __thiscall
 std::vector<Party_stack,std::allocator<Party_stack>>::_M_default_append
           (vector<Party_stack,std::allocator<Party_stack>> *this,ulong param_1)
 
 {
+  undefined8 in_RAX;
   undefined8 *puVar1;
   ulong uVar2;
+  undefined8 *extraout_RAX;
   undefined8 *puVar3;
   undefined8 *puVar4;
   undefined8 *puVar5;
@@ -18,7 +20,7 @@ std::vector<Party_stack,std::allocator<Party_stack>>::_M_default_append
   long lVar9;
   
   if (param_1 == 0) {
-    return;
+    return (undefined8 *)in_RAX;
   }
   puVar3 = *(undefined8 **)(this + 8);
   if (param_1 <= (ulong)(*(long *)(this + 0x10) - (long)puVar3 >> 5)) {
@@ -38,7 +40,7 @@ std::vector<Party_stack,std::allocator<Party_stack>>::_M_default_append
       uVar6 = uVar6 - 1;
     } while (uVar6 != 0);
     *(undefined8 **)(this + 8) = puVar3 + param_1 * 4;
-    return;
+    return puVar1;
   }
   puVar1 = *(undefined8 **)this;
   uVar6 = (long)puVar3 - (long)puVar1 >> 5;
@@ -99,12 +101,14 @@ LAB_00e789d0:
     puVar5 = puVar5 + 4;
     uVar6 = uVar6 - 1;
   } while (uVar6 != 0);
+  puVar5 = puVar3 + param_1 * 4;
   if (puVar1 != (undefined8 *)0x0) {
     ::operator_delete(puVar1);
+    puVar3 = extraout_RAX;
   }
   *(undefined8 **)this = puVar4;
-  *(undefined8 **)(this + 8) = puVar3 + param_1 * 4;
+  *(undefined8 **)(this + 8) = puVar5;
   *(long *)(this + 0x10) = lVar9;
-  return;
+  return puVar3;
 }
 

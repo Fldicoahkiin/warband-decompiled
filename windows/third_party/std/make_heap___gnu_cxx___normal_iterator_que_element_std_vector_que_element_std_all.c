@@ -1,6 +1,6 @@
 // void std::__make_heap<__gnu_cxx::__normal_iterator<que_element*, std::vector<que_element, std::allocator<que_element>>>, __gnu_cxx::__ops::_Iter_comp_iter<std::less<que_element>>>(__gnu_cxx::__normal_iterator<que_element*, std::vector<que_element, std::allocator<que_element>>>, __gnu_cxx::__normal_iterator<que_element*, std::vector<que_element, std::allocator<que_element>>>, __gnu_cxx::__ops::_Iter_comp_iter<std::less<que_element>>)  Windows 0x50d520
 
-void __fastcall FUN_0050d520(int param_1)
+int __fastcall FUN_0050d520(int param_1)
 
 {
   undefined4 local_4;
@@ -26,6 +26,6 @@ void __fastcall FUN_0050d520(int param_1)
   *(undefined4 *)(param_1 + 0x5c) = 0;
   *(undefined4 *)(param_1 + 0x60) = local_4;
   *(undefined4 *)(param_1 + 100) = 0;
-  return;
+  return param_1;
 }
 

@@ -1,7 +1,7 @@
 // rglWidget_base::set_mesh_with_begin_mid_end_horizontal(rglWidget_mesh_kind const&, rglString const&, rglString const&, rglString const&, rglVec2 const&, rglVec2 const&)  macOS 0x10092b5cc
 
-float FUN_10092b5cc(long *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
-                   undefined8 param_5,float *param_6,float *param_7)
+float FUN_10092b5cc(long *param_1,undefined4 *param_2,long param_3,long param_4,long param_5,
+                   float *param_6,float *param_7)
 
 {
   undefined1 auVar1 [16];

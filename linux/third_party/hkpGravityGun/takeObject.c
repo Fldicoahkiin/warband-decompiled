@@ -27,7 +27,7 @@ void __thiscall hkpGravityGun::takeObject(hkpGravityGun *this,hkpRigidBody *para
   }
   *(hkpRigidBody **)(*(long *)(this + 0x30) + (long)(int)uVar1 * 8) = param_1;
   *(int *)(this + 0x38) = *(int *)(this + 0x38) + 1;
-  hkpRigidBody::setMassInv(*(float *)(param_1 + 0x22c) * 100.0);
+  hkpRigidBody::setMassInv(param_1,*(float *)(param_1 + 0x22c) * 100.0);
   return;
 }
 

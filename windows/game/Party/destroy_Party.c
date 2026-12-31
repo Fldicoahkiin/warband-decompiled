@@ -1,24 +1,43 @@
-// Party::~Party()  Windows 0x46c600
+// Party::~Party()  Windows 0x46c340
 
-int __thiscall FUN_0046c600(int param_1,byte param_2)
+void __fastcall FUN_0046c340(undefined4 *param_1)
 
 {
   int iVar1;
   
-  if ((param_2 & 2) == 0) {
-    FUN_0046c340();
-    if ((param_2 & 1) != 0) {
-      FUN_00624159(param_1);
-    }
-    return param_1;
+  iVar1 = 0xf;
+  do {
+    FUN_00452ed0();
+    iVar1 = iVar1 + -1;
+  } while (-1 < iVar1);
+  if (param_1[0x14ed] != 0) {
+    FUN_00624159(param_1[0x14ed]);
   }
-  iVar1 = *(int *)(param_1 + -4);
-  while (iVar1 = iVar1 + -1, -1 < iVar1) {
-    FUN_0046c340();
+  param_1[0x14ed] = 0;
+  param_1[0x14ee] = 0;
+  param_1[0x14ef] = 0;
+  if (param_1[0x14e5] != 0) {
+    FUN_00624159(param_1[0x14e5]);
   }
-  if ((param_2 & 1) != 0) {
-    FUN_00625b52(param_1 + -4);
+  param_1[0x14e5] = 0;
+  param_1[0x14e6] = 0;
+  param_1[0x14e7] = 0;
+  if (param_1[0x9a] != 0) {
+    FUN_00624159(param_1[0x9a]);
   }
-  return param_1 + -4;
+  param_1[0x9a] = 0;
+  param_1[0x9b] = 0;
+  param_1[0x9c] = 0;
+  if (param_1[0x91] != 0) {
+    FUN_00624159(param_1[0x91]);
+  }
+  param_1[0x91] = 0;
+  param_1[0x92] = 0;
+  param_1[0x93] = 0;
+  FUN_00452ed0();
+  FUN_00452ed0();
+  FUN_00452ed0();
+  *param_1 = rglGame_object::vftable;
+  return;
 }
 

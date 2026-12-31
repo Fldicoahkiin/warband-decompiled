@@ -36,7 +36,7 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
   int iStack_8;
   int iStack_4;
   
-  local_370 = 0.0;
+  local_370 = (undefined4 *)0x0;
   iVar6 = FUN_00624936(0x378);
   if (iVar6 == 0) {
     uVar7 = 0;
@@ -113,14 +113,14 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
       FUN_004544a0(auStack_90,local_2d0);
       FUN_00454540(puVar11,puVar12);
       FUN_004544a0(puVar13,puVar14);
-      local_370 = (float)FUN_00454540(puVar15,pfVar16);
+      local_370 = (undefined4 *)FUN_00454540(puVar15,pfVar16);
       FUN_004593b0();
       *puVar8 = rglContainer_widget::vftable;
-      FUN_00452e40();
+      FUN_00452e40(puVar8 + 0xb4);
       puVar8[0xd9] = 0;
       puVar8[0xda] = 0;
       puVar8[0xdb] = 0;
-      FUN_00452fb0(local_370);
+      FUN_00452fb0(puVar8 + 0xb4,local_370);
       puVar8[0xdc] = 0;
     }
     *(undefined4 **)(param_1 + ((int)local_36c + 0x76 + param_2 * 2) * 4) = puVar8;
@@ -175,7 +175,7 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
   } while ((int)local_36c < 2);
   iVar6 = *(int *)(param_1 + 0x13c);
   iVar10 = *(int *)(iVar6 + 0x364);
-  local_370 = *(float *)(param_1 + 0x1b8 + param_2 * 4);
+  local_370 = *(undefined4 **)(param_1 + 0x1b8 + param_2 * 4);
   if (iVar10 == 0) {
     uVar9 = 0;
   }
@@ -184,7 +184,7 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
   }
   pfVar16 = *(float **)(iVar6 + 0x368);
   if ((uint)((int)pfVar16 - iVar10 >> 2) < uVar9) {
-    *pfVar16 = local_370;
+    *pfVar16 = (float)local_370;
     *(float **)(iVar6 + 0x368) = pfVar16 + 1;
   }
   else {
@@ -203,9 +203,9 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
     FUN_00457160();
     iVar6 = *(int *)(param_1 + 0x180 + param_2 * 4);
     iVar10 = *(int *)(param_1 + 0x1b8 + param_2 * 4);
-    local_370 = *(float *)(iVar6 + 0x1a0) - *(float *)(iVar10 + 0x1a0);
+    local_370 = (undefined4 *)(*(float *)(iVar6 + 0x1a0) - *(float *)(iVar10 + 0x1a0));
     local_368 = *(float *)(iVar6 + 0x19c) - *(float *)(iVar10 + 0x19c);
-    fStack_364 = local_370;
+    fStack_364 = (float)local_370;
     FUN_00456bf0(&local_368);
     (**(code **)(**(int **)(param_1 + 0x1b8 + param_2 * 4) + 0xf0))
               (*(undefined4 *)(param_1 + 0x180 + param_2 * 4));
@@ -221,9 +221,10 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
       FUN_00452e60("party_t_weekly_cost");
       FUN_00457160();
       iVar6 = *(int *)(param_1 + 0x1b8 + param_2 * 4);
-      local_370 = *(float *)(*(int *)(param_1 + 0x188) + 0x1a0) - *(float *)(iVar6 + 0x1a0);
+      local_370 = (undefined4 *)
+                  (*(float *)(*(int *)(param_1 + 0x188) + 0x1a0) - *(float *)(iVar6 + 0x1a0));
       local_368 = *(float *)(*(int *)(param_1 + 0x188) + 0x19c) - *(float *)(iVar6 + 0x19c);
-      fStack_364 = local_370;
+      fStack_364 = (float)local_370;
       FUN_00456bf0(&local_368);
       (**(code **)(**(int **)(param_1 + 0x1b8 + param_2 * 4) + 0xf0))
                 (*(undefined4 *)(param_1 + 0x188));
@@ -255,7 +256,8 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
       FUN_00457160();
       iVar6 = *(int *)(param_1 + 0x1b8 + iStack_4 * 4);
       local_36c = *(float *)(*(int *)(param_1 + 400) + 0x1a0) - *(float *)(iVar6 + 0x1a0);
-      local_370 = *(float *)(*(int *)(param_1 + 400) + 0x19c) - *(float *)(iVar6 + 0x19c);
+      local_370 = (undefined4 *)
+                  (*(float *)(*(int *)(param_1 + 400) + 0x19c) - *(float *)(iVar6 + 0x19c));
       FUN_00456bf0(&local_370);
       (**(code **)(**(int **)(param_1 + 0x1b8 + iStack_4 * 4) + 0xf0))
                 (*(undefined4 *)(param_1 + 400));
@@ -269,8 +271,9 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
       *(undefined4 *)(param_1 + 0x1b0) = uVar7;
       FUN_00452e60("party_t_morale");
       FUN_00457160();
-      local_370 = *(float *)(*(int *)(param_1 + 0x1b0) + 0x1a0) -
-                  *(float *)(*(int *)(param_1 + 0x1b8 + iStack_8 * 4) + 0x1a0);
+      local_370 = (undefined4 *)
+                  (*(float *)(*(int *)(param_1 + 0x1b0) + 0x1a0) -
+                  *(float *)(*(int *)(param_1 + 0x1b8 + iStack_8 * 4) + 0x1a0));
       FUN_00456bf0(local_360 + -0x14);
       (**(code **)(**(int **)(param_1 + 0x1b8 + iStack_8 * 4) + 0xf0))
                 (*(undefined4 *)(param_1 + 0x1b0));
@@ -288,9 +291,10 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
   FUN_00452e60("party_t_choose_companions");
   FUN_00457160();
   iVar6 = *(int *)(param_1 + 0x1b8 + param_2 * 4);
-  local_370 = *(float *)(*(int *)(param_1 + 0x194) + 0x1a0) - *(float *)(iVar6 + 0x1a0);
+  local_370 = (undefined4 *)
+              (*(float *)(*(int *)(param_1 + 0x194) + 0x1a0) - *(float *)(iVar6 + 0x1a0));
   local_368 = *(float *)(*(int *)(param_1 + 0x194) + 0x19c) - *(float *)(iVar6 + 0x19c);
-  fStack_364 = local_370;
+  fStack_364 = (float)local_370;
   FUN_00456bf0(&local_368);
   (**(code **)(**(int **)(param_1 + 0x1b8 + param_2 * 4) + 0xf0))(*(undefined4 *)(param_1 + 0x194));
   iVar6 = FUN_00624936(0x2d0);
@@ -314,7 +318,7 @@ void __thiscall FUN_005e0b30(int param_1,int param_2)
   if (((iVar6 == 1) || (iVar6 == 6)) || (iVar6 == 7)) {
     uVar9 = *(uint *)(param_1 + 0x10);
     if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar9) {
-      FUN_00455da0("Hash vector failed at index %d",uVar9);
+      FUN_00455da0("Hash vector failed at index %d",(char)uVar9);
     }
     uVar9 = FUN_004a1f70(uVar9);
     iVar6 = (uVar9 & 0xf) * 0x5d28 + *(int *)(*(int *)(iVar10 + 0x140b8) + ((int)uVar9 >> 4) * 4);

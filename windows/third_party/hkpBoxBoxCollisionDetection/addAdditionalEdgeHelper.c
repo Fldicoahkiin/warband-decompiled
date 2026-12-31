@@ -1,6 +1,6 @@
 // hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(hkpBoxBoxManifold&, hkpFeatureContactPoint&, hkSimdFloat32 const&) const  Windows 0x710730
 
-void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float param_4)
+void __thiscall FUN_00710730(undefined4 *param_1,void *param_2,byte *param_3,float param_4)
 
 {
   int iVar1;
@@ -38,7 +38,7 @@ void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float
   uint local_18;
   uint local_14;
   
-  pcVar8 = (char *)FUN_0070ec40(&local_69,param_3);
+  pcVar8 = (char *)FUN_0070ec40(param_2,&local_69,(char *)param_3);
   if (*pcVar8 != '\0') {
     return;
   }
@@ -53,7 +53,7 @@ void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float
   local_3c = 0.0;
   local_40 = 0.0;
   local_20 = 0.0;
-  pcVar8 = (char *)FUN_00710290(&local_69,&local_50);
+  pcVar8 = (char *)FUN_00710290(param_1,&local_69,&local_50);
   if (*pcVar8 == '\0') {
     return;
   }
@@ -81,10 +81,10 @@ void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float
     iVar10 = 0;
     fVar3 = fVar4 + fVar3 + pfVar9[0xe];
     local_58 = fVar3;
-    if (*(char *)(param_2 + 0x21) != '\0') {
+    if (*(char *)((int)param_2 + 0x21) != '\0') {
       iVar12 = 0;
       do {
-        if (*(byte *)(param_2 + iVar10 * 4) < 7) {
+        if (*(byte *)((int)param_2 + iVar10 * 4) < 7) {
           local_60 = fVar5 - *(float *)(param_1[4] + 0x10 + iVar12);
           iVar1 = param_1[4] + 0x10 + iVar12;
           local_5c = fVar6 - *(float *)(iVar1 + 4);
@@ -96,10 +96,10 @@ void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float
         }
         iVar10 = iVar10 + 1;
         iVar12 = iVar12 + 0x30;
-      } while (iVar10 < (int)(uint)*(byte *)(param_2 + 0x21));
+      } while (iVar10 < (int)(uint)*(byte *)((int)param_2 + 0x21));
     }
   }
-  if (7 < *(byte *)(param_2 + 0x21)) {
+  if (7 < *(byte *)((int)param_2 + 0x21)) {
     return;
   }
   local_64 = FUN_0070ebf0(*param_1,param_1[1],param_3);
@@ -156,7 +156,7 @@ void __thiscall FUN_00710730(undefined4 *param_1,int param_2,byte *param_3,float
   pfVar9[7] = local_68 * pfVar11[3];
 LAB_00710b87:
   pfVar9[7] = local_1c;
-  if (1 < *(byte *)(param_2 + 0x21)) {
+  if (1 < *(byte *)((int)param_2 + 0x21)) {
     iVar10 = *(int *)param_1[4];
     local_68 = *(float *)(iVar10 + -0x18) * pfVar9[6] +
                pfVar9[4] * *(float *)(iVar10 + -0x20) + *(float *)(iVar10 + -0x1c) * pfVar9[5];
@@ -167,16 +167,16 @@ LAB_00710b87:
   }
   sVar7 = (**(code **)(*(int *)param_1[3] + 0xc))
                     (*param_1,param_1[1],param_1[2],param_1[4],0,pfVar9);
-  *(short *)(param_2 + 2 + unaff_ESI * 4) = sVar7;
+  *(short *)((int)param_2 + unaff_ESI * 4 + 2) = sVar7;
   if (sVar7 == -1) {
     FUN_0070eb90(unaff_ESI);
     return;
   }
   *(int *)param_1[4] = *(int *)param_1[4] + 0x30;
-  *(undefined2 *)(param_3 + 2) = *(undefined2 *)(param_2 + 2 + unaff_ESI * 4);
-  pfVar9[8] = (float)(uint)*(ushort *)(param_2 + 2 + unaff_ESI * 4);
+  *(undefined2 *)(param_3 + 2) = *(undefined2 *)((int)param_2 + unaff_ESI * 4 + 2);
+  pfVar9[8] = (float)(uint)*(ushort *)((int)param_2 + unaff_ESI * 4 + 2);
   if (*param_3 < 7) {
-    *(char *)(param_2 + 0x20) = *(char *)(param_2 + 0x20) + '\x01';
+    *(char *)((int)param_2 + 0x20) = *(char *)((int)param_2 + 0x20) + '\x01';
     return;
   }
   return;

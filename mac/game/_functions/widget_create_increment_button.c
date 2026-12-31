@@ -43,7 +43,7 @@ long * FUN_10099d1e4(long *param_1,undefined8 param_2,undefined4 *param_3,undefi
   (**(code **)(*plVar5 + 0xf0))(plVar5);
   pcVar4 = *(code **)(*plVar5 + 0x120);
   FUN_100ab16ee(&local_d0,"button1_up");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar7 = FUN_1008d7db0(uVar7);
   (*pcVar4)(plVar5,4,uVar7);
   if (local_c8 != local_b8) {
@@ -51,7 +51,7 @@ long * FUN_10099d1e4(long *param_1,undefined8 param_2,undefined4 *param_3,undefi
   }
   pcVar4 = *(code **)(*plVar5 + 0x120);
   FUN_100ab16ee(&local_d0,"button1_down");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar7 = FUN_1008d7db0(uVar7);
   (*pcVar4)(plVar5,3,uVar7);
   if (local_c8 != local_b8) {
@@ -59,7 +59,7 @@ long * FUN_10099d1e4(long *param_1,undefined8 param_2,undefined4 *param_3,undefi
   }
   pcVar4 = *(code **)(*plVar5 + 0x120);
   FUN_100ab16ee(&local_d0,"button1_hl");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar7 = FUN_1008d7db0(uVar7);
   (*pcVar4)(plVar5,5,uVar7);
   if (local_c8 != local_b8) {

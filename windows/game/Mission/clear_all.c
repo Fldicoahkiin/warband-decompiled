@@ -15,7 +15,7 @@ void __thiscall FUN_0050ebf0(int *param_1,char param_2)
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   FUN_004ed840();
   if (param_2 == '\0') {

@@ -26,6 +26,7 @@ hkpConvexVerticesShape::transformVerticesAndPlaneEquations
   float fVar17;
   uint uVar18;
   float *pfVar19;
+  float *extraout_RAX;
   int iVar20;
   uint uVar21;
   undefined8 *in_FS_OFFSET;
@@ -50,7 +51,8 @@ hkpConvexVerticesShape::transformVerticesAndPlaneEquations
     local_28 = *(float **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar21) ||
        (*(ulong *)(phVar1 + 0x20) < (ulong)((long)(int)uVar21 + (long)local_28))) {
-      local_28 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar21);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar21);
+      local_28 = extraout_RAX;
     }
     else {
       *(long *)(phVar1 + 0x18) = (long)(int)uVar21 + (long)local_28;

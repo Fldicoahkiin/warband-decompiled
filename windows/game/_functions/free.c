@@ -7,11 +7,12 @@
    
    Library: Visual Studio 2008 Release */
 
-void __cdecl _free(void *_Memory)
+BOOL __cdecl _free(void *_Memory)
 
 {
+  BOOL in_EAX;
   int iVar1;
-  BOOL BVar2;
+  undefined4 uVar2;
   int *piVar3;
   DWORD DVar4;
   
@@ -22,19 +23,19 @@ void __cdecl _free(void *_Memory)
       if (iVar1 != 0) {
         ___sbh_free_block(iVar1,_Memory);
       }
-      FUN_006284b5();
+      uVar2 = FUN_006284b5();
       if (iVar1 != 0) {
-        return;
+        return uVar2;
       }
     }
-    BVar2 = HeapFree(DAT_02dac4c0,0,_Memory);
-    if (BVar2 == 0) {
+    in_EAX = HeapFree(DAT_02dac4c0,0,_Memory);
+    if (in_EAX == 0) {
       piVar3 = __errno();
       DVar4 = GetLastError();
-      iVar1 = __get_errno_from_oserr(DVar4);
-      *piVar3 = iVar1;
+      in_EAX = __get_errno_from_oserr(DVar4);
+      *piVar3 = in_EAX;
     }
   }
-  return;
+  return in_EAX;
 }
 

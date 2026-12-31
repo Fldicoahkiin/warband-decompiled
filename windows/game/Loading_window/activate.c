@@ -16,13 +16,14 @@ void __fastcall FUN_005c9ab0(int param_1)
   float local_258;
   float fStack_254;
   float local_250;
-  float local_248 [36];
+  float local_248 [5];
+  undefined1 auStack_234 [124];
   undefined1 auStack_1b8 [24];
   float local_1a0 [36];
   undefined1 local_110 [140];
   char acStack_84 [132];
   
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   local_270 = (float *)0x5c9ad5;
   FUN_00452e60();
   local_270 = local_1a0;
@@ -124,7 +125,7 @@ void __fastcall FUN_005c9ab0(int param_1)
       local_258 = *(float *)(iVar2 + 0x354) + 0.02;
       fStack_25c = *(float *)(iVar2 + 0x350) + 0.005;
       FUN_00452e60();
-      FUN_0043d1e0();
+      FUN_0043d1e0(auStack_234);
       FUN_0041c2b0();
       FUN_00452ed0();
       FUN_0041c530();
@@ -139,7 +140,7 @@ void __fastcall FUN_005c9ab0(int param_1)
   local_258 = 0.005;
   local_260 = 0.05;
   FUN_00452e60();
-  FUN_0043d1e0();
+  FUN_0043d1e0(auStack_234);
   FUN_0041c2b0();
   FUN_00452ed0();
   FUN_0041c530();

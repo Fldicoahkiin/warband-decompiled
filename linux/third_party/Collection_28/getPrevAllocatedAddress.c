@@ -2,7 +2,7 @@
 
 /* hkcdPlanarGeometryPrimitives::Collection<28>::getPrevAllocatedAddress(int) const */
 
-void __thiscall
+int __thiscall
 hkcdPlanarGeometryPrimitives::Collection<28>::getPrevAllocatedAddress
           (Collection<28> *this,int param_1)
 
@@ -31,10 +31,10 @@ hkcdPlanarGeometryPrimitives::Collection<28>::getPrevAllocatedAddress
       param_1 = iVar4 + 1;
     }
     if (param_1 < 1) {
-      return;
+      return param_1;
     }
     if (-1 < *(int *)(lVar2 + (long)param_1 * 4)) {
-      return;
+      return param_1;
     }
   } while( true );
 }

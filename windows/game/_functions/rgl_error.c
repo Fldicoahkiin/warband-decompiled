@@ -1,6 +1,6 @@
 // rgl_error(char const*, ...)  Windows 0x455da0
 
-void FUN_00455da0(char *param_1,char param_2)
+undefined4 FUN_00455da0(char *param_1,char param_2)
 
 {
   DWORD DVar1;

@@ -1,7 +1,7 @@
 // hkpMoppBvTreeShape::castRayBundle(hkpShapeRayBundleCastInput const&, hkpShapeRayBundleCastOutput&, hkVector4fComparison const&) const  Windows 0x66a320
 
 uint * __thiscall
-FUN_0066a320(int param_1,uint *param_2,undefined4 param_3,int param_4,undefined4 param_5)
+FUN_0066a320(int param_1,uint *param_2,undefined4 *param_3,int param_4,undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -16,6 +16,7 @@ FUN_0066a320(int param_1,uint *param_2,undefined4 param_3,int param_4,undefined4
   undefined4 local_110;
   undefined4 local_10c;
   undefined4 local_108;
+  undefined1 local_f0 [236];
   
   pvVar3 = TlsGetValue(DAT_02dad244);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -42,7 +43,7 @@ FUN_0066a320(int param_1,uint *param_2,undefined4 param_3,int param_4,undefined4
     iVar4 = *(int *)(param_1 + 0x34) + 0x10;
   }
   local_108 = local_10c;
-  FUN_006ed840(param_2,iVar4,auStack_130,param_3,param_4,param_5);
+  FUN_006ed840(local_f0,param_2,iVar4,(int)auStack_130,param_3,param_4,param_5);
   *(int *)(param_4 + 0x40) = *(int *)(param_4 + 0x40) + -1;
   if ((*param_2 & 8) != 0) {
     *(undefined4 *)(param_4 + 0x20 + *(int *)(param_4 + 0x40) * 4) = 0;

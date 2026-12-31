@@ -1,7 +1,7 @@
 // FUN_0049fc90  Windows 0x49fc90
 
 void __thiscall
-FUN_0049fc90(int param_1,int param_2,int param_3,int *param_4,int param_5,int *param_6,
+FUN_0049fc90(int param_1,float *param_2,int param_3,int *param_4,int param_5,int *param_6,
             float *param_7)
 
 {
@@ -26,7 +26,7 @@ FUN_0049fc90(int param_1,int param_2,int param_3,int *param_4,int param_5,int *p
         *(int *)(iVar2 + 0x14) = **(int **)(param_1 + 0xd4);
         cVar4 = FUN_00490c00(iVar2,param_2);
         if (cVar4 != '\0') {
-          fVar1 = *(float *)(param_2 + 8);
+          fVar1 = param_2[2];
           fVar5 = (float10)FUN_00490cb0(iVar2,param_2);
           fVar1 = ABS((float)((float10)fVar1 - fVar5));
           if ((fVar1 < 1.5) && (fVar1 < *param_7)) {

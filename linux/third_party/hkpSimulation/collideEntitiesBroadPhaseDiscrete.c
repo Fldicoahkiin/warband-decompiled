@@ -11,7 +11,11 @@ void hkpSimulation::collideEntitiesBroadPhaseDiscrete
   undefined8 uVar3;
   char cVar4;
   int iVar5;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_00;
   long *plVar6;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_01;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_02;
   hkpCollidableCollidableFilter *phVar7;
   uint uVar8;
   uint uVar9;
@@ -65,9 +69,9 @@ LAB_01263c2b:
     local_68 = *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18);
     if ((*(int *)(phVar10 + 0x10) < (int)uVar8) ||
        (*(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x20) < local_68 + (int)uVar8)) {
-      local_68 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar10,uVar8)
-      ;
+      hkLifoAllocator::allocateFromNewSlab(phVar10,uVar8);
       phVar10 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      local_68 = extraout_RAX_01;
     }
     else {
       *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18) = local_68 + (int)uVar8;
@@ -85,10 +89,10 @@ LAB_01263c2b:
     if ((*(int *)(phVar10 + 0x10) < (int)uVar9) ||
        (local_b8 = local_48 + (int)uVar9,
        *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x20) < local_b8)) {
-      local_48 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar10,uVar9)
-      ;
+      hkLifoAllocator::allocateFromNewSlab(phVar10,uVar9);
       phVar10 = *(hkLifoAllocator **)*in_FS_OFFSET;
       local_b8 = *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18);
+      local_48 = extraout_RAX_02;
     }
     else {
       *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18) = local_b8;
@@ -101,10 +105,11 @@ LAB_01263c2b:
   if ((iVar5 < (int)uVar9) ||
      (phVar12 = local_b8 + (int)uVar9, *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x20) < phVar12)
      ) {
-    local_b8 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar10,uVar9);
+    hkLifoAllocator::allocateFromNewSlab(phVar10,uVar9);
     phVar10 = *(hkLifoAllocator **)*in_FS_OFFSET;
     phVar12 = *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18);
     iVar5 = *(int *)(phVar10 + 0x10);
+    local_b8 = extraout_RAX;
   }
   else {
     *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18) = phVar12;
@@ -112,7 +117,8 @@ LAB_01263c2b:
   uVar8 = param_2 * 8 + 0x7fU & 0xffffff80;
   if ((iVar5 < (int)uVar8) ||
      (*(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x20) < phVar12 + (int)uVar8)) {
-    phVar12 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar10,uVar8);
+    hkLifoAllocator::allocateFromNewSlab(phVar10,uVar8);
+    phVar12 = extraout_RAX_00;
   }
   else {
     *(hkpTypedBroadPhaseHandlePair **)(phVar10 + 0x18) = phVar12 + (int)uVar8;

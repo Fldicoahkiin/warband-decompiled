@@ -14,6 +14,7 @@ hkcdDynamicAabbTree::castRay
   undefined1 auVar3 [16];
   uint uVar4;
   undefined4 uVar5;
+  void *extraout_RAX;
   undefined8 *in_FS_OFFSET;
   undefined1 in_XMM3 [16];
   undefined1 auVar6 [16];
@@ -81,7 +82,8 @@ hkcdDynamicAabbTree::castRay
   local_78 = *(void **)(phVar2 + 0x18);
   local_98 = param_3;
   if ((*(int *)(phVar2 + 0x10) < 0x100) || (*(ulong *)(phVar2 + 0x20) < (long)local_78 + 0x100U)) {
-    local_78 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,0x100);
+    local_78 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar2 + 0x18) = (long)local_78 + 0x100U;

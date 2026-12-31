@@ -56,7 +56,7 @@ bool __thiscall Agent::agent_is_visible(Agent *this,int param_1,rglBody_part *pa
   if (fVar7 * fVar7 + fVar8 * fVar8 + fVar10 * fVar10 <= 90000.0) {
     bVar6 = false;
     if ((*(long *)(this + 0xa38) == 0) || (*(long *)(lVar5 + 0xa38) == 0)) goto LAB_0107e9da;
-    get_ai_eye((rglVec3 *)this,(rglVec3 *)&local_f8);
+    get_ai_eye(this,(rglVec3 *)&local_f8,(rglVec3 *)&local_e8);
     lVar5 = *(long *)(lVar5 + 0xa38);
     lVar2 = *(long *)(*(long *)(lVar5 + 0x338) + 8);
     fVar7 = *(float *)(lVar2 + 0x1540);

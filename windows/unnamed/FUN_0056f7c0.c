@@ -8,7 +8,7 @@ undefined4 * FUN_0056f7c0(undefined4 *param_1,undefined4 *param_2,undefined4 *pa
   }
   do {
     *param_3 = *param_1;
-    FUN_00452fb0(param_1 + 1);
+    FUN_00452fb0(param_3 + 1,param_1 + 1);
     param_3[0x25] = param_1[0x25];
     param_3[0x26] = param_1[0x26];
     param_3[0x27] = param_1[0x27];

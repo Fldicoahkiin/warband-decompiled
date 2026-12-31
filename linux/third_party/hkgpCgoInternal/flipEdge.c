@@ -18,6 +18,7 @@ void __thiscall hkgpCgoInternal::flipEdge(hkgpCgoInternal *this,EdgeInfo *param_
   long lVar11;
   byte bVar12;
   sbyte sVar13;
+  undefined8 extraout_RDX;
   ulong uVar14;
   ulong *puVar15;
   long *plVar16;
@@ -31,7 +32,6 @@ void __thiscall hkgpCgoInternal::flipEdge(hkgpCgoInternal *this,EdgeInfo *param_
   long *plVar24;
   long lVar25;
   long lVar26;
-  undefined1 auVar27 [16];
   uint local_160;
   undefined8 **local_108 [2];
   Triangle *local_f8;
@@ -66,7 +66,8 @@ void __thiscall hkgpCgoInternal::flipEdge(hkgpCgoInternal *this,EdgeInfo *param_
   ulong local_58;
   uint local_50;
   undefined4 uStack_4c;
-  undefined1 local_48 [16];
+  Triangle *local_48;
+  undefined8 local_40;
   
   iVar20 = *(int *)(param_1 + 8);
   local_f0 = *(undefined8 *)(param_1 + 8);
@@ -103,16 +104,16 @@ void __thiscall hkgpCgoInternal::flipEdge(hkgpCgoInternal *this,EdgeInfo *param_
   lVar21 = (long)*(int *)(*(long *)(uVar22 + 0x10 + (long)(int)local_160 * 8) + 0x10) * 0x40 +
            lVar21;
   local_f8 = (Triangle *)lVar19;
-  auVar27 = hkgpIndexedMesh::flipEdge(this + 0x60,lVar19,local_f0);
-  pTVar9 = auVar27._0_8_;
-  lVar10 = (long)auVar27._8_4_ + 4;
+  pTVar9 = (Triangle *)hkgpIndexedMesh::flipEdge(this + 0x60,lVar19,local_f0);
+  lVar10 = (long)(int)extraout_RDX + 4;
   uVar1 = *(ulong *)(pTVar9 + lVar10 * 8 + 8);
-  local_f0 = CONCAT44(local_f0._4_4_,auVar27._8_4_);
+  local_f0 = CONCAT44(local_f0._4_4_,(int)extraout_RDX);
   uVar14 = uVar1 & 0xfffffffffffffffc;
   local_f8 = pTVar9;
-  local_48 = auVar27;
+  local_48 = pTVar9;
+  local_40 = extraout_RDX;
   setEdgeInfo(this,pTVar9,local_f0,param_1);
-  bVar12 = auVar27[8] * '\x02';
+  bVar12 = (char)extraout_RDX * '\x02';
   uVar3 = 9 >> (bVar12 & 0x1f);
   local_70 = uVar3 & 3;
   local_78 = pTVar9;
@@ -126,9 +127,9 @@ void __thiscall hkgpCgoInternal::flipEdge(hkgpCgoInternal *this,EdgeInfo *param_
   local_50 = uVar3 & 3;
   local_58 = uVar14;
   setEdgeInfo(this,uVar14,CONCAT44(uStack_4c,uVar3) & 0xffffffff00000003,uVar8);
-  local_48._8_8_ = CONCAT44(local_48._12_4_,0x12 >> sVar13) & 0xffffffff00000003;
-  local_48._0_8_ = uVar14;
-  setEdgeInfo(this,uVar14,local_48._8_8_,uVar5);
+  local_40 = CONCAT44(local_40._4_4_,0x12 >> sVar13) & 0xffffffff00000003;
+  local_48 = (Triangle *)uVar14;
+  setEdgeInfo(this,uVar14,local_40,uVar5);
   updatePlane(this,pTVar9);
   updatePlane(this,(Triangle *)(*(ulong *)(pTVar9 + lVar10 * 8 + 8) & 0xfffffffffffffffc));
   iVar20 = *(int *)(lVar26 + 0x18);

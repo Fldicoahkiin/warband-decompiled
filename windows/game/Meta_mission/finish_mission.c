@@ -13,7 +13,7 @@ void __fastcall FUN_005a4970(int param_1)
   int iVar8;
   undefined4 uVar9;
   
-  uVar4 = FUN_0040f7b0();
+  uVar4 = FUN_0040f7b0((int *)(param_1 + 4));
   if ((int)uVar4 < *(int *)(param_1 + 4)) {
     iVar6 = DAT_008b82a0;
     do {

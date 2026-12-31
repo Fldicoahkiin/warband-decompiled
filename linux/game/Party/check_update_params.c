@@ -18,11 +18,10 @@ void __thiscall Party::check_update_params(Party *this)
   long lVar11;
   uint uVar12;
   long in_FS_OFFSET;
-  undefined4 uVar13;
+  float fVar13;
   float fVar14;
   float fVar15;
   float fVar16;
-  float fVar17;
   int local_17c;
   int local_178 [3];
   float local_16c;
@@ -37,8 +36,8 @@ void __thiscall Party::check_update_params(Party *this)
     if (this[0x289] == (Party)0x0) goto LAB_00e74489;
   }
   else {
-    uVar13 = compute_party_speed(this);
-    *(undefined4 *)(this + 0x280) = uVar13;
+    fVar13 = compute_party_speed(this);
+    *(float *)(this + 0x280) = fVar13;
     update_speed_multiplier(this);
     this[0x288] = (Party)0x0;
     this[0x289] = (Party)0x1;
@@ -51,42 +50,42 @@ void __thiscall Party::check_update_params(Party *this)
             (cur_game,*(int *)(this + 0xc),&local_17c,local_178 + 1,local_178,local_178 + 2);
   pGVar1 = cur_game;
   lVar5 = (long)*(int *)(this + 0x214) * 0xd48 + *(long *)(cur_game + 0x141f8);
-  fVar14 = *(float *)(lVar5 + 0x140);
+  fVar13 = *(float *)(lVar5 + 0x140);
   if (module_ini_options._372_4_ == 0) {
-    if (-0.0001 <= fVar14) {
-      if (fVar14 <= 0.0001) {
-        fVar17 = 1.0;
-        fVar15 = 1.0;
+    if (-0.0001 <= fVar13) {
+      if (fVar13 <= 0.0001) {
         fVar16 = 1.0;
+        fVar14 = 1.0;
+        fVar15 = 1.0;
       }
       else {
-        fVar16 = 1.0 - fVar14;
-        fVar17 = fVar16 * 0.65 + fVar14 * 0.2;
-        fVar15 = fVar16 * 0.95 + fVar14;
-        fVar16 = fVar14 * 0.5 + fVar16 * 0.75;
+        fVar15 = 1.0 - fVar13;
+        fVar16 = fVar15 * 0.65 + fVar13 * 0.2;
+        fVar14 = fVar15 * 0.95 + fVar13;
+        fVar15 = fVar13 * 0.5 + fVar15 * 0.75;
       }
     }
     else {
-      fVar15 = (fVar14 + 1.0) * 0.65 + -fVar14 * 0.0;
-      fVar16 = (fVar14 + 1.0) * 0.95 + -fVar14 * 0.95;
-      fVar17 = fVar15;
+      fVar14 = (fVar13 + 1.0) * 0.65 + -fVar13 * 0.0;
+      fVar15 = (fVar13 + 1.0) * 0.95 + -fVar13 * 0.95;
+      fVar16 = fVar14;
     }
     if (*(int *)(this + 0x210) == 0) {
-      fVar16 = fVar16 * 0.65 + 0.2;
       fVar15 = fVar15 * 0.65 + 0.2;
-      fVar17 = fVar17 * 0.65 * 0.7 + 0.2;
+      fVar14 = fVar14 * 0.65 + 0.2;
+      fVar16 = fVar16 * 0.65 * 0.7 + 0.2;
     }
     uVar8 = 0xffff0000;
-    uVar12 = (uint)(long)(fVar16 * 256.0);
+    uVar12 = (uint)(long)(fVar15 * 256.0);
     if (uVar12 < 0xff) {
       uVar8 = uVar12 << 0x10 | 0xff000000;
     }
-    uVar3 = (uint)(long)(fVar15 * 256.0);
+    uVar3 = (uint)(long)(fVar14 * 256.0);
     uVar12 = 0xff00;
     if (uVar3 < 0xff) {
       uVar12 = uVar3 << 8;
     }
-    uVar3 = (uint)(long)(fVar17 * 256.0);
+    uVar3 = (uint)(long)(fVar16 * 256.0);
     if (0xfe < uVar3) {
       uVar3 = 0xff;
     }
@@ -106,7 +105,7 @@ LAB_00e7472d:
     uVar3 = uVar3 | 0xff000000;
     if (*(int *)(this + 0xc) == *(int *)(pGVar1 + 0x738)) goto LAB_00e7472d;
 LAB_00e74579:
-    if ((((byte)this[0x25a] & 4) != 0) && (uVar3 = 0xffaa22dd, -0.01 <= fVar14)) {
+    if ((((byte)this[0x25a] & 4) != 0) && (uVar3 = 0xffaa22dd, -0.01 <= fVar13)) {
       uVar3 = 0xff22aaff;
     }
   }
@@ -211,11 +210,11 @@ LAB_00e74761:
       rglString::~rglString((rglString *)&local_168);
     }
     uVar6 = *(ulong *)(this + 600);
-    fVar14 = 0.0;
+    fVar13 = 0.0;
     if ((((uVar6 & 0x3000) == 0) && (*(long *)(this + 0x5360) != 0)) &&
        (*(int *)((long)*(int *)(*(long *)(this + 0x5360) + 8) * 0x90 +
                  *(long *)(*(long *)(basic_game._31976_8_ + 0x130) + 0x18) + 0x24) - 10U < 4)) {
-      fVar14 = 0.75;
+      fVar13 = 0.75;
     }
     local_160 = 0.35;
     if (((uVar6 & 0x3000) != 0) && (local_160 = 0.7, ((uint)uVar6 & 0x3000) == 0x1000)) {
@@ -223,7 +222,7 @@ LAB_00e74761:
     }
     local_160 = local_160 +
                 (float)(-(uint)(*(float *)(basic_game._31976_8_ + 0x3b8) < -0.8) & 0x3fc00000) +
-                fVar14;
+                fVar13;
     local_168 = 0.0;
     local_164 = 0.5;
     rglMesh::translate_vertices(*(rglMesh **)(this + 0x53f0),(rglTrueVec3 *)&local_168);

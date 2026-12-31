@@ -19,7 +19,9 @@ void __thiscall FUN_00477a80(int param_1,uint param_2,char *param_3)
                (param_2 & 0xf) * 0x6200) != 0) && (DAT_00a6f3a8 != 0)) {
     uVar3 = FUN_0073d1d0();
     FUN_004277e0(uVar3);
-    FUN_00644830();
+    FUN_00644830(*(undefined4 **)
+                  (*(int *)(*(int *)(param_1 + 0x20) + (param_2 >> 4) * 4) + 0x6b0 +
+                  (param_2 & 0xf) * 0x6200));
     *(undefined4 *)
      (*(int *)(*(int *)(param_1 + 0x20) + (param_2 >> 4) * 4) + 0x6b0 + (param_2 & 0xf) * 0x6200) =
          0;
@@ -69,7 +71,7 @@ void __thiscall FUN_00477a80(int param_1,uint param_2,char *param_3)
     (&DAT_00de9008)[*(int *)(*(int *)(*(int *)(param_1 + 0x20) + iVar1) + 0x38 + iVar4) * 0x10210] =
          0;
   }
-  FUN_00477330(param_2);
+  FUN_00477330((void *)(param_1 + 4),param_2);
   if (*(uint *)(param_1 + 0x94) == param_2) {
     *(undefined4 *)(param_1 + 0x94) = 0xffffffff;
     *(undefined4 *)(param_1 + 0x50920) = 0;

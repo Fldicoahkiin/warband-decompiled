@@ -3,7 +3,7 @@
 /* hkStaticClassNameRegistry::getClasses(hkArray<hkClass const*, hkContainerHeapAllocator>&) const
     */
 
-void __thiscall
+long __thiscall
 hkStaticClassNameRegistry::getClasses(hkStaticClassNameRegistry *this,hkArray *param_1)
 
 {
@@ -51,6 +51,6 @@ hkStaticClassNameRegistry::getClasses(hkStaticClassNameRegistry *this,hkArray *p
     lVar5 = lVar4;
     lVar3 = *(long *)(*(long *)(this + 0x18) + lVar4);
   }
-  return;
+  return lVar4;
 }
 

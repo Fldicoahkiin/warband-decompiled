@@ -18,9 +18,10 @@ hkpListAgent::processCollision
   float fVar7;
   float fVar8;
   ulong uVar9;
-  void *pvVar10;
-  long lVar11;
-  uint uVar12;
+  void *extraout_RAX;
+  long lVar10;
+  uint uVar11;
+  void *pvVar12;
   int iVar13;
   uint uVar14;
   undefined8 *in_FS_OFFSET;
@@ -58,45 +59,46 @@ hkpListAgent::processCollision
   uVar2 = *(uint *)(lVar3 + 0x30);
   uVar14 = uVar2 * 4 + 0x83 & 0xffffff80;
   phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  pvVar10 = *(void **)(phVar6 + 0x18);
+  pvVar12 = *(void **)(phVar6 + 0x18);
   if ((*(int *)(phVar6 + 0x10) < (int)uVar14) ||
-     (uVar9 = (long)(int)uVar14 + (long)pvVar10, *(ulong *)(phVar6 + 0x20) < uVar9)) {
-    pvVar10 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,uVar14);
+     (uVar9 = (long)(int)uVar14 + (long)pvVar12, *(ulong *)(phVar6 + 0x20) < uVar9)) {
+    hkLifoAllocator::allocateFromNewSlab(phVar6,uVar14);
+    pvVar12 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = uVar9;
   }
   if ((int)uVar2 < 1) {
-    lVar11 = 0;
+    lVar10 = 0;
   }
   else {
-    uVar12 = 0;
+    uVar11 = 0;
     iVar13 = 0;
     do {
-      while ((0xff < uVar12 ||
-             ((*(uint *)(lVar3 + 0x60 + (ulong)(uVar12 >> 5) * 4) & 1 << ((byte)uVar12 & 0x1f)) != 0
+      while ((0xff < uVar11 ||
+             ((*(uint *)(lVar3 + 0x60 + (ulong)(uVar11 >> 5) * 4) & 1 << ((byte)uVar11 & 0x1f)) != 0
              ))) {
-        lVar11 = (long)iVar13;
+        lVar10 = (long)iVar13;
         iVar13 = iVar13 + 1;
-        *(uint *)((long)pvVar10 + lVar11 * 4) = uVar12;
-        uVar12 = uVar12 + 1;
-        if (uVar12 == uVar2) goto LAB_012095f9;
+        *(uint *)((long)pvVar12 + lVar10 * 4) = uVar11;
+        uVar11 = uVar11 + 1;
+        if (uVar11 == uVar2) goto LAB_012095f9;
       }
-      uVar12 = uVar12 + 1;
-    } while (uVar12 != uVar2);
+      uVar11 = uVar11 + 1;
+    } while (uVar11 != uVar2);
 LAB_012095f9:
-    lVar11 = (long)iVar13 << 2;
+    lVar10 = (long)iVar13 << 2;
   }
-  *(undefined4 *)((long)pvVar10 + lVar11) = 0xffffffff;
-  hkAgent1nMachine_Process(this + 0x20,&local_c8,lVar3 + 0x18,pvVar10,param_4);
+  *(undefined4 *)((long)pvVar12 + lVar10) = 0xffffffff;
+  hkAgent1nMachine_Process(this + 0x20,&local_c8,lVar3 + 0x18,pvVar12,param_4);
   phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
   if (((*(int *)(phVar6 + 0x10) < (int)uVar14) ||
-      (*(long *)(phVar6 + 0x18) != (long)(int)uVar14 + (long)pvVar10)) ||
-     (pvVar10 == *(void **)(phVar6 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar6,pvVar10,uVar14);
+      (*(long *)(phVar6 + 0x18) != (long)(int)uVar14 + (long)pvVar12)) ||
+     (pvVar12 == *(void **)(phVar6 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar6,pvVar12,uVar14);
   }
   else {
-    *(void **)(phVar6 + 0x18) = pvVar10;
+    *(void **)(phVar6 + 0x18) = pvVar12;
   }
   return;
 }

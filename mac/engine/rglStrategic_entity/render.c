@@ -32,14 +32,13 @@ void FUN_100a67c4a(long param_1,long param_2,undefined8 param_3)
   float fVar27;
   float fVar28;
   float fVar29;
+  two_doubles tVar30;
   undefined1 auStack_101a0 [16];
   undefined8 uStack_10190;
   undefined8 uStack_10188;
   undefined **ppuStack_10180;
-  undefined4 uStack_10178;
-  undefined4 uStack_10174;
-  undefined4 uStack_10170;
-  undefined4 uStack_1016c;
+  undefined8 uStack_10178;
+  undefined8 uStack_10170;
   undefined8 uStack_10168;
   undefined4 uStack_10160;
   undefined4 uStack_1015c;
@@ -48,8 +47,8 @@ void FUN_100a67c4a(long param_1,long param_2,undefined8 param_3)
   ulong uStack_10148;
   undefined8 uStack_10140;
   ulong uStack_10138;
-  undefined8 uStack_10130;
-  ulong uStack_10128;
+  double dStack_10130;
+  double dStack_10128;
   undefined8 uStack_10120;
   ulong uStack_10118;
   float fStack_100f0;
@@ -129,18 +128,15 @@ LAB_100a67d3e:
             if (fVar26 * fVar26 + fVar27 * fVar27 + fVar24 * fVar24 < *(float *)(lVar17 + 0xdc)) {
               fVar24 = *(float *)(param_1 + 0x9c) - *(float *)(param_1 + 0x2e4);
               fVar26 = *(float *)(param_1 + 0x98) - *(float *)(param_1 + 0x2e0);
-              fVar22 = *(float *)(param_1 + 0xa0) - *(float *)(param_1 + 0x2e8);
-              fVar27 = *(float *)(param_1 + 0xd0) * 0.2;
-              uVar13 = (ulong)(uint)fVar27;
+              fVar27 = *(float *)(param_1 + 0xa0) - *(float *)(param_1 + 0x2e8);
               fStack_10080 = fVar29;
               fStack_1007c = fVar28;
-              if (fVar27 < SQRT(fVar22 * fVar22 + fVar24 * fVar24 + fVar26 * fVar26)) {
+              if (*(float *)(param_1 + 0xd0) * 0.2 <
+                  SQRT(fVar27 * fVar27 + fVar24 * fVar24 + fVar26 * fVar26)) {
                 FUN_10090c784(param_1,&fStack_100d8,auStack_101a0);
                 auStack_10098 = ZEXT416(*(uint *)(param_1 + 0xd0));
-                uStack_10178 = 0xffffffff;
-                uStack_10174 = 8;
-                uStack_10170 = 0xffffffff;
-                uStack_1016c = 100000000;
+                uStack_10178 = 0x8ffffffff;
+                uStack_10170 = 0x5f5e100ffffffff;
                 uStack_10168 = 0xfa0a1f0005f5e100;
                 uStack_10160 = 0xfa0a1f00;
                 uStack_10140 = 0;
@@ -149,26 +145,27 @@ LAB_100a67d3e:
                 uStack_10150 = 0;
                 uStack_10158 = 0;
                 ppuStack_10180 = &PTR_FUN_1012c2418;
-                uStack_10130 = FUN_1008e15d6(param_1 + 0x68,param_1 + 0xf4);
+                tVar30 = FUN_1008e15d6((undefined8 *)(param_1 + 0x68),(float *)(param_1 + 0xf4));
+                dStack_10128 = tVar30.high;
                 fVar28 = (float)auStack_10098._0_4_ * 3.0;
-                uStack_10120 = CONCAT44((float)((ulong)uStack_10130 >> 0x20) - fVar28 * fStack_100b4
-                                        ,(float)uStack_10130 - fVar28 * fStack_100b8);
+                uStack_10120 = CONCAT44(tVar30.low._4_4_ - fVar28 * fStack_100b4,
+                                        tVar30.low._0_4_ - fVar28 * fStack_100b8);
                 fStack_100f0 = *(float *)(param_1 + 0xd0) * 1.1;
-                uVar18 = CONCAT44((int)(uVar13 >> 0x20),(float)uVar13 - fVar28 * fStack_100b0);
-                uStack_10128 = uVar13;
-                uStack_10118 = uVar18;
+                dStack_10130 = tVar30.low;
+                uVar13 = CONCAT44(tVar30.high._4_4_,tVar30.high._0_4_ - fVar28 * fStack_100b0);
+                uStack_10118 = uVar13;
                 (*(code *)ppuStack_10180[0xf])();
                 uStack_10150 = (*(code *)ppuStack_10180[0xd])();
-                uVar13 = CONCAT44((int)(uVar18 >> 0x20),(float)uVar18 + -0.1);
+                uVar18 = CONCAT44((int)(uVar13 >> 0x20),(float)uVar13 + -0.1);
                 uStack_100e8 = CONCAT44((float)((ulong)uStack_10150 >> 0x20) + -0.1,
                                         (float)uStack_10150 + -0.1);
-                uStack_10148 = uVar18;
-                uStack_100e0 = uVar13;
+                uStack_10148 = uVar13;
+                uStack_100e0 = uVar18;
                 uStack_10140 = (*(code *)ppuStack_10180[0xe])();
-                uStack_10188 = CONCAT44((int)(uVar13 >> 0x20),(float)uVar13 + 0.1);
+                uStack_10188 = CONCAT44((int)(uVar18 >> 0x20),(float)uVar18 + 0.1);
                 uStack_10190 = CONCAT44((float)((ulong)uStack_10140 >> 0x20) + 0.1,
                                         (float)uStack_10140 + 0.1);
-                uStack_10138 = uVar13;
+                uStack_10138 = uVar18;
                 FUN_100a3d8f0(*(undefined8 *)(param_1 + 8),&uStack_100e8,&uStack_10190,0x1200104,
                               &uStack_10038,&iStack_10084);
                 *(undefined4 *)(param_1 + 0x2dc) = 0;
@@ -372,8 +369,8 @@ LAB_100a68640:
                     local_ff48 = uStack_10158;
                     local_ff50 = CONCAT44(uStack_1015c,uStack_10160);
                     local_ff58 = uStack_10168;
-                    local_ff60 = CONCAT44(uStack_1016c,uStack_10170);
-                    local_ff68 = CONCAT44(uStack_10174,uStack_10178);
+                    local_ff60 = uStack_10170;
+                    local_ff68 = uStack_10178;
                     local_ff70 = ppuStack_10180;
                     FUN_100907c2e(&uStack_10038);
                     _memcpy((void *)(*(long *)(param_1 + 0x2f8) + 0xb8),&uStack_10038,0x128);

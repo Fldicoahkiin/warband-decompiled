@@ -18,15 +18,14 @@ hkpAngularDashpotAction::applyAction(hkpAngularDashpotAction *this,hkStepInfo *p
   float fVar8;
   float fVar9;
   float fVar10;
-  undefined8 uVar11;
+  float fVar11;
   float fVar12;
+  undefined1 extraout_var [12];
   float fVar13;
-  undefined8 extraout_XMM0_Qb;
   float fVar14;
   float fVar15;
   float fVar16;
   float fVar17;
-  float fVar18;
   float local_38;
   float fStack_34;
   float fStack_30;
@@ -48,16 +47,16 @@ hkpAngularDashpotAction::applyAction(hkpAngularDashpotAction *this,hkStepInfo *p
   fVar8 = *(float *)(this_00 + 0x1ec);
   fVar10 = *(float *)(param_1 + 8);
   fVar9 = *(float *)(this_01 + 0x1e0);
-  fVar12 = *(float *)(this_01 + 0x1e4);
-  fVar13 = *(float *)(this_01 + 0x1e8);
-  fVar14 = *(float *)(this_01 + 0x1ec);
-  fVar18 = fVar4 * fVar8 - (fVar3 * fVar7 + fVar2 * fVar6 + fVar1 * fVar5);
-  fVar15 = -((fVar3 * fVar6 - fVar7 * fVar2) + fVar8 * fVar1 + fVar4 * fVar5);
-  fVar16 = -((fVar1 * fVar7 - fVar5 * fVar3) + fVar8 * fVar2 + fVar4 * fVar6);
-  fVar17 = -((fVar2 * fVar5 - fVar6 * fVar1) + fVar8 * fVar3 + fVar4 * fVar7);
-  local_38 = (fVar17 * fVar12 - fVar13 * fVar16) + fVar14 * fVar15 + fVar18 * fVar9;
-  fStack_34 = (fVar15 * fVar13 - fVar9 * fVar17) + fVar14 * fVar16 + fVar18 * fVar12;
-  fStack_30 = (fVar16 * fVar9 - fVar12 * fVar15) + fVar14 * fVar17 + fVar18 * fVar13;
+  fVar11 = *(float *)(this_01 + 0x1e4);
+  fVar12 = *(float *)(this_01 + 0x1e8);
+  fVar13 = *(float *)(this_01 + 0x1ec);
+  fVar17 = fVar4 * fVar8 - (fVar3 * fVar7 + fVar2 * fVar6 + fVar1 * fVar5);
+  fVar14 = -((fVar3 * fVar6 - fVar7 * fVar2) + fVar8 * fVar1 + fVar4 * fVar5);
+  fVar15 = -((fVar1 * fVar7 - fVar5 * fVar3) + fVar8 * fVar2 + fVar4 * fVar6);
+  fVar16 = -((fVar2 * fVar5 - fVar6 * fVar1) + fVar8 * fVar3 + fVar4 * fVar7);
+  local_38 = (fVar16 * fVar11 - fVar12 * fVar15) + fVar13 * fVar14 + fVar17 * fVar9;
+  fStack_34 = (fVar14 * fVar12 - fVar9 * fVar16) + fVar13 * fVar15 + fVar17 * fVar11;
+  fStack_30 = (fVar15 * fVar9 - fVar11 * fVar14) + fVar13 * fVar16 + fVar17 * fVar12;
   fVar1 = *(float *)(this_01 + 0x240);
   fVar2 = *(float *)(this_01 + 0x244);
   fVar3 = *(float *)(this_01 + 0x248);
@@ -66,26 +65,26 @@ hkpAngularDashpotAction::applyAction(hkpAngularDashpotAction *this,hkStepInfo *p
   fVar6 = *(float *)(this_00 + 0x244);
   fVar7 = *(float *)(this_00 + 0x248);
   fVar8 = *(float *)(this_00 + 0x24c);
-  fStack_2c = fVar18 * fVar14 - (fVar17 * fVar13 + fVar16 * fVar12 + fVar15 * fVar9);
-  uVar11 = hkQuaternionf::getAngleSr((hkQuaternionf *)&local_38);
-  if ((float)uVar11 <= 0.001) {
+  fStack_2c = fVar17 * fVar13 - (fVar16 * fVar12 + fVar15 * fVar11 + fVar14 * fVar9);
+  fVar9 = hkQuaternionf::getAngleSr((hkQuaternionf *)&local_38);
+  if (fVar9 <= 0.001) {
     fVar9 = 0.0;
+    fVar11 = 0.0;
     fVar12 = 0.0;
     fVar13 = 0.0;
-    fVar14 = 0.0;
   }
   else {
-    fVar9 = (float)uVar11 * local_38;
-    fVar12 = (float)((ulong)uVar11 >> 0x20) * fStack_34;
-    fVar13 = (float)extraout_XMM0_Qb * fStack_30;
-    fVar14 = (float)((ulong)extraout_XMM0_Qb >> 0x20) * fStack_2c;
+    fVar9 = fVar9 * local_38;
+    fVar11 = extraout_var._0_4_ * fStack_34;
+    fVar12 = extraout_var._4_4_ * fStack_30;
+    fVar13 = extraout_var._8_4_ * fStack_2c;
   }
-  fVar15 = *(float *)(this + 0x50) * fVar10 * 200.0;
+  fVar14 = *(float *)(this + 0x50) * fVar10 * 200.0;
   fVar10 = *(float *)(this + 0x54) * fVar10 * 200.0;
-  local_28 = fVar15 * fVar9 + fVar10 * (fVar1 - fVar5);
-  fStack_24 = fVar15 * fVar12 + fVar10 * (fVar2 - fVar6);
-  fStack_20 = fVar15 * fVar13 + fVar10 * (fVar3 - fVar7);
-  fStack_1c = fVar15 * fVar14 + fVar10 * (fVar4 - fVar8);
+  local_28 = fVar14 * fVar9 + fVar10 * (fVar1 - fVar5);
+  fStack_24 = fVar14 * fVar11 + fVar10 * (fVar2 - fVar6);
+  fStack_20 = fVar14 * fVar12 + fVar10 * (fVar3 - fVar7);
+  fStack_1c = fVar14 * fVar13 + fVar10 * (fVar4 - fVar8);
   hkpEntity::activate(this_00);
   (**(code **)(*(long *)(this_00 + 0x150) + 0xd0))(this_00 + 0x150,&local_28);
   local_28 = -local_28;

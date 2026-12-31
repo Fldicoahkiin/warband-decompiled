@@ -41,7 +41,7 @@ int __thiscall FUN_00425c90(int *param_1,int param_2)
       local_40 = local_18 * local_2c - local_28 * local_1c;
       local_3c = local_20 * local_28 - local_30 * local_18;
       local_38 = local_1c * local_30 - local_20 * local_2c;
-      FUN_0040f340();
+      FUN_0040f340(&local_40);
       local_30 = local_1c * local_38 - local_18 * local_3c;
       local_2c = local_40 * local_18 - local_20 * local_38;
       local_28 = local_3c * local_20 - local_1c * local_40;

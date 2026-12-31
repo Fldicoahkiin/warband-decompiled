@@ -1,6 +1,6 @@
 // FUN_1009c6cb8  macOS 0x1009c6cb8
 
-void FUN_1009c6cb8(long param_1)
+int FUN_1009c6cb8(long param_1)
 
 {
   uint uVar1;
@@ -30,6 +30,6 @@ void FUN_1009c6cb8(long param_1)
   *(uint *)(param_1 + 4 + lVar5 * 8) = uVar1;
   *(int *)(param_1 + 0x138b8) = *(int *)(param_1 + 0x138b8) + 1;
   *(int *)(param_1 + 0x138f0) = iVar2 + 1;
-  return;
+  return iVar2;
 }
 

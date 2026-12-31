@@ -13,8 +13,8 @@ void hkpKeyFrameUtility::applyHardKeyFrame
   undefined4 in_EAX;
   uint uVar4;
   undefined4 uVar5;
+  undefined4 extraout_EAX;
   float fVar6;
-  float extraout_XMM0_Da;
   float extraout_XMM0_Db;
   float extraout_XMM0_Dc;
   float extraout_XMM0_Dd;
@@ -111,62 +111,63 @@ void hkpKeyFrameUtility::applyHardKeyFrame
   fStack_1c = fVar19 * (float)0x3f000000 * ((float)0x40400000 - fVar13 * fVar19 * fVar19) *
               fStack_1c;
   if (1.4210855e-14 < fStack_20 * fStack_20 + fStack_24 * fStack_24 + local_28 * local_28) {
-    uVar5 = hkQuaternionf::getAngleSr((hkQuaternionf *)&local_28);
-    fVar6 = local_28 * local_28;
-    fVar11 = fStack_24 * fStack_24;
-    fVar12 = fStack_20 * fStack_20;
-    auVar20._0_4_ = fVar11 + fVar6;
-    auVar20._4_4_ = fVar11 + fVar6;
-    auVar20._8_4_ = fVar11 + fVar6;
-    auVar20._12_4_ = fVar11 + fVar6;
-    fVar6 = fVar12 + auVar20._0_4_;
-    fVar11 = fVar12 + auVar20._4_4_;
-    fVar13 = fVar12 + auVar20._8_4_;
-    fVar12 = fVar12 + auVar20._12_4_;
-    auVar3._4_4_ = fVar11;
-    auVar3._0_4_ = fVar6;
-    auVar3._8_4_ = fVar13;
-    auVar3._12_4_ = fVar12;
+    fVar6 = hkQuaternionf::getAngleSr((hkQuaternionf *)&local_28);
+    fVar11 = local_28 * local_28;
+    fVar12 = fStack_24 * fStack_24;
+    fVar13 = fStack_20 * fStack_20;
+    auVar20._0_4_ = fVar12 + fVar11;
+    auVar20._4_4_ = fVar12 + fVar11;
+    auVar20._8_4_ = fVar12 + fVar11;
+    auVar20._12_4_ = fVar12 + fVar11;
+    fVar11 = fVar13 + auVar20._0_4_;
+    fVar12 = fVar13 + auVar20._4_4_;
+    fVar9 = fVar13 + auVar20._8_4_;
+    fVar13 = fVar13 + auVar20._12_4_;
+    auVar3._4_4_ = fVar12;
+    auVar3._0_4_ = fVar11;
+    auVar3._8_4_ = fVar9;
+    auVar3._12_4_ = fVar13;
     auVar15 = rsqrtps(auVar20,auVar3);
-    fVar9 = auVar15._0_4_;
-    fVar10 = auVar15._4_4_;
-    fVar18 = auVar15._8_4_;
-    fVar19 = auVar15._12_4_;
-    fVar6 = extraout_XMM0_Da * param_3 *
-            (float)((uint)((float)(~-(uint)(fVar6 <= 0.0) &
-                                  (uint)(fVar9 * (float)0x3f000000 *
-                                        ((float)0x40400000 - fVar6 * fVar9 * fVar9))) * local_28) ^
-                   -(uint)(fStack_1c < 0.0) & 0x80000000);
+    fVar10 = auVar15._0_4_;
+    fVar18 = auVar15._4_4_;
+    fVar19 = auVar15._8_4_;
+    fVar7 = auVar15._12_4_;
+    fVar6 = fVar6 * param_3 *
+            (float)((uint)((float)(~-(uint)(fVar11 <= 0.0) &
+                                  (uint)(fVar10 * (float)0x3f000000 *
+                                        ((float)0x40400000 - fVar11 * fVar10 * fVar10))) * local_28)
+                   ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
     fVar11 = extraout_XMM0_Db * param_3 *
-             (float)((uint)((float)(~-(uint)(fVar11 <= 0.0) &
-                                   (uint)(fVar10 * (float)0x3f000000 *
-                                         ((float)0x40400000 - fVar11 * fVar10 * fVar10))) *
-                           fStack_24) ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
-    fVar13 = extraout_XMM0_Dc * param_3 *
-             (float)((uint)((float)(~-(uint)(fVar13 <= 0.0) &
-                                   (uint)(fVar18 * (float)0x3f000000 *
-                                         ((float)0x40400000 - fVar13 * fVar18 * fVar18))) *
-                           fStack_20) ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
-    fVar12 = extraout_XMM0_Dd * param_3 *
              (float)((uint)((float)(~-(uint)(fVar12 <= 0.0) &
+                                   (uint)(fVar18 * (float)0x3f000000 *
+                                         ((float)0x40400000 - fVar12 * fVar18 * fVar18))) *
+                           fStack_24) ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
+    fVar12 = extraout_XMM0_Dc * param_3 *
+             (float)((uint)((float)(~-(uint)(fVar9 <= 0.0) &
                                    (uint)(fVar19 * (float)0x3f000000 *
-                                         ((float)0x40400000 - fVar12 * fVar19 * fVar19))) *
-                           fStack_1c) ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
+                                         ((float)0x40400000 - fVar9 * fVar19 * fVar19))) * fStack_20
+                           ) ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
+    fVar13 = extraout_XMM0_Dd * param_3 *
+             (float)((uint)((float)(~-(uint)(fVar13 <= 0.0) &
+                                   (uint)(fVar7 * (float)0x3f000000 *
+                                         ((float)0x40400000 - fVar13 * fVar7 * fVar7))) * fStack_1c)
+                    ^ -(uint)(fStack_1c < 0.0) & 0x80000000);
     local_38 = CONCAT44(fVar11,fVar6);
-    uStack_30 = CONCAT44(fVar12,fVar13);
+    uStack_30 = CONCAT44(fVar13,fVar12);
+    uVar5 = extraout_EAX;
   }
   else {
     fVar6 = 0.0;
     fVar11 = 0.0;
-    fVar13 = 0.0;
     fVar12 = 0.0;
+    fVar13 = 0.0;
     local_38 = 0;
     uStack_30 = 0;
   }
   auVar2._4_4_ = -(uint)(ABS(*(float *)(param_4 + 0x244) - fVar11) <= 1e-05);
   auVar2._0_4_ = -(uint)(ABS(*(float *)(param_4 + 0x240) - fVar6) <= 1e-05);
-  auVar2._8_4_ = -(uint)(ABS(*(float *)(param_4 + 0x248) - fVar13) <= 1e-05);
-  auVar2._12_4_ = -(uint)(ABS(*(float *)(param_4 + 0x24c) - fVar12) <= 1e-05);
+  auVar2._8_4_ = -(uint)(ABS(*(float *)(param_4 + 0x248) - fVar12) <= 1e-05);
+  auVar2._12_4_ = -(uint)(ABS(*(float *)(param_4 + 0x24c) - fVar13) <= 1e-05);
   uVar4 = movmskps(uVar5,auVar2);
   if ((uVar4 & 7) != 7) {
     hkpEntity::activate((hkpEntity *)param_4);

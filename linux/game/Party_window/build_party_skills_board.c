@@ -67,7 +67,8 @@ void __thiscall Party_window::build_party_skills_board(Party_window *this)
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString((rglString *)&local_388,"_skills");
                     /* try { // try from 00f7e3e1 to 00f7e3e5 has its CatchHandler @ 00f7f527 */
-  rglString::operator+((rglString *)&local_2e8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_2e8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_388);
                     /* try { // try from 00f7e3eb to 00f7e3ef has its CatchHandler @ 00f7f522 */
   this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00f7e400 to 00f7e404 has its CatchHandler @ 00f7f51d */

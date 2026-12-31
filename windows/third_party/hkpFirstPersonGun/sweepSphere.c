@@ -5,8 +5,9 @@ FUN_00747850(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
             undefined4 *param_5)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  LPVOID this;
+  void *this_00;
+  undefined4 *puVar1;
   undefined4 local_100;
   undefined4 local_fc;
   undefined4 local_f8;
@@ -44,10 +45,10 @@ FUN_00747850(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
   undefined4 local_6c;
   undefined1 local_60 [92];
   
-  TlsGetValue(DAT_02dad240);
-  iVar1 = FUN_00645ab0(0x20,0x28);
-  *(undefined2 *)(iVar1 + 4) = 0x20;
-  uVar2 = FUN_0066c4e0(param_3);
+  this = TlsGetValue(DAT_02dad240);
+  this_00 = (void *)FUN_00645ab0(this,0x20,0x28);
+  *(undefined2 *)((int)this_00 + 4) = 0x20;
+  puVar1 = (undefined4 *)FUN_0066c4e0(this_00,param_3);
   local_fc = 0;
   local_f8 = 0;
   local_f4 = 0;
@@ -64,7 +65,7 @@ FUN_00747850(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
   local_cc = param_2[1];
   local_c8 = param_2[2];
   local_c4 = param_2[3];
-  FUN_007454f0(uVar2,&local_100,0);
+  FUN_007454f0(puVar1,&local_100,0);
   local_94 = 0x7f7fffee;
   local_bc = 0x7f7fffee;
   local_70 = 0x34000000;
@@ -76,7 +77,7 @@ FUN_00747850(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
   local_90 = 0;
   local_74 = param_4[3];
   FUN_006a7350(local_60,&local_80,&local_c0,0);
-  FUN_00644830();
+  FUN_00644830(puVar1);
   if (local_90 == 0) {
     param_5[9] = 0;
     *param_5 = *param_4;

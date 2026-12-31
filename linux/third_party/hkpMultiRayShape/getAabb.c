@@ -4,7 +4,9 @@
 /* WARNING: Removing unreachable block (ram,0x01236d62) */
 /* hkpMultiRayShape::getAabb(hkTransformf const&, float, hkAabb&) const */
 
-void hkpMultiRayShape::getAabb(hkTransformf *param_1,float param_2,hkAabb *param_3)
+void __thiscall
+hkpMultiRayShape::getAabb
+          (hkpMultiRayShape *this,hkTransformf *param_1,float param_2,hkAabb *param_3)
 
 {
   int iVar1;
@@ -29,7 +31,6 @@ void hkpMultiRayShape::getAabb(hkTransformf *param_1,float param_2,hkAabb *param
   float fVar20;
   int iVar21;
   undefined1 (*pauVar22) [16];
-  undefined1 (*in_RDX) [16];
   float *pfVar23;
   long in_FS_OFFSET;
   undefined1 auVar24 [16];
@@ -41,7 +42,7 @@ void hkpMultiRayShape::getAabb(hkTransformf *param_1,float param_2,hkAabb *param
   long local_30;
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  iVar1 = *(int *)(param_1 + 0x20);
+  iVar1 = *(int *)(this + 0x20);
   local_258 = (undefined1 (*) [16])local_238;
   local_250 = 0;
   local_24c = -0x7ffffff0;
@@ -53,27 +54,27 @@ void hkpMultiRayShape::getAabb(hkTransformf *param_1,float param_2,hkAabb *param
     }
     hkArrayUtil::_reserve
               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,&local_258,iVar21,0x20);
-    iVar21 = *(int *)(param_1 + 0x20);
+    iVar21 = *(int *)(this + 0x20);
   }
   iVar21 = iVar21 * 2 + -1;
-  fVar2 = *(float *)param_3;
-  fVar3 = *(float *)(param_3 + 4);
-  fVar4 = *(float *)(param_3 + 8);
-  fVar5 = *(float *)(param_3 + 0xc);
-  fVar6 = *(float *)(param_3 + 0x10);
-  fVar7 = *(float *)(param_3 + 0x14);
-  fVar8 = *(float *)(param_3 + 0x18);
-  fVar9 = *(float *)(param_3 + 0x1c);
-  fVar10 = *(float *)(param_3 + 0x20);
-  fVar11 = *(float *)(param_3 + 0x24);
-  fVar12 = *(float *)(param_3 + 0x28);
-  fVar13 = *(float *)(param_3 + 0x2c);
+  fVar2 = *(float *)param_1;
+  fVar3 = *(float *)(param_1 + 4);
+  fVar4 = *(float *)(param_1 + 8);
+  fVar5 = *(float *)(param_1 + 0xc);
+  fVar6 = *(float *)(param_1 + 0x10);
+  fVar7 = *(float *)(param_1 + 0x14);
+  fVar8 = *(float *)(param_1 + 0x18);
+  fVar9 = *(float *)(param_1 + 0x1c);
+  fVar10 = *(float *)(param_1 + 0x20);
+  fVar11 = *(float *)(param_1 + 0x24);
+  fVar12 = *(float *)(param_1 + 0x28);
+  fVar13 = *(float *)(param_1 + 0x2c);
   pauVar22 = local_258 + iVar21;
-  fVar14 = *(float *)(param_3 + 0x30);
-  fVar15 = *(float *)(param_3 + 0x34);
-  fVar16 = *(float *)(param_3 + 0x38);
-  fVar17 = *(float *)(param_3 + 0x3c);
-  pfVar23 = (float *)(*(long *)(param_1 + 0x18) + (long)iVar21 * 0x10);
+  fVar14 = *(float *)(param_1 + 0x30);
+  fVar15 = *(float *)(param_1 + 0x34);
+  fVar16 = *(float *)(param_1 + 0x38);
+  fVar17 = *(float *)(param_1 + 0x3c);
+  pfVar23 = (float *)(*(long *)(this + 0x18) + (long)iVar21 * 0x10);
   do {
     fVar18 = *pfVar23;
     fVar19 = pfVar23[1];
@@ -104,8 +105,8 @@ void hkpMultiRayShape::getAabb(hkTransformf *param_1,float param_2,hkAabb *param
       pauVar22 = pauVar22 + 2;
     } while (iVar21 != iVar1);
   }
-  *in_RDX = auVar25;
-  in_RDX[1] = auVar24;
+  *(undefined1 (*) [16])param_3 = auVar25;
+  *(undefined1 (*) [16])(param_3 + 0x10) = auVar24;
   local_250 = 0;
   if (-1 < local_24c) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))

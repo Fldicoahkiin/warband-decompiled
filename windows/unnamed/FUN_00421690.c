@@ -104,7 +104,7 @@ uint __fastcall FUN_00421690(int param_1)
               pfVar12[1] = local_20;
               local_1c = local_4 + local_10;
               pfVar12[2] = local_1c;
-              FUN_0040f340();
+              FUN_0040f340((float *)(*(int *)(param_1 + 0x19c) + 0x24 + iVar13));
               iVar9 = *(int *)(param_1 + 0x1a0) - *(int *)(param_1 + 0x19c);
               local_30 = local_30 + 1;
               uVar8 = iVar9 * 0x38e38e39;

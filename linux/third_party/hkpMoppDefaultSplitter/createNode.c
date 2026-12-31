@@ -2,7 +2,7 @@
 
 /* hkpMoppDefaultSplitter::createNode() */
 
-void __thiscall hkpMoppDefaultSplitter::createNode(hkpMoppDefaultSplitter *this)
+undefined8 * __thiscall hkpMoppDefaultSplitter::createNode(hkpMoppDefaultSplitter *this)
 
 {
   undefined8 *puVar1;
@@ -26,6 +26,6 @@ void __thiscall hkpMoppDefaultSplitter::createNode(hkpMoppDefaultSplitter *this)
   puVar1[0x10] = 0;
   puVar1[0x11] = 0;
   puVar1[0xd] = 0;
-  return;
+  return puVar1;
 }
 

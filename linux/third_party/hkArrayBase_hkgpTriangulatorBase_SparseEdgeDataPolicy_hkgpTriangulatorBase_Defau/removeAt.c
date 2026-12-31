@@ -3,7 +3,7 @@
 /* hkArrayBase<hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,
    hkContainerHeapAllocator>::EdgeDataBox>::removeAt(int) */
 
-void __thiscall
+undefined8 * __thiscall
 hkArrayBase<hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>::EdgeDataBox>
 ::removeAt(hkArrayBase<hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>::EdgeDataBox>
            *this,int param_1)
@@ -12,34 +12,37 @@ hkArrayBase<hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::Def
   int iVar1;
   long lVar2;
   undefined8 uVar3;
-  int iVar4;
-  undefined8 *puVar5;
-  long lVar6;
-  undefined8 *puVar7;
+  uint uVar4;
+  ulong uVar5;
+  undefined8 *puVar6;
+  long lVar7;
+  undefined8 *puVar8;
   
   iVar1 = *(int *)(this + 8);
-  iVar4 = iVar1 + -1;
-  *(int *)(this + 8) = iVar4;
-  if (param_1 != iVar4) {
+  uVar4 = iVar1 - 1;
+  uVar5 = (ulong)uVar4;
+  *(uint *)(this + 8) = uVar4;
+  if (param_1 != uVar4) {
     lVar2 = *(long *)this;
-    puVar7 = (undefined8 *)((long)param_1 * 0x20 + lVar2);
-    lVar6 = (long)iVar1 * 0x20 + lVar2;
-    puVar5 = (undefined8 *)((long)iVar4 * 0x20 + lVar2);
-    if ((puVar7 + 2 <= (undefined8 *)(lVar6 - 0x20U)) || ((undefined8 *)(lVar6 - 0x10U) <= puVar7))
+    puVar8 = (undefined8 *)((long)param_1 * 0x20 + lVar2);
+    lVar7 = (long)iVar1 * 0x20 + lVar2;
+    puVar6 = (undefined8 *)((long)(int)uVar4 * 0x20 + lVar2);
+    if ((puVar8 + 2 <= (undefined8 *)(lVar7 - 0x20U)) || ((undefined8 *)(lVar7 - 0x10U) <= puVar8))
     {
-      uVar3 = *(undefined8 *)(lVar6 + -0x18);
-      *puVar7 = *(undefined8 *)(lVar6 + -0x20);
-      puVar7[1] = uVar3;
-      uVar3 = *(undefined8 *)(lVar6 + -8);
-      puVar7[2] = *(undefined8 *)(lVar6 + -0x10);
-      puVar7[3] = uVar3;
-      return;
+      uVar3 = *(undefined8 *)(lVar7 + -0x18);
+      *puVar8 = *(undefined8 *)(lVar7 + -0x20);
+      puVar8[1] = uVar3;
+      uVar3 = *(undefined8 *)(lVar7 + -8);
+      puVar8[2] = *(undefined8 *)(lVar7 + -0x10);
+      puVar8[3] = uVar3;
+      return puVar6;
     }
-    *puVar7 = *puVar5;
-    puVar7[1] = puVar5[1];
-    puVar7[2] = puVar5[2];
-    puVar7[3] = puVar5[3];
+    *puVar8 = *puVar6;
+    puVar8[1] = puVar6[1];
+    puVar8[2] = puVar6[2];
+    uVar5 = puVar6[3];
+    puVar8[3] = uVar5;
   }
-  return;
+  return (undefined8 *)uVar5;
 }
 

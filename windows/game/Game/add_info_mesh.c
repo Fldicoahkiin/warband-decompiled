@@ -1,6 +1,6 @@
 // Game::add_info_mesh(rglStrategic_entity*)  Windows 0x552c90
 
-int FUN_00552c90(void)
+int FUN_00552c90(void *param_1)
 
 {
   int iVar1;
@@ -28,7 +28,7 @@ int FUN_00552c90(void)
     *(undefined4 *)(iVar1 + 0x28c) = 1;
     *(undefined1 *)(iVar1 + 0x375) = 0;
   }
-  FUN_0050d4b0(iVar1);
+  FUN_0050d4b0(param_1,iVar1);
   return iVar1;
 }
 

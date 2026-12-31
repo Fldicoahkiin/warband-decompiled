@@ -19,6 +19,7 @@ void __thiscall hkpConvexVerticesShape::sortPlanes(hkpConvexVerticesShape *this)
   long lVar12;
   undefined8 *puVar13;
   float *pfVar14;
+  void *extraout_RAX;
   int iVar15;
   long lVar16;
   undefined4 *puVar17;
@@ -86,7 +87,8 @@ void __thiscall hkpConvexVerticesShape::sortPlanes(hkpConvexVerticesShape *this)
     local_48 = *(void **)(phVar4 + 0x18);
     if ((*(int *)(phVar4 + 0x10) < (int)uVar23) ||
        (*(ulong *)(phVar4 + 0x20) < (ulong)((long)(int)uVar23 + (long)local_48))) {
-      local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar23);
+      hkLifoAllocator::allocateFromNewSlab(phVar4,uVar23);
+      local_48 = extraout_RAX;
     }
     else {
       *(long *)(phVar4 + 0x18) = (long)(int)uVar23 + (long)local_48;

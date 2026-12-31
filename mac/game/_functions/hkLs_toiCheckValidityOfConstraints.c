@@ -94,8 +94,8 @@ LAB_1007de85c:
                                            (ulong)*(ushort *)(*(long *)(lVar16 + 8) + 0xf4)) ==
                                  '\x10') * 8);
         if ((*(byte *)(*param_6 + (ulong)*(ushort *)(lVar16 + 0xf4)) & 4) == 0) {
-          iVar12 = FUN_100757370(param_1[1],*(undefined8 *)(lVar17 + 8 + lVar15 * 0x18),param_1[3],
-                                 0x100,local_438);
+          iVar12 = FUN_100757370(param_1[1],*(char **)(lVar17 + 8 + lVar15 * 0x18),param_1[3],0x100,
+                                 local_438);
           if (0 < iVar12) {
             fVar22 = *(float *)(*param_2 + 0x2754 +
                                (long)*(char *)(*(long *)(lVar17 + lVar15 * 0x18) + 0x38) * 0x40) *

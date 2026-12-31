@@ -34,7 +34,7 @@ void __thiscall rglSound_manager::initialize(rglSound_manager *this)
         init_audio_device(uVar2);
       }
     }
-    FMOD::System::set3DSettings(1.0,1.0,1.0);
+    FMOD::System::set3DSettings(*(void **)(this + 0x1018),1.0,1.0,1.0);
   }
   if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */

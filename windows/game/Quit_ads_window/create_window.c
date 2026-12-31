@@ -11,7 +11,7 @@ void __fastcall FUN_005cef60(int param_1)
   undefined1 local_90 [144];
   
   local_98 = 0;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   iVar1 = FUN_00624936(0x380);
   if (iVar1 == 0) {
     uVar2 = 0;

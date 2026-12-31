@@ -5,14 +5,16 @@ void __fastcall FUN_00584800(undefined4 param_1)
 {
   int unaff_EDI;
   int iVar1;
-  undefined4 local_24c;
+  int local_24c;
   int local_248;
   int local_244;
   undefined **local_240;
+  undefined4 local_23c [36];
   undefined4 local_1ac;
   undefined1 local_1a8;
   undefined4 local_1a4;
   undefined1 local_1a0;
+  undefined4 local_19c [33];
   FILE *pFStack_118;
   undefined1 uStack_114;
   char cStack_113;
@@ -21,8 +23,8 @@ void __fastcall FUN_00584800(undefined4 param_1)
   undefined1 local_104 [260];
   
   local_240 = rglIO_Stream::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(local_23c);
+  FUN_00452e40(local_19c);
   local_1a8 = 0;
   local_1a4 = 0;
   local_108 = 1;
@@ -37,7 +39,7 @@ void __fastcall FUN_00584800(undefined4 param_1)
   local_248 = 10;
   (*(code *)local_240[8])(&local_248);
   (**(code **)(local_244 + 0x20))(param_1);
-  (**(code **)(local_248 + 0x20))((int)register0x00000010 + -0x254);
+  (**(code **)(local_248 + 0x20))(local_23c + -6);
   iVar1 = 0;
   if (0 < unaff_EDI) {
     do {

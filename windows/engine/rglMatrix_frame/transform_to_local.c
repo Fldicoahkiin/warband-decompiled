@@ -1,26 +1,21 @@
-// rglMatrix_frame::transform_to_local(rglMatrix_frame const&) const  Windows 0x4322b0
+// rglMatrix_frame::transform_to_local(rglVec3 const&) const  Windows 0x410d10
 
-undefined4 * FUN_004322b0(undefined4 *param_1,int param_2)
+float * __thiscall FUN_00410d10(void *this,float *param_1,float *param_2)
 
 {
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  undefined1 local_40 [16];
-  undefined1 local_30 [48];
+  float fVar1;
+  float fVar2;
+  float fVar3;
   
-  puVar1 = (undefined4 *)FUN_00410d10(local_40,param_2 + 0x30);
-  param_1[0xc] = *puVar1;
-  param_1[0xd] = puVar1[1];
-  param_1[0xe] = puVar1[2];
-  param_1[0xf] = puVar1[3];
-  puVar1 = (undefined4 *)FUN_00432160(local_30,param_2);
-  puVar3 = param_1;
-  for (iVar2 = 0xc; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar3 = *puVar1;
-    puVar1 = puVar1 + 1;
-    puVar3 = puVar3 + 1;
-  }
+  fVar1 = *param_2 - *(float *)((int)this + 0x30);
+  fVar2 = param_2[1] - *(float *)((int)this + 0x34);
+  fVar3 = param_2[2] - *(float *)((int)this + 0x38);
+  *param_1 = fVar2 * *(float *)((int)this + 4) + fVar1 * *(float *)this +
+             fVar3 * *(float *)((int)this + 8);
+  param_1[1] = *(float *)((int)this + 0x18) * fVar3 +
+               *(float *)((int)this + 0x10) * fVar1 + *(float *)((int)this + 0x14) * fVar2;
+  param_1[2] = fVar3 * *(float *)((int)this + 0x28) +
+               *(float *)((int)this + 0x24) * fVar2 + *(float *)((int)this + 0x20) * fVar1;
   return param_1;
 }
 

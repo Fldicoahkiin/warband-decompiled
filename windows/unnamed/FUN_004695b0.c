@@ -1,6 +1,6 @@
 // FUN_004695b0  Windows 0x4695b0
 
-void __fastcall FUN_004695b0(undefined4 *param_1)
+undefined4 * __fastcall FUN_004695b0(undefined4 *param_1)
 
 {
   param_1[2] = 0xffffffff;
@@ -14,6 +14,6 @@ void __fastcall FUN_004695b0(undefined4 *param_1)
   param_1[9] = 0;
   param_1[10] = 0;
   *param_1 = TiXmlUnknown::vftable;
-  return;
+  return param_1;
 }
 

@@ -13,7 +13,7 @@ uint FUN_100919316(long param_1,undefined8 *param_2,int param_3,int param_4)
   int local_34;
   
   local_34 = param_4;
-  uVar3 = FUN_1009194d2(param_1 + 0x830);
+  uVar3 = FUN_1009194d2((int *)(param_1 + 0x830));
   uVar5 = (ulong)(uVar3 >> 4);
   lVar6 = (ulong)(uVar3 & 0xf) * 0x130;
   (**(code **)(*(long *)(*(long *)(*(long *)(param_1 + 0x850) + uVar5 * 8) + lVar6) + 0x10))();

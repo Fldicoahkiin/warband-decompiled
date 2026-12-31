@@ -1,6 +1,6 @@
 // hkpMoppDefaultSplitter::createNode()  Windows 0x72df50
 
-void __fastcall FUN_0072df50(int param_1)
+undefined4 * __fastcall FUN_0072df50(int param_1)
 
 {
   undefined4 *puVar1;
@@ -21,6 +21,6 @@ void __fastcall FUN_0072df50(int param_1)
   puVar1[0x1c] = 0;
   puVar1[0x19] = 0x501502f9;
   puVar1[0x1d] = 0;
-  return;
+  return puVar1;
 }
 

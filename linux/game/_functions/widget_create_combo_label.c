@@ -40,9 +40,9 @@ widget_create_combo_label
   if (((fVar1 == -1.0) && (fVar2 == -1.0)) && (*param_5 == 0.0)) {
     rglString::rglString(arStack_218,"_");
                     /* try { // try from 00ee4513 to 00ee4517 has its CatchHandler @ 00ee45c1 */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),arStack_218);
                     /* try { // try from 00ee452b to 00ee452f has its CatchHandler @ 00ee4592 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+(&local_d8,local_178,param_2);
                     /* try { // try from 00ee453b to 00ee453f has its CatchHandler @ 00ee458d */
     FUN_00ebb570(this,&local_d8);
     rglString::~rglString((rglString *)&local_d8);

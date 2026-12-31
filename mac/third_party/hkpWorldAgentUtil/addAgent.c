@@ -1,6 +1,6 @@
 // hkpWorldAgentUtil::addAgent(hkpLinkedCollidable*, hkpLinkedCollidable*, hkpProcessCollisionInput const&)  macOS 0x1007a9550
 
-void FUN_1007a9550(long *param_1,long *param_2,long *param_3)
+undefined8 FUN_1007a9550(long *param_1,long *param_2,long *param_3)
 
 {
   long lVar1;
@@ -58,11 +58,12 @@ void FUN_1007a9550(long *param_1,long *param_2,long *param_3)
   plVar4 = *(long **)((long)*(char *)(lVar9 + 200 + (long)param_1) * 0x40 + *param_3 + 0x18 +
                      (long)*(char *)(lVar10 + 200 + (long)param_2) * 8);
   uVar6 = (**(code **)(*plVar4 + 0x28))(plVar4,plVar3,plVar2,param_3);
-  FUN_1008bc080(lVar7 + 0x98,plVar3,plVar5,plVar2,plVar8,local_6c0[0],local_6c4,param_3,uVar6);
+  uVar6 = FUN_1008bc080(lVar7 + 0x98,plVar3,plVar5,plVar2,plVar8,local_6c0[0],local_6c4,param_3,
+                        uVar6);
   if (*(long *)PTR____stack_chk_guard_100c10798 != local_38) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();
   }
-  return;
+  return uVar6;
 }
 

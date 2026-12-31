@@ -83,7 +83,7 @@ LAB_005a8e70:
         case 3:
           uVar7 = *(uint *)(iVar6 + local_12c * 4);
           if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar7) {
-            FUN_00455da0("Hash vector failed at index %d",uVar7);
+            FUN_00455da0("Hash vector failed at index %d",(char)uVar7);
           }
           uVar7 = FUN_004a1f70(uVar7);
           iVar6 = (uVar7 & 0xf) * 0x5d28 +
@@ -94,7 +94,7 @@ LAB_005a8e70:
           iVar6 = DAT_008b82a0;
           uVar7 = *(uint *)(local_128 + *(int *)(param_1 + 4));
           if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar7) {
-            FUN_00455da0("Hash vector failed at index %d",uVar7);
+            FUN_00455da0("Hash vector failed at index %d",(char)uVar7);
           }
           uVar7 = FUN_004a1f70(uVar7);
           iVar6 = (uVar7 & 0xf) * 0x5d28 +

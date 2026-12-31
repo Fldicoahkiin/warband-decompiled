@@ -1,7 +1,7 @@
 // FUN_10078e200  macOS 0x10078e200
 
-void FUN_10078e200(hkpTreeBroadPhaseSpatialTree16 *param_1,float *param_2,float *param_3,
-                  undefined8 param_4,float *param_5)
+float FUN_10078e200(hkpTreeBroadPhaseSpatialTree16 *param_1,float *param_2,float *param_3,
+                   undefined8 param_4,float *param_5)
 
 {
   undefined *puVar1;
@@ -123,8 +123,8 @@ LAB_10078e4b6:
   }
   if (*(long *)puVar1 != local_28) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(local_4c);
+    ___stack_chk_fail();
   }
-  return;
+  return local_4c;
 }
 

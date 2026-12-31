@@ -31,7 +31,7 @@ void __thiscall Mission::setup_site_mesh(Mission *this,int param_1,rglMesh **par
   if (cVar6 == '\0') {
     plVar7 = (long *)rglScene::add_entity(*(rglScene **)this,9);
                     /* try { // try from 00fe9a8e to 00fe9a92 has its CatchHandler @ 00fea20e */
-    rglResource_manager::get_meshes_with_base_name((rglString *)&local_58);
+    rglResource_manager::get_meshes_with_base_name(&local_58,(rglResource_manager *)rgl_rm,this_01);
     puVar5 = (undefined8 *)CONCAT44(uStack_54,local_58);
     lVar9 = local_50 - (long)puVar5 >> 3;
     if (lVar9 == 0) {

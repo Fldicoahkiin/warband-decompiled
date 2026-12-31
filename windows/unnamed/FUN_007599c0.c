@@ -8,6 +8,7 @@ int __thiscall FUN_007599c0(int param_1,int param_2)
   undefined4 *puVar3;
   byte bVar4;
   int iVar5;
+  undefined4 *puVar6;
   
   FUN_0064e0a0(0,1);
   FUN_00759310();
@@ -28,9 +29,11 @@ int __thiscall FUN_007599c0(int param_1,int param_2)
     puVar3 = (undefined4 *)0x0;
   }
   else {
+    puVar6 = puVar3 + 0xe;
     iVar5 = 0xd;
     do {
-      FUN_00748570();
+      FUN_00748570(puVar6);
+      puVar6 = puVar6 + 5;
       iVar5 = iVar5 + -1;
     } while (-1 < iVar5);
   }
@@ -42,7 +45,7 @@ int __thiscall FUN_007599c0(int param_1,int param_2)
   *(undefined4 *)(param_1 + 0x78) = 0;
   iVar5 = 0;
   do {
-    FUN_00759ed0(0x80);
+    FUN_00759ed0((void *)(*(int *)(param_1 + 0x24) + 0x38 + iVar5),0x80);
     iVar5 = iVar5 + 0x14;
   } while (iVar5 < 0x118);
   *(undefined4 *)(*(int *)(param_1 + 0x24) + 0x24) = 0;

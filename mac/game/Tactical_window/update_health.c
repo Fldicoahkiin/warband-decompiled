@@ -409,27 +409,27 @@ LAB_1009b70e4:
             switch(iVar12) {
             case 1:
               FUN_100ab16ee(&local_2d0,"status_shield_20");
-              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,&local_2d0);
+              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2d0);
               uVar11 = FUN_1008d7db0(uVar11);
               break;
             case 2:
               FUN_100ab16ee(&local_2d0,"status_shield_40");
-              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,&local_2d0);
+              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2d0);
               uVar11 = FUN_1008d7db0(uVar11);
               break;
             case 3:
               FUN_100ab16ee(&local_2d0,"status_shield_60");
-              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,&local_2d0);
+              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2d0);
               uVar11 = FUN_1008d7db0(uVar11);
               break;
             case 4:
               FUN_100ab16ee(&local_2d0,"status_shield_80");
-              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,&local_2d0);
+              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2d0);
               uVar11 = FUN_1008d7db0(uVar11);
               break;
             default:
               FUN_100ab16ee(&local_2d0,"status_shield_100");
-              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,&local_2d0);
+              uVar11 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2d0);
               uVar11 = FUN_1008d7db0(uVar11);
             }
             if (local_2c8 != local_2b8) {

@@ -5,7 +5,7 @@
    
    Library: Visual Studio 2008 Release */
 
-void __cdecl setSBCS(threadmbcinfostruct *param_1)
+undefined1 * __cdecl setSBCS(threadmbcinfostruct *param_1)
 
 {
   int in_EAX;
@@ -33,6 +33,6 @@ void __cdecl setSBCS(threadmbcinfostruct *param_1)
     puVar1 = puVar1 + 1;
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
-  return;
+  return puVar1;
 }
 

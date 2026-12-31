@@ -30,7 +30,7 @@ widget_create_vertical_scrollable
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(local_178,"_vs");
                     /* try { // try from 00f13a3c to 00f13a40 has its CatchHandler @ 00f14136 */
-  rglString::operator+((rglString *)&local_d8,param_2);
+  rglString::operator+(&local_d8,param_2,local_178);
                     /* try { // try from 00f13a46 to 00f13a4a has its CatchHandler @ 00f140bb */
   this_00 = operator_new(0x848);
                     /* try { // try from 00f13a59 to 00f13a5d has its CatchHandler @ 00f140b6 */
@@ -75,9 +75,9 @@ widget_create_vertical_scrollable
     if (((fVar4 == -1.0) && (*param_5 == 0.0)) && (*param_6 == 0.0)) {
       rglString::rglString(local_218,"_");
                     /* try { // try from 00f13fdf to 00f13fe3 has its CatchHandler @ 00f14145 */
-      rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+      rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00f13ff7 to 00f13ffb has its CatchHandler @ 00f14140 */
-      rglString::operator+((rglString *)&local_d8,local_178);
+      rglString::operator+(&local_d8,local_178,param_2);
                     /* try { // try from 00f14007 to 00f1400b has its CatchHandler @ 00f1413b */
       FUN_00ebb570(this_00,&local_d8);
       rglString::~rglString((rglString *)&local_d8);
@@ -144,7 +144,7 @@ LAB_00f13c4d:
   (**(code **)(*(long *)this_00 + 0x1e8))(this_00,*(undefined8 *)(this_00 + 0x820));
   rglString::rglString(local_178,"_t_c");
                     /* try { // try from 00f13e56 to 00f13e5a has its CatchHandler @ 00f140b1 */
-  rglString::operator+((rglString *)&local_d8,param_2);
+  rglString::operator+(&local_d8,param_2,local_178);
                     /* try { // try from 00f13e60 to 00f13e64 has its CatchHandler @ 00f140ac */
   this_02 = operator_new(0x3d0);
                     /* try { // try from 00f13e73 to 00f13e77 has its CatchHandler @ 00f14068 */

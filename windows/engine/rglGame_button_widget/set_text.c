@@ -1,6 +1,6 @@
 // rglGame_button_widget::set_text(rglString const&)  Windows 0x54b950
 
-float __thiscall FUN_0054b950(int *param_1,undefined4 param_2,undefined4 param_3)
+float __thiscall FUN_0054b950(int *param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -14,7 +14,7 @@ float __thiscall FUN_0054b950(int *param_1,undefined4 param_2,undefined4 param_3
   fVar1 = (float)param_1[0x6c];
   local_c = (float)param_1[0x6b];
   local_14 = fVar1 * 0.65;
-  FUN_00452fb0(param_3);
+  FUN_00452fb0(param_1 + 0x7e,param_3);
   local_8 = local_14;
   local_4 = local_14;
   fVar2 = (float10)FUN_0045bfe0(param_3,&local_8);

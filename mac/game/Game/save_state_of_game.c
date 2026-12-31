@@ -5,7 +5,7 @@ undefined8 FUN_10093c69c(long param_1,long *param_2)
 {
   long lVar1;
   ulong uVar2;
-  undefined1 local_c8 [8];
+  undefined4 local_c8 [2];
   undefined1 *local_c0;
   int local_b4;
   undefined1 local_b0 [128];

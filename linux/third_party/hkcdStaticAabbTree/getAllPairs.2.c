@@ -8,6 +8,7 @@ void __thiscall hkcdStaticAabbTree::getAllPairs(hkcdStaticAabbTree *this,AllPair
   DefaultTreeStorage6 *pDVar1;
   hkLifoAllocator *phVar2;
   undefined4 uVar3;
+  void *extraout_RAX;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
   AllPairsCollector *local_58 [2];
@@ -29,7 +30,8 @@ void __thiscall hkcdStaticAabbTree::getAllPairs(hkcdStaticAabbTree *this,AllPair
   local_58[0] = param_1;
   if ((*(int *)(phVar2 + 0x10) < 0x1800) || (*(ulong *)(phVar2 + 0x20) < (long)local_28 + 0x1800U))
   {
-    local_28 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x1800);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,0x1800);
+    local_28 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar2 + 0x18) = (long)local_28 + 0x1800U;

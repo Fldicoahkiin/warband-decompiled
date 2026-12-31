@@ -6,6 +6,7 @@ TurkceEkler * __thiscall TurkceEkler::ekle_iyelik2_tekil(TurkceEkler *this,rglSt
 
 {
   char cVar1;
+  undefined4 uVar2;
   long in_FS_OFFSET;
   TurkceEkler aTStack_1f8 [160];
   TurkceEkler local_158 [160];
@@ -15,8 +16,8 @@ TurkceEkler * __thiscall TurkceEkler::ekle_iyelik2_tekil(TurkceEkler *this,rglSt
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   sonHarf(aTStack_1f8,param_1);
                     /* try { // try from 00eabf9d to 00eabfef has its CatchHandler @ 00eac087 */
-  cVar1 = harfUnlu((rglString *)aTStack_1f8);
-  if (cVar1 == '\0') {
+  uVar2 = harfUnlu((rglString *)aTStack_1f8);
+  if ((char)uVar2 == '\0') {
     sonUnlu(local_158,param_1);
                     /* try { // try from 00eabff8 to 00eabffc has its CatchHandler @ 00eac067 */
     cVar1 = harfUnluInce((rglString *)local_158);
@@ -25,7 +26,7 @@ TurkceEkler * __thiscall TurkceEkler::ekle_iyelik2_tekil(TurkceEkler *this,rglSt
                     /* try { // try from 00eac01e to 00eac022 has its CatchHandler @ 00eac087 */
       rglString::rglString(local_b8,"n");
                     /* try { // try from 00eac033 to 00eac037 has its CatchHandler @ 00eac08c */
-      rglString::operator+((rglString *)this,(rglString *)i_);
+      rglString::operator+(this,(rglString *)i_,local_b8);
       rglString::~rglString(local_b8);
     }
     else {

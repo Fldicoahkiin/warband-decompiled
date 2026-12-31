@@ -11,6 +11,13 @@ FUN_004a9620(int param_1,float *param_2,float param_3,float param_4,float param_
   float local_30;
   float local_2c;
   float local_28;
+  float local_20;
+  float local_1c;
+  float local_18;
+  undefined4 local_14;
+  float local_10;
+  float local_c;
+  float local_8;
   
   if (DAT_00dd8048 == 0) {
 LAB_004a96fb:
@@ -38,10 +45,17 @@ LAB_004a96fb:
 LAB_004a977b:
   FUN_0049f490(param_7);
   FUN_0049f510((float)(fVar3 * (float10)6.2831854820251465));
-  FUN_00410c90();
-  *param_2 = param_3 * 1.0 + local_30 * 0.0 + 0.0;
-  param_2[1] = param_4 * 1.0 + local_2c * 0.0 + 0.0;
-  param_2[2] = local_28 * 0.0 + param_5 * 1.0 + 0.0;
+  local_20 = param_3;
+  local_1c = param_4;
+  local_18 = param_5;
+  local_14 = param_6;
+  local_10 = 0.0;
+  local_c = 0.0;
+  local_8 = 1.0;
+  FUN_00410c90(&local_30);
+  *param_2 = local_20 * 1.0 + local_30 * 0.0 + local_10 * 0.0;
+  param_2[1] = local_c * 0.0 + local_1c * 1.0 + local_2c * 0.0;
+  param_2[2] = local_28 * 0.0 + local_18 * 1.0 + local_8 * 0.0;
   return;
 }
 

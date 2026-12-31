@@ -8,6 +8,7 @@ hkQuaternionf::decomposeRestAxis
 
 {
   undefined8 uVar1;
+  uint extraout_XMM0_Db;
   uint extraout_XMM0_Dc;
   uint extraout_XMM0_Dd;
   float fVar2;
@@ -68,15 +69,14 @@ hkQuaternionf::decomposeRestAxis
   ;
   fStack_2c = fVar11 * (float)0x3f000000 * ((float)0x40400000 - fVar4 * fVar11 * fVar11) * fStack_2c
   ;
-  uVar1 = getAngleSr((hkQuaternionf *)&local_38);
+  fVar2 = getAngleSr((hkQuaternionf *)&local_38);
   local_38 = *(float *)param_1 * local_38;
   fStack_34 = *(float *)(param_1 + 4) * fStack_34;
   fStack_30 = *(float *)(param_1 + 8) * fStack_30;
   *(uint *)param_3 =
-       (uint)uVar1 ^ (uint)(fStack_2c * (fStack_30 + fStack_34 + local_38)) & 0x80000000;
+       (uint)fVar2 ^ (uint)(fStack_2c * (fStack_30 + fStack_34 + local_38)) & 0x80000000;
   *(uint *)(param_3 + 4) =
-       (uint)((ulong)uVar1 >> 0x20) ^
-       (uint)(fStack_2c * (fStack_30 + fStack_34 + local_38)) & 0x80000000;
+       extraout_XMM0_Db ^ (uint)(fStack_2c * (fStack_30 + fStack_34 + local_38)) & 0x80000000;
   *(uint *)(param_3 + 8) =
        extraout_XMM0_Dc ^ (uint)(fStack_2c * (fStack_30 + fStack_34 + local_38)) & 0x80000000;
   *(uint *)(param_3 + 0xc) =

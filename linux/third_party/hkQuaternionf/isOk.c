@@ -2,7 +2,7 @@
 
 /* hkQuaternionf::isOk(float) const */
 
-bool hkQuaternionf::isOk(float param_1)
+bool __thiscall hkQuaternionf::isOk(hkQuaternionf *this,float param_1)
 
 {
   undefined1 auVar1 [16];
@@ -12,12 +12,11 @@ bool hkQuaternionf::isOk(float param_1)
   float fVar5;
   undefined4 in_EDX;
   int iVar6;
-  float *in_RDI;
   
-  fVar2 = *in_RDI;
-  fVar3 = in_RDI[1];
-  fVar4 = in_RDI[2];
-  fVar5 = in_RDI[3];
+  fVar2 = *(float *)this;
+  fVar3 = *(float *)(this + 4);
+  fVar4 = *(float *)(this + 8);
+  fVar5 = *(float *)(this + 0xc);
   auVar1._4_4_ = -(uint)!NAN(fVar3);
   auVar1._0_4_ = -(uint)!NAN(fVar2);
   auVar1._8_4_ = -(uint)!NAN(fVar4);

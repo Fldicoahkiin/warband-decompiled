@@ -44,7 +44,7 @@ void FUN_100a30536(long param_1)
     } while (plVar12 != (long *)0x0);
     if (iVar13 == 1) {
       puVar8 = *(undefined8 **)(param_1 + 0x70);
-      lVar10 = FUN_10090d34e(param_1 + 0x48);
+      lVar10 = FUN_10090d34e((long *)(param_1 + 0x48));
       uVar4 = *(undefined8 *)(plVar20[1] + 8);
       uVar5 = *(undefined8 *)(plVar20[2] + 8);
       fVar2 = *(float *)(plVar20[1] + 0x10);
@@ -53,7 +53,7 @@ void FUN_100a30536(long param_1)
            CONCAT44(((float)((ulong)uVar5 >> 0x20) + (float)((ulong)uVar4 >> 0x20)) * 0.5,
                     ((float)uVar5 + (float)uVar4) * 0.5);
       *(float *)(lVar10 + 0x10) = (fVar2 + fVar3) * 0.5;
-      lVar11 = FUN_10090d3aa();
+      lVar11 = FUN_10090d3aa((long *)(param_1 + 0x68));
       *(long *)(lVar11 + 8) = plVar20[1];
       *(long *)(lVar11 + 0x10) = lVar10;
       *(undefined1 *)(lVar11 + 0x2c) = 1;
@@ -145,7 +145,7 @@ LAB_100a3075d:
             uVar14 = uVar19;
             do {
               piVar21 = piVar21 + 1;
-              lVar11 = FUN_10090d288(param_1 + 0x88);
+              lVar11 = FUN_10090d288((long *)(param_1 + 0x88));
               *(undefined4 *)(lVar11 + 0x70) = 3;
               iVar13 = *piVar21;
               iVar16 = (int)((uVar7 - 1) + iVar13) % (int)uVar7;
@@ -168,7 +168,7 @@ LAB_100a30889:
               }
               local_84[0] = 2;
               FUN_10090d42a(lVar11,local_84,plVar12);
-              plVar12 = (long *)FUN_10090d3aa(param_1 + 0x68);
+              plVar12 = (long *)FUN_10090d3aa((long *)(param_1 + 0x68));
               local_84[0] = 1;
               FUN_10090d42a(lVar11,local_84,plVar12);
               plVar12[1] = *(long *)(lVar11 + 0x58);

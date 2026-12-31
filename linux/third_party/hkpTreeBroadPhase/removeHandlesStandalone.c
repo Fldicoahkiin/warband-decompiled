@@ -31,6 +31,9 @@ hkpTreeBroadPhase::removeHandlesStandalone
   undefined8 uVar18;
   int iVar19;
   undefined4 uVar20;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
   void *pvVar21;
   uint uVar22;
   undefined1 (*pauVar23) [16];
@@ -182,7 +185,8 @@ LAB_012f19ac:
       local_58 = uVar15;
       uStack_50 = uVar16;
       if ((*(int *)(phVar8 + 0x10) < 0x80) || (*(ulong *)(phVar8 + 0x20) < (long)pvVar21 + 0x80U)) {
-        pvVar21 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        pvVar21 = extraout_RAX;
       }
       else {
         *(ulong *)(phVar8 + 0x18) = (long)pvVar21 + 0x80U;
@@ -227,7 +231,8 @@ LAB_012f19ac:
       if ((*(int *)(phVar8 + 0x10) < 0x80) || (*(ulong *)(phVar8 + 0x20) < (long)pvVar21 + 0x80U)) {
         local_58 = uVar15;
         uStack_50 = uVar16;
-        pvVar21 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        pvVar21 = extraout_RAX_00;
       }
       else {
         *(ulong *)(phVar8 + 0x18) = (long)pvVar21 + 0x80U;
@@ -274,7 +279,8 @@ LAB_012f19ac:
       if ((*(int *)(phVar8 + 0x10) < 0x80) || (*(ulong *)(phVar8 + 0x20) < (long)pvVar21 + 0x80U)) {
         local_58 = uVar15;
         uStack_50 = uVar16;
-        pvVar21 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar8,0x80);
+        pvVar21 = extraout_RAX_01;
       }
       else {
         *(ulong *)(phVar8 + 0x18) = (long)pvVar21 + 0x80U;

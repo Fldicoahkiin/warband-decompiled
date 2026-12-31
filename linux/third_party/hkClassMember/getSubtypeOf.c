@@ -8,7 +8,8 @@ undefined4 hkClassMember::getSubtypeOf(char *param_1)
   int iVar1;
   undefined4 uVar2;
   long lVar3;
-  char *pcVar4;
+  undefined8 uVar4;
+  char *pcVar5;
   long in_FS_OFFSET;
   char *local_b8;
   undefined4 local_b0;
@@ -18,21 +19,21 @@ undefined4 hkClassMember::getSubtypeOf(char *param_1)
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   iVar1 = hkString::strNcmp(param_1,"hkArray<",8);
   if (iVar1 == 0) {
-    pcVar4 = param_1 + 8;
+    pcVar5 = param_1 + 8;
 LAB_010f57ac:
-    iVar1 = hkString::strLen(pcVar4);
-    hkStringBuf::hkStringBuf((hkStringBuf *)&local_b8,pcVar4,iVar1 + -1);
+    uVar4 = hkString::strLen(pcVar5);
+    hkStringBuf::hkStringBuf((hkStringBuf *)&local_b8,pcVar5,(int)uVar4 + -1);
     uVar2 = getTypeOf(local_b8);
   }
   else {
     iVar1 = hkString::strNcmp(param_1,"hkRelArray<",0xb);
     if (iVar1 == 0) {
-      pcVar4 = param_1 + 0xb;
+      pcVar5 = param_1 + 0xb;
       goto LAB_010f57ac;
     }
     iVar1 = hkString::strNcmp(param_1,"hkSimpleArray<",0xe);
     if (iVar1 == 0) {
-      pcVar4 = param_1 + 0xe;
+      pcVar5 = param_1 + 0xe;
       goto LAB_010f57ac;
     }
     uVar2 = 0;

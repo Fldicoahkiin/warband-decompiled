@@ -2,7 +2,7 @@
 
 /* Starting_window::check(float) */
 
-void Starting_window::check(float param_1)
+void __thiscall Starting_window::check(Starting_window *this,float param_1)
 
 {
   int iVar1;
@@ -11,24 +11,23 @@ void Starting_window::check(float param_1)
   long lVar4;
   char cVar5;
   int iVar6;
-  Starting_window *in_RDI;
   long in_FS_OFFSET;
   float fVar7;
   float fVar8;
   
-  iVar1 = *(int *)(in_RDI + 0x208);
+  iVar1 = *(int *)(this + 0x208);
   lVar2 = *(long *)(in_FS_OFFSET + 0x28);
-  cVar5 = do_load(in_RDI);
-  iVar6 = *(int *)(in_RDI + 0x208);
+  cVar5 = do_load(this);
+  iVar6 = *(int *)(this + 0x208);
   if (iVar1 != iVar6) {
-    (**(code **)(**(long **)(in_RDI + 0x158) + 0x198))(*(long **)(in_RDI + 0x158),in_RDI + 0x170);
-    iVar6 = *(int *)(in_RDI + 0x208);
+    (**(code **)(**(long **)(this + 0x158) + 0x198))(*(long **)(this + 0x158),this + 0x170);
+    iVar6 = *(int *)(this + 0x208);
   }
   fVar7 = (float)iVar6;
-  if (1 < *(int *)(in_RDI + 0x210)) {
-    fVar7 = fVar7 + (float)*(int *)(in_RDI + 0x20c) / (float)*(int *)(in_RDI + 0x210);
+  if (1 < *(int *)(this + 0x210)) {
+    fVar7 = fVar7 + (float)*(int *)(this + 0x20c) / (float)*(int *)(this + 0x210);
   }
-  plVar3 = *(long **)(in_RDI + 0x160);
+  plVar3 = *(long **)(this + 0x160);
   fVar7 = fVar7 / 7.0;
   if (*(code **)(*plVar3 + 0x98) == rglProgressbar_widget::set_value_f) {
     if (fVar7 < 0.01) {

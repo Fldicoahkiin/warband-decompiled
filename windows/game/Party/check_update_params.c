@@ -23,7 +23,7 @@ void __fastcall FUN_00561890(int param_1)
   float local_12c;
   undefined4 local_124;
   undefined1 local_120 [144];
-  undefined1 local_90 [16];
+  float local_90 [4];
   undefined1 local_80 [128];
   
   if (*(char *)(param_1 + 0x260) != '\0') {
@@ -47,13 +47,13 @@ void __fastcall FUN_00561890(int param_1)
     iVar4 = *(int *)(param_1 + 0x1f0) * 0xca4 + *(int *)(DAT_008b82a0 + 0x1413c);
     local_144 = *(float *)(iVar4 + 300);
     if (DAT_00a6f25c == 0) {
-      fVar8 = (float)FUN_00559a60(local_144,*(undefined4 *)(param_1 + 0x1ec));
+      fVar8 = (float)FUN_00559a60(local_144,*(int *)(param_1 + 0x1ec));
     }
     else {
       fVar8 = *(float *)(iVar4 + 0x128);
       local_14c = fVar8;
       if (*(int *)(param_1 + 0x1ec) != 0) {
-        pfVar5 = (float *)FUN_0041eb90(local_90,&local_14c);
+        pfVar5 = (float *)FUN_0041eb90(local_90,(byte *)&local_14c);
         local_134 = *pfVar5 * 1.2;
         local_130 = pfVar5[1] * 1.2;
         local_12c = pfVar5[2] * 1.2;

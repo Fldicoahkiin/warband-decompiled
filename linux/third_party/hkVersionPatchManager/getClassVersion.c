@@ -2,10 +2,13 @@
 
 /* hkVersionPatchManager::getClassVersion(unsigned long) const */
 
-void __thiscall hkVersionPatchManager::getClassVersion(hkVersionPatchManager *this,ulong param_1)
+undefined4 __thiscall
+hkVersionPatchManager::getClassVersion(hkVersionPatchManager *this,ulong param_1)
 
 {
-  UidFromClassVersion::getVersion(*(UidFromClassVersion **)(this + 0x10),param_1);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = UidFromClassVersion::getVersion(*(UidFromClassVersion **)(this + 0x10),param_1);
+  return uVar1;
 }
 

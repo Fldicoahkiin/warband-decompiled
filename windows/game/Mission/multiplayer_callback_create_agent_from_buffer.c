@@ -26,7 +26,7 @@ undefined4 FUN_004f8b80(undefined4 param_1,undefined4 param_2,char *param_3)
   undefined4 local_78;
   undefined4 local_74;
   undefined1 local_70 [8];
-  undefined1 local_68 [48];
+  undefined4 local_68 [12];
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
@@ -66,7 +66,7 @@ undefined4 FUN_004f8b80(undefined4 param_1,undefined4 param_2,char *param_3)
   local_30 = local_78;
   local_2c = local_74;
   if (*param_3 != '\0') {
-    FUN_00423f10(&local_8c);
+    FUN_00423f10(local_68,&local_8c);
     if (local_9c < 0) {
       local_b0 = *(uint *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0x248 + local_a8 * 0xfc8);
     }

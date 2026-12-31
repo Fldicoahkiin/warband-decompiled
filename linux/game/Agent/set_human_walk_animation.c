@@ -19,7 +19,7 @@ void __thiscall Agent::set_human_walk_animation(Agent *this,rglVec2 *param_1,flo
   float fVar11;
   int local_80;
   int local_7c;
-  rglAnim_spec local_78 [32];
+  undefined1 local_78 [32];
   float local_58;
   float local_54;
   long local_30;
@@ -72,12 +72,14 @@ void __thiscall Agent::set_human_walk_animation(Agent *this,rglVec2 *param_1,flo
   }
   uVar4 = 0;
   if ((-1 < *(int *)(this + 0x828)) &&
-     (0.05 < *(float *)(*(long *)(*(int **)(*(long *)(this + 0xa38) + 0x338) + 0x1c) + 0xe0))) {
+     (0.05 < *(float *)(*(long *)(*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338) + 0x70) + 0xe0)
+     )) {
     local_7c = 0;
     rglSkeleton::get_object_bone_frame_in_anim
-              (local_78,*(int **)(*(long *)(this + 0xa38) + 0x338),
-               (float *)(*(long *)(actions + (long)*(int *)(this + 0x828) * 0x148 + 0x98) + 0x18 +
-                        (long)*(int *)(this + 0x830) * 0x148));
+              (local_78,*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338),
+               (rglAnim_spec *)
+               (*(long *)(actions + (long)*(int *)(this + 0x828) * 0x148 + 0x98) + 0x18 +
+               (long)*(int *)(this + 0x830) * 0x148),&local_7c,(float *)(this + 0x844));
     fVar8 = local_54 * local_54 + local_58 * local_58;
     fVar9 = SQRT(fVar8);
     if (NAN(fVar9)) {

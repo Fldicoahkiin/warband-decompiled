@@ -367,7 +367,8 @@ LAB_00fa5f83:
     *(int *)(this + 0x170) = iVar14;
     rglString::rglString((rglString *)&local_858,"_presentation");
                     /* try { // try from 00fa61bf to 00fa61c3 has its CatchHandler @ 00fa6d0f */
-    rglString::operator+((rglString *)&local_8f8,(rglString *)(plVar12 + 99));
+    rglString::operator+
+              ((rglString *)&local_8f8,(rglString *)(plVar12 + 99),(rglString *)&local_858);
                     /* try { // try from 00fa61c9 to 00fa61cd has its CatchHandler @ 00fa6e0f */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa61d7 to 00fa61db has its CatchHandler @ 00fa6e07 */
@@ -409,7 +410,7 @@ LAB_00fa5f83:
                     /* try { // try from 00fa67ae to 00fa67b2 has its CatchHandler @ 00fa6db3 */
     rglString::rglString((rglString *)&local_998,"mesh_");
                     /* try { // try from 00fa67c0 to 00fa67c4 has its CatchHandler @ 00fa6e2d */
-    rglString::operator+((rglString *)&local_858,(rglString *)&local_998);
+    rglString::operator+(&local_858,(rglString *)&local_998,(rglString *)&local_8f8);
     if (0 < DAT_0215b308) {
       lVar13 = 0;
       iVar14 = 0;

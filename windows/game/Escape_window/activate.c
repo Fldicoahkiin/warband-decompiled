@@ -5,6 +5,7 @@ void __fastcall FUN_005cae40(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
+  void *this;
   undefined4 *puStack_164;
   undefined4 uStack_160;
   undefined4 local_150;
@@ -21,7 +22,7 @@ void __fastcall FUN_005cae40(int param_1)
   undefined4 local_90 [36];
   
   uStack_160 = (char *)0x5cae55;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   uStack_160 = "escape";
   puStack_164 = (undefined4 *)0x5cae66;
   FUN_00452e60();
@@ -152,13 +153,13 @@ void __fastcall FUN_005cae40(int param_1)
                   );
       iVar2 = FUN_00624936(0x378);
       if (iVar2 == 0) {
-        iVar2 = 0;
+        this = (void *)0x0;
       }
       else {
-        iVar2 = FUN_0041c030();
+        this = (void *)FUN_0041c030();
       }
       uVar1 = FUN_0041ebf0();
-      *(undefined4 *)(iVar2 + 0x134) = uVar1;
+      *(undefined4 *)((int)this + 0x134) = uVar1;
       local_150 = 0x3f800000;
       uStack_144 = 0;
       local_140 = 0;
@@ -170,13 +171,13 @@ void __fastcall FUN_005cae40(int param_1)
       FUN_004207f0(&uStack_13c,&local_14c,&uStack_144,auStack_12c + -0x28,auStack_12c + -0x30);
     }
     else {
-      iVar2 = FUN_0041c2b0();
+      this = (void *)FUN_0041c2b0();
     }
     FUN_00452e60("escape_menu");
-    uVar1 = FUN_0043d050(auStack_12c);
-    FUN_00419c10(uVar1);
+    iVar2 = FUN_0043d050(auStack_12c);
+    FUN_00419c10(this,iVar2);
     FUN_00452ed0();
-    (**(code **)(**(int **)(param_1 + 0x13c) + 0x90))(0,iVar2);
+    (**(code **)(**(int **)(param_1 + 0x13c) + 0x90))(0,this);
     if (*(int *)(*(int *)(param_1 + 0x13c) + 0x1c0) != 0) {
       puStack_164 = (undefined4 *)0x3f800000;
       uStack_160 = (char *)0x3f4020c5;

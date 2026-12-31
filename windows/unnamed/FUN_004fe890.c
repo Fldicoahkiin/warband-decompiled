@@ -14,8 +14,9 @@ void __fastcall FUN_004fe890(int param_1)
   float fVar9;
   float fVar10;
   int iVar11;
-  undefined4 *puVar12;
+  int iVar12;
   undefined4 *puVar13;
+  undefined4 *puVar14;
   
   FUN_004fe610();
   *(undefined4 *)(param_1 + 0x6c) = 0;
@@ -24,12 +25,12 @@ void __fastcall FUN_004fe890(int param_1)
   *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(param_1 + 0x10);
   *(undefined4 *)(param_1 + 0x5c) = 0;
   *(undefined4 *)(param_1 + 0x60) = 0;
-  puVar12 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 0x2a4);
-  puVar13 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 0x2e4);
+  puVar13 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 0x2a4);
+  puVar14 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 0x2e4);
   for (iVar11 = 0x10; iVar11 != 0; iVar11 = iVar11 + -1) {
-    *puVar13 = *puVar12;
-    puVar12 = puVar12 + 1;
+    *puVar14 = *puVar13;
     puVar13 = puVar13 + 1;
+    puVar14 = puVar14 + 1;
   }
   iVar11 = *(int *)(param_1 + 0x2c4);
   *(undefined4 *)(iVar11 + 0x314) = *(undefined4 *)(iVar11 + 0x294);
@@ -51,29 +52,30 @@ void __fastcall FUN_004fe890(int param_1)
   *(float *)(iVar11 + 0x314) = *(float *)(iVar11 + 0x314) + fVar10 * *(float *)(iVar11 + 0x304);
   *(float *)(iVar11 + 0x318) = *(float *)(iVar11 + 0x318) + *(float *)(iVar11 + 0x308) * fVar10;
   *(float *)(iVar11 + 0x31c) = *(float *)(iVar11 + 0x31c) + fVar10 * *(float *)(iVar11 + 0x30c);
-  puVar12 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 0x2e4);
-  puVar13 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 500);
-  for (iVar11 = 0x10; iVar11 != 0; iVar11 = iVar11 + -1) {
-    *puVar13 = *puVar12;
-    puVar12 = puVar12 + 1;
-    puVar13 = puVar13 + 1;
-  }
-  FUN_00417b70();
   iVar11 = *(int *)(param_1 + 0x2c4);
-  *(undefined1 *)(iVar11 + 300) = 0;
+  puVar13 = (undefined4 *)(iVar11 + 0x2e4);
+  puVar14 = (undefined4 *)(iVar11 + 500);
+  for (iVar12 = 0x10; iVar12 != 0; iVar12 = iVar12 + -1) {
+    *puVar14 = *puVar13;
+    puVar13 = puVar13 + 1;
+    puVar14 = puVar14 + 1;
+  }
+  FUN_00417b70((char *)(iVar11 + 300));
+  iVar11 = *(int *)(param_1 + 0x2c4);
+  *(char *)(iVar11 + 300) = '\0';
   *(undefined4 *)(iVar11 + 0x244) = 0x41a00000;
   *(float *)(iVar11 + 0x248) = fVar9 + 20.0;
   *(float *)(iVar11 + 0x234) = fVar1 - fVar2;
   *(float *)(iVar11 + 0x238) = fVar5 - fVar6;
   *(float *)(iVar11 + 0x240) = fVar3 - fVar4;
   *(float *)(iVar11 + 0x23c) = fVar7 - fVar8;
-  FUN_00417b70();
-  puVar12 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 300);
-  puVar13 = (undefined4 *)(param_1 + 0x8c);
+  FUN_00417b70((char *)(iVar11 + 300));
+  puVar13 = (undefined4 *)(*(int *)(param_1 + 0x2c4) + 300);
+  puVar14 = (undefined4 *)(param_1 + 0x8c);
   for (iVar11 = 0x4a; iVar11 != 0; iVar11 = iVar11 + -1) {
-    *puVar13 = *puVar12;
-    puVar12 = puVar12 + 1;
+    *puVar14 = *puVar13;
     puVar13 = puVar13 + 1;
+    puVar14 = puVar14 + 1;
   }
   *(undefined1 *)(param_1 + 0x1b6) = 1;
   return;

@@ -5,10 +5,12 @@
    
    Library: Visual Studio 2008 Release */
 
-void __encoded_null(void)
+undefined4 __encoded_null(void)
 
 {
-  __encode_pointer(0);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = __encode_pointer(0);
+  return uVar1;
 }
 

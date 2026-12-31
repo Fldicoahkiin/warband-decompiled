@@ -1,6 +1,6 @@
 // FUN_1000032f0  macOS 0x1000032f0
 
-void FUN_1000032f0(long param_1)
+float FUN_1000032f0(long param_1)
 
 {
   code *pcVar1;
@@ -8,6 +8,7 @@ void FUN_1000032f0(long param_1)
   int iVar3;
   undefined8 uVar4;
   long lVar5;
+  float fVar6;
   undefined1 local_250 [24];
   undefined1 local_238 [520];
   long local_30;
@@ -26,16 +27,16 @@ void FUN_1000032f0(long param_1)
                           ,0x16e);
     if (iVar3 != 0) {
       pcVar1 = (code *)swi(3);
-      (*pcVar1)();
-      return;
+      fVar6 = (float)(*pcVar1)();
+      return fVar6;
     }
     FUN_1007f0eb0(local_250);
     lVar5 = *(long *)(param_1 + 0x10);
   }
   if (*(long *)puVar2 != local_30) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(*(undefined4 *)(lVar5 + 0x1c0));
+    ___stack_chk_fail();
   }
-  return;
+  return *(float *)(lVar5 + 0x1c0);
 }
 

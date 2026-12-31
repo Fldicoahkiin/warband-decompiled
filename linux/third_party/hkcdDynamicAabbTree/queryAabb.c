@@ -8,6 +8,7 @@ void hkcdDynamicAabbTree::queryAabb(hkAabb *param_1,AabbCollector *param_2)
   hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0> *this;
   hkLifoAllocator *phVar1;
   undefined4 uVar2;
+  void *extraout_RAX;
   AabbOverlapsWithEarlyExitWrapper *in_RCX;
   uint uVar3;
   undefined8 *in_FS_OFFSET;
@@ -40,7 +41,8 @@ void hkcdDynamicAabbTree::queryAabb(hkAabb *param_1,AabbCollector *param_2)
   if ((*(int *)(phVar1 + 0x10) < 0x100) ||
      (in_RCX = (AabbOverlapsWithEarlyExitWrapper *)((long)local_58 + 0x100),
      *(AabbOverlapsWithEarlyExitWrapper **)(phVar1 + 0x20) < in_RCX)) {
-    local_58 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    local_58 = extraout_RAX;
   }
   else {
     *(AabbOverlapsWithEarlyExitWrapper **)(phVar1 + 0x18) = in_RCX;

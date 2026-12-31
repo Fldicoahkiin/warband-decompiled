@@ -24,6 +24,7 @@ hkp3AxisSweep::castRay
   uint uVar12;
   ushort *puVar13;
   ulong uVar14;
+  float *extraout_RAX;
   ushort *puVar15;
   undefined1 (*pauVar16) [16];
   undefined1 (*pauVar17) [16];
@@ -118,8 +119,7 @@ LAB_011dea6e:
   if (-1 < iVar8) {
     do {
       iVar8 = iVar8 + -1;
-      *(undefined8 *)*pauVar19 = 0;
-      *(undefined8 *)(*pauVar19 + 8) = 0;
+      *pauVar19 = ZEXT816(0);
       pauVar19 = pauVar19 + 1;
     } while (iVar8 != -1);
   }
@@ -194,7 +194,8 @@ LAB_011dea6e:
   uVar9 = *(int *)(param_1 + 0x10) * 4 + 0x7fU & 0xffffff80;
   if ((*(int *)(phVar4 + 0x10) < (int)uVar9) ||
      (uVar14 = (long)local_148 + (long)(int)uVar9, *(ulong *)(phVar4 + 0x20) < uVar14)) {
-    local_148 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar9);
+    hkLifoAllocator::allocateFromNewSlab(phVar4,uVar9);
+    local_148 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar4 + 0x18) = uVar14;

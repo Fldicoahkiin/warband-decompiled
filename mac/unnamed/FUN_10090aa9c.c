@@ -45,7 +45,7 @@ LAB_10090ab2e:
       pcVar3 = local_160;
       if (local_158._4_4_ == 0) {
 LAB_10090abda:
-        uVar2 = FUN_100a5d7b0(&DAT_10384ba20,local_16c + 1);
+        uVar2 = FUN_100a5d7b0(&DAT_10384ba20,(long)(local_16c + 1));
         uVar2 = FUN_1008d7db0(uVar2);
         *(undefined8 *)(*(long *)(param_1 + 0x120) + lVar4 * 8) = uVar2;
         pcVar3 = local_160;

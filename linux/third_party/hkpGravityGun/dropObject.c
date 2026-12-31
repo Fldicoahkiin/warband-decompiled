@@ -2,47 +2,47 @@
 
 /* hkpGravityGun::dropObject(int) */
 
-long * __thiscall hkpGravityGun::dropObject(hkpGravityGun *this,int param_1)
+hkpRigidBody * __thiscall hkpGravityGun::dropObject(hkpGravityGun *this,int param_1)
 
 {
-  long *plVar1;
+  undefined8 *puVar1;
   uint uVar2;
   long lVar3;
-  long *plVar4;
-  int iVar5;
-  long lVar6;
-  bool bVar7;
+  hkpRigidBody *this_00;
+  int iVar4;
+  long lVar5;
+  bool bVar6;
   
   lVar3 = *(long *)(this + 0x30);
-  iVar5 = *(int *)(this + 0x38);
-  plVar1 = (long *)(lVar3 + (long)param_1 * 8);
-  plVar4 = (long *)*plVar1;
-  *(int *)(this + 0x38) = iVar5 + -1;
-  iVar5 = ((iVar5 + -1) - param_1) * 8;
-  lVar6 = 0;
-  if (0 < iVar5) {
+  iVar4 = *(int *)(this + 0x38);
+  puVar1 = (undefined8 *)(lVar3 + (long)param_1 * 8);
+  this_00 = (hkpRigidBody *)*puVar1;
+  *(int *)(this + 0x38) = iVar4 + -1;
+  iVar4 = ((iVar4 + -1) - param_1) * 8;
+  lVar5 = 0;
+  if (0 < iVar4) {
     do {
-      *(undefined8 *)((long)plVar1 + lVar6) = *(undefined8 *)(lVar3 + 8 + (long)param_1 * 8 + lVar6)
+      *(undefined8 *)((long)puVar1 + lVar5) = *(undefined8 *)(lVar3 + 8 + (long)param_1 * 8 + lVar5)
       ;
-      lVar6 = lVar6 + 8;
-    } while ((int)lVar6 < iVar5);
+      lVar5 = lVar5 + 8;
+    } while ((int)lVar5 < iVar4);
   }
-  hkpRigidBody::setMassInv(*(float *)((long)plVar4 + 0x22c) * 0.01);
-  if (*(short *)((long)plVar4 + 10) != 0) {
+  hkpRigidBody::setMassInv(this_00,*(float *)(this_00 + 0x22c) * 0.01);
+  if (*(short *)(this_00 + 10) != 0) {
     do {
-      uVar2 = *(uint *)(plVar4 + 1);
+      uVar2 = *(uint *)(this_00 + 8);
       LOCK();
-      bVar7 = uVar2 == *(uint *)(plVar4 + 1);
-      if (bVar7) {
-        *(uint *)(plVar4 + 1) = uVar2 - 1 & 0xffff | uVar2 & 0xffff0000;
+      bVar6 = uVar2 == *(uint *)(this_00 + 8);
+      if (bVar6) {
+        *(uint *)(this_00 + 8) = uVar2 - 1 & 0xffff | uVar2 & 0xffff0000;
       }
       UNLOCK();
-    } while (!bVar7);
+    } while (!bVar6);
     if ((short)(uVar2 - 1) == 0) {
-      (**(code **)(*plVar4 + 0x20))(plVar4);
-      return plVar4;
+      (**(code **)(*(long *)this_00 + 0x20))(this_00);
+      return this_00;
     }
   }
-  return plVar4;
+  return this_00;
 }
 

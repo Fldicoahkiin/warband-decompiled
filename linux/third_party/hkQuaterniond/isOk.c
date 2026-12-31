@@ -2,7 +2,7 @@
 
 /* hkQuaterniond::isOk(double) const */
 
-bool hkQuaterniond::isOk(double param_1)
+bool __thiscall hkQuaterniond::isOk(hkQuaterniond *this,double param_1)
 
 {
   undefined1 auVar1 [16];
@@ -13,12 +13,11 @@ bool hkQuaterniond::isOk(double param_1)
   double dVar6;
   undefined4 in_EDX;
   int iVar7;
-  double *in_RDI;
   
-  dVar3 = *in_RDI;
-  dVar4 = in_RDI[1];
-  dVar5 = in_RDI[2];
-  dVar6 = in_RDI[3];
+  dVar3 = *(double *)this;
+  dVar4 = *(double *)(this + 8);
+  dVar5 = *(double *)(this + 0x10);
+  dVar6 = *(double *)(this + 0x18);
   auVar1._8_8_ = -(ulong)!NAN(dVar4);
   auVar1._0_8_ = -(ulong)!NAN(dVar3);
   iVar7 = movmskpd(in_EDX,auVar1);

@@ -9,7 +9,7 @@ void __fastcall FUN_004c3070(int param_1)
   int iVar2;
   undefined4 *puVar3;
   undefined4 local_44;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   *(undefined4 *)(param_1 + 0x14) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x260) = 0xffffffff;

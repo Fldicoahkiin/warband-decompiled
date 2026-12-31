@@ -14,7 +14,10 @@ undefined4 main(int param_1,long param_2)
   rglString *this;
   undefined8 *puVar8;
   long in_FS_OFFSET;
-  rglString arStack_130528 [160];
+  int iStack_130530;
+  int iStack_13052c;
+  rglString arStack_130528 [20];
+  int iStack_130514;
   rglString arStack_130488 [160];
   rglString arStack_1303e8 [160];
   rglString arStack_130348 [160];
@@ -47,8 +50,10 @@ undefined4 main(int param_1,long param_2)
   cVar2 = rglString::begins_with(arStack_130528,arStack_1303e8);
   rglString::~rglString(arStack_1303e8);
   if (cVar2 != '\0') {
+    iStack_130530 = 4;
+    iStack_13052c = iStack_130514;
                     /* try { // try from 009df67e to 009df682 has its CatchHandler @ 009dfc79 */
-    rglString::get_substring((int *)arStack_130348,(int *)arStack_130528);
+    rglString::get_substring(arStack_130348,arStack_130528,&iStack_130530,&iStack_13052c);
                     /* try { // try from 009df690 to 009df694 has its CatchHandler @ 009dfc3d */
     rglString::operator=((rglString *)command_line_module_name,arStack_130348);
     rglString::~rglString(arStack_130348);

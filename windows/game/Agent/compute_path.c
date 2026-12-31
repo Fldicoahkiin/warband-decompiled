@@ -113,7 +113,7 @@ bool __fastcall FUN_004c5440(int param_1)
     local_bc = FUN_004b27b0();
     iVar14 = DAT_008b829c;
     piVar1 = (int *)(DAT_008b829c + 4);
-    local_130 = (float)FUN_0040f7b0();
+    local_130 = (float)FUN_0040f7b0(piVar1);
     local_a8 = *piVar1;
     cVar9 = '\0';
     if ((int)local_130 < local_a8) {

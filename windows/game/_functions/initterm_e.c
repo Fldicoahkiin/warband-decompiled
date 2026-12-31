@@ -5,7 +5,7 @@
    
    Library: Visual Studio 2008 Release */
 
-void __initterm_e(undefined4 *param_1,undefined4 *param_2)
+int __initterm_e(undefined4 *param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -17,6 +17,6 @@ void __initterm_e(undefined4 *param_1,undefined4 *param_2)
     }
     param_1 = param_1 + 1;
   }
-  return;
+  return iVar1;
 }
 

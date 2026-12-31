@@ -1,6 +1,6 @@
 // FUN_006d74d0  Windows 0x6d74d0
 
-void FUN_006d74d0(undefined1 *param_1,int param_2,int *param_3,int param_4)
+undefined1 * FUN_006d74d0(undefined1 *param_1,int param_2,int *param_3,int param_4)
 
 {
   int *piVar1;
@@ -44,9 +44,9 @@ void FUN_006d74d0(undefined1 *param_1,int param_2,int *param_3,int param_4)
       (*(uint *)(param_2 + 0x24) < local_8[0] + 4U)) ||
      (*(uint *)(param_2 + 0x34) < local_8[1] + 4U)) {
     *param_1 = 0;
-    return;
+    return param_1;
   }
   *param_1 = 1;
-  return;
+  return param_1;
 }
 

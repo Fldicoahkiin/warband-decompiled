@@ -5,7 +5,7 @@ void FUN_100867110(long param_1,long *param_2)
 {
   int *piVar1;
   long *plVar2;
-  undefined8 uVar3;
+  ulong uVar3;
   long lVar4;
   
   uVar3 = (**(code **)(*(long *)*param_2 + 0x18))();

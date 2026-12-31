@@ -2,7 +2,7 @@
 
 **简体中文** · [English](CD3DApplication.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 35 个函数，其中 3 个在 macOS 版、8 个在 Windows 版中找到对应。
+共 35 个函数，其中 3 个在 macOS 版、9 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -26,7 +26,7 @@
 | `HandlePossibleSizeChange_Imp()` | [`0x10e0a50`](../../linux/engine/CD3DApplication/HandlePossibleSizeChange_Imp.c) 3 |  |  |
 | `InitDeviceObjects()` | [`0x10e1ff0`](../../linux/engine/CD3DApplication/InitDeviceObjects.c) 3 |  |  |
 | `Initialize3DEnvironment()` | [`0x10e11f0`](../../linux/engine/CD3DApplication/Initialize3DEnvironment.c) 148 |  |  |
-| `Initialize3DEnvironment_Imp()` | [`0x10e0a60`](../../linux/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 78 |  |  |
+| `Initialize3DEnvironment_Imp()` | [`0x10e0a60`](../../linux/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 78 |  | [`0x5179b0`](../../windows/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 108 ? |
 | `InvalidateDeviceObjects()` | [`0x10e2040`](../../linux/engine/CD3DApplication/InvalidateDeviceObjects.c) 3 |  |  |
 | `InvalidateDeviceObjects_Imp()` | [`0x10e2050`](../../linux/engine/CD3DApplication/InvalidateDeviceObjects_Imp.c) 3 |  |  |
 | `OneTimeSceneInit()` | [`0x10e1fe0`](../../linux/engine/CD3DApplication/OneTimeSceneInit.c) 3 |  | [`0x587d90`](../../windows/engine/CD3DApplication/OneTimeSceneInit.c) 5 ? |

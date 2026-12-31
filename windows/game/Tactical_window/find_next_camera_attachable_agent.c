@@ -29,7 +29,7 @@ uint __thiscall FUN_005a8510(int param_1,int *param_2)
   else {
     FUN_0040f770(&local_c);
   }
-  local_4 = FUN_0040f7b0();
+  local_4 = FUN_0040f7b0(piVar6);
   while( true ) {
     uVar2 = local_c;
     if (iVar8 < 1) {
@@ -65,7 +65,7 @@ LAB_005a8625:
       local_c = *piVar6 - 1;
     }
     else {
-      local_c = FUN_0040f7b0();
+      local_c = FUN_0040f7b0(piVar6);
     }
     while( true ) {
       uVar2 = local_c;

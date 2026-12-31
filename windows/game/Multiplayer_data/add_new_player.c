@@ -1,6 +1,6 @@
 // Multiplayer_data::add_new_player(unsigned int const&, MBNetAddress const&)  Windows 0x479e50
 
-int __thiscall FUN_00479e50(int param_1,undefined4 *param_2,undefined4 *param_3)
+int __thiscall FUN_00479e50(int param_1,int *param_2,int *param_3)
 
 {
   float fVar1;
@@ -42,17 +42,17 @@ int __thiscall FUN_00479e50(int param_1,undefined4 *param_2,undefined4 *param_3)
     }
   }
 LAB_00479f57:
-  param_1 = iVar4 * 0x10210 + 0x130 + param_1;
-  FUN_0048b100();
+  piVar2 = (int *)(iVar4 * 0x10210 + 0x130 + param_1);
+  FUN_0048b100(piVar2);
   fVar5 = (float10)FUN_0040e890(5);
-  *(double *)(param_1 + 0xf318) = (double)fVar5;
+  *(double *)(piVar2 + 0x3cc6) = (double)fVar5;
   fVar5 = (float10)FUN_0040e890(5);
-  *(double *)(param_1 + 0xf320) = (double)fVar5;
+  *(double *)(piVar2 + 0x3cc8) = (double)fVar5;
   FUN_0048a730(1);
-  *(undefined1 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x54) = *param_2;
-  *(undefined4 *)(param_1 + 0x58) = *param_3;
-  *(undefined4 *)(param_1 + 0x5c) = param_3[1];
+  *(undefined1 *)(piVar2 + 8) = 0;
+  piVar2[0x15] = *param_2;
+  piVar2[0x16] = *param_3;
+  piVar2[0x17] = param_3[1];
   return iVar4;
 }
 

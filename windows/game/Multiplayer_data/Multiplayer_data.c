@@ -15,7 +15,7 @@ undefined4 * __fastcall FUN_0047aa00(undefined4 *param_1)
   param_1[10] = 0;
   param_1[0xb] = 0;
   param_1[0xc] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0xf);
   param_1[0x3c] = 0xffffffff;
   param_1[0x38] = 0;
   param_1[0x39] = 0;
@@ -59,10 +59,10 @@ undefined4 * __fastcall FUN_0047aa00(undefined4 *param_1)
   param_1[0x3f0157] = 0;
   param_1[0x3f0158] = 0;
   param_1[0x3f0159] = 0;
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x3f015a);
+  FUN_00452e40(param_1 + 0x3f017e);
+  FUN_00452e40(param_1 + 0x3f01a2);
+  FUN_00452e40(param_1 + 0x3f01c6);
   param_1[0x3f01f0] = 0;
   param_1[0x3f020b] = 0;
   param_1[0x3f020c] = 0;
@@ -77,7 +77,7 @@ undefined4 * __fastcall FUN_0047aa00(undefined4 *param_1)
   param_1[0x3f0218] = 0;
   param_1[0x3f0219] = 0;
   param_1[0x3f021a] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x3f0220);
   param_1[0x3f01eb] = 0;
   param_1[0x3f0134] = 0xffffffff;
   param_1[0x3f0138] = 0xffffffff;

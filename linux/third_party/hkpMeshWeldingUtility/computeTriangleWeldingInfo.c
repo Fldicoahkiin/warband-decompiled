@@ -188,8 +188,8 @@ hkpMeshWeldingUtility::computeTriangleWeldingInfo
                                                (float)(~-(uint)(fVar25 <= 0.0) &
                                                       (uint)(fVar24 * (float)0x3f000000 *
                                                             in_XMM4._0_4_)) * fVar22);
-                  fVar23 = (float)calcAngleForEdge((hkVector4f *)&local_e8,(hkVector4f *)&local_c8,
-                                                   (hkVector4f *)&local_d8);
+                  fVar23 = calcAngleForEdge((hkVector4f *)&local_e8,(hkVector4f *)&local_c8,
+                                            (hkVector4f *)&local_d8);
                   fVar22 = local_f8[0];
                   fVar21 = local_108[0];
                   lVar19 = (&local_58)[lVar13];

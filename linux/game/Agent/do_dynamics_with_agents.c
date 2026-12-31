@@ -396,7 +396,7 @@ LAB_010c6d23:
                (0.2 < local_f0)) {
               local_108 = *(undefined8 *)(this + 0x9210);
               local_100 = *(undefined8 *)(this + 0x9218);
-              fVar23 = (float)rglVec3::normalize((rglVec3 *)&local_108);
+              fVar23 = rglVec3::normalize((rglVec3 *)&local_108);
               iVar15 = *(int *)(this + 0x2c);
               if (fVar23 <= 50.0) {
                 if (iVar15 == 0) {

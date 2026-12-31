@@ -11,10 +11,10 @@ int * FUN_00588320(int *param_1,int param_2)
   uint uVar6;
   undefined1 auStack_98 [2];
   undefined1 auStack_96 [2];
-  undefined1 auStack_94 [148];
+  undefined4 auStack_94 [37];
   
   (**(code **)(*param_1 + 0x38))(param_2 + 0x18);
-  FUN_00452e40();
+  FUN_00452e40(auStack_94);
   (**(code **)(*param_1 + 0x54))(auStack_94);
   uVar1 = FUN_0043d290(auStack_98);
   *(undefined4 *)(param_2 + 0x1c) = uVar1;

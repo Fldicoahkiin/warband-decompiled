@@ -298,7 +298,7 @@ void __fastcall FUN_005a0620(int param_1)
   } while (iVar4 != 0);
   *(undefined4 *)(param_1 + 0x53c) = 0;
   uStack_7efc = (char *)0x5a0696;
-  FUN_00452e40();
+  FUN_00452e40(auStack_7ee0);
   switch(*(undefined4 *)(param_1 + 0x518)) {
   case 0:
     uStack_7efc = &uStack_7ee1;

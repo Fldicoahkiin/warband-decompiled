@@ -28,8 +28,8 @@ ulong FUN_1008a6d90(long *param_1,undefined8 param_2,long param_3,long param_4,u
   long *plVar23;
   byte bVar24;
   undefined1 local_2208 [16];
-  undefined1 local_21f8 [72];
-  undefined1 *local_21b0;
+  float local_21f8 [18];
+  float *local_21b0;
   undefined8 local_21a8;
   undefined8 local_21a0;
   undefined8 local_2198;
@@ -152,7 +152,7 @@ LAB_1008a70bb:
     *(short *)(param_3 + 0xc) = sVar6 + -1;
     if (-1 < sVar6) break;
     *(undefined2 *)(param_3 + 0xc) = 0x19;
-    FUN_100804800(local_21f8,*(undefined8 *)(*param_1 + 0x10),*(undefined8 *)(param_1[1] + 0x10));
+    FUN_100804800(local_21f8,*(float **)(*param_1 + 0x10),*(float **)(param_1[1] + 0x10));
     local_21a0 = *(undefined8 *)*param_1;
     local_2198 = *(undefined8 *)param_1[1];
     local_21a8 = ((undefined8 *)*param_1)[2];

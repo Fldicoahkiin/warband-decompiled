@@ -100,7 +100,7 @@ void FUN_1009bb8c8(long param_1)
         }
         plVar7 = *(long **)(param_1 + 0x180);
         pcVar1 = *(code **)(*plVar7 + 0x1b0);
-        FUN_100ab1754(&local_2d0,
+        FUN_100ab1754((undefined4 *)&local_2d0,
                       *(long *)(DAT_1018450c0 + 0x14218) + 0x130 +
                       (long)*(int *)(param_1 + 400 + (long)*(int *)(param_1 + 0x394) * 4) * 0xda0);
         local_368 = 0x3ea3333300000000;

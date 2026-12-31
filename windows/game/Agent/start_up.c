@@ -8,7 +8,7 @@ void __thiscall FUN_004d8660(int param_1,float param_2)
   uint *puVar3;
   undefined4 *puVar4;
   int iVar5;
-  undefined4 local_18;
+  float local_18;
   float local_14;
   float local_10;
   undefined4 local_c;
@@ -49,10 +49,10 @@ void __thiscall FUN_004d8660(int param_1,float param_2)
     } while (*piVar2 == 0);
     if (*piVar2 == 0) {
       iVar5 = FUN_004b5750();
-      local_18 = 0x41200000;
+      local_18 = 10.0;
       *piVar2 = iVar5;
     }
-    *(undefined4 *)(param_1 + 0x48) = local_18;
+    *(float *)(param_1 + 0x48) = local_18;
   }
   else {
     iVar5 = FUN_004b5750();
@@ -91,7 +91,9 @@ void __thiscall FUN_004d8660(int param_1,float param_2)
   FUN_004ba650();
   param_2 = (float)param_1;
   if (*(int *)(param_1 + 0x61ac) == 0) {
-    puVar4 = (undefined4 *)FUN_004d5210(&local_10,&param_2,pfVar1);
+    puVar4 = (undefined4 *)
+             FUN_004d5210((void *)(DAT_008b829c + 0x56a50),(uint *)&local_10,(int *)&param_2,pfVar1)
+    ;
     *(undefined4 *)(param_1 + 0x61a4) = *puVar4;
     *(undefined4 *)(param_1 + 25000) = puVar4[1];
     *(undefined4 *)(param_1 + 0x61ac) = puVar4[2];

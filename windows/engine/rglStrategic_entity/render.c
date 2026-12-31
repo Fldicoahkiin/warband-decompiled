@@ -9,7 +9,7 @@ void __thiscall FUN_0044c050(int param_1,undefined4 param_2,char param_3,char pa
   int iVar4;
   float10 fVar5;
   undefined8 local_50;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   fVar5 = (float10)FUN_00623ff0();
   if (*(float *)(param_1 + 0xbc) * 0.2 < (float)fVar5) {
@@ -54,7 +54,7 @@ void __thiscall FUN_0044c050(int param_1,undefined4 param_2,char param_3,char pa
         if (iVar4 == 0) {
           iVar4 = FUN_00448ed0();
         }
-        FUN_00419c10(iVar4);
+        FUN_00419c10(*(void **)(param_1 + 300),iVar4);
       }
     }
     uVar2 = FUN_004146c0(local_40);

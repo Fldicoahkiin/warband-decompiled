@@ -270,7 +270,7 @@ LAB_1009f0e7e:
           FUN_1008ee48e(&local_558,0x40,"%d.%d%d%d",DAT_102822d34 / 1000,iVar10,
                         (DAT_102822d34 / 10) % 10,DAT_102822d34 % 10);
         }
-        FUN_100ab1754(&local_238,&DAT_103839528);
+        FUN_100ab1754((undefined4 *)&local_238,0x103839528);
         FUN_100ab16ee(&local_510," ");
         FUN_100ab192e(&local_238,&local_510);
         if (local_508 != local_4f8) {

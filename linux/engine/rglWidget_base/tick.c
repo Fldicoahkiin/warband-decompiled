@@ -2,172 +2,242 @@
 
 /* rglWidget_base::tick(float) */
 
-void rglWidget_base::tick(float param_1)
+void __thiscall rglWidget_base::tick(rglWidget_base *this,float param_1)
 
 {
   uint uVar1;
-  uint uVar2;
-  long lVar3;
-  bool bVar4;
-  long *in_RDI;
+  long *plVar2;
+  bool bVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
   long in_FS_OFFSET;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  undefined1 in_register_00001204 [12];
-  undefined1 auVar8 [16];
+  float fVar8;
   float fVar9;
   float fVar10;
-  float fVar11;
+  undefined1 in_register_00001204 [12];
+  undefined1 auVar11 [16];
   float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  uint local_3c;
+  float local_38;
+  float local_34;
+  long local_30;
   
-  auVar8._4_12_ = in_register_00001204;
-  auVar8._0_4_ = param_1;
-  lVar3 = *(long *)(in_FS_OFFSET + 0x28);
-  (**(code **)(*in_RDI + 0x20))(auVar8._0_8_);
-  fVar9 = (float)((&rgl_cur_msec)[(int)in_RDI[3]] - in_RDI[4]) / 100000.0;
-  fVar10 = (float)((&rgl_cur_msec)[(int)in_RDI[5]] - in_RDI[6]) / 100000.0;
-  fVar5 = (float)((&rgl_cur_msec)[(int)in_RDI[7]] - in_RDI[8]) / 100000.0;
-  fVar6 = (float)((&rgl_cur_msec)[(int)in_RDI[9]] - in_RDI[10]) / 100000.0;
-  fVar7 = (float)((&rgl_cur_msec)[(int)in_RDI[0xb]] - in_RDI[0xc]) / 100000.0;
-  fVar11 = (float)((&rgl_cur_msec)[(int)in_RDI[0xd]] - in_RDI[0xe]) / 100000.0;
-  fVar12 = *(float *)(in_RDI + 0x11);
-  if (fVar7 < fVar12) {
-    bVar4 = true;
-    *(float *)(in_RDI + 0x34) =
-         (*(float *)((long)in_RDI + 0x9c) * fVar7 +
-         *(float *)((long)in_RDI + 0xbc) * (fVar12 - fVar7)) * (1.0 / fVar12);
-    *(float *)((long)in_RDI + 0x19c) =
-         (fVar7 * *(float *)(in_RDI + 0x13) + (fVar12 - fVar7) * *(float *)(in_RDI + 0x17)) *
-         (1.0 / fVar12);
-    (**(code **)(*in_RDI + 0x100))();
+  auVar11._4_12_ = in_register_00001204;
+  auVar11._0_4_ = param_1;
+  local_30 = *(long *)(in_FS_OFFSET + 0x28);
+  (**(code **)(*(long *)this + 0x20))(auVar11._0_8_);
+  fVar12 = (float)((&rgl_cur_msec)[*(int *)(this + 0x18)] - *(long *)(this + 0x20)) / 100000.0;
+  fVar13 = (float)((&rgl_cur_msec)[*(int *)(this + 0x28)] - *(long *)(this + 0x30)) / 100000.0;
+  fVar8 = (float)((&rgl_cur_msec)[*(int *)(this + 0x38)] - *(long *)(this + 0x40)) / 100000.0;
+  fVar9 = (float)((&rgl_cur_msec)[*(int *)(this + 0x48)] - *(long *)(this + 0x50)) / 100000.0;
+  fVar10 = (float)((&rgl_cur_msec)[*(int *)(this + 0x58)] - *(long *)(this + 0x60)) / 100000.0;
+  fVar16 = (float)((&rgl_cur_msec)[*(int *)(this + 0x68)] - *(long *)(this + 0x70)) / 100000.0;
+  fVar17 = *(float *)(this + 0x88);
+  if (fVar10 < fVar17) {
+    bVar3 = true;
+    local_34 = (*(float *)(this + 0x9c) * fVar10 + *(float *)(this + 0xbc) * (fVar17 - fVar10)) *
+               (1.0 / fVar17);
+    local_38 = (fVar10 * *(float *)(this + 0x98) + (fVar17 - fVar10) * *(float *)(this + 0xb8)) *
+               (1.0 / fVar17);
+    *(float *)(this + 0x1a0) = local_34;
+    local_34 = local_34 * 0.02;
+    *(float *)(this + 0x19c) = local_38;
+    local_38 = local_38 * 0.02;
+    (**(code **)(*(long *)this + 0x100))(this,&local_38);
   }
   else {
-    bVar4 = false;
-    if (*(char *)((long)in_RDI + 0xd4) != '\0') {
-      *(undefined1 *)((long)in_RDI + 0xd4) = 0;
-      bVar4 = true;
-      *(long *)((long)in_RDI + 0x19c) = in_RDI[0x13];
-      (**(code **)(*in_RDI + 0x100))();
+    bVar3 = false;
+    if (this[0xd4] != (rglWidget_base)0x0) {
+      this[0xd4] = (rglWidget_base)0x0;
+      bVar3 = true;
+      *(undefined8 *)(this + 0x19c) = *(undefined8 *)(this + 0x98);
+      local_34 = *(float *)(this + 0x1a0) * 0.02;
+      local_38 = *(float *)(this + 0x19c) * 0.02;
+      (**(code **)(*(long *)this + 0x100))(this,&local_38);
     }
   }
-  fVar12 = *(float *)(in_RDI + 0xf);
-  if (fVar12 <= fVar9) {
-    if ((char)in_RDI[0x1a] != '\0') {
-      *(undefined1 *)(in_RDI + 0x1a) = 0;
-      bVar4 = true;
-      (**(code **)(*in_RDI + 0x180))();
+  fVar17 = *(float *)(this + 0x78);
+  if (fVar17 <= fVar12) {
+    if (this[0xd0] != (rglWidget_base)0x0) {
+      this[0xd0] = (rglWidget_base)0x0;
+      bVar3 = true;
+      local_3c = *(uint *)(this + 0x2e0) & 0xff000000 | *(uint *)(this + 0xa0) & 0xffffff;
+      (**(code **)(*(long *)this + 0x180))(this,&local_3c);
     }
   }
   else {
-    uVar1 = *(uint *)(in_RDI + 0x18);
-    fVar7 = 1.0 / fVar12;
-    uVar2 = *(uint *)(in_RDI + 0x14);
-    fVar12 = fVar12 - fVar9;
-    floorf(((float)(uVar1 & 0xff) * fVar12 + (float)(uVar2 & 0xff) * fVar9) * fVar7);
-    floorf(((float)(uVar1 >> 8 & 0xff) * fVar12 + (float)(uVar2 >> 8 & 0xff) * fVar9) * fVar7);
-    bVar4 = true;
-    floorf((fVar9 * (float)((uVar2 & 0xff0000) >> 0x10) +
-           fVar12 * (float)((uVar1 & 0xff0000) >> 0x10)) * fVar7);
-    (**(code **)(*in_RDI + 0x180))();
+    uVar7 = *(uint *)(this + 0xc0);
+    fVar14 = 1.0 / fVar17;
+    uVar1 = *(uint *)(this + 0xa0);
+    fVar17 = fVar17 - fVar12;
+    fVar15 = ((float)(uVar7 & 0xff) * fVar17 + (float)(uVar1 & 0xff) * fVar12) * fVar14;
+    fVar10 = floorf(fVar15);
+    iVar6 = (int)fVar10 + 1;
+    if (fVar15 - fVar10 <= 0.5) {
+      iVar6 = (int)fVar10;
+    }
+    fVar15 = ((float)(uVar7 >> 8 & 0xff) * fVar17 + (float)(uVar1 >> 8 & 0xff) * fVar12) * fVar14;
+    fVar10 = floorf(fVar15);
+    iVar4 = (int)fVar10;
+    if (0.5 < fVar15 - fVar10) {
+      iVar4 = (int)fVar10 + 1;
+    }
+    bVar3 = true;
+    fVar14 = (fVar12 * (float)((uVar1 & 0xff0000) >> 0x10) +
+             fVar17 * (float)((uVar7 & 0xff0000) >> 0x10)) * fVar14;
+    fVar17 = floorf(fVar14);
+    iVar5 = (int)fVar17;
+    if (0.5 < fVar14 - fVar17) {
+      iVar5 = (int)fVar17 + 1;
+    }
+    local_3c = iVar5 * 0x10000 + iVar4 * 0x100 + iVar6 | *(uint *)(this + 0x2e0) & 0xff000000;
+    (**(code **)(*(long *)this + 0x180))(this,&local_3c);
   }
-  fVar12 = *(float *)((long)in_RDI + 0x7c);
-  if (fVar12 <= fVar10) {
-    if (*(char *)((long)in_RDI + 0xd1) != '\0') {
-      *(undefined1 *)((long)in_RDI + 0xd1) = 0;
+  fVar17 = *(float *)(this + 0x7c);
+  if (fVar17 <= fVar13) {
+    if (this[0xd1] != (rglWidget_base)0x0) {
+      this[0xd1] = (rglWidget_base)0x0;
+      uVar7 = *(uint *)(this + 0xa4) & 0xff000000;
+      local_3c = *(uint *)(this + 0x2e0) & 0xffffff;
       goto LAB_00dd8ca3;
     }
   }
   else {
-    floorf((fVar10 * (float)*(byte *)((long)in_RDI + 0xa7) +
-           (fVar12 - fVar10) * (float)*(byte *)((long)in_RDI + 199)) * (1.0 / fVar12));
+    fVar10 = (fVar13 * (float)(byte)this[0xa7] + (fVar17 - fVar13) * (float)(byte)this[199]) *
+             (1.0 / fVar17);
+    fVar17 = floorf(fVar10);
+    iVar6 = (int)fVar17;
+    if (0.5 < fVar10 - fVar17) {
+      iVar6 = (int)fVar17 + 1;
+    }
+    local_3c = iVar6 << 0x18;
+    uVar7 = *(uint *)(this + 0x2e0) & 0xffffff;
 LAB_00dd8ca3:
-    bVar4 = true;
-    (**(code **)(*in_RDI + 0x180))();
+    local_3c = local_3c | uVar7;
+    bVar3 = true;
+    (**(code **)(*(long *)this + 0x180))(this,&local_3c);
   }
-  fVar12 = *(float *)(in_RDI + 0x10);
-  if (fVar12 <= fVar5) {
-    if (*(char *)((long)in_RDI + 0xd2) != '\0') {
-      *(undefined1 *)((long)in_RDI + 0xd2) = 0;
+  fVar17 = *(float *)(this + 0x80);
+  if (fVar17 <= fVar8) {
+    if (this[0xd2] != (rglWidget_base)0x0) {
+      this[0xd2] = (rglWidget_base)0x0;
+      uVar7 = *(uint *)(this + 0xa8) & 0xffffff;
+      local_3c = *(uint *)(this + 0x2e4) & 0xff000000;
       goto LAB_00dd8e51;
     }
   }
   else {
-    uVar1 = *(uint *)(in_RDI + 0x19);
-    fVar7 = 1.0 / fVar12;
-    uVar2 = *(uint *)(in_RDI + 0x15);
-    fVar12 = fVar12 - fVar5;
-    floorf(((float)(uVar1 & 0xff) * fVar12 + (float)(uVar2 & 0xff) * fVar5) * fVar7);
-    floorf(((float)(uVar1 >> 8 & 0xff) * fVar12 + (float)(uVar2 >> 8 & 0xff) * fVar5) * fVar7);
-    floorf(fVar7 * ((float)((uVar2 & 0xff0000) >> 0x10) * fVar5 +
-                   fVar12 * (float)((uVar1 & 0xff0000) >> 0x10)));
+    uVar7 = *(uint *)(this + 200);
+    fVar13 = 1.0 / fVar17;
+    uVar1 = *(uint *)(this + 0xa8);
+    fVar17 = fVar17 - fVar8;
+    fVar12 = ((float)(uVar7 & 0xff) * fVar17 + (float)(uVar1 & 0xff) * fVar8) * fVar13;
+    fVar10 = floorf(fVar12);
+    iVar6 = (int)fVar10 + 1;
+    if (fVar12 - fVar10 <= 0.5) {
+      iVar6 = (int)fVar10;
+    }
+    fVar12 = ((float)(uVar7 >> 8 & 0xff) * fVar17 + (float)(uVar1 >> 8 & 0xff) * fVar8) * fVar13;
+    fVar10 = floorf(fVar12);
+    iVar4 = (int)fVar10;
+    if (0.5 < fVar12 - fVar10) {
+      iVar4 = (int)fVar10 + 1;
+    }
+    fVar13 = fVar13 * ((float)((uVar1 & 0xff0000) >> 0x10) * fVar8 +
+                      fVar17 * (float)((uVar7 & 0xff0000) >> 0x10));
+    fVar17 = floorf(fVar13);
+    iVar5 = (int)fVar17;
+    if (0.5 < fVar13 - fVar17) {
+      iVar5 = (int)fVar17 + 1;
+    }
+    local_3c = iVar5 * 0x10000 + iVar4 * 0x100 + iVar6;
+    uVar7 = *(uint *)(this + 0x2e4) & 0xff000000;
 LAB_00dd8e51:
-    bVar4 = true;
-    (**(code **)(*in_RDI + 0x188))();
+    local_3c = local_3c | uVar7;
+    bVar3 = true;
+    (**(code **)(*(long *)this + 0x188))(this,&local_3c);
   }
-  fVar12 = *(float *)((long)in_RDI + 0x84);
-  if (fVar12 <= fVar6) {
-    if (*(char *)((long)in_RDI + 0xd3) == '\0') goto LAB_00dd8f23;
-    *(undefined1 *)((long)in_RDI + 0xd3) = 0;
+  fVar17 = *(float *)(this + 0x84);
+  if (fVar17 <= fVar9) {
+    if (this[0xd3] == (rglWidget_base)0x0) goto LAB_00dd8f23;
+    this[0xd3] = (rglWidget_base)0x0;
+    uVar7 = *(uint *)(this + 0xac) & 0xff000000;
+    local_3c = *(uint *)(this + 0x2e4) & 0xffffff;
   }
   else {
-    floorf((1.0 / fVar12) *
-           ((float)*(byte *)((long)in_RDI + 0xcf) * (fVar12 - fVar6) +
-           fVar6 * (float)*(byte *)((long)in_RDI + 0xaf)));
+    fVar8 = (1.0 / fVar17) *
+            ((float)(byte)this[0xcf] * (fVar17 - fVar9) + fVar9 * (float)(byte)this[0xaf]);
+    fVar17 = floorf(fVar8);
+    iVar6 = (int)fVar17;
+    if (0.5 < fVar8 - fVar17) {
+      iVar6 = (int)fVar17 + 1;
+    }
+    local_3c = iVar6 << 0x18;
+    uVar7 = *(uint *)(this + 0x2e4) & 0xffffff;
   }
-  bVar4 = true;
-  (**(code **)(*in_RDI + 0x188))();
+  local_3c = local_3c | uVar7;
+  bVar3 = true;
+  (**(code **)(*(long *)this + 0x188))(this,&local_3c);
 LAB_00dd8f23:
-  fVar12 = *(float *)((long)in_RDI + 0x8c);
-  if (fVar12 <= fVar11) {
-    if (*(char *)((long)in_RDI + 0xd5) != '\0') {
-      fVar12 = 0.0;
-      if ((*(uint *)((long)in_RDI + 0x2dc) & 0x10) != 0) {
-        fVar12 = *(float *)((long)in_RDI + 0x1b4) * 0.5;
+  fVar17 = *(float *)(this + 0x8c);
+  if (fVar17 <= fVar16) {
+    if (this[0xd5] != (rglWidget_base)0x0) {
+      fVar17 = 0.0;
+      if ((*(uint *)(this + 0x2dc) & 0x10) != 0) {
+        fVar17 = *(float *)(this + 0x1b4) * 0.5;
       }
-      fVar5 = 0.0;
-      if ((*(uint *)((long)in_RDI + 0x2dc) & 0x1000) != 0) {
-        fVar5 = *(float *)(in_RDI + 0x37) * 0.5;
+      fVar8 = 0.0;
+      if ((*(uint *)(this + 0x2dc) & 0x1000) != 0) {
+        fVar8 = *(float *)(this + 0x1b8) * 0.5;
       }
-      *(float *)(in_RDI + 0x36) = *(float *)((long)in_RDI + 0x94) - fVar5;
-      *(float *)((long)in_RDI + 0x1ac) = *(float *)(in_RDI + 0x12) - fVar12;
-      if ((long *)in_RDI[0x5d] == (long *)0x0) {
-        *(undefined8 *)((long)in_RDI + 0x1a4) = *(undefined8 *)((long)in_RDI + 0x1ac);
+      plVar2 = *(long **)(this + 0x2e8);
+      *(float *)(this + 0x1b0) = *(float *)(this + 0x94) - fVar8;
+      *(float *)(this + 0x1ac) = *(float *)(this + 0x90) - fVar17;
+      if (plVar2 == (long *)0x0) {
+        *(undefined8 *)(this + 0x1a4) = *(undefined8 *)(this + 0x1ac);
       }
       else {
-        (**(code **)(*(long *)in_RDI[0x5d] + 0xe0))();
+        (**(code **)(*plVar2 + 0xe0))(plVar2,this);
       }
-      (**(code **)(*in_RDI + 0xe8))();
-      *(undefined1 *)((long)in_RDI + 0xd5) = 0;
+      (**(code **)(*(long *)this + 0xe8))(this);
+      this[0xd5] = (rglWidget_base)0x0;
     }
   }
   else {
-    fVar5 = 0.0;
-    if ((*(uint *)((long)in_RDI + 0x2dc) & 0x10) != 0) {
-      fVar5 = *(float *)((long)in_RDI + 0x1b4) * 0.5;
+    fVar8 = 0.0;
+    if ((*(uint *)(this + 0x2dc) & 0x10) != 0) {
+      fVar8 = *(float *)(this + 0x1b4) * 0.5;
     }
-    fVar6 = 0.0;
-    if ((*(uint *)((long)in_RDI + 0x2dc) & 0x1000) != 0) {
-      fVar6 = *(float *)(in_RDI + 0x37) * 0.5;
+    fVar9 = 0.0;
+    if ((*(uint *)(this + 0x2dc) & 0x1000) != 0) {
+      fVar9 = *(float *)(this + 0x1b8) * 0.5;
     }
-    *(float *)(in_RDI + 0x36) =
-         ((*(float *)((long)in_RDI + 0x94) - fVar6) * fVar11 +
-         *(float *)((long)in_RDI + 0xb4) * (fVar12 - fVar11)) * (1.0 / fVar12);
-    *(float *)((long)in_RDI + 0x1ac) =
-         ((fVar12 - fVar11) * *(float *)(in_RDI + 0x16) +
-         (*(float *)(in_RDI + 0x12) - fVar5) * fVar11) * (1.0 / fVar12);
-    if ((long *)in_RDI[0x5d] == (long *)0x0) {
-      *(undefined8 *)((long)in_RDI + 0x1a4) = *(undefined8 *)((long)in_RDI + 0x1ac);
+    plVar2 = *(long **)(this + 0x2e8);
+    *(float *)(this + 0x1b0) =
+         ((*(float *)(this + 0x94) - fVar9) * fVar16 + *(float *)(this + 0xb4) * (fVar17 - fVar16))
+         * (1.0 / fVar17);
+    *(float *)(this + 0x1ac) =
+         ((fVar17 - fVar16) * *(float *)(this + 0xb0) + (*(float *)(this + 0x90) - fVar8) * fVar16)
+         * (1.0 / fVar17);
+    if (plVar2 == (long *)0x0) {
+      *(undefined8 *)(this + 0x1a4) = *(undefined8 *)(this + 0x1ac);
     }
     else {
-      (**(code **)(*(long *)in_RDI[0x5d] + 0xe0))();
+      (**(code **)(*plVar2 + 0xe0))(plVar2,this);
     }
-    (**(code **)(*in_RDI + 0xe8))();
+    (**(code **)(*(long *)this + 0xe8))(this);
   }
-  if (bVar4) {
-    (**(code **)(*in_RDI + 0x178))();
+  if (bVar3) {
+    (**(code **)(*(long *)this + 0x178))(this);
   }
-  if (lVar3 != *(long *)(in_FS_OFFSET + 0x28)) {
+  if (local_30 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }

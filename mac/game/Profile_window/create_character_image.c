@@ -51,7 +51,7 @@ void FUN_10095ddf8(long param_1)
   plVar1 = *(long **)(param_1 + 600);
   pcVar2 = *(code **)(*plVar1 + 0x120);
   FUN_100ab16ee(local_d0,"character_window_shadow");
-  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
   uVar4 = FUN_1008d7db0(uVar4);
   (*pcVar2)(plVar1,0,uVar4);
   if (local_c8 != local_b8) {

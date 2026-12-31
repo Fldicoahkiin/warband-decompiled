@@ -1,6 +1,6 @@
 // FUN_00411520  Windows 0x411520
 
-void __fastcall FUN_00411520(int *param_1)
+int * __fastcall FUN_00411520(int *param_1)
 
 {
   int *piVar1;
@@ -11,6 +11,6 @@ void __fastcall FUN_00411520(int *param_1)
   param_1[0xe] = piVar1[1];
   param_1[0xf] = piVar1[2];
   param_1[0x10] = piVar1[3];
-  return;
+  return param_1 + 0xd;
 }
 

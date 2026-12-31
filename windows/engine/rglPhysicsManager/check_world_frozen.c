@@ -13,7 +13,8 @@ bool __thiscall FUN_00426640(int param_1,int param_2)
   iVar1 = *(int *)(*(int *)(param_1 + 4) + 8 + iVar4);
   iVar3 = 0;
   if (0 < *(int *)(iVar1 + 0xc)) {
-    while (pcVar2 = (char *)FUN_006a37d0(&param_2), *pcVar2 == '\0') {
+    while (pcVar2 = (char *)FUN_006a37d0(*(void **)(*(int *)(iVar1 + 8) + iVar3 * 4),
+                                         (byte *)&param_2), *pcVar2 == '\0') {
       iVar3 = iVar3 + 1;
       if (*(int *)(iVar1 + 0xc) <= iVar3) {
         return *(int *)(*(int *)(param_1 + 4) + 4 + iVar4) == 2;

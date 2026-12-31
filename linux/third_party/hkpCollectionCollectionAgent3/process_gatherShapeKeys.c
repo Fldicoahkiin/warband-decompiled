@@ -17,9 +17,13 @@ int hkpCollectionCollectionAgent3::process_gatherShapeKeys
   undefined4 uVar7;
   uint uVar8;
   int iVar9;
+  AabbInt *extraout_RAX;
   long *plVar10;
   long lVar11;
   long lVar12;
+  AabbInt *extraout_RAX_00;
+  AabbInt *extraout_RAX_01;
+  AabbInt *extraout_RAX_02;
   int iVar13;
   AabbInt *pAVar14;
   int iVar15;
@@ -173,7 +177,8 @@ int hkpCollectionCollectionAgent3::process_gatherShapeKeys
     local_2640 = *(AabbInt **)(phVar20 + 0x18);
     if ((*(int *)(phVar20 + 0x10) < (int)uVar8) ||
        (*(AabbInt **)(phVar20 + 0x20) < local_2640 + (int)uVar8)) {
-      local_2640 = (AabbInt *)hkLifoAllocator::allocateFromNewSlab(phVar20,uVar8);
+      hkLifoAllocator::allocateFromNewSlab(phVar20,uVar8);
+      local_2640 = extraout_RAX_00;
     }
     else {
       *(AabbInt **)(phVar20 + 0x18) = local_2640 + (int)uVar8;
@@ -223,7 +228,8 @@ int hkpCollectionCollectionAgent3::process_gatherShapeKeys
   uVar8 = local_2650 * 0x20 + 0xffU & 0xffffff80;
   if ((*(int *)(phVar20 + 0x10) < (int)uVar8) ||
      (*(AabbInt **)(phVar20 + 0x20) < local_2640 + (int)uVar8)) {
-    local_2640 = (AabbInt *)hkLifoAllocator::allocateFromNewSlab(phVar20,uVar8);
+    hkLifoAllocator::allocateFromNewSlab(phVar20,uVar8);
+    local_2640 = extraout_RAX;
   }
   else {
     *(AabbInt **)(phVar20 + 0x18) = local_2640 + (int)uVar8;
@@ -448,7 +454,8 @@ joined_r0x011fa0b7:
     phVar20 = *(hkLifoAllocator **)*in_FS_OFFSET;
     pAVar22 = *(AabbInt **)(phVar20 + 0x18);
     if ((*(int *)(phVar20 + 0x10) < 0x80) || (*(AabbInt **)(phVar20 + 0x20) < pAVar22 + 0x80)) {
-      pAVar22 = (AabbInt *)hkLifoAllocator::allocateFromNewSlab(phVar20,0x80);
+      hkLifoAllocator::allocateFromNewSlab(phVar20,0x80);
+      pAVar22 = extraout_RAX_02;
     }
     else {
       *(AabbInt **)(phVar20 + 0x18) = pAVar22 + 0x80;
@@ -471,7 +478,8 @@ joined_r0x011fa0b7:
     pAVar22 = *(AabbInt **)(phVar20 + 0x18);
     if ((*(int *)(phVar20 + 0x10) < (int)uVar16) ||
        (*(AabbInt **)(phVar20 + 0x20) < pAVar22 + (int)uVar16)) {
-      pAVar22 = (AabbInt *)hkLifoAllocator::allocateFromNewSlab(phVar20,uVar16);
+      hkLifoAllocator::allocateFromNewSlab(phVar20,uVar16);
+      pAVar22 = extraout_RAX_01;
     }
     else {
       *(AabbInt **)(phVar20 + 0x18) = pAVar22 + (int)uVar16;

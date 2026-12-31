@@ -2,7 +2,7 @@
 
 **简体中文** · [English](free_functions.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 293 个函数，其中 150 个在 macOS 版、132 个在 Windows 版中找到对应。
+共 293 个函数，其中 149 个在 macOS 版、129 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -48,7 +48,7 @@
 | `application_save_new_screenshot()` | [`0xec1ef0`](../../linux/game/_functions/application_save_new_screenshot.c) 2 |  | [`0x5b5aa0`](../../windows/game/_functions/application_save_new_screenshot.c) 553 |
 | `application_set_aa_settings(bool, bool, _D3DMULTISAMPLE_TYPE)` | [`0xec1f00`](../../linux/game/_functions/application_set_aa_settings.c) 3 |  |  |
 | `application_take_screenshot_Imp(char const*, _D3DXIMAGE_FILEFORMAT)` | [`0xec1ee0`](../../linux/game/_functions/application_take_screenshot_Imp.c) 3 |  | [`0x5b59c0`](../../windows/game/_functions/application_take_screenshot_Imp.c) 216 |
-| `apply_shader_parameters_from_scripts_main_thread()` | [`0x10e1350`](../../linux/game/_functions/apply_shader_parameters_from_scripts_main_thread.c) 1,086 |  | [`0x403c10`](../../windows/game/_functions/apply_shader_parameters_from_scripts_main_thread.c) 183 ? |
+| `apply_shader_parameters_from_scripts_main_thread()` | [`0x10e1350`](../../linux/game/_functions/apply_shader_parameters_from_scripts_main_thread.c) 1,265 |  | [`0x403c10`](../../windows/game/_functions/apply_shader_parameters_from_scripts_main_thread.c) 183 ? |
 | `apply_shader_parameters_from_scripts_render_thread()` | [`0x10e0b60`](../../linux/game/_functions/apply_shader_parameters_from_scripts_render_thread.c) 508 |  | [`0x403700`](../../windows/game/_functions/apply_shader_parameters_from_scripts_render_thread.c) 993 ? |
 | `assignUuid_2013_2(hkDataObject&, hkUuid const&)` | [`0x11a2240`](../../linux/game/_functions/assignUuid_2013_2.c) 214 |  |  |
 | `assignUuid_2014_1(hkDataObject&, hkUuid const&)` | [`0x11a30f0`](../../linux/game/_functions/assignUuid_2014_1.c) 214 | [`0x10058f9e0`](../../mac/game/_functions/assignUuid_2014_1.c) 181 |  |
@@ -123,7 +123,7 @@
 | `get_directories(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>&)` | [`0xec1be0`](../../linux/game/_functions/get_directories.c) 2 |  |  |
 | `get_final_node_name(bool, int, bool)` | [`0xe257b0`](../../linux/game/_functions/get_final_node_name.c) 132 | [`0x1008f238a`](../../mac/game/_functions/get_final_node_name.c) 304 | [`0x42b300`](../../windows/game/_functions/get_final_node_name.c) 122 |
 | `get_flora_kind_by_name(rglString const&, int)` | [`0x1005990`](../../linux/game/_functions/get_flora_kind_by_name.c) 132 |  | [`0x4fda20`](../../windows/game/_functions/get_flora_kind_by_name.c) 70 |
-| `get_hk_vec(rglVec3 const&)` | [`0xe5bd50`](../../linux/game/_functions/get_hk_vec.c) 41 |  | [`0x4265c0`](../../windows/game/_functions/get_hk_vec.c) 30 ? |
+| `get_hk_vec(rglVec3 const&)` | [`0xe5bd50`](../../linux/game/_functions/get_hk_vec.c) 41 |  |  |
 | `get_input_rt_from_node(rglRender_context const*, rglRender_postFX_Node const*, int)` | [`0xe25880`](../../linux/game/_functions/get_input_rt_from_node.c) 50 |  |  |
 | `get_item_kind_by_name(rglString const&, int const&)` | [`0x10056d0`](../../linux/game/_functions/get_item_kind_by_name.c) 150 |  | [`0x4fd1a0`](../../windows/game/_functions/get_item_kind_by_name.c) 123 |
 | `get_memory_from_pool(int)` | [`0x10f14b0`](../../linux/game/_functions/get_memory_from_pool.c) 505 | [`0x100aaeddc`](../../mac/game/_functions/get_memory_from_pool.c) 286 |  |
@@ -164,7 +164,7 @@
 | `operator<<(rglIO_Stream&, rglMesh const&)` | [`0xe462b0`](../../linux/game/_functions/operator__rglIO_Stream_rglMesh_const.c) 1,684 |  | [`0x43c930`](../../windows/game/_functions/operator__rglIO_Stream_rglMesh_const.c) 930 |
 | `operator<<(rglIO_Stream&, rglVec3 const&)` | [`0xed40b0`](../../linux/game/_functions/operator__rglIO_Stream_rglVec3_const.c) 54 |  |  |
 | `operator>>(rglIO_Stream&, rglVec3&)` | [`0xe04810`](../../linux/game/_functions/operator.c) 63 |  |  |
-| `output_callback(char*, unsigned long, unsigned long, void*)` | [`0x1076430`](../../linux/game/_functions/output_callback.c) 174 | [`0x10090d122`](../../mac/game/_functions/output_callback.c) 69 ? |  |
+| `output_callback(char*, unsigned long, unsigned long, void*)` | [`0x1076430`](../../linux/game/_functions/output_callback.c) 174 |  |  |
 | `path_is_directory(char const*)` | [`0xebce20`](../../linux/game/_functions/path_is_directory.c) 59 |  |  |
 | `post_message_to_screen(rglString const&, int const&)` | [`0xec3530`](../../linux/game/_functions/post_message_to_screen.c) 72 |  | [`0x56f640`](../../windows/game/_functions/post_message_to_screen.c) 33 |
 | `postfx_different(rglPostFX_params const*, rglPostFX_params const*)` | [`0xe25850`](../../linux/game/_functions/postfx_different.c) 39 |  |  |
@@ -176,7 +176,7 @@
 | `putch(int)` | [`0xe22230`](../../linux/game/_functions/putch.c) 12 |  |  |
 | `quick_save_game()` | [`0xf3dd30`](../../linux/game/_functions/quick_save_game.c) 148 |  | [`0x5b7290`](../../windows/game/_functions/quick_save_game.c) 94 |
 | `read_bits_from_buffer(unsigned char const*, int&, void*, int const&, int const&)` | [`0xe9b490`](../../linux/game/_functions/read_bits_from_buffer.c) 282 |  | [`0x46d760`](../../windows/game/_functions/read_bits_from_buffer.c) 274 |
-| `read_bits_from_buffer_to_uint32(unsigned int const*, int&, unsigned int&, int const&, int const&)` | [`0xe9b5b0`](../../linux/game/_functions/read_bits_from_buffer_to_uint32.c) 183 | [`0x100a088da`](../../mac/game/_functions/read_bits_from_buffer_to_uint32.c) 288 | [`0x46e190`](../../windows/game/_functions/read_bits_from_buffer_to_uint32.c) 133 ? |
+| `read_bits_from_buffer_to_uint32(unsigned int const*, int&, unsigned int&, int const&, int const&)` | [`0xe9b5b0`](../../linux/game/_functions/read_bits_from_buffer_to_uint32.c) 183 | [`0x100a088da`](../../mac/game/_functions/read_bits_from_buffer_to_uint32.c) 288 |  |
 | `read_config_file()` | [`0xebd020`](../../linux/game/_functions/read_config_file.c) 195 | [`0x100a02e10`](../../mac/game/_functions/read_config_file.c) 158 | [`0x573370`](../../windows/game/_functions/read_config_file.c) 187 |
 | `recursive_mkdir(char const*, unsigned int)` | [`0xedbef0`](../../linux/game/_functions/recursive_mkdir.c) 246 |  |  |
 | `refresh_video_memory()` | [`0xec8930`](../../linux/game/_functions/refresh_video_memory.c) 141 |  | [`0x5b5950`](../../windows/game/_functions/refresh_video_memory.c) 103 |
@@ -275,7 +275,7 @@
 | `tableau_manager_callback(rglMaterial*)` | [`0xe7d630`](../../linux/game/_functions/tableau_manager_callback.c) 298 | [`0x100906f54`](../../mac/game/_functions/tableau_manager_callback.c) 357 |  |
 | `tableau_manager_callback_Imp(rglMaterial*)` | [`0xe7bfb0`](../../linux/game/_functions/tableau_manager_callback_Imp.c) 5,604 | [`0x1009070e1`](../../mac/game/_functions/tableau_manager_callback_Imp.c) 2,093 | [`0x5690b0`](../../windows/game/_functions/tableau_manager_callback_Imp.c) 1,224 |
 | `tick_mission(float const&)` | [`0xece380`](../../linux/game/_functions/tick_mission.c) 14 |  |  |
-| `update_shadow_map()` | [`0xec8260`](../../linux/game/_functions/update_shadow_map.c) 1,546 |  | [`0x5029d0`](../../windows/game/_functions/update_shadow_map.c) 359 ? |
+| `update_shadow_map()` | [`0xec8260`](../../linux/game/_functions/update_shadow_map.c) 1,546 |  |  |
 | `update_sun_flare_entity(rglRender_context const*, rglMatrix_frame*, rglMesh::rglRender_rec_copy_data*)` | [`0xfdd5e0`](../../linux/game/_functions/update_sun_flare_entity.c) 849 | [`0x1008fde5c`](../../mac/game/_functions/update_sun_flare_entity.c) 1,555 | [`0x4e5be0`](../../windows/game/_functions/update_sun_flare_entity.c) 691 |
 | `upgradeReflectedQTransform(hkDataObject&, char const*, char const*)` | [`0x11a2bb0`](../../linux/game/_functions/upgradeReflectedQTransform.c) 480 |  |  |
 | `upgradeReflectedQTransformArray(hkDataObject&, char const*, char const*)` | [`0x11a28d0`](../../linux/game/_functions/upgradeReflectedQTransformArray.c) 721 |  |  |

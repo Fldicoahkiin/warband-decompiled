@@ -17,7 +17,6 @@ void __thiscall Agent::refresh_meshes_and_encumbrance(Agent *this)
   undefined8 *puVar10;
   uint uVar11;
   float fVar12;
-  undefined4 uVar13;
   
   if (*(rglStrategic_entity **)(this + 0xa38) == (rglStrategic_entity *)0x0) {
     return;
@@ -166,8 +165,8 @@ LAB_0109c78b:
     } while (puVar10 != (undefined8 *)(lVar8 + 0x60 + (ulong)(iVar4 - 1) * 0x18));
   }
 LAB_0109c81b:
-  uVar13 = calculate_encumberance(this);
-  *(undefined4 *)(this + 0xa30) = uVar13;
+  fVar12 = calculate_encumberance(this);
+  *(float *)(this + 0xa30) = fVar12;
   return;
 }
 

@@ -1,56 +1,60 @@
 // FUN_004c3680  Windows 0x4c3680
 
-int __thiscall FUN_004c3680(int param_1,int param_2)
+void * __thiscall FUN_004c3680(void *param_1,void *param_2)
 
 {
-  int iVar1;
-  uint uVar2;
+  undefined4 *puVar1;
+  undefined4 *puVar2;
   int iVar3;
-  char cVar4;
-  uint uVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint uVar8;
+  uint uVar4;
+  void *pvVar5;
+  char cVar6;
+  uint uVar7;
+  undefined4 uVar8;
+  int iVar9;
+  uint uVar10;
   
-  iVar3 = param_2;
+  pvVar5 = param_2;
   if (param_1 != param_2) {
-    iVar7 = *(int *)(param_2 + 8) - *(int *)(param_2 + 4);
-    iVar1 = iVar7 >> 0x1f;
-    iVar7 = iVar7 / 0xc + iVar1;
-    uVar8 = iVar7 - iVar1;
-    if (iVar7 == iVar1) {
-      FUN_0041b4c0(&param_2,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8));
+    iVar9 = *(int *)((int)param_2 + 8) - *(int *)((int)param_2 + 4);
+    iVar3 = iVar9 >> 0x1f;
+    iVar9 = iVar9 / 0xc + iVar3;
+    uVar10 = iVar9 - iVar3;
+    if (iVar9 == iVar3) {
+      FUN_0041b4c0(&param_2,*(undefined4 *)((int)param_1 + 4),*(undefined4 *)((int)param_1 + 8));
       return param_1;
     }
-    iVar1 = *(int *)(param_1 + 4);
-    uVar2 = (*(int *)(param_1 + 8) - iVar1) / 0xc;
-    if (uVar8 <= uVar2) {
-      FUN_004a6190(*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),iVar1);
-      *(int *)(param_1 + 8) =
-           *(int *)(param_1 + 4) + ((*(int *)(iVar3 + 8) - *(int *)(iVar3 + 4)) / 0xc) * 0xc;
+    puVar2 = *(undefined4 **)((int)param_1 + 4);
+    uVar4 = (*(int *)((int)param_1 + 8) - (int)puVar2) / 0xc;
+    if (uVar10 <= uVar4) {
+      FUN_004a6190(*(undefined4 **)((int)param_2 + 4),*(undefined4 **)((int)param_2 + 8),puVar2);
+      *(int *)((int)param_1 + 8) =
+           *(int *)((int)param_1 + 4) +
+           ((*(int *)((int)pvVar5 + 8) - *(int *)((int)pvVar5 + 4)) / 0xc) * 0xc;
       return param_1;
     }
-    if (iVar1 == 0) {
-      uVar5 = 0;
+    if (puVar2 == (undefined4 *)0x0) {
+      uVar7 = 0;
     }
     else {
-      uVar5 = (*(int *)(param_1 + 0xc) - iVar1) / 0xc;
+      uVar7 = (*(int *)((int)param_1 + 0xc) - (int)puVar2) / 0xc;
     }
-    if (uVar8 <= uVar5) {
-      iVar7 = *(int *)(param_2 + 4) + uVar2 * 0xc;
-      FUN_004a6190(*(int *)(param_2 + 4),iVar7,iVar1);
-      uVar6 = FUN_0041b510(iVar7,*(undefined4 *)(iVar3 + 8),*(undefined4 *)(param_1 + 8));
-      *(undefined4 *)(param_1 + 8) = uVar6;
+    if (uVar10 <= uVar7) {
+      puVar1 = *(undefined4 **)((int)param_2 + 4) + uVar4 * 3;
+      FUN_004a6190(*(undefined4 **)((int)param_2 + 4),puVar1,puVar2);
+      uVar8 = FUN_0041b510(param_1,puVar1,*(undefined4 *)((int)pvVar5 + 8),
+                           *(undefined4 *)((int)param_1 + 8));
+      *(undefined4 *)((int)param_1 + 8) = uVar8;
       return param_1;
     }
-    if (iVar1 != 0) {
-      FUN_00624159(iVar1);
+    if (puVar2 != (undefined4 *)0x0) {
+      FUN_00624159(puVar2);
     }
-    cVar4 = FUN_00410470((*(int *)(iVar3 + 8) - *(int *)(iVar3 + 4)) / 0xc);
-    if (cVar4 != '\0') {
-      uVar6 = FUN_0041b510(*(undefined4 *)(iVar3 + 4),*(undefined4 *)(iVar3 + 8),
-                           *(undefined4 *)(param_1 + 4));
-      *(undefined4 *)(param_1 + 8) = uVar6;
+    cVar6 = FUN_00410470((*(int *)((int)pvVar5 + 8) - *(int *)((int)pvVar5 + 4)) / 0xc);
+    if (cVar6 != '\0') {
+      uVar8 = FUN_0041b510(param_1,*(undefined4 *)((int)pvVar5 + 4),*(undefined4 *)((int)pvVar5 + 8)
+                           ,*(undefined4 *)((int)param_1 + 4));
+      *(undefined4 *)((int)param_1 + 8) = uVar8;
     }
   }
   return param_1;

@@ -1,9 +1,10 @@
 // Basic_game::_open_local_application_file(char*, char*)  Windows 0x4dd220
 
-void FUN_004dd220(void)
+FILE * FUN_004dd220(void)
 
 {
   undefined4 uVar1;
+  FILE *pFVar2;
   CHAR aCStack_21c [12];
   undefined1 *puStack_210;
   undefined1 auStack_118 [20];
@@ -30,7 +31,7 @@ void FUN_004dd220(void)
   CreateDirectoryA(aCStack_21c,(LPSECURITY_ATTRIBUTES)0x0);
   uVar1 = FUN_00452f30(uStack_10);
   FUN_00404380(aCStack_21c,0x104,"%s/%s/%s",auStack_118,uVar1);
-  _fopen(aCStack_21c,pcStack_c);
-  return;
+  pFVar2 = _fopen(aCStack_21c,pcStack_c);
+  return pFVar2;
 }
 

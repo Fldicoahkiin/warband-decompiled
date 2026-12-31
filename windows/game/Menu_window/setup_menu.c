@@ -7,10 +7,10 @@ void __fastcall FUN_005a8980(int param_1)
   char cVar2;
   int iVar3;
   char *_String;
-  undefined4 uVar4;
-  int iVar5;
+  undefined4 *puVar4;
+  undefined4 uVar5;
   int iVar6;
-  undefined4 *puVar7;
+  int iVar7;
   int iVar8;
   int *piVar9;
   double dVar10;
@@ -38,49 +38,49 @@ void __fastcall FUN_005a8980(int param_1)
   if (local_148 == 0.0) {
     local_13c = 0.65;
   }
-  iVar6 = *(int *)(DAT_008b82a0 + 0x1436c) * 0x260 + DAT_008b8528;
+  iVar7 = *(int *)(DAT_008b82a0 + 0x1436c) * 0x260 + DAT_008b8528;
   local_141 = 0;
-  iVar3 = FUN_004a5860(iVar6 + 0x90);
+  iVar3 = FUN_004a5860(iVar7 + 0x90);
   if (iVar3 == 0) {
-    iVar3 = iVar6;
+    iVar3 = iVar7;
   }
-  uVar4 = FUN_004de1b0(local_128,iVar3,&local_141);
-  FUN_00452fb0(uVar4);
+  puVar4 = (undefined4 *)FUN_004de1b0(local_128,iVar3,&local_141);
+  FUN_00452fb0((void *)(DAT_008b82a0 + 0x714),puVar4);
   FUN_00452ed0();
-  uVar4 = FUN_00453d40(local_128);
-  FUN_00546ce0(uVar4);
+  uVar5 = FUN_00453d40(local_128);
+  FUN_00546ce0(uVar5);
   FUN_00452ed0();
-  puVar7 = (undefined4 *)(param_1 + 0x178);
+  puVar4 = (undefined4 *)(param_1 + 0x178);
   iVar3 = 0x10;
   do {
-    (**(code **)(*(int *)*puVar7 + 0xd8))();
-    (**(code **)(*(int *)*puVar7 + 0xe4))();
-    puVar7 = puVar7 + 1;
+    (**(code **)(*(int *)*puVar4 + 0xd8))();
+    (**(code **)(*(int *)*puVar4 + 0xe4))();
+    puVar4 = puVar4 + 1;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
   iVar3 = 0;
   local_148 = 0.0;
-  if (0 < *(int *)(iVar6 + 0x254)) {
+  if (0 < *(int *)(iVar7 + 0x254)) {
     do {
       if (0xf < *(int *)(param_1 + 0x1b8)) break;
       *(undefined1 *)(DAT_008b82a0 + 0x1624c) = 0;
       FUN_00453200();
       cVar2 = FUN_0051a7d0(8);
       if (cVar2 != '\0') {
-        iVar8 = *(int *)(iVar6 + 600) + iVar3;
+        iVar8 = *(int *)(iVar7 + 600) + iVar3;
         local_141 = 0;
-        iVar5 = FUN_004a5860(iVar8 + 0x120);
-        if (iVar5 == 0) {
-          iVar5 = iVar8;
+        iVar6 = FUN_004a5860(iVar8 + 0x120);
+        if (iVar6 == 0) {
+          iVar6 = iVar8;
         }
         iVar8 = **(int **)(param_1 + 0x178 + *(int *)(param_1 + 0x1b8) * 4);
         puVar11 = local_128;
-        FUN_004de1b0(auStack_98,iVar5,&local_141);
-        uVar4 = FUN_00453d40(puVar11);
-        (**(code **)(iVar8 + 200))(&dStack_130,uVar4);
+        FUN_004de1b0(auStack_98,iVar6,&local_141);
+        uVar5 = FUN_00453d40(puVar11);
+        (**(code **)(iVar8 + 200))(&dStack_130,uVar5);
         FUN_00452ed0();
         FUN_00452ed0();
-        if ((*(uint *)(iVar6 + 0x120) & 0x10) == 0) {
+        if ((*(uint *)(iVar7 + 0x120) & 0x10) == 0) {
           (**(code **)(**(int **)(param_1 + 0x178 + *(int *)(param_1 + 0x1b8) * 4) + 0xdc))();
         }
         if (*(char *)(DAT_008b82a0 + 0x1624c) != '\0') {
@@ -95,7 +95,7 @@ void __fastcall FUN_005a8980(int param_1)
       }
       local_148 = (float)((int)local_148 + 1);
       iVar3 = iVar3 + 0x2e8;
-    } while ((int)local_148 < *(int *)(iVar6 + 0x254));
+    } while ((int)local_148 < *(int *)(iVar7 + 0x254));
   }
   fVar1 = (float)*(int *)(param_1 + 0x1b8) * 0.04;
   if (fVar1 <= 0.24) {

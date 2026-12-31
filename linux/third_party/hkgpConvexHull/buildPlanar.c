@@ -3,7 +3,7 @@
 /* hkgpConvexHull::buildPlanar(hkVector4f const*, int, hkVector4f const&,
    hkgpConvexHull::BuildConfig const&) */
 
-void __thiscall
+undefined4 __thiscall
 hkgpConvexHull::buildPlanar
           (hkgpConvexHull *this,hkVector4f *param_1,int param_2,hkVector4f *param_3,
           BuildConfig *param_4)
@@ -12,6 +12,7 @@ hkgpConvexHull::buildPlanar
   undefined8 *puVar1;
   long lVar2;
   undefined8 uVar3;
+  undefined4 uVar4;
   
   puVar1 = *(undefined8 **)(this + 0x10);
   *puVar1 = *(undefined8 *)param_4;
@@ -22,8 +23,9 @@ hkgpConvexHull::buildPlanar
   uVar3 = *(undefined8 *)(param_3 + 8);
   *(undefined8 *)(lVar2 + 0x100) = *(undefined8 *)param_3;
   *(undefined8 *)(lVar2 + 0x108) = uVar3;
-  hkgpConvexHullImpl::build
-            (*(hkgpConvexHullImpl **)(this + 0x10),param_1,param_2,true,(hkgpConvexHullImpl *)0x0);
-  return;
+  uVar4 = hkgpConvexHullImpl::build
+                    (*(hkgpConvexHullImpl **)(this + 0x10),param_1,param_2,true,
+                     (hkgpConvexHullImpl *)0x0);
+  return uVar4;
 }
 

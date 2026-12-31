@@ -2,13 +2,10 @@
 
 /* rglTable_string_cell::get_value_text() const */
 
-void rglTable_string_cell::get_value_text(void)
+void * rglTable_string_cell::get_value_text(void *result,rglTable_string_cell *this)
 
 {
-  long in_RSI;
-  rglString *in_RDI;
-  
-  rglString::rglString(in_RDI,(rglString *)(in_RSI + 0x318));
-  return;
+  rglString::rglString(result,(rglString *)(this + 0x318));
+  return result;
 }
 

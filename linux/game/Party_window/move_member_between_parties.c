@@ -60,9 +60,13 @@ Party_window::move_member_between_parties
   lVar7 = cur_game;
   if (*(int *)(*(long *)(lVar8 + 0x260) + lVar15) < 1) {
     *param_5 = 1;
-    piVar11 = (int *)rglHash_vector<Party>::operator[]
-                               ((rglHash_vector<Party> *)(lVar7 + 0x870),param_1);
-    Party::remove_stack((int)local_68,piVar11);
+    piVar11 = (int *)(lVar7 + 0x164e8);
+    if (param_1 != *(int *)(lVar7 + 0x738)) {
+      piVar11 = (int *)0x0;
+    }
+    pPVar9 = (Party *)rglHash_vector<Party>::operator[]
+                                ((rglHash_vector<Party> *)(lVar7 + 0x870),param_1);
+    Party::remove_stack(local_68,pPVar9,param_2,piVar11);
   }
   pPVar9 = (Party *)rglHash_vector<Party>::operator[]
                               ((rglHash_vector<Party> *)(cur_game + 0x870),param_3);

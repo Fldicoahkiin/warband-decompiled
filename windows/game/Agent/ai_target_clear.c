@@ -70,8 +70,7 @@ undefined4 __thiscall FUN_004b6660(int param_1,float param_2,float *param_3)
   if (*(char *)(iVar4 + 300) != '\0') {
     param_2 = param_2 - 0.6;
   }
-  fVar9 = (float10)FUN_0040f340();
-  local_2c = (float)fVar9;
+  local_2c = FUN_0040f340(&local_20);
   fVar9 = (float10)FUN_004a8b40();
   local_38 = (float)fVar9;
   if (0.1 < local_38) {
@@ -79,11 +78,11 @@ undefined4 __thiscall FUN_004b6660(int param_1,float param_2,float *param_3)
     local_18 = (float)(fVar9 + (float10)local_18);
   }
   local_18 = local_18 * 0.1;
-  FUN_0040f340();
+  FUN_0040f340(&local_20);
   iVar4 = DAT_008b829c;
   piVar1 = (int *)(DAT_008b829c + 4);
   local_28 = 0.0;
-  local_24 = (float)FUN_0040f7b0();
+  local_24 = (float)FUN_0040f7b0(piVar1);
   if ((int)local_24 < *piVar1) {
     do {
       fVar2 = local_24;
@@ -103,8 +102,7 @@ undefined4 __thiscall FUN_004b6660(int param_1,float param_2,float *param_3)
           if (*(char *)(iVar8 + 300) != '\0') {
             param_2 = param_2 - 0.6;
           }
-          fVar9 = (float10)FUN_0040f340();
-          local_30 = (float)fVar9;
+          local_30 = FUN_0040f340(&local_10);
           if (0.1 < local_38) {
             fVar9 = (float10)FUN_004a2030(&local_38,&local_30,&param_2);
             local_8 = (float)(fVar9 + (float10)local_8);

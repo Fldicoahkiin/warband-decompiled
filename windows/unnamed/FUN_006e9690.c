@@ -801,7 +801,7 @@ LAB_006ec071:
     local_2b8 = fVar7 - local_688;
     local_2b4 = fVar8 - fVar13;
     local_284 = fVar4 - fVar13;
-    FUN_006e95b0();
+    FUN_006e95b0(&local_290);
     FUN_006e8e80(&local_290);
     uVar24 = local_2e4 & local_668;
     uVar23 = local_2e4 & (uint)local_618;
@@ -973,7 +973,7 @@ LAB_006ec071:
     local_26c = fVar6 - local_6ac;
     local_268 = fVar7 - local_6a8;
     local_264 = fVar8 - local_6a4;
-    FUN_006e95b0();
+    FUN_006e95b0(&local_260);
     FUN_006e8e80(&local_260);
     uVar23 = local_324 & (uint)local_618;
     local_668 = local_324 & local_668;
@@ -1421,7 +1421,7 @@ LAB_006ea313:
     local_48c = local_5dc[1];
     local_488 = local_5dc[2];
     local_484 = local_5dc[0];
-    FUN_006e95b0();
+    FUN_006e95b0(&local_5e0);
     FUN_006e8e80(&local_5e0);
     if (local_5f0 <= local_5e0) {
       uVar23 = 0;
@@ -1556,7 +1556,7 @@ LAB_006ea313:
     afStack_5c8[0x11] = fVar4;
     afStack_5c8[0x15] = fVar5;
     afStack_5c8[0x19] = fVar19;
-    FUN_006e95b0();
+    FUN_006e95b0(&local_280);
     FUN_006e8e80(&local_280);
     if (local_5e0 <= local_5f0) {
       uVar23 = 0;

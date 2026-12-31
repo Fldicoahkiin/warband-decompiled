@@ -29,7 +29,7 @@ void __fastcall FUN_0044dce0(int *param_1)
     do {
       iVar1 = param_1[1] + iVar4;
       FUN_0044d820(&local_10,&local_48,iVar1 + 0xf4);
-      FUN_0040f340();
+      FUN_0040f340(&local_10);
       iVar3 = iVar3 + 1;
       iVar4 = iVar4 + 0x21c;
       local_30 = local_48 * local_10;

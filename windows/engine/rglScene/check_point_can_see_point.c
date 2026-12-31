@@ -11,7 +11,6 @@ FUN_00436040(int param_1,float *param_2,float *param_3,float param_4,undefined4 
   int iVar3;
   int iVar4;
   bool bVar5;
-  float10 fVar6;
   float local_80ac;
   float local_80a8;
   float local_80a4;
@@ -34,8 +33,7 @@ FUN_00436040(int param_1,float *param_2,float *param_3,float param_4,undefined4 
   local_80a8 = *param_3 - *param_2;
   local_80a4 = param_3[1] - param_2[1];
   local_80a0 = param_3[2] - param_2[2];
-  fVar6 = (float10)FUN_0040f340();
-  local_80ac = (float)fVar6;
+  local_80ac = FUN_0040f340(&local_80a8);
   if (param_4 < local_80ac) {
     local_80ac = param_4;
   }

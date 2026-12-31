@@ -18,7 +18,7 @@ void __thiscall FUN_0055c0f0(int param_1,int param_2,int *param_3,int *param_4)
   float local_20;
   int local_1c;
   undefined8 uStack_18;
-  undefined1 auStack_10 [16];
+  float afStack_10 [4];
   
   *param_4 = 0;
   local_1c = param_1;
@@ -33,7 +33,7 @@ void __thiscall FUN_0055c0f0(int param_1,int param_2,int *param_3,int *param_4)
   if (local_24 < *(uint *)(iVar6 + 0x140c4)) {
     while (uVar8 = local_24, *param_4 < *param_3) {
       if (*(uint *)(iVar6 + 0x140c4) <= local_24) {
-        FUN_00455da0("Hash vector failed at index %d",local_24);
+        FUN_00455da0("Hash vector failed at index %d",(char)local_24);
       }
       uVar5 = FUN_004a1f70(uVar8);
       iVar6 = (uVar5 & 0xf) * 0x5d28 + *(int *)(*(int *)(iVar6 + 0x140b8) + ((int)uVar5 >> 4) * 4);
@@ -73,7 +73,7 @@ void __thiscall FUN_0055c0f0(int param_1,int param_2,int *param_3,int *param_4)
               uVar8 = local_24;
             }
             if (*(int *)(iVar6 + 0x2d0) != 8) {
-              FUN_00410ae0(auStack_10,local_1c + 0x130);
+              FUN_00410ae0((void *)(iVar6 + 0x130),afStack_10,(float *)(local_1c + 0x130));
               fVar9 = (float10)FUN_0040f310();
               fVar1 = (float)fVar9;
               uStack_18 = (double)CONCAT44(uStack_18._4_4_,fVar1);

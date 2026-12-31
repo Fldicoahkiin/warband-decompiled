@@ -16,6 +16,7 @@ void build_module_list(rglString *param_1,int *param_2)
   undefined8 *puVar7;
   long in_FS_OFFSET;
   byte bVar8;
+  undefined ***local_3f8 [2];
   long *local_3e8 [2];
   undefined **local_3d8 [11];
   undefined8 *local_380;
@@ -32,7 +33,8 @@ void build_module_list(rglString *param_1,int *param_2)
                     /* try { // try from 00ec4f2d to 00ec50c3 has its CatchHandler @ 00ec50c6 */
   cVar2 = TiXmlDocument::LoadFile((TiXmlDocument *)local_3d8,0);
   if (cVar2 != '\0') {
-    TiXmlHandle::FirstChildElement((char *)local_3e8);
+    local_3f8[0] = local_3d8;
+    TiXmlHandle::FirstChildElement(local_3e8,(TiXmlHandle *)local_3f8,"Modules");
     if ((local_3e8[0] != (long *)0x0) && (*(code **)(*local_3e8[0] + 0x58) != TiXmlNode::ToElement))
     {
       lVar3 = (**(code **)(*local_3e8[0] + 0x58))();

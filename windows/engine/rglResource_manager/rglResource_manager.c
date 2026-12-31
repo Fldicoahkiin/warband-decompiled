@@ -50,8 +50,8 @@ int __fastcall FUN_00440940(int param_1)
   *(undefined4 *)(param_1 + 0x4f0) = 0;
   *(undefined4 *)(param_1 + 0x4f4) = 0;
   *(undefined4 *)(param_1 + 0x4f8) = 0;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)(param_1 + 0x544));
+  FUN_00452e40((undefined4 *)(param_1 + 0x5d4));
   *(undefined4 *)(param_1 + 0x670) = 0;
   *(undefined4 *)(param_1 + 0x674) = 0;
   *(undefined4 *)(param_1 + 0x678) = 0;

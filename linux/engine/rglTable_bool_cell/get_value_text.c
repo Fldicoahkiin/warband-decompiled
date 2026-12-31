@@ -2,17 +2,14 @@
 
 /* rglTable_bool_cell::get_value_text() const */
 
-void rglTable_bool_cell::get_value_text(void)
+void * rglTable_bool_cell::get_value_text(void *result,rglTable_bool_cell *this)
 
 {
-  long in_RSI;
-  rglString *in_RDI;
-  
-  if (*(char *)(in_RSI + 0x314) == '\0') {
-    rglString::rglString(in_RDI,"");
-    return;
+  if (this[0x314] == (rglTable_bool_cell)0x0) {
+    rglString::rglString(result,"");
+    return result;
   }
-  rglString::rglString(in_RDI,"X");
-  return;
+  rglString::rglString(result,"X");
+  return result;
 }
 

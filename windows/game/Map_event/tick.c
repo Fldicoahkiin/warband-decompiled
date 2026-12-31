@@ -22,7 +22,7 @@ void __fastcall FUN_005603d0(int param_1)
     if ((0.5 < *(float *)(param_1 + 0xc4)) && (*(char *)(DAT_008b82a0 + 0x6e9) == '\0')) {
       fVar2 = (float10)FUN_00448e90();
       if ((float10)10.5 < fVar2) {
-        FUN_004a1cb0(*(int *)(param_1 + 0xd0) + 0x88,0x3f800000);
+        FUN_004a1cb0(local_24,(undefined4 *)(*(int *)(param_1 + 0xd0) + 0x88),0x3f800000);
         local_24[0] = param_1 + 0x110;
         local_3c = 0;
         FUN_004e0f00(99,local_24,&local_3c);

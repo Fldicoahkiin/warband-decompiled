@@ -25,7 +25,7 @@ void __thiscall FUN_006107f0(int param_1,float param_2)
     }
     if ((*(int *)(DAT_008b82a0 + 0x7ac) - *(int *)(DAT_008b82a0 + 0x7a8) >> 3 == 0) ||
        (iVar2 = *(int *)(DAT_008b82a0 + 0x7ac), *(int *)(iVar2 + -8) == 0)) {
-      FUN_0053fe40();
+      FUN_0053fe40(0xdd9af0);
       iVar2 = DAT_008b82a0;
       if (DAT_008b82a0 != 0) {
         FUN_0054dab0();

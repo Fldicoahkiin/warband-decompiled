@@ -9,6 +9,7 @@ void __thiscall FUN_00546160(int param_1,int param_2,undefined4 param_3)
   int iVar4;
   int *piVar5;
   int iVar6;
+  char unaff_DI;
   int iVar7;
   undefined1 local_290 [144];
   undefined1 local_200 [512];
@@ -52,7 +53,7 @@ LAB_00546320:
           return;
         }
       }
-      FUN_00455da0("All items in inventory are unique!");
+      FUN_00455da0("All items in inventory are unique!",unaff_DI);
       return;
     }
   }

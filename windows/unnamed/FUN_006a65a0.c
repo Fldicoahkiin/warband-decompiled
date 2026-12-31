@@ -1,6 +1,6 @@
 // FUN_006a65a0  Windows 0x6a65a0
 
-void __fastcall FUN_006a65a0(int param_1)
+int __fastcall FUN_006a65a0(int param_1)
 
 {
   int iVar1;
@@ -23,6 +23,6 @@ void __fastcall FUN_006a65a0(int param_1)
       piVar4 = piVar4 + -1;
     } while (-1 < iVar3);
   }
-  return;
+  return iVar2;
 }
 

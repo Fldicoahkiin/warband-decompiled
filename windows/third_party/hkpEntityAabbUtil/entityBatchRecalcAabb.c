@@ -214,7 +214,7 @@ void FUN_006c2f40(int param_1,int param_2,int param_3)
   float fStack_3d0;
   float fStack_3cc;
   int iStack_3c4;
-  undefined1 auStack_3b0 [28];
+  int aiStack_3b0 [7];
   float afStack_394 [56];
   int iStack_2b4;
   float fStack_2a4;
@@ -594,7 +594,7 @@ void FUN_006c2f40(int param_1,int param_2,int param_3)
           piVar7[8] = uVar9;
           fStack_6b4 = fVar1;
         }
-        FUN_0069e700(iVar18 + 0xf0,auStack_3b0);
+        FUN_0069e700(iVar18 + 0xf0,aiStack_3b0);
         piVar7 = piStack_6b8;
         afStack_660[0] = *(float *)(iVar18 + 0x140);
         afStack_660[1] = *(float *)(iVar18 + 0x144);
@@ -1214,7 +1214,7 @@ void FUN_006c2f40(int param_1,int param_2,int param_3)
             piVar7 = piStack_7c8 + 1;
             iVar18 = *(int *)(iVar18 + 0x54);
             do {
-              FUN_006ba800(iVar18,piStack_6b8 + *piVar7 * 8);
+              FUN_006ba800(iVar18,(int)(piStack_6b8 + *piVar7 * 8));
               *puVar15 = *(undefined4 *)((int)fStack_6b4 + *piVar7 * 4);
               puVar15 = puVar15 + 1;
               piVar7 = piVar7 + 2;

@@ -2,20 +2,18 @@
 
 /* Item::get_mesh_name__() const */
 
-void Item::get_mesh_name__(void)
+void * Item::get_mesh_name__(void *result,Item *this)
 
 {
   ulong *puVar1;
   int iVar2;
-  int *in_RSI;
   int iVar3;
-  rglString *in_RDI;
   long lVar4;
   
-  iVar3 = *in_RSI;
+  iVar3 = *(int *)this;
   if ((iVar3 < 0) || (num_item_kinds <= iVar3)) {
-    rglString::rglString(in_RDI,"Error: Invalid item");
-    return;
+    rglString::rglString(result,"Error: Invalid item");
+    return result;
   }
   lVar4 = (long)iVar3 * 0xd28 + item_kinds;
   if (0 < *(int *)(lVar4 + 0x22c)) {
@@ -27,7 +25,7 @@ void Item::get_mesh_name__(void)
         if (iVar3 == -1) {
           iVar3 = iVar2;
         }
-        if ((1L << (*(byte *)((long)in_RSI + 7) & 0x3f) & *puVar1) != 0) {
+        if ((1L << ((byte)this[7] & 0x3f) & *puVar1) != 0) {
           iVar3 = iVar2;
         }
       }
@@ -35,11 +33,11 @@ void Item::get_mesh_name__(void)
       puVar1 = puVar1 + 0x14;
     } while (iVar2 != *(int *)(lVar4 + 0x22c));
     if (-1 < iVar3) {
-      rglString::rglString(in_RDI,(rglString *)(lVar4 + 0x2b0 + (long)iVar3 * 0xa0));
-      return;
+      rglString::rglString(result,(rglString *)(lVar4 + 0x2b0 + (long)iVar3 * 0xa0));
+      return result;
     }
   }
-  rglString::rglString(in_RDI,(rglString *)(lVar4 + 0x130));
-  return;
+  rglString::rglString(result,(rglString *)(lVar4 + 0x130));
+  return result;
 }
 

@@ -3,7 +3,7 @@
 /* hkcdPlanarGeometry::addPolygon(hkHandle<unsigned int, 268435455u,
    hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, unsigned long, int) */
 
-void __thiscall
+int __thiscall
 hkcdPlanarGeometry::addPolygon
           (hkcdPlanarGeometry *this,undefined8 param_2,undefined8 param_3,int param_4)
 
@@ -26,6 +26,6 @@ hkcdPlanarGeometry::addPolygon
       *puVar1 = *puVar1 | 0x1fffffff;
     } while (iVar5 != param_4);
   }
-  return;
+  return iVar4;
 }
 

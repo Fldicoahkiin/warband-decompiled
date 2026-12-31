@@ -3,9 +3,9 @@
 /* hkpConstraintSolverSetup::calcBufferOffsetsForSolve(hkpSimulationIsland const&, char*, int,
    hkpBuildJacobianTaskHeader&) */
 
-void hkpConstraintSolverSetup::calcBufferOffsetsForSolve
-               (hkpSimulationIsland *param_1,char *param_2,int param_3,
-               hkpBuildJacobianTaskHeader *param_4)
+int hkpConstraintSolverSetup::calcBufferOffsetsForSolve
+              (hkpSimulationIsland *param_1,char *param_2,int param_3,
+              hkpBuildJacobianTaskHeader *param_4)
 
 {
   int iVar1;
@@ -17,16 +17,16 @@ void hkpConstraintSolverSetup::calcBufferOffsetsForSolve
   *(char **)(param_4 + 0x20) = param_2;
   iVar1 = *(int *)(param_1 + 0x68);
   *(char **)(param_4 + 0x40) = param_2;
-  iVar2 = *(int *)(param_1 + 0x28);
+  iVar3 = *(int *)(param_1 + 0x28);
   pcVar5 = param_2 + (*(int *)(param_1 + 0x68) * 0x80 + 0x90);
   *(char **)(param_4 + 0x58) = pcVar5;
-  iVar3 = *(int *)(param_1 + 0x10);
-  iVar4 = iVar2 / 0x50 + 4;
-  iVar2 = *(int *)(param_1 + 0x18);
-  *(char **)(param_4 + 0x60) = pcVar5 + (iVar3 + 0x20 + iVar4 * 0x40);
-  *(uint *)(param_4 + 0x28) =
-       (((iVar4 * 6 + iVar2) * 4 + 0x17U & 0xfffffff0) +
-       (int)(pcVar5 + (iVar3 + 0x20 + iVar4 * 0x40))) - (int)param_2;
+  iVar2 = *(int *)(param_1 + 0x10);
+  iVar4 = iVar3 / 0x50 + 4;
+  iVar3 = *(int *)(param_1 + 0x18);
+  *(char **)(param_4 + 0x60) = pcVar5 + (iVar2 + 0x20 + iVar4 * 0x40);
+  iVar3 = (((iVar4 * 6 + iVar3) * 4 + 0x17U & 0xfffffff0) +
+          (int)(pcVar5 + (iVar2 + 0x20 + iVar4 * 0x40))) - (int)param_2;
+  *(int *)(param_4 + 0x28) = iVar3;
   if (param_2 != (char *)0x0) {
     param_2[0x30] = '\0';
     param_2[0x31] = '\0';
@@ -148,6 +148,6 @@ void hkpConstraintSolverSetup::calcBufferOffsetsForSolve
     param_2[0x6f] = '\0';
     param_2[((long)iVar1 + 1) * 0x80] = '\x03';
   }
-  return;
+  return iVar3;
 }
 

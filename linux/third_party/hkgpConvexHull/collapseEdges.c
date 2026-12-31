@@ -23,9 +23,11 @@ float __thiscall hkgpConvexHull::collapseEdges(hkgpConvexHull *this,float param_
   uint uVar16;
   int iVar17;
   uint uVar18;
+  hkVector4f *extraout_RAX;
   Vertex *pVVar19;
   undefined8 *puVar20;
   ulong uVar21;
+  undefined8 *extraout_RAX_00;
   Triangle *pTVar22;
   uint *puVar23;
   float *pfVar24;
@@ -178,7 +180,8 @@ float __thiscall hkgpConvexHull::collapseEdges(hkgpConvexHull *this,float param_
   local_160 = *(hkVector4f **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < (int)uVar36) ||
      (*(hkVector4f **)(phVar2 + 0x20) < local_160 + (int)uVar36)) {
-    local_160 = (hkVector4f *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar36);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,uVar36);
+    local_160 = extraout_RAX;
   }
   else {
     *(hkVector4f **)(phVar2 + 0x18) = local_160 + (int)uVar36;
@@ -219,7 +222,8 @@ LAB_013bdd9d:
   local_1b0 = *(undefined8 **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < (int)uVar13) ||
      (uVar21 = (long)local_1b0 + (long)(int)uVar13, *(ulong *)(phVar2 + 0x20) < uVar21)) {
-    local_1b0 = (undefined8 *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar13);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,uVar13);
+    local_1b0 = extraout_RAX_00;
   }
   else {
     *(ulong *)(phVar2 + 0x18) = uVar21;

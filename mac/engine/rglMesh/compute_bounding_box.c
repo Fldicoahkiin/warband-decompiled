@@ -1,80 +1,84 @@
 // rglMesh::compute_bounding_box(rglVec3&, rglVec3&, bool) const  macOS 0x1008dc9c4
 
-void FUN_1008dc9c4(undefined8 param_1,float param_2,long param_3,float *param_4,float *param_5,
-                  char param_6)
+void FUN_1008dc9c4(long param_1,float *param_2,float *param_3,char param_4)
 
 {
   bool bVar1;
-  long lVar2;
+  undefined1 auVar2 [12];
   long lVar3;
-  ulong uVar4;
+  long lVar4;
   ulong uVar5;
-  float fVar6;
+  ulong uVar6;
   float fVar7;
-  undefined8 uVar8;
+  float fVar8;
   float fVar9;
+  float fVar10;
+  two_doubles tVar11;
   
-  param_4[0] = 1e+07;
-  param_4[1] = 1e+07;
-  param_4[2] = 1e+07;
-  param_5[0] = -1e+07;
-  param_5[1] = -1e+07;
-  param_5[2] = -1e+07;
-  lVar3 = param_3;
-  if (*(char *)(param_3 + 0x231) == '\0') {
+  param_2[0] = 1e+07;
+  param_2[1] = 1e+07;
+  param_2[2] = 1e+07;
+  param_3[0] = -1e+07;
+  param_3[1] = -1e+07;
+  param_3[2] = -1e+07;
+  lVar4 = param_1;
+  if (*(char *)(param_1 + 0x231) == '\0') {
     do {
-      lVar3 = *(long *)(lVar3 + 0xb0);
-    } while (*(char *)(lVar3 + 0x231) == '\0');
+      lVar4 = *(long *)(lVar4 + 0xb0);
+    } while (*(char *)(lVar4 + 0x231) == '\0');
   }
-  lVar2 = *(long *)(lVar3 + 0x1e8);
-  if (*(long *)(lVar3 + 0x1f0) != lVar2) {
-    uVar4 = 0;
-    uVar5 = 1;
+  lVar3 = *(long *)(lVar4 + 0x1e8);
+  if (*(long *)(lVar4 + 0x1f0) != lVar3) {
+    uVar5 = 0;
+    uVar6 = 1;
     do {
-      if (param_6 == '\0') {
-        uVar8 = CONCAT44(*(undefined4 *)(lVar2 + 4 + uVar4 * 0x18),
-                         *(undefined4 *)(lVar2 + uVar4 * 0x18));
-        param_2 = *(float *)(lVar2 + 8 + uVar4 * 0x18);
+      if (param_4 == '\0') {
+        auVar2._4_4_ = 0;
+        auVar2._0_4_ = *(uint *)(lVar3 + uVar5 * 0x18);
+        fVar8 = *(float *)(lVar3 + 4 + uVar5 * 0x18);
+        auVar2._8_4_ = *(undefined4 *)(lVar3 + 8 + uVar5 * 0x18);
       }
       else {
-        uVar8 = FUN_1008dcf8a(param_3 + 0x278,lVar2 + uVar4 * 0x18);
+        tVar11 = FUN_1008dcf8a((undefined8 *)(param_1 + 0x278),(float *)(lVar3 + uVar5 * 0x18));
+        auVar2 = tVar11._0_12_;
+        fVar8 = tVar11.low._4_4_;
       }
-      fVar9 = (float)((ulong)uVar8 >> 0x20);
-      fVar6 = (float)uVar8;
-      fVar7 = *param_4;
-      if (fVar6 <= *param_4) {
-        fVar7 = fVar6;
+      fVar7 = auVar2._0_4_;
+      fVar10 = *param_2;
+      if (fVar7 <= *param_2) {
+        fVar10 = fVar7;
       }
-      *param_4 = fVar7;
-      fVar7 = param_4[1];
-      if (fVar9 <= param_4[1]) {
-        fVar7 = fVar9;
+      *param_2 = fVar10;
+      fVar10 = param_2[1];
+      if (fVar8 <= param_2[1]) {
+        fVar10 = fVar8;
       }
-      param_4[1] = fVar7;
-      fVar7 = param_4[2];
-      if (param_2 <= param_4[2]) {
-        fVar7 = param_2;
+      param_2[1] = fVar10;
+      fVar9 = auVar2._8_4_;
+      fVar10 = param_2[2];
+      if (fVar9 <= param_2[2]) {
+        fVar10 = fVar9;
       }
-      param_4[2] = fVar7;
-      fVar7 = *param_5;
-      if (*param_5 <= fVar6) {
-        fVar7 = fVar6;
+      param_2[2] = fVar10;
+      fVar10 = *param_3;
+      if (*param_3 <= fVar7) {
+        fVar10 = fVar7;
       }
-      *param_5 = fVar7;
-      fVar7 = param_5[1];
-      if (param_5[1] <= fVar9) {
-        fVar7 = fVar9;
+      *param_3 = fVar10;
+      fVar10 = param_3[1];
+      if (param_3[1] <= fVar8) {
+        fVar10 = fVar8;
       }
-      param_5[1] = fVar7;
-      fVar7 = param_5[2];
-      if (param_5[2] <= param_2) {
-        fVar7 = param_2;
+      param_3[1] = fVar10;
+      fVar8 = param_3[2];
+      if (param_3[2] <= fVar9) {
+        fVar8 = fVar9;
       }
-      param_5[2] = fVar7;
-      lVar2 = *(long *)(lVar3 + 0x1e8);
-      bVar1 = uVar5 < (ulong)((*(long *)(lVar3 + 0x1f0) - lVar2 >> 3) * -0x5555555555555555);
-      uVar4 = uVar5;
-      uVar5 = (ulong)((int)uVar5 + 1);
+      param_3[2] = fVar8;
+      lVar3 = *(long *)(lVar4 + 0x1e8);
+      bVar1 = uVar6 < (ulong)((*(long *)(lVar4 + 0x1f0) - lVar3 >> 3) * -0x5555555555555555);
+      uVar5 = uVar6;
+      uVar6 = (ulong)((int)uVar6 + 1);
     } while (bVar1);
   }
   return;

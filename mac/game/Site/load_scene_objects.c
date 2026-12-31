@@ -32,7 +32,7 @@ void FUN_100ab083e(long param_1,undefined4 *param_2,char *param_3)
   int iVar25;
   undefined *puVar26;
   int local_15c4;
-  undefined1 local_15b0 [8];
+  undefined4 local_15b0 [2];
   undefined1 *local_15a8;
   undefined1 local_1598 [128];
   undefined1 local_1518 [520];
@@ -59,7 +59,8 @@ void FUN_100ab083e(long param_1,undefined4 *param_2,char *param_3)
   undefined *local_278;
   undefined1 *puStack_270;
   undefined1 local_268 [8];
-  undefined1 local_260 [112];
+  undefined1 local_260 [8];
+  uint auStack_258 [26];
   long local_1f0;
   undefined *local_d0 [17];
   undefined8 local_48;
@@ -86,7 +87,7 @@ void FUN_100ab083e(long param_1,undefined4 *param_2,char *param_3)
   }
   lVar11 = DAT_1018450c0;
   if (DAT_1038396f0 == '\x01') {
-    FUN_100ab1754(&local_278,DAT_1018450c0 + 0xa8);
+    FUN_100ab1754((undefined4 *)&local_278,DAT_1018450c0 + 0xa8);
     FUN_1008effd4(&local_1278,&local_278);
     FUN_100ab1816(&DAT_103839490,&local_1278);
     if ((undefined8 *)CONCAT44(uStack_126c,local_1270) != &local_1260) {
@@ -118,7 +119,7 @@ LAB_100ab0a6a:
     puVar20 = (undefined8 *)CONCAT44(uStack_126c,local_1270);
     if (puVar20 != &local_1260) goto LAB_100ab0a6a;
   }
-  FUN_100ab1754(local_15b0,&DAT_103839490);
+  FUN_100ab1754(local_15b0,0x103839490);
   FUN_100ab1816(local_1310,local_15b0);
   if (local_15a8 != local_1598) {
     _free(local_15a8);
@@ -142,7 +143,7 @@ LAB_100ab0b2f:
   local_d0[0] = PTR_DAT_100c101a0 + 0x40;
   local_278 = PTR_DAT_100c101a0 + 0x18;
   puStack_270 = (undefined1 *)0x0;
-  std::ios_base::init(local_d0);
+  std::ios_base::init(local_d0,local_268);
   local_48 = 0;
   local_40 = 0xffffffff;
   puVar1 = PTR_DAT_100c10640 + 0x18;
@@ -153,7 +154,7 @@ LAB_100ab0b2f:
   *(undefined4 *)(param_1 + 0x20) = 0xffffffff;
   FUN_1008d4dd6(&local_278,pppppuVar17,0xc);
   if (local_1f0 != 0) {
-    lVar11 = std::istream::read((char *)&local_278,(long)&local_1278);
+    lVar11 = std::istream::read(&local_278,(char *)&local_1278,0x1000);
     uVar9 = *(uint *)(lVar11 + 8);
     if (uVar9 != 0) {
       do {
@@ -170,16 +171,20 @@ LAB_100ab0b2f:
           } while (uVar14 != 0);
           *(uint *)(param_1 + 0x20) = uVar19;
         }
-        lVar11 = std::istream::read((char *)&local_278,(long)&local_1278);
+        lVar11 = std::istream::read(&local_278,(char *)&local_1278,0x1000);
         uVar9 = *(uint *)(lVar11 + 8);
       } while (uVar9 != 0);
     }
     lVar11 = FUN_1008d4e8a(local_268);
     if (lVar11 == 0) {
-      std::ios_base::clear((int)&local_278 + (int)*(undefined8 *)(local_278 + -0x18));
+      std::ios_base::clear
+                (local_268 + *(long *)(local_278 + -0x18) + -0x10,
+                 *(uint *)((long)auStack_258 + *(long *)(local_278 + -0x18)) | 4);
     }
     if ((local_1f0 != 0) && (lVar11 = FUN_1008d4e8a(local_268), lVar11 == 0)) {
-      std::ios_base::clear((int)&local_278 + (int)*(undefined8 *)(local_278 + -0x18));
+      std::ios_base::clear
+                (local_268 + *(long *)(local_278 + -0x18) + -0x10,
+                 *(uint *)((long)auStack_258 + *(long *)(local_278 + -0x18)) | 4);
     }
   }
   *(uint *)(param_1 + 0x20) = ~*(uint *)(param_1 + 0x20);

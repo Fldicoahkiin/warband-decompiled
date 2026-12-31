@@ -82,7 +82,7 @@ undefined8 FUN_100008e30(char *param_1)
     FUN_1008177c0(local_250,"Internal error");
     iVar15 = FUN_100812210(0x642cf968,local_238,
                            "../../Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHullInternals.h"
-                          );
+                           ,0x287);
     if (iVar15 != 0) {
       pcVar14 = (code *)swi(3);
       uVar18 = (*pcVar14)();

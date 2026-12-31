@@ -9,6 +9,7 @@ bool hkcdGsk::rayCast(hkFourTransposedPointsf *param_1,int param_2,RayCastInput 
 {
   hkLifoAllocator *phVar1;
   bool bVar2;
+  hkcdVertex *extraout_RAX;
   hkcdVertex *phVar3;
   bool bVar4;
   uint uVar5;
@@ -33,7 +34,8 @@ bool hkcdGsk::rayCast(hkFourTransposedPointsf *param_1,int param_2,RayCastInput 
     phVar3 = *(hkcdVertex **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar5) ||
        (*(hkcdVertex **)(phVar1 + 0x20) < phVar3 + (int)uVar5)) {
-      phVar3 = (hkcdVertex *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar5);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar5);
+      phVar3 = extraout_RAX;
     }
     else {
       *(hkcdVertex **)(phVar1 + 0x18) = phVar3 + (int)uVar5;

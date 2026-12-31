@@ -80,7 +80,7 @@ void FUN_100a1ccda(long *param_1,long param_2,int param_3)
       pcVar15 = "ui_control_on";
     }
     FUN_100ab16ee(&local_d0,pcVar15);
-    uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+    uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
     uVar9 = FUN_1008d7db0(uVar9);
     (*pcVar4)(plVar8,0,uVar9);
 LAB_100a1cffd:
@@ -96,7 +96,7 @@ LAB_100a1cffd:
         pcVar15 = "ui_video_op_on";
       }
       FUN_100ab16ee(&local_d0,pcVar15);
-      uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+      uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
       uVar9 = FUN_1008d7db0(uVar9);
       (*pcVar4)(plVar8,0,uVar9);
       goto LAB_100a1cffd;
@@ -108,7 +108,7 @@ LAB_100a1cffd:
         pcVar15 = "ui_general_op_on";
       }
       FUN_100ab16ee(&local_d0,pcVar15);
-      uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+      uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
       uVar9 = FUN_1008d7db0(uVar9);
       (*pcVar4)(plVar8,0,uVar9);
       goto LAB_100a1cffd;

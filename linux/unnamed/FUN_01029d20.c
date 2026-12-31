@@ -1,6 +1,6 @@
 // FUN_01029d20  Linux 0x1029d20
 
-void FUN_01029d20(float param_1,rglFont *param_2,undefined8 param_3)
+float FUN_01029d20(float param_1,rglFont *param_2,undefined8 param_3)
 
 {
   float fVar1;
@@ -16,12 +16,11 @@ void FUN_01029d20(float param_1,rglFont *param_2,undefined8 param_3)
   lVar3 = *(long *)(in_FS_OFFSET + 0x28);
   fVar2 = *(float *)(param_2 + 0x1c);
   FUN_01028e60(param_3,auStack_10018,&DAT_0143c2e4,&iStack_10020);
-  fVar4 = (float)rglFont::get_word_width
-                           (param_2,auStack_10018,iStack_10020,&iStack_1001c,&iStack_10020);
+  fVar4 = rglFont::get_word_width(param_2,auStack_10018,iStack_10020,&iStack_1001c,&iStack_10020);
   if (lVar3 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar4 * ((fVar1 * param_1) / fVar2) * 1.001);
+    __stack_chk_fail();
   }
-  return;
+  return fVar4 * ((fVar1 * param_1) / fVar2) * 1.001;
 }
 

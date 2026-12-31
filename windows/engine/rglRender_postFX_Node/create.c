@@ -24,7 +24,7 @@ FUN_00432c20(int *param_1,int param_2,int param_3,int param_4,int param_5,undefi
     iVar1 = FUN_00440ab0(param_2,param_3,param_4,1,param_6,0);
     *param_1 = iVar1;
     if (iVar1 == 0) {
-      uVar2 = FUN_00455da0("cannot get postFX render target w:%d h:%d",param_2,param_3);
+      uVar2 = FUN_00455da0("cannot get postFX render target w:%d h:%d",(char)param_2);
       return uVar2 & 0xffffff00;
     }
     *(undefined4 *)(iVar1 + 0xac) = 0x300000;

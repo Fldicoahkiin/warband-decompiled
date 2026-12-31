@@ -3,7 +3,7 @@
 /* hkcdPlanarGeometryPolygonCollection::alloc(hkHandle<unsigned int, 268435455u,
    hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, unsigned long, int) */
 
-void __thiscall
+int __thiscall
 hkcdPlanarGeometryPolygonCollection::alloc
           (hkcdPlanarGeometryPolygonCollection *this,uint param_2,undefined8 param_3,int param_4)
 
@@ -24,6 +24,6 @@ hkcdPlanarGeometryPolygonCollection::alloc
   puVar1[2] = puVar1[2] & 0xe0000000 | param_2 & 0x1fffffff;
   puVar1[1] = puVar1[1] & 0xe0000000 | (uint)param_3 & 0x1fffffff;
   puVar1[(long)(param_4 * 2) + 2] = puVar1[(long)(param_4 * 2) + 2] | 0x20000000;
-  return;
+  return iVar2;
 }
 

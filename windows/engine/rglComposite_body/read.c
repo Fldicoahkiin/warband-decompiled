@@ -7,11 +7,11 @@ int * FUN_00440660(int *param_1,int param_2)
   undefined4 *puVar2;
   int iVar3;
   undefined4 uVar4;
-  undefined1 auStack_8e [142];
+  undefined4 local_90;
   
-  FUN_00452e40();
+  FUN_00452e40(&local_90);
   (**(code **)(*param_1 + 0x54))(param_2 + 4);
-  (**(code **)(*param_1 + 0x54))(auStack_8e + -6);
+  (**(code **)(*param_1 + 0x54))((int)register0x00000010 + -0x94);
   cVar1 = FUN_00453050("composite");
   if (cVar1 == '\0') {
     cVar1 = FUN_00453050("sphere");
@@ -22,8 +22,8 @@ int * FUN_00440660(int *param_1,int param_2)
         if (cVar1 == '\0') {
           cVar1 = FUN_00453050("manifold");
           if (cVar1 == '\0') {
-            uVar4 = FUN_00452f30();
-            FUN_00455da0("unrecognized body part %s \n",uVar4);
+            cVar1 = FUN_00452f30();
+            FUN_00455da0("unrecognized body part %s \n",cVar1);
             goto LAB_004407ed;
           }
           iVar3 = FUN_00624936(0x74);

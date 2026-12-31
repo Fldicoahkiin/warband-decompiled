@@ -1,6 +1,6 @@
 // FUN_100806e90  macOS 0x100806e90
 
-void FUN_100806e90(undefined8 *param_1)
+undefined1 * FUN_100806e90(undefined8 *param_1)
 
 {
   undefined1 *puVar1;
@@ -70,6 +70,6 @@ void FUN_100806e90(undefined8 *param_1)
   param_1[0x36] = 0x1000000010;
   *(undefined4 *)(param_1 + 0x2d) = 0x2000;
   param_1[1] = 0;
-  return;
+  return puVar1;
 }
 

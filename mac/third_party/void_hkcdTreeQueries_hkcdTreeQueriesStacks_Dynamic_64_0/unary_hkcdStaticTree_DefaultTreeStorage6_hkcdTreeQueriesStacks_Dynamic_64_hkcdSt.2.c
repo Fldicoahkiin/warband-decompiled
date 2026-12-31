@@ -165,7 +165,7 @@ void FUN_10075c470(long param_1,long param_2,long param_3)
             fStack_84 = (fStack_a4 + fStack_94) * 0.5 + (local_198._4_4_ - local_158._4_4_);
             fStack_80 = ((float)uStack_190 - (float)uStack_150) + (fStack_a0 + fStack_90) * 0.5;
             fStack_7c = (uStack_190._4_4_ - uStack_150._4_4_) + (fStack_9c + fStack_8c) * 0.5;
-            FUN_10075a5c0(plVar16 + 0xc,&local_a8,&local_88,&local_a8);
+            FUN_10075a5c0(1.0,(DefaultTreeStorage6 *)(plVar16 + 0xc),&local_a8,&local_88,&local_a8);
             puVar7 = *(undefined8 **)((long)pvVar15 + 8);
             if (puVar7 < *(undefined8 **)((long)pvVar15 + 0x18)) {
               *puVar7 = "Et";

@@ -1,6 +1,6 @@
 // _hkSimpleConstraintUtil_Collide  macOS 0x1007453f0
 
-void FUN_1007453f0(float *param_1,float *param_2,float *param_3,float *param_4)
+float FUN_1007453f0(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -29,7 +29,7 @@ void FUN_1007453f0(float *param_1,float *param_2,float *param_3,float *param_4)
     FUN_1007491a0();
     FUN_100748da0(&DAT_103b78640);
     if (DAT_103b78640 == '\0') {
-      return;
+      return 0.0;
     }
   }
   fVar1 = param_3[4];
@@ -57,7 +57,7 @@ void FUN_1007453f0(float *param_1,float *param_2,float *param_3,float *param_4)
   else {
     fVar16 = param_2[4];
     if (fVar16 <= fVar1) {
-      return;
+      return 0.0;
     }
     fVar9 = fVar1;
   }
@@ -141,14 +141,14 @@ void FUN_1007453f0(float *param_1,float *param_2,float *param_3,float *param_4)
     if (0.0 < fVar11) {
       fVar16 = SQRT(fVar11);
     }
-    fVar11 = fVar13 + fVar9 + fVar16 * param_1[0x4f] * param_2[5];
-    if (fVar1 < fVar11) {
+    fVar13 = fVar13 + fVar9 + fVar16 * param_1[0x4f] * param_2[5];
+    if (fVar1 < fVar13) {
       *(undefined1 *)(param_2 + 6) = 1;
-      fVar11 = fVar1;
+      fVar13 = fVar1;
     }
-    _local_38 = CONCAT44(fVar7,fVar11);
+    _local_38 = CONCAT44(fVar7,fVar13);
   }
   FUN_100744ff0(param_1,&local_38,param_3,param_4);
-  return;
+  return fVar13;
 }
 

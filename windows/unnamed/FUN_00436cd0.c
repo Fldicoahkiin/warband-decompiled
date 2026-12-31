@@ -7,6 +7,7 @@ int __fastcall FUN_00436cd0(int param_1)
 {
   undefined4 uVar1;
   int iVar2;
+  undefined4 unaff_EDI;
   int iVar3;
   
   iVar3 = 0;
@@ -21,7 +22,7 @@ int __fastcall FUN_00436cd0(int param_1)
       uVar1 = FUN_00624870();
       *(undefined4 *)(param_1 + 0xa0) = uVar1;
       if (0x5a < iVar3) {
-        FUN_00455da0("Out of video memory; Unable to create index buffer.");
+        FUN_00455da0("Out of video memory; Unable to create index buffer.",(char)unaff_EDI);
       }
     } while (iVar3 < 100);
   }

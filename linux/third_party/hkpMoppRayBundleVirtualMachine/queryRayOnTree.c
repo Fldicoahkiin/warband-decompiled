@@ -31,15 +31,16 @@ hkpMoppRayBundleVirtualMachine::queryRayOnTree
   undefined4 uVar20;
   uint uVar21;
   uint uVar22;
-  void *pvVar23;
-  long *plVar24;
-  long lVar25;
-  int iVar26;
-  QueryBundle *pQVar27;
-  int iVar28;
-  ulong uVar29;
-  byte bVar30;
-  byte *pbVar31;
+  void *extraout_RAX;
+  long *plVar23;
+  long lVar24;
+  int iVar25;
+  QueryBundle *pQVar26;
+  int iVar27;
+  ulong uVar28;
+  byte bVar29;
+  byte *pbVar30;
+  void *pvVar31;
   uint *puVar32;
   undefined8 *in_FS_OFFSET;
   uint uVar33;
@@ -221,16 +222,16 @@ switchD_012d840f_caseD_0:
       return;
     }
   }
-  bVar30 = *param_2;
-  uVar21 = (uint)bVar30;
-  uVar29 = (ulong)param_2[1];
+  bVar29 = *param_2;
+  uVar21 = (uint)bVar29;
+  uVar28 = (ulong)param_2[1];
   uVar37 = (uint)param_2[2];
   uVar22 = (uint)param_2[3];
 LAB_012d83d5:
   fVar64 = (float)uVar22;
   fVar50 = (float)uVar37;
-  iVar26 = (int)uVar29;
-  fVar60 = (float)iVar26;
+  iVar25 = (int)uVar28;
+  fVar60 = (float)iVar25;
   if (0x6b < (byte)uVar21) {
 switchD_012d840f_caseD_e:
     pcVar7 = (code *)swi(3);
@@ -238,18 +239,18 @@ switchD_012d840f_caseD_e:
     return;
   }
                     /* WARNING: Could not find normalized switch variable to match jumptable */
-  switch(bVar30) {
+  switch(bVar29) {
   case 0:
     goto switchD_012d840f_caseD_0;
   case 1:
   case 2:
   case 3:
   case 4:
-    lVar25 = (ulong)((1 << ((byte)uVar21 & 0x1f)) + 2) * 0x10;
-    fVar44 = *(float *)(g_vectorfConstants + lVar25);
-    fVar45 = *(float *)(g_vectorfConstants + lVar25 + 4);
-    fVar84 = *(float *)(g_vectorfConstants + lVar25 + 8);
-    fVar85 = *(float *)(g_vectorfConstants + lVar25 + 0xc);
+    lVar24 = (ulong)((1 << ((byte)uVar21 & 0x1f)) + 2) * 0x10;
+    fVar44 = *(float *)(g_vectorfConstants + lVar24);
+    fVar45 = *(float *)(g_vectorfConstants + lVar24 + 4);
+    fVar84 = *(float *)(g_vectorfConstants + lVar24 + 8);
+    fVar85 = *(float *)(g_vectorfConstants + lVar24 + 0xc);
     *(float *)param_3 = (*(float *)param_3 - fVar60) * fVar44;
     *(float *)(param_3 + 4) = (*(float *)(param_3 + 4) - fVar60) * fVar45;
     *(float *)(param_3 + 8) = (*(float *)(param_3 + 8) - fVar60) * fVar84;
@@ -305,24 +306,24 @@ switchD_012d840f_caseD_e:
     local_138 = CONCAT44(fVar45 * *(float *)pQVar12,fVar44 * *(float *)pQVar3);
     uStack_130 = CONCAT44(fVar85 * *(float *)pQVar14,fVar84 * *(float *)pQVar13);
     local_128 = *(int *)pQVar4;
-    bVar30 = param_2[4];
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[5];
+    bVar29 = param_2[4];
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[5];
     uVar37 = (uint)param_2[6];
     uVar22 = (uint)param_2[7];
     param_2 = param_2 + 4;
     goto LAB_012d83d5;
   case 5:
-    param_2 = param_2 + uVar29 + 2;
+    param_2 = param_2 + uVar28 + 2;
     goto LAB_012d874a;
   case 6:
-    param_2 = param_2 + (long)(int)(iVar26 * 0x100 + uVar37) + 3;
+    param_2 = param_2 + (long)(int)(iVar25 * 0x100 + uVar37) + 3;
     goto LAB_012d874a;
   case 7:
-    param_2 = param_2 + (ulong)(iVar26 * 0x10000 + uVar37 * 0x100 + uVar22) + 4;
+    param_2 = param_2 + (ulong)(iVar25 * 0x10000 + uVar37 * 0x100 + uVar22) + 4;
     goto LAB_012d874a;
   case 8:
-    param_2 = param_2 + (ulong)(iVar26 * 0x1000000 +
+    param_2 = param_2 + (ulong)(iVar25 * 0x1000000 +
                                uVar22 * 0x100 + uVar37 * 0x10000 + (uint)param_2[4]) + 5;
     goto LAB_012d874a;
   case 9:
@@ -334,10 +335,10 @@ switchD_012d840f_caseD_e:
       uStack_130 = *(undefined8 *)(param_1 + 0x28);
       local_124[0] = *(int *)(param_1 + 0x34);
     }
-    local_128 = iVar26 + local_128;
-    bVar30 = param_2[2];
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[3];
+    local_128 = iVar25 + local_128;
+    bVar29 = param_2[2];
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[3];
     uVar37 = (uint)param_2[4];
     uVar22 = (uint)param_2[5];
     param_2 = param_2 + 2;
@@ -352,10 +353,10 @@ switchD_012d840f_caseD_e:
       uStack_130 = *(undefined8 *)(param_1 + 0x28);
       local_124[0] = *(int *)(param_1 + 0x34);
     }
-    local_128 = iVar26 * 0x100 + uVar37 + local_128;
-    bVar30 = param_2[3];
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[4];
+    local_128 = iVar25 * 0x100 + uVar37 + local_128;
+    bVar29 = param_2[3];
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[4];
     uVar37 = (uint)param_2[5];
     uVar22 = (uint)param_2[6];
     param_2 = param_2 + 3;
@@ -369,23 +370,23 @@ switchD_012d840f_caseD_e:
       uStack_130 = *(undefined8 *)(param_1 + 0x28);
       local_124[0] = *(int *)(param_1 + 0x34);
     }
-    local_128 = uVar22 * 0x100 + uVar37 * 0x10000 + iVar26 * 0x1000000 + (uint)param_2[4];
-    bVar30 = param_2[5];
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[6];
+    local_128 = uVar22 * 0x100 + uVar37 * 0x10000 + iVar25 * 0x1000000 + (uint)param_2[4];
+    bVar29 = param_2[5];
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[6];
     uVar37 = (uint)param_2[7];
     uVar22 = (uint)param_2[8];
     param_2 = param_2 + 5;
     param_1 = local_158;
     goto LAB_012d83d5;
   case 0xc:
-    param_4 = iVar26 << 8 | uVar37;
+    param_4 = iVar25 << 8 | uVar37;
     param_2 = (uchar *)((long)(param_4 << 9) + *(long *)(*(long *)(this + 0x18) + 0x20));
     goto LAB_012d874a;
   case 0xd:
-    bVar30 = param_2[5];
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[6];
+    bVar29 = param_2[5];
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[6];
     uVar37 = (uint)param_2[7];
     uVar22 = (uint)param_2[8];
     param_2 = param_2 + 5;
@@ -415,25 +416,25 @@ switchD_012d840f_caseD_e:
   case 0x10:
   case 0x11:
   case 0x12:
-    iVar26 = uVar21 - 0x10;
+    iVar25 = uVar21 - 0x10;
     auVar53._4_4_ = fVar60;
     auVar53._0_4_ = fVar60;
     auVar53._8_4_ = fVar60;
     auVar53._12_4_ = fVar60;
-    pQVar27 = param_3 + (long)iVar26 * 0x10;
-    fVar64 = *(float *)pQVar27;
-    fVar44 = *(float *)(pQVar27 + 4);
-    fVar45 = *(float *)(pQVar27 + 8);
-    fVar84 = *(float *)(pQVar27 + 0xc);
-    pQVar27 = param_3 + ((long)iVar26 + 3) * 0x10;
-    fVar85 = *(float *)pQVar27;
-    fVar87 = *(float *)(pQVar27 + 4);
-    fVar65 = *(float *)(pQVar27 + 8);
-    fVar132 = *(float *)(pQVar27 + 0xc);
+    pQVar26 = param_3 + (long)iVar25 * 0x10;
+    fVar64 = *(float *)pQVar26;
+    fVar44 = *(float *)(pQVar26 + 4);
+    fVar45 = *(float *)(pQVar26 + 8);
+    fVar84 = *(float *)(pQVar26 + 0xc);
+    pQVar26 = param_3 + ((long)iVar25 + 3) * 0x10;
+    fVar85 = *(float *)pQVar26;
+    fVar87 = *(float *)(pQVar26 + 4);
+    fVar65 = *(float *)(pQVar26 + 8);
+    fVar132 = *(float *)(pQVar26 + 0xc);
     fVar60 = fVar50;
     break;
   case 0x13:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)(param_3 + 0x10) + *(float *)(param_3 + 0x20);
     fVar44 = *(float *)(param_3 + 0x14) + *(float *)(param_3 + 0x24);
     fVar45 = *(float *)(param_3 + 0x18) + *(float *)(param_3 + 0x28);
@@ -450,7 +451,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 0.0;
     break;
   case 0x14:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)(param_3 + 0x10) - *(float *)(param_3 + 0x20);
     fVar44 = *(float *)(param_3 + 0x14) - *(float *)(param_3 + 0x24);
     fVar45 = *(float *)(param_3 + 0x18) - *(float *)(param_3 + 0x28);
@@ -467,7 +468,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 255.0;
     break;
   case 0x15:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)param_3 + *(float *)(param_3 + 0x20);
     fVar44 = *(float *)(param_3 + 4) + *(float *)(param_3 + 0x24);
     fVar45 = *(float *)(param_3 + 8) + *(float *)(param_3 + 0x28);
@@ -484,7 +485,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 0.0;
     break;
   case 0x16:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)param_3 - *(float *)(param_3 + 0x20);
     fVar44 = *(float *)(param_3 + 4) - *(float *)(param_3 + 0x24);
     fVar45 = *(float *)(param_3 + 8) - *(float *)(param_3 + 0x28);
@@ -501,7 +502,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 255.0;
     break;
   case 0x17:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)param_3 + *(float *)(param_3 + 0x10);
     fVar44 = *(float *)(param_3 + 4) + *(float *)(param_3 + 0x14);
     fVar45 = *(float *)(param_3 + 8) + *(float *)(param_3 + 0x18);
@@ -518,7 +519,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 0.0;
     break;
   case 0x18:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)param_3 - *(float *)(param_3 + 0x10);
     fVar44 = *(float *)(param_3 + 4) - *(float *)(param_3 + 0x14);
     fVar45 = *(float *)(param_3 + 8) - *(float *)(param_3 + 0x18);
@@ -535,7 +536,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50) - 255.0;
     break;
   case 0x19:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = *(float *)param_3 + *(float *)(param_3 + 0x10) + *(float *)(param_3 + 0x20);
     fVar44 = *(float *)(param_3 + 4) + *(float *)(param_3 + 0x14) + *(float *)(param_3 + 0x24);
     fVar45 = *(float *)(param_3 + 8) + *(float *)(param_3 + 0x18) + *(float *)(param_3 + 0x28);
@@ -552,7 +553,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50 + fVar50) - 0.0;
     break;
   case 0x1a:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = (*(float *)param_3 + *(float *)(param_3 + 0x10)) - *(float *)(param_3 + 0x20);
     fVar44 = (*(float *)(param_3 + 4) + *(float *)(param_3 + 0x14)) - *(float *)(param_3 + 0x24);
     fVar45 = (*(float *)(param_3 + 8) + *(float *)(param_3 + 0x18)) - *(float *)(param_3 + 0x28);
@@ -570,7 +571,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50 + fVar50) - 255.0;
     break;
   case 0x1b:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = (*(float *)param_3 - *(float *)(param_3 + 0x10)) + *(float *)(param_3 + 0x20);
     fVar44 = (*(float *)(param_3 + 4) - *(float *)(param_3 + 0x14)) + *(float *)(param_3 + 0x24);
     fVar45 = (*(float *)(param_3 + 8) - *(float *)(param_3 + 0x18)) + *(float *)(param_3 + 0x28);
@@ -588,7 +589,7 @@ switchD_012d840f_caseD_e:
     fVar60 = (fVar50 + fVar50 + fVar50) - 255.0;
     break;
   case 0x1c:
-    iVar26 = 999;
+    iVar25 = 999;
     fVar64 = (*(float *)param_3 - *(float *)(param_3 + 0x10)) - *(float *)(param_3 + 0x20);
     fVar44 = (*(float *)(param_3 + 4) - *(float *)(param_3 + 0x14)) - *(float *)(param_3 + 0x24);
     fVar45 = (*(float *)(param_3 + 8) - *(float *)(param_3 + 0x18)) - *(float *)(param_3 + 0x28);
@@ -608,18 +609,18 @@ switchD_012d840f_caseD_e:
   case 0x20:
   case 0x21:
   case 0x22:
-    iVar26 = uVar21 - 0x20;
-    pbVar31 = param_2 + 3;
-    pQVar27 = param_3 + ((long)iVar26 + 3) * 0x10;
-    fVar85 = *(float *)pQVar27;
-    fVar87 = *(float *)(pQVar27 + 4);
-    fVar65 = *(float *)(pQVar27 + 8);
-    fVar132 = *(float *)(pQVar27 + 0xc);
-    pQVar27 = param_3 + (long)iVar26 * 0x10;
-    fVar64 = *(float *)pQVar27;
-    fVar44 = *(float *)(pQVar27 + 4);
-    fVar45 = *(float *)(pQVar27 + 8);
-    fVar84 = *(float *)(pQVar27 + 0xc);
+    iVar25 = uVar21 - 0x20;
+    pbVar30 = param_2 + 3;
+    pQVar26 = param_3 + ((long)iVar25 + 3) * 0x10;
+    fVar85 = *(float *)pQVar26;
+    fVar87 = *(float *)(pQVar26 + 4);
+    fVar65 = *(float *)(pQVar26 + 8);
+    fVar132 = *(float *)(pQVar26 + 0xc);
+    pQVar26 = param_3 + (long)iVar25 * 0x10;
+    fVar64 = *(float *)pQVar26;
+    fVar44 = *(float *)(pQVar26 + 4);
+    fVar45 = *(float *)(pQVar26 + 8);
+    fVar84 = *(float *)(pQVar26 + 0xc);
     uVar21 = 0;
     auVar53._0_4_ = fVar60 + (float)0x3f800000;
     auVar53._4_4_ = fVar60 + (float)0x3f800000;
@@ -630,30 +631,30 @@ switchD_012d840f_caseD_e:
   case 0x23:
   case 0x24:
   case 0x25:
-    iVar26 = uVar21 - 0x23;
+    iVar25 = uVar21 - 0x23;
     auVar53._4_4_ = fVar60;
     auVar53._0_4_ = fVar60;
     auVar53._8_4_ = fVar60;
     auVar53._12_4_ = fVar60;
-    pbVar31 = param_2 + 7;
+    pbVar30 = param_2 + 7;
     uVar21 = (uint)param_2[4] + uVar22 * 0x100;
-    pQVar27 = param_3 + ((long)iVar26 + 3) * 0x10;
-    fVar85 = *(float *)pQVar27;
-    fVar87 = *(float *)(pQVar27 + 4);
-    fVar65 = *(float *)(pQVar27 + 8);
-    fVar132 = *(float *)(pQVar27 + 0xc);
-    pQVar27 = param_3 + (long)iVar26 * 0x10;
-    fVar64 = *(float *)pQVar27;
-    fVar44 = *(float *)(pQVar27 + 4);
-    fVar45 = *(float *)(pQVar27 + 8);
-    fVar84 = *(float *)(pQVar27 + 0xc);
+    pQVar26 = param_3 + ((long)iVar25 + 3) * 0x10;
+    fVar85 = *(float *)pQVar26;
+    fVar87 = *(float *)(pQVar26 + 4);
+    fVar65 = *(float *)(pQVar26 + 8);
+    fVar132 = *(float *)(pQVar26 + 0xc);
+    pQVar26 = param_3 + (long)iVar25 * 0x10;
+    fVar64 = *(float *)pQVar26;
+    fVar44 = *(float *)(pQVar26 + 4);
+    fVar45 = *(float *)(pQVar26 + 8);
+    fVar84 = *(float *)(pQVar26 + 0xc);
     uVar22 = (uint)CONCAT11(param_2[5],param_2[6]);
     fVar60 = fVar50;
     goto LAB_012d86e7;
   case 0x26:
   case 0x27:
   case 0x28:
-    iVar26 = uVar21 - 0x26;
+    iVar25 = uVar21 - 0x26;
     param_2 = param_2 + 3;
     fVar64 = fVar60;
     fVar44 = fVar60;
@@ -665,22 +666,22 @@ switchD_012d840f_caseD_e:
   case 0x29:
   case 0x2a:
   case 0x2b:
-    pbVar31 = param_2 + 4;
+    pbVar30 = param_2 + 4;
     pbVar1 = param_2 + 6;
-    fVar45 = (float)(uVar22 + iVar26 * 0x10000 + uVar37 * 0x100);
+    fVar45 = (float)(uVar22 + iVar25 * 0x10000 + uVar37 * 0x100);
     pbVar2 = param_2 + 5;
-    iVar26 = uVar21 - 0x29;
+    iVar25 = uVar21 - 0x29;
     param_2 = param_2 + 7;
-    fVar65 = (float)((uint)*pbVar2 * 0x100 + (uint)*pbVar31 * 0x10000 + (uint)*pbVar1);
-    lVar25 = (long)(4 << ((byte)iVar26 & 0x1f)) * 4;
-    uVar22 = *(uint *)(&UNK_014ed398 + lVar25) & *(uint *)(param_1 + 8) |
-             *(uint *)(&DAT_014ed390 + lVar25) & *(uint *)param_1;
-    uVar21 = *(uint *)(&UNK_014ed39c + lVar25) & *(uint *)(param_1 + 0xc) |
-             *(uint *)(&UNK_014ed394 + lVar25) & *(uint *)(param_1 + 4);
-    uVar37 = *(uint *)(&DAT_014ed390 + lVar25) & *(uint *)param_1 |
-             *(uint *)(&UNK_014ed398 + lVar25) & *(uint *)(param_1 + 8);
-    uVar40 = *(uint *)(&UNK_014ed394 + lVar25) & *(uint *)(param_1 + 4) |
-             *(uint *)(&UNK_014ed39c + lVar25) & *(uint *)(param_1 + 0xc);
+    fVar65 = (float)((uint)*pbVar2 * 0x100 + (uint)*pbVar30 * 0x10000 + (uint)*pbVar1);
+    lVar24 = (long)(4 << ((byte)iVar25 & 0x1f)) * 4;
+    uVar22 = *(uint *)(&UNK_014ed398 + lVar24) & *(uint *)(param_1 + 8) |
+             *(uint *)(&DAT_014ed390 + lVar24) & *(uint *)param_1;
+    uVar21 = *(uint *)(&UNK_014ed39c + lVar24) & *(uint *)(param_1 + 0xc) |
+             *(uint *)(&UNK_014ed394 + lVar24) & *(uint *)(param_1 + 4);
+    uVar37 = *(uint *)(&DAT_014ed390 + lVar24) & *(uint *)param_1 |
+             *(uint *)(&UNK_014ed398 + lVar24) & *(uint *)(param_1 + 8);
+    uVar40 = *(uint *)(&UNK_014ed394 + lVar24) & *(uint *)(param_1 + 4) |
+             *(uint *)(&UNK_014ed39c + lVar24) & *(uint *)(param_1 + 0xc);
     fVar50 = (float)(uVar21 | uVar22);
     fVar84 = (float)(uVar22 | uVar21);
     fVar85 = (float)(uVar40 | uVar37);
@@ -694,17 +695,17 @@ switchD_012d840f_caseD_e:
     fVar85 = fVar65 * *(float *)(this + 0x28) * *(float *)(param_1 + 0x28) - fVar85;
     fVar87 = fVar65 * *(float *)(this + 0x2c) * *(float *)(param_1 + 0x2c) - fVar87;
 LAB_012d8b25:
-    lVar25 = ((long)iVar26 + 3) * 0x10;
-    pQVar27 = param_3 + lVar25;
-    fVar65 = *(float *)pQVar27;
-    fVar132 = *(float *)(pQVar27 + 4);
-    fVar133 = *(float *)(pQVar27 + 8);
-    fVar119 = *(float *)(pQVar27 + 0xc);
-    pQVar27 = param_3 + (long)iVar26 * 0x10;
-    fVar121 = *(float *)pQVar27;
-    fVar123 = *(float *)(pQVar27 + 4);
-    fVar125 = *(float *)(pQVar27 + 8);
-    fVar86 = *(float *)(pQVar27 + 0xc);
+    lVar24 = ((long)iVar25 + 3) * 0x10;
+    pQVar26 = param_3 + lVar24;
+    fVar65 = *(float *)pQVar26;
+    fVar132 = *(float *)(pQVar26 + 4);
+    fVar133 = *(float *)(pQVar26 + 8);
+    fVar119 = *(float *)(pQVar26 + 0xc);
+    pQVar26 = param_3 + (long)iVar25 * 0x10;
+    fVar121 = *(float *)pQVar26;
+    fVar123 = *(float *)(pQVar26 + 4);
+    fVar125 = *(float *)(pQVar26 + 8);
+    fVar86 = *(float *)(pQVar26 + 0xc);
     uVar22 = -(uint)(fVar121 < fVar65);
     uVar21 = -(uint)(fVar123 < fVar132);
     uVar37 = -(uint)(fVar125 < fVar133);
@@ -727,9 +728,9 @@ LAB_012d8b25:
     auVar80._8_4_ = -(uint)(auVar71._8_4_ == 0) & *(uint *)(param_3 + 0x68);
     auVar80._12_4_ =
          -(uint)(SUB164((undefined1  [16])0x0,0xc) == auVar71._12_4_) & *(uint *)(param_3 + 0x6c);
-    iVar26 = movmskps((int)lVar25,auVar80);
+    iVar25 = movmskps((int)lVar24,auVar80);
     *(undefined1 (*) [16])(param_3 + 0x60) = auVar80;
-    if (iVar26 == 0) {
+    if (iVar25 == 0) {
       return;
     }
     fVar126 = fVar121 - fVar50;
@@ -924,20 +925,20 @@ LAB_012d8b25:
     *(uint *)(param_3 + 0x5c) = (uint)fVar44 & uVar109 | ~uVar109 & auVar81._12_4_;
     goto LAB_012d874a;
   default:
-    uVar29 = (ulong)(uVar21 - 0x30);
+    uVar28 = (ulong)(uVar21 - 0x30);
   case 0x50:
     goto switchD_012d840f_caseD_50;
   case 0x51:
-    uVar29 = (ulong)(iVar26 * 0x100 + uVar37);
+    uVar28 = (ulong)(iVar25 * 0x100 + uVar37);
     goto switchD_012d840f_caseD_50;
   case 0x52:
-    uVar29 = (ulong)(iVar26 * 0x10000 + uVar37 * 0x100 + uVar22);
+    uVar28 = (ulong)(iVar25 * 0x10000 + uVar37 * 0x100 + uVar22);
     goto switchD_012d840f_caseD_50;
   case 0x53:
-    uVar29 = (ulong)((uint)param_2[4] + uVar37 * 0x10000 + iVar26 * 0x1000000 + uVar22 * 0x100);
+    uVar28 = (ulong)((uint)param_2[4] + uVar37 * 0x10000 + iVar25 * 0x1000000 + uVar22 * 0x100);
 switchD_012d840f_caseD_50:
     puVar5 = *(undefined8 **)(*(long *)(this + 0x30) + 0x70);
-    uVar22 = (int)uVar29 + *(int *)(param_1 + 0x30) | param_4 << 8 & *(uint *)(this + 0xe0);
+    uVar22 = (int)uVar28 + *(int *)(param_1 + 0x30) | param_4 << 8 & *(uint *)(this + 0xe0);
     if (puVar5 == (undefined8 *)0x0) {
       return;
     }
@@ -950,80 +951,81 @@ switchD_012d840f_caseD_50:
       return;
     }
     phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar23 = *(void **)(phVar6 + 0x18);
-    if ((*(int *)(phVar6 + 0x10) < 0x200) || (*(ulong *)(phVar6 + 0x20) < (long)pvVar23 + 0x200U)) {
-      pvVar23 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,0x200);
+    pvVar31 = *(void **)(phVar6 + 0x18);
+    if ((*(int *)(phVar6 + 0x10) < 0x200) || (*(ulong *)(phVar6 + 0x20) < (long)pvVar31 + 0x200U)) {
+      hkLifoAllocator::allocateFromNewSlab(phVar6,0x200);
+      pvVar31 = extraout_RAX;
     }
     else {
-      *(ulong *)(phVar6 + 0x18) = (long)pvVar23 + 0x200U;
+      *(ulong *)(phVar6 + 0x18) = (long)pvVar31 + 0x200U;
     }
-    plVar24 = (long *)(**(code **)(**(long **)(this + 0xd8) + 0x30))
-                                (*(long **)(this + 0xd8),uVar22,pvVar23);
+    plVar23 = (long *)(**(code **)(**(long **)(this + 0xd8) + 0x30))
+                                (*(long **)(this + 0xd8),uVar22,pvVar31);
     *(int *)(*(long *)(this + 0xc0) + 0x40) = *(int *)(*(long *)(this + 0xc0) + 0x40) + 1;
     *(int *)(*(long *)(this + 0xc0) + 0x90) = *(int *)(*(long *)(this + 0xc0) + 0x90) + 1;
     *(int *)(*(long *)(this + 0xc0) + 0xe0) = *(int *)(*(long *)(this + 0xc0) + 0xe0) + 1;
     *(int *)(*(long *)(this + 0xc0) + 0x130) = *(int *)(*(long *)(this + 0xc0) + 0x130) + 1;
-    uVar20 = (**(code **)(*plVar24 + 0x48))
-                       (plVar24,*(undefined8 *)(this + 0x30),*(undefined8 *)(this + 0xc0),
+    uVar20 = (**(code **)(*plVar23 + 0x48))
+                       (plVar23,*(undefined8 *)(this + 0x30),*(undefined8 *)(this + 0xc0),
                         param_3 + 0x60);
     auVar93._8_8_ = extraout_XMM0_Qb;
     auVar93._0_8_ = extraout_XMM0_Qa;
     uVar21 = movmskps(uVar20,auVar93);
     *(int *)(*(long *)(this + 0xc0) + 0x40) = *(int *)(*(long *)(this + 0xc0) + 0x40) + -1;
     if ((uVar21 & 1) != 0) {
-      lVar25 = *(long *)(this + 0xc0);
-      *(undefined4 *)(this + 0xb0) = *(undefined4 *)(lVar25 + 0x10);
-      *(uint *)(lVar25 + 0x20 + (long)*(int *)(lVar25 + 0x40) * 4) = uVar22;
+      lVar24 = *(long *)(this + 0xc0);
+      *(undefined4 *)(this + 0xb0) = *(undefined4 *)(lVar24 + 0x10);
+      *(uint *)(lVar24 + 0x20 + (long)*(int *)(lVar24 + 0x40) * 4) = uVar22;
     }
     *(int *)(*(long *)(this + 0xc0) + 0x90) = *(int *)(*(long *)(this + 0xc0) + 0x90) + -1;
     if ((uVar21 & 2) != 0) {
-      lVar25 = *(long *)(this + 0xc0);
-      *(undefined4 *)(this + 0xb4) = *(undefined4 *)(lVar25 + 0x60);
-      *(uint *)(lVar25 + 0x70 + (long)*(int *)(lVar25 + 0x90) * 4) = uVar22;
+      lVar24 = *(long *)(this + 0xc0);
+      *(undefined4 *)(this + 0xb4) = *(undefined4 *)(lVar24 + 0x60);
+      *(uint *)(lVar24 + 0x70 + (long)*(int *)(lVar24 + 0x90) * 4) = uVar22;
     }
     *(int *)(*(long *)(this + 0xc0) + 0xe0) = *(int *)(*(long *)(this + 0xc0) + 0xe0) + -1;
     if ((uVar21 & 4) != 0) {
-      lVar25 = *(long *)(this + 0xc0);
-      *(undefined4 *)(this + 0xb8) = *(undefined4 *)(lVar25 + 0xb0);
-      *(uint *)(lVar25 + 0xc0 + (long)*(int *)(lVar25 + 0xe0) * 4) = uVar22;
+      lVar24 = *(long *)(this + 0xc0);
+      *(undefined4 *)(this + 0xb8) = *(undefined4 *)(lVar24 + 0xb0);
+      *(uint *)(lVar24 + 0xc0 + (long)*(int *)(lVar24 + 0xe0) * 4) = uVar22;
     }
     *(int *)(*(long *)(this + 0xc0) + 0x130) = *(int *)(*(long *)(this + 0xc0) + 0x130) + -1;
     if ((uVar21 & 8) != 0) {
-      lVar25 = *(long *)(this + 0xc0);
-      *(undefined4 *)(this + 0xbc) = *(undefined4 *)(lVar25 + 0x100);
-      *(uint *)(lVar25 + 0x110 + (long)*(int *)(lVar25 + 0x130) * 4) = uVar22;
+      lVar24 = *(long *)(this + 0xc0);
+      *(undefined4 *)(this + 0xbc) = *(undefined4 *)(lVar24 + 0x100);
+      *(uint *)(lVar24 + 0x110 + (long)*(int *)(lVar24 + 0x130) * 4) = uVar22;
     }
     *(undefined1 (*) [16])(this + 0xa0) = auVar93 | *(undefined1 (*) [16])(this + 0xa0);
     phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    if (((*(int *)(phVar6 + 0x10) < 0x200) || (*(long *)(phVar6 + 0x18) != (long)pvVar23 + 0x200))
-       || (pvVar23 == *(void **)(phVar6 + 0x28))) {
-      hkLifoAllocator::slowBlockFree(phVar6,pvVar23,0x200);
+    if (((*(int *)(phVar6 + 0x10) < 0x200) || (*(long *)(phVar6 + 0x18) != (long)pvVar31 + 0x200))
+       || (pvVar31 == *(void **)(phVar6 + 0x28))) {
+      hkLifoAllocator::slowBlockFree(phVar6,pvVar31,0x200);
       return;
     }
-    *(void **)(phVar6 + 0x18) = pvVar23;
+    *(void **)(phVar6 + 0x18) = pvVar31;
     return;
   case 0x60:
   case 0x61:
   case 0x62:
   case 99:
     param_2 = param_2 + 2;
-    local_124[uVar21 - 0x60] = iVar26;
+    local_124[uVar21 - 0x60] = iVar25;
     goto LAB_012d90d4;
   case 100:
   case 0x65:
   case 0x66:
   case 0x67:
     param_2 = param_2 + 3;
-    local_124[uVar21 - 100] = iVar26 * 0x100 + uVar37;
+    local_124[uVar21 - 100] = iVar25 * 0x100 + uVar37;
     goto LAB_012d90d4;
   case 0x68:
   case 0x69:
   case 0x6a:
   case 0x6b:
-    pbVar31 = param_2 + 4;
+    pbVar30 = param_2 + 4;
     param_2 = param_2 + 5;
     local_124[uVar21 - 0x68] =
-         uVar22 * 0x100 + uVar37 * 0x10000 + iVar26 * 0x1000000 + (uint)*pbVar31;
+         uVar22 * 0x100 + uVar37 * 0x10000 + iVar25 * 0x1000000 + (uint)*pbVar30;
 LAB_012d90d4:
     if (param_1 != local_158) {
       local_158 = (QueryInt  [16])*(undefined1 (*) [16])param_1;
@@ -1032,15 +1034,15 @@ LAB_012d90d4:
       uStack_130 = *(undefined8 *)(param_1 + 0x28);
       local_128 = *(int *)(param_1 + 0x30);
     }
-    bVar30 = *param_2;
-    uVar21 = (uint)bVar30;
-    uVar29 = (ulong)param_2[1];
+    bVar29 = *param_2;
+    uVar21 = (uint)bVar29;
+    uVar28 = (ulong)param_2[1];
     uVar37 = (uint)param_2[2];
     uVar22 = (uint)param_2[3];
     param_1 = local_158;
     goto LAB_012d83d5;
   }
-  pbVar31 = param_2 + 4;
+  pbVar30 = param_2 + 4;
   uVar21 = 0;
 LAB_012d86e7:
   fVar50 = auVar53._0_4_;
@@ -1067,14 +1069,14 @@ LAB_012d86e7:
   auVar70._4_4_ = -(uint)(fVar133 < fVar87 && fVar133 < fVar44) & uVar40;
   auVar70._8_4_ = -(uint)(fVar119 < fVar65 && fVar119 < fVar45) & uVar33;
   auVar70._12_4_ = -(uint)(fVar121 < fVar132 && fVar121 < fVar84) & uVar34;
-  iVar28 = movmskps((int)param_2,auVar91 | auVar79);
-  if (iVar28 == 0xf) {
-    param_2 = pbVar31 + (int)uVar21;
+  iVar27 = movmskps((int)param_2,auVar91 | auVar79);
+  if (iVar27 == 0xf) {
+    param_2 = pbVar30 + (int)uVar21;
   }
   else {
-    iVar28 = movmskps(iVar28,auVar79 | auVar70);
-    if (iVar28 == 0xf) {
-      param_2 = pbVar31 + (int)uVar22;
+    iVar27 = movmskps(iVar27,auVar79 | auVar70);
+    if (iVar27 == 0xf) {
+      param_2 = pbVar30 + (int)uVar22;
     }
     else {
       fVar123 = fVar64 - fVar50;
@@ -1251,16 +1253,16 @@ LAB_012d86e7:
           (float)(uVar34 & 0x3f800000) + (float)(uVar40 & 0x3f800000) +
           (float)(uVar33 & 0x3f800000) + (float)(uVar37 & 0x3f800000)) {
         puVar32 = &local_118;
-        pQVar27 = (QueryBundle *)&local_a8;
+        pQVar26 = (QueryBundle *)&local_a8;
         uVar37 = uVar22;
       }
       else {
         puVar32 = &local_a8;
-        pQVar27 = (QueryBundle *)&local_118;
+        pQVar26 = (QueryBundle *)&local_118;
         uVar37 = uVar21;
         uVar21 = uVar22;
       }
-      queryRayOnTree(this,param_1,pbVar31 + (int)uVar37,pQVar27,param_4);
+      queryRayOnTree(this,param_1,pbVar30 + (int)uVar37,pQVar26,param_4);
       fVar64 = *(float *)(this + 0xb0);
       fVar44 = *(float *)(this + 0xb4);
       fVar45 = *(float *)(this + 0xb8);
@@ -1269,7 +1271,7 @@ LAB_012d86e7:
       fVar116 = (float)0x3f800000 - fVar44;
       fVar118 = (float)0x3f800000 - fVar45;
       fVar120 = (float)0x3f800000 - fVar84;
-      lVar25 = *(long *)(this + 0x18);
+      lVar24 = *(long *)(this + 0x18);
       uVar22 = -(uint)(fVar64 < (float)0x3f800000);
       uVar37 = -(uint)(fVar44 < (float)0x3f800000);
       uVar40 = -(uint)(fVar45 < (float)0x3f800000);
@@ -1280,7 +1282,7 @@ LAB_012d86e7:
       fVar132 = *(float *)param_1;
       fVar123 = *(float *)(param_1 + 4);
       fVar125 = *(float *)(param_1 + 8);
-      fVar86 = *(float *)(lVar25 + 0x10);
+      fVar86 = *(float *)(lVar24 + 0x10);
       auVar62._0_4_ = ~uVar22 & puVar32[0xc];
       auVar62._4_4_ = ~uVar37 & puVar32[0xd];
       auVar62._8_4_ = ~uVar40 & puVar32[0xe];
@@ -1310,7 +1312,7 @@ LAB_012d86e7:
       fVar106 = *(float *)(this + 0x94);
       fVar108 = *(float *)(this + 0x98);
       fVar110 = *(float *)(this + 0x9c);
-      fVar111 = *(float *)(lVar25 + 0x14);
+      fVar111 = *(float *)(lVar24 + 0x14);
       auVar112._0_4_ = ~uVar22 & puVar32[0x10];
       auVar112._4_4_ = ~uVar37 & puVar32[0x11];
       auVar112._8_4_ = ~uVar40 & puVar32[0x12];
@@ -1328,7 +1330,7 @@ LAB_012d86e7:
            (uint)(((*(float *)(this + 0x8c) * fVar120 + fVar98 * fVar84) - fVar111) * fVar87 -
                  fVar123) & uVar33;
       *(undefined1 (*) [16])(puVar32 + 0x10) = auVar63 | auVar112;
-      fVar87 = *(float *)(lVar25 + 0x18);
+      fVar87 = *(float *)(lVar24 + 0x18);
       auVar82._0_4_ = ~uVar22 & puVar32[0x14];
       auVar82._4_4_ = ~uVar37 & puVar32[0x15];
       auVar82._8_4_ = ~uVar40 & puVar32[0x16];
@@ -1342,8 +1344,8 @@ LAB_012d86e7:
       auVar43._12_4_ =
            (uint)(((fVar120 * fVar110 + fVar84 * fVar100) - fVar87) * fVar65 - fVar125) & uVar33;
       *(undefined1 (*) [16])(puVar32 + 0x14) = auVar43 | auVar82;
-      if (iVar26 < 3) {
-        auVar93 = *(undefined1 (*) [16])(puVar32 + ((long)iVar26 + 3) * 4);
+      if (iVar25 < 3) {
+        auVar93 = *(undefined1 (*) [16])(puVar32 + ((long)iVar25 + 3) * 4);
         fVar64 = auVar93._0_4_;
         fVar44 = auVar93._4_4_;
         fVar45 = auVar93._8_4_;
@@ -1375,8 +1377,8 @@ LAB_012d86e7:
       else {
         auVar49 = *(undefined1 (*) [16])(puVar32 + 0x18);
       }
-      iVar26 = movmskps((int)lVar25,auVar49);
-      if (iVar26 == 0) {
+      iVar25 = movmskps((int)lVar24,auVar49);
+      if (iVar25 == 0) {
         return;
       }
       uVar15 = *(undefined8 *)puVar32;
@@ -1384,7 +1386,7 @@ LAB_012d86e7:
       *(undefined1 (*) [16])(param_3 + 0x50) = auVar43 | auVar82;
       uVar17 = *(undefined8 *)(puVar32 + 0x18);
       uVar18 = *(undefined8 *)(puVar32 + 0x1a);
-      param_2 = pbVar31 + (int)uVar21;
+      param_2 = pbVar30 + (int)uVar21;
       *(undefined1 (*) [16])(param_3 + 0x30) = auVar67 | auVar62;
       *(undefined8 *)param_3 = uVar15;
       *(undefined8 *)(param_3 + 8) = uVar16;
@@ -1406,9 +1408,9 @@ LAB_012d86e7:
     }
   }
 LAB_012d874a:
-  bVar30 = *param_2;
-  uVar21 = (uint)bVar30;
-  uVar29 = (ulong)param_2[1];
+  bVar29 = *param_2;
+  uVar21 = (uint)bVar29;
+  uVar28 = (ulong)param_2[1];
   uVar37 = (uint)param_2[2];
   uVar22 = (uint)param_2[3];
   goto LAB_012d83d5;

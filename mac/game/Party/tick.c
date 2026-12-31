@@ -1755,7 +1755,7 @@ LAB_1009174f0:
         else {
           lVar8 = param_2 + 0xb0;
         }
-        FUN_100ab1754(&local_8048,lVar8);
+        FUN_100ab1754((undefined4 *)&local_8048,lVar8);
         uVar18 = *(uint *)(param_2 + 600) & 0x3000;
         if (uVar18 == 0) {
           local_8248[0] = 0.5;
@@ -2105,7 +2105,7 @@ LAB_1009181f6:
       uStack_8030 = (*(uint *)(lVar8 + 0x234) & 0xff) << 8;
     }
     uStack_8030 = uStack_8030 | DAT_1012c4b10 & 0xf0000 | uVar18 & 0xff;
-    FUN_10090f0d4(piVar32);
+    FUN_10090f0d4(piVar32,&local_8048);
     uVar10 = (ulong)(uint)local_8668._0_4_;
     if (*(undefined4 **)(piVar32 + 0x5090) == *(undefined4 **)(piVar32 + 0x5092)) {
       FUN_10090f426(piVar32 + 0x508e,&local_8048);

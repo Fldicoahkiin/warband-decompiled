@@ -1,30 +1,30 @@
 // FUN_00477040  Windows 0x477040
 
-int __fastcall FUN_00477040(int param_1)
+undefined4 * __fastcall FUN_00477040(undefined4 *param_1)
 
 {
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  *(undefined4 *)(param_1 + 0x304) = 0;
-  *(undefined4 *)(param_1 + 0x308) = 0;
-  *(undefined4 *)(param_1 + 0x30c) = 0;
-  *(undefined4 *)(param_1 + 0x310) = 0;
-  *(undefined4 *)(param_1 + 0x90) = 0;
-  *(undefined4 *)(param_1 + 0xa0) = 0;
-  *(undefined4 *)(param_1 + 0xa4) = 0;
-  *(undefined4 *)(param_1 + 0x2e8) = 0;
-  *(undefined4 *)(param_1 + 0x2ec) = 0;
-  *(undefined4 *)(param_1 + 0x2f0) = 0;
-  *(undefined4 *)(param_1 + 0x2f4) = 0;
-  *(undefined4 *)(param_1 + 0x2f8) = 0;
-  *(undefined4 *)(param_1 + 0x2fc) = 0;
-  *(undefined4 *)(param_1 + 0x314) = 0;
-  *(undefined4 *)(param_1 + 0x94) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x98) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x9c) = 0xffffffff;
+  FUN_00452e40(param_1);
+  FUN_00452e40(param_1 + 0x2a);
+  FUN_00452e40(param_1 + 0x4e);
+  FUN_00452e40(param_1 + 0x72);
+  FUN_00452e40(param_1 + 0x96);
+  param_1[0xc1] = 0;
+  param_1[0xc2] = 0;
+  param_1[0xc3] = 0;
+  param_1[0xc4] = 0;
+  param_1[0x24] = 0;
+  param_1[0x28] = 0;
+  param_1[0x29] = 0;
+  param_1[0xba] = 0;
+  param_1[0xbb] = 0;
+  param_1[0xbc] = 0;
+  param_1[0xbd] = 0;
+  param_1[0xbe] = 0;
+  param_1[0xbf] = 0;
+  param_1[0xc5] = 0;
+  param_1[0x25] = 0xffffffff;
+  param_1[0x26] = 0xffffffff;
+  param_1[0x27] = 0xffffffff;
   return param_1;
 }
 

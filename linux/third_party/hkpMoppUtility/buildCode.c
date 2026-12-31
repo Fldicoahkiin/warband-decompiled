@@ -3,7 +3,7 @@
 /* hkpMoppUtility::buildCode(hkpShapeContainer const*, hkpMoppCompilerInput const&,
    hkArray<hkpMoppCodeReindexedTerminal, hkContainerHeapAllocator>*) */
 
-void hkpMoppUtility::buildCode
+long hkpMoppUtility::buildCode
                (hkpShapeContainer *param_1,hkpMoppCompilerInput *param_2,hkArray *param_3)
 
 {
@@ -24,6 +24,6 @@ void hkpMoppUtility::buildCode
   if (lVar1 != 0) {
     *(bool *)(lVar1 + 0x30) = param_2[0x1e] == (hkpMoppCompilerInput)0x0;
   }
-  return;
+  return lVar1;
 }
 

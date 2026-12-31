@@ -8,11 +8,11 @@ int * __thiscall FUN_004396d0(int *param_1,longlong *param_2)
   uint uVar2;
   char *pcVar3;
   longlong lVar4;
-  undefined1 local_110 [140];
+  undefined4 local_110 [35];
   char acStack_84 [4];
   undefined4 local_80 [32];
   
-  FUN_00452e40();
+  FUN_00452e40(local_110);
   bVar1 = (int)*param_2 == 0 && *(int *)((int)param_2 + 4) == 0;
   if (bVar1) {
     local_80[0] = 0;

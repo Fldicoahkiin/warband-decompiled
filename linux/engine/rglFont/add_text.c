@@ -91,7 +91,7 @@ rglFont::add_text(rglFont *this,rglString *param_1,float *param_2,rglVec2 *param
   FUN_00dcbc80(param_1,auStack_10048,&DAT_01417034,&iStack_100f0);
   if ((param_8 & 0x102) == 0) {
     iStack_100ec = 0;
-    fVar42 = (float)get_word_width(this,auStack_10048,iStack_100f0,&iStack_100ec,&iStack_100f0);
+    fVar42 = get_word_width(this,auStack_10048,iStack_100f0,&iStack_100ec,&iStack_100f0);
     if ((param_8 & 0x10000) == 0) {
       fStack_10108 = 0.0;
     }

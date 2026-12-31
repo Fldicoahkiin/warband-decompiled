@@ -2,7 +2,7 @@
 
 /* Profile_window::check(float) */
 
-void Profile_window::check(float param_1)
+void __thiscall Profile_window::check(Profile_window *this,float param_1)
 
 {
   uint uVar1;
@@ -23,7 +23,6 @@ void Profile_window::check(float param_1)
   long lVar16;
   ulong uVar17;
   long lVar18;
-  Profile_window *in_RDI;
   long in_FS_OFFSET;
   float extraout_XMM0_Da;
   bool local_47d;
@@ -66,12 +65,12 @@ void Profile_window::check(float param_1)
   }
   if ((DAT_020b0e18 != check(float)::last_w) || (DAT_020b0e1c != check(float)::last_h)) {
     local_47c = DAT_040f3f24;
-    adjust_character_image_ratio(in_RDI,*(rglWidget_base **)(in_RDI + 0x250),&local_47c,true);
+    adjust_character_image_ratio(this,*(rglWidget_base **)(this + 0x250),&local_47c,true);
     check(float)::last_h = DAT_020b0e1c;
     check(float)::last_w = DAT_020b0e18;
   }
   if (DAT_044de898 == 0) {
-    plVar15 = *(long **)(in_RDI + 0x188);
+    plVar15 = *(long **)(this + 0x188);
     if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
       uVar1 = *(uint *)(plVar15 + 0x1b);
       *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -81,7 +80,7 @@ void Profile_window::check(float param_1)
       bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
     }
     if (bVar5 == 0) {
-      plVar15 = *(long **)(in_RDI + 0x160);
+      plVar15 = *(long **)(this + 0x160);
       if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
         uVar1 = *(uint *)(plVar15 + 0x1b);
         *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -91,7 +90,7 @@ void Profile_window::check(float param_1)
         bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
       }
       if (bVar5 == 0) {
-        plVar15 = *(long **)(in_RDI + 0x178);
+        plVar15 = *(long **)(this + 0x178);
         if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
           uVar1 = *(uint *)(plVar15 + 0x1b);
           *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -101,7 +100,7 @@ void Profile_window::check(float param_1)
           bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
         }
         if (bVar5 == 0) {
-          plVar15 = *(long **)(in_RDI + 0x180);
+          plVar15 = *(long **)(this + 0x180);
           if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
             uVar1 = *(uint *)(plVar15 + 0x1b);
             *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -111,7 +110,7 @@ void Profile_window::check(float param_1)
             bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
           }
           if (bVar5 == 0) {
-            plVar15 = *(long **)(in_RDI + 0x168);
+            plVar15 = *(long **)(this + 0x168);
             if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
               uVar1 = *(uint *)(plVar15 + 0x1b);
               *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -121,7 +120,7 @@ void Profile_window::check(float param_1)
               bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
             }
             if (bVar5 == 0) {
-              plVar15 = *(long **)(in_RDI + 0x170);
+              plVar15 = *(long **)(this + 0x170);
               if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
                 uVar1 = *(uint *)(plVar15 + 0x1b);
                 *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -131,7 +130,7 @@ void Profile_window::check(float param_1)
                 bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
               }
               if (bVar5 == 0) {
-                plVar15 = *(long **)(in_RDI + 0x158);
+                plVar15 = *(long **)(this + 0x158);
                 if (*(code **)(*plVar15 + 0xb8) == rglWidget_base::get_event) {
                   uVar1 = *(uint *)(plVar15 + 0x1b);
                   *(uint *)(plVar15 + 0x1b) = uVar1 & 0xfffeffff;
@@ -141,33 +140,33 @@ void Profile_window::check(float param_1)
                   bVar5 = (**(code **)(*plVar15 + 0xb8))(plVar15,0x10000);
                 }
                 if (bVar5 == 0) {
-                  if (*(int *)(in_RDI + 0x1a8) == 0) {
-                    iVar7 = (**(code **)(**(long **)(in_RDI + 0x188) + 0x90))();
+                  if (*(int *)(this + 0x1a8) == 0) {
+                    iVar7 = (**(code **)(**(long **)(this + 0x188) + 0x90))();
                     std::vector<Multiplayer_profile,std::allocator<Multiplayer_profile>>::_M_erase
                               ((vector<Multiplayer_profile,std::allocator<Multiplayer_profile>> *)
                                &DAT_03117e28,(long)iVar7 * 0x118 + DAT_03117e28);
                     Multiplayer_profile_manager::save_state
                               ((Multiplayer_profile_manager *)&multiplayer_data);
-                    pcVar2 = *(code **)(**(long **)(in_RDI + 0x188) + 0x1f8);
-                    local_47c = (**(code **)(**(long **)(in_RDI + 0x188) + 0x90))();
-                    (*pcVar2)(*(undefined8 *)(in_RDI + 0x188),&local_47c);
+                    pcVar2 = *(code **)(**(long **)(this + 0x188) + 0x1f8);
+                    local_47c = (**(code **)(**(long **)(this + 0x188) + 0x90))();
+                    (*pcVar2)(*(undefined8 *)(this + 0x188),&local_47c);
                     uVar17 = (DAT_03117e30 - DAT_03117e28 >> 3) * -0x5075075075075075;
                     if (uVar17 <= (ulong)(long)(int)multiplayer_data) {
                       multiplayer_data = multiplayer_data - 1;
                     }
                     if (uVar17 == 0) {
-                      (**(code **)(**(long **)(in_RDI + 0x180) + 0x1c8))();
-                      (**(code **)(**(long **)(in_RDI + 0x168) + 0x1c8))();
-                      (**(code **)(**(long **)(in_RDI + 0x170) + 0x1c8))();
-                      (**(code **)(**(long **)(in_RDI + 0x178) + 0x1c8))();
+                      (**(code **)(**(long **)(this + 0x180) + 0x1c8))();
+                      (**(code **)(**(long **)(this + 0x168) + 0x1c8))();
+                      (**(code **)(**(long **)(this + 0x170) + 0x1c8))();
+                      (**(code **)(**(long **)(this + 0x178) + 0x1c8))();
                     }
-                    create_character_image(in_RDI);
-                    *(undefined4 *)(in_RDI + 0x1a8) = 0xffffffff;
+                    create_character_image(this);
+                    *(undefined4 *)(this + 0x1a8) = 0xffffffff;
                   }
-                  else if ((*(int *)(in_RDI + 0x1a0) == 0) || (*(int *)(in_RDI + 0x1a4) == 0)) {
-                    prVar14 = (rglString *)(in_RDI + 0x1b0);
+                  else if ((*(int *)(this + 0x1a0) == 0) || (*(int *)(this + 0x1a4) == 0)) {
+                    prVar14 = (rglString *)(this + 0x1b0);
                     rglString::trim(prVar14);
-                    if (0 < *(int *)(in_RDI + 0x1c4)) {
+                    if (0 < *(int *)(this + 0x1c4)) {
                       cVar6 = Basic_game::is_valid_username((Basic_game *)basic_game,prVar14);
                       if (cVar6 == '\0') {
                         local_47d = false;
@@ -183,7 +182,7 @@ void Profile_window::check(float param_1)
                         rglString::~rglString(local_158);
                       }
                       else {
-                        if (*(int *)(in_RDI + 0x1a0) == 0) {
+                        if (*(int *)(this + 0x1a0) == 0) {
                           rglString::rglString(local_158);
                           local_98 = 0;
                           local_90 = 0;
@@ -195,7 +194,7 @@ void Profile_window::check(float param_1)
                           local_68 = 0;
                     /* try { // try from 00f5f0a6 to 00f5f0aa has its CatchHandler @ 00f5f505 */
                           rglString::operator=(local_158,prVar14);
-                          local_c0 = *(undefined4 *)(in_RDI + 0x248);
+                          local_c0 = *(undefined4 *)(this + 0x248);
                           local_64 = 0;
                           local_60 = 0;
                           local_5c = 0;
@@ -211,7 +210,7 @@ void Profile_window::check(float param_1)
                                       *)&DAT_03117e28,(Multiplayer_profile *)local_158);
                           Multiplayer_profile::~Multiplayer_profile
                                     ((Multiplayer_profile *)local_158);
-                          lVar18 = ((long)*(int *)(in_RDI + 0x248) + 1) * 0x1070 +
+                          lVar18 = ((long)*(int *)(this + 0x248) + 1) * 0x1070 +
                                    *(long *)(cur_game + 0x141a8);
                           multiplayer_data = ~((int)(DAT_03117e30 - DAT_03117e28 >> 3) * 0x75075075)
                           ;
@@ -220,18 +219,18 @@ void Profile_window::check(float param_1)
                           *(undefined8 *)(lVar16 + 0xa8) = *(undefined8 *)(lVar18 + 0x608);
                           *(undefined8 *)(lVar16 + 0xb0) = *(undefined8 *)(lVar18 + 0x610);
                           *(undefined8 *)(lVar16 + 0xb8) = *(undefined8 *)(lVar18 + 0x618);
-                          iVar7 = *(int *)(in_RDI + 0x248);
+                          iVar7 = *(int *)(this + 0x248);
                         }
                         else {
                           rglString::operator=
                                     ((rglString *)
                                      ((long)(int)multiplayer_data * 0x118 + DAT_03117e28),prVar14);
-                          iVar7 = *(int *)(in_RDI + 0x248);
+                          iVar7 = *(int *)(this + 0x248);
                           *(int *)((long)(int)multiplayer_data * 0x118 + DAT_03117e28 + 0x98) =
                                iVar7;
                         }
                         lVar16 = DAT_040f4078;
-                        if (*(int *)(in_RDI + 0x1a0) == 0) {
+                        if (*(int *)(this + 0x1a0) == 0) {
                           *(undefined4 *)(DAT_040f4078 + 8) = 1;
                         }
                         else {
@@ -242,8 +241,8 @@ void Profile_window::check(float param_1)
                         Game_screen::set_active_window((Game_screen *)&game_screen,0x1f);
                       }
                     }
-                    *(undefined4 *)(in_RDI + 0x1a0) = 0xffffffff;
-                    *(undefined4 *)(in_RDI + 0x1a4) = 0xffffffff;
+                    *(undefined4 *)(this + 0x1a0) = 0xffffffff;
+                    *(undefined4 *)(this + 0x1a4) = 0xffffffff;
                   }
                 }
                 else {
@@ -280,7 +279,7 @@ void Profile_window::check(float param_1)
             }
           }
           else {
-            *(undefined4 *)(in_RDI + 0x1a8) = 0xffffffff;
+            *(undefined4 *)(this + 0x1a8) = 0xffffffff;
             rglString::rglString(local_158,"ui_no");
                     /* try { // try from 00f5ecc8 to 00f5ece4 has its CatchHandler @ 00f5f547 */
             prVar14 = (rglString *)
@@ -294,7 +293,7 @@ void Profile_window::check(float param_1)
             prVar10 = (rglString *)
                       Language_Manager::get_text((Language_Manager *)&language_manager,local_298);
             Yes_no_window::setup_simple_question
-                      (game_screen,prVar10,prVar9,prVar14,(int *)(in_RDI + 0x1a8));
+                      (game_screen,prVar10,prVar9,prVar14,(int *)(this + 0x1a8));
             rglString::~rglString(local_298);
             rglString::~rglString(local_1f8);
             rglString::~rglString(local_158);
@@ -302,7 +301,7 @@ void Profile_window::check(float param_1)
           }
         }
         else {
-          *(undefined4 *)(in_RDI + 0x1a4) = 0xffffffff;
+          *(undefined4 *)(this + 0x1a4) = 0xffffffff;
           puVar8 = operator_new__(0x138);
           prVar14 = (rglString *)(puVar8 + 1);
           *puVar8 = 2;
@@ -322,15 +321,15 @@ void Profile_window::check(float param_1)
                    Language_Manager::get_text((Language_Manager *)&language_manager,local_158);
           rglString::operator=((rglString *)(puVar8 + 0x14),prVar9);
           rglString::~rglString(local_158);
-          *(undefined4 *)(in_RDI + 0x248) =
+          *(undefined4 *)(this + 0x248) =
                *(undefined4 *)((long)(int)multiplayer_data * 0x118 + DAT_03117e28 + 0x98);
           rglString::rglString(local_1f8,"ui_gender");
                     /* try { // try from 00f5ea64 to 00f5eabb has its CatchHandler @ 00f5f4ba */
           prVar9 = (rglString *)
                    Language_Manager::get_text((Language_Manager *)&language_manager,local_1f8);
-          pcVar2 = *(code **)(**(long **)(in_RDI + 0x188) + 0x90);
+          pcVar2 = *(code **)(**(long **)(this + 0x188) + 0x90);
           if (pcVar2 == rglWidget_base::get_value_i) {
-            iVar7 = (int)(*(long **)(in_RDI + 0x188))[0x5f];
+            iVar7 = (int)(*(long **)(this + 0x188))[0x5f];
           }
           else {
                     /* try { // try from 00f5ef43 to 00f5ef44 has its CatchHandler @ 00f5f4ba */
@@ -363,9 +362,9 @@ void Profile_window::check(float param_1)
             Basic_game::subprocess_text_for_ru((rglString *)basic_game);
             Basic_game::subprocess_text_for_ru((rglString *)basic_game);
           }
-          *(Profile_window **)(pYVar3 + 0x1b0) = in_RDI + 0x1a4;
-          *(Profile_window **)(pYVar3 + 0x1b8) = in_RDI + 0x1b0;
-          *(Profile_window **)(pYVar3 + 0x1d0) = in_RDI + 0x248;
+          *(Profile_window **)(pYVar3 + 0x1b0) = this + 0x1a4;
+          *(Profile_window **)(pYVar3 + 0x1b8) = this + 0x1b0;
+          *(Profile_window **)(pYVar3 + 0x1d0) = this + 0x248;
           rglString::operator=((rglString *)(pYVar3 + 0x1d8),prVar10);
           rglString::operator=((rglString *)(pYVar3 + 0x270),prVar9);
           *(rglString **)(pYVar3 + 0x308) = prVar14;
@@ -380,7 +379,7 @@ void Profile_window::check(float param_1)
         }
       }
       else {
-        *(undefined4 *)(in_RDI + 0x1a0) = 0xffffffff;
+        *(undefined4 *)(this + 0x1a0) = 0xffffffff;
         puVar8 = operator_new__(0x138);
         prVar14 = (rglString *)(puVar8 + 1);
         *puVar8 = 2;
@@ -432,9 +431,9 @@ void Profile_window::check(float param_1)
           Basic_game::subprocess_text_for_ru((rglString *)basic_game);
           Basic_game::subprocess_text_for_ru((rglString *)basic_game);
         }
-        *(Profile_window **)(pYVar3 + 0x1b0) = in_RDI + 0x1a0;
-        *(Profile_window **)(pYVar3 + 0x1b8) = in_RDI + 0x1b0;
-        *(Profile_window **)(pYVar3 + 0x1d0) = in_RDI + 0x248;
+        *(Profile_window **)(pYVar3 + 0x1b0) = this + 0x1a0;
+        *(Profile_window **)(pYVar3 + 0x1b8) = this + 0x1b0;
+        *(Profile_window **)(pYVar3 + 0x1d0) = this + 0x248;
         rglString::operator=((rglString *)(pYVar3 + 0x1d8),local_478);
         rglString::operator=((rglString *)(pYVar3 + 0x270),prVar9);
         *(rglString **)(pYVar3 + 0x308) = prVar14;
@@ -451,14 +450,14 @@ void Profile_window::check(float param_1)
       }
     }
     else {
-      pcVar2 = *(code **)(**(long **)(in_RDI + 0x188) + 0x90);
+      pcVar2 = *(code **)(**(long **)(this + 0x188) + 0x90);
       if (pcVar2 == rglWidget_base::get_value_i) {
-        multiplayer_data = *(uint *)(*(long **)(in_RDI + 0x188) + 0x5f);
+        multiplayer_data = *(uint *)(*(long **)(this + 0x188) + 0x5f);
       }
       else {
         multiplayer_data = (*pcVar2)();
       }
-      create_character_image(in_RDI);
+      create_character_image(this);
     }
     goto LAB_00f5e0f6;
   }

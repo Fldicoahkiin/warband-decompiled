@@ -1,6 +1,6 @@
 // FUN_00550ec0  Windows 0x550ec0
 
-void FUN_00550ec0(undefined4 param_1,undefined4 param_2)
+undefined4 * FUN_00550ec0(undefined4 param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -56,6 +56,6 @@ void FUN_00550ec0(undefined4 param_1,undefined4 param_2)
   puVar16[7] = puVar16[3];
   puVar16[8] = puVar16[4];
   puVar16[0x15] = ((float)puVar16[2] + (float)puVar16[1] + (float)puVar16[3]) * 10.0;
-  return;
+  return puVar16;
 }
 

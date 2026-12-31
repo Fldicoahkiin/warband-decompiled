@@ -7,7 +7,7 @@ void FUN_10090d7d8(long param_1,int param_2,int param_3)
   undefined8 *puVar2;
   int iVar3;
   
-  lVar1 = FUN_10090d3aa(param_1 + 0x68);
+  lVar1 = FUN_10090d3aa((long *)(param_1 + 0x68));
   if (param_2 < 0) {
     puVar2 = (undefined8 *)0x0;
   }

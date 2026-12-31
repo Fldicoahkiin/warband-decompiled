@@ -74,7 +74,7 @@ void __thiscall FUN_004c4e10(int param_1,float *param_2,float *param_3,int param
   }
   FUN_004c37c0(*(int *)(iVar4 + 4),*(int *)(iVar4 + 8),
                *(int *)(iVar4 + 8) - *(int *)(iVar4 + 4) >> 2);
-  piVar7 = (int *)FUN_004a61c0(&param_3,*(undefined4 *)(iVar4 + 4),*(undefined4 *)(iVar4 + 8));
+  piVar7 = (int *)FUN_004a61c0(&param_3,*(int **)(iVar4 + 4),*(int **)(iVar4 + 8));
   if (*piVar7 != *(int *)(iVar4 + 8)) {
     *(int *)(iVar4 + 8) = *piVar7;
   }

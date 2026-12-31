@@ -20,6 +20,7 @@ hkpConstraintSolverSetup::solve
   long lVar8;
   undefined1 *puVar9;
   hkpSolverElemTemp *phVar10;
+  hkpJacobianSchema *extraout_RAX;
   uint uVar11;
   uint uVar12;
   uint uVar13;
@@ -85,7 +86,8 @@ LAB_01286638:
         phVar7 = *(hkpJacobianSchema **)(this + 0x18);
         if ((*(int *)(this + 0x10) < (int)uVar11) ||
            (*(hkpJacobianSchema **)(this + 0x20) < phVar7 + (int)uVar11)) {
-          phVar7 = (hkpJacobianSchema *)hkLifoAllocator::allocateFromNewSlab(this,uVar11);
+          hkLifoAllocator::allocateFromNewSlab(this,uVar11);
+          phVar7 = extraout_RAX;
         }
         else {
           *(hkpJacobianSchema **)(this + 0x18) = phVar7 + (int)uVar11;

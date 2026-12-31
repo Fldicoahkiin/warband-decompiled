@@ -40,7 +40,7 @@ FUN_006ce790(int *param_1,undefined4 param_2,undefined4 param_3,int param_4,int 
     if (uVar2 == 0) {
       (**(code **)(**(int **)(param_5 + 4) + 0xc))(param_1 + 0x11);
     }
-    uStack_88 = FUN_006decd0(*(undefined4 *)(param_5 + 4),&local_84,&local_90);
+    uStack_88 = FUN_006decd0(param_1 + 5,*(undefined4 *)(param_5 + 4),(int *)&local_84,&local_90);
     uStack_88 = uStack_88 & 0xffff;
     *local_84 = *param_7;
     local_84[1] = param_7[1];

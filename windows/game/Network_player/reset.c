@@ -7,7 +7,7 @@
 /* WARNING: Removing unreachable block (ram,0x0048b2bb) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void __fastcall FUN_0048b100(int *param_1)
+int __fastcall FUN_0048b100(int *param_1)
 
 {
   int *piVar1;
@@ -99,8 +99,9 @@ void __fastcall FUN_0048b100(int *param_1)
   param_1[0x3e81] = 0;
   *(undefined1 *)(param_1 + 0x4083) = 0;
   param_1[0x4082] = 0;
-  param_1[4] = (&DAT_008b84c8)[param_1[2] * 2];
-  param_1[5] = (&DAT_008b84cc)[param_1[2] * 2];
-  return;
+  iVar2 = param_1[2];
+  param_1[4] = (&DAT_008b84c8)[iVar2 * 2];
+  param_1[5] = (&DAT_008b84cc)[iVar2 * 2];
+  return iVar2;
 }
 

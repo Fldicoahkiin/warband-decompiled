@@ -1,9 +1,9 @@
 // hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::isValid(Dummy*) const  Windows 0x756050
 
-void __thiscall FUN_00756050(int param_1,undefined4 param_2,int param_3)
+undefined4 __thiscall FUN_00756050(void *this,undefined4 param_1,int param_2)
 
 {
-  *(bool *)param_2 = param_3 <= *(int *)(param_1 + 8);
-  return;
+  *(bool *)param_1 = param_2 <= *(int *)((int)this + 8);
+  return param_1;
 }
 

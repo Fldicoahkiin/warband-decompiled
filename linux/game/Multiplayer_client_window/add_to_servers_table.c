@@ -59,7 +59,7 @@ void __thiscall Multiplayer_client_window::add_to_servers_table(Multiplayer_clie
     do {
       rglString::rglString((rglString *)&local_178,"_row");
                     /* try { // try from 00f31687 to 00f3168b has its CatchHandler @ 00f32cb1 */
-      rglString::operator+((rglString *)&local_d8,(rglString *)(this_00 + 0x318));
+      rglString::operator+(&local_d8,(rglString *)(this_00 + 0x318),(rglString *)&local_178);
                     /* try { // try from 00f31691 to 00f31695 has its CatchHandler @ 00f32caa */
       prVar5 = ::operator_new(0x3d8);
       *(undefined ***)prVar5 = &PTR__rglWidget_base_01417f40;

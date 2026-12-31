@@ -4,6 +4,6 @@ void Catch_0055e5c0(void)
 
 {
                     /* WARNING: Subroutine does not return */
-  __CxxThrowException_8(0,0);
+  __CxxThrowException_8(0,(byte *)0x0);
 }
 

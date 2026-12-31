@@ -3,11 +3,12 @@
 /* WARNING: Removing unreachable block (ram,0x012451c1) */
 /* hkpLinearParametricCurve::getBinormal(float, hkVector4f&) const */
 
-void hkpLinearParametricCurve::getBinormal(float param_1,hkVector4f *param_2)
+void __thiscall
+hkpLinearParametricCurve::getBinormal
+          (hkpLinearParametricCurve *this,float param_1,hkVector4f *param_2)
 
 {
   undefined1 auVar1 [16];
-  float *in_RSI;
   uint uVar2;
   float fVar3;
   float fVar7;
@@ -31,7 +32,7 @@ void hkpLinearParametricCurve::getBinormal(float param_1,hkVector4f *param_2)
   
   auVar16._4_12_ = in_register_00001204;
   auVar16._0_4_ = param_1;
-  (**(code **)(*(long *)param_2 + 0x38))(auVar16._0_8_,param_2,local_28);
+  (**(code **)(*(long *)this + 0x38))(auVar16._0_8_,this,local_28);
   fVar3 = local_28._0_4_;
   fVar7 = local_28._4_4_;
   fVar8 = local_28._8_4_;
@@ -55,12 +56,11 @@ void hkpLinearParametricCurve::getBinormal(float param_1,hkVector4f *param_2)
     auVar6 = auVar5 | auVar15;
   }
   else {
-    auVar4._0_4_ = *(float *)(param_2 + 0x24) * fVar3 - fVar7 * *(float *)(param_2 + 0x20);
-    auVar4._4_4_ = *(float *)(param_2 + 0x28) * fVar7 - fVar8 * *(float *)(param_2 + 0x24);
-    auVar4._8_4_ = *(float *)(param_2 + 0x20) * fVar8 - fVar3 * *(float *)(param_2 + 0x28);
+    auVar4._0_4_ = *(float *)(this + 0x24) * fVar3 - fVar7 * *(float *)(this + 0x20);
+    auVar4._4_4_ = *(float *)(this + 0x28) * fVar7 - fVar8 * *(float *)(this + 0x24);
+    auVar4._8_4_ = *(float *)(this + 0x20) * fVar8 - fVar3 * *(float *)(this + 0x28);
     auVar6._12_4_ =
-         *(float *)(param_2 + 0x2c) * local_28._12_4_ - local_28._12_4_ * *(float *)(param_2 + 0x2c)
-    ;
+         *(float *)(this + 0x2c) * local_28._12_4_ - local_28._12_4_ * *(float *)(this + 0x2c);
     auVar6._0_8_ = auVar4._4_8_;
     auVar6._8_4_ = auVar4._0_4_;
   }
@@ -83,18 +83,22 @@ void hkpLinearParametricCurve::getBinormal(float param_1,hkVector4f *param_2)
   fVar11 = auVar16._4_4_;
   fVar17 = auVar16._8_4_;
   fVar18 = auVar16._12_4_;
-  *in_RSI = (float)(~-(uint)(fVar10 <= 0.0) &
-                   (uint)(fVar9 * (float)0x3f000000 * ((float)0x40400000 - fVar10 * fVar9 * fVar9)))
-            * fVar3;
-  in_RSI[1] = (float)(~-(uint)(fVar12 <= 0.0) &
-                     (uint)(fVar11 * (float)0x3f000000 *
-                           ((float)0x40400000 - fVar12 * fVar11 * fVar11))) * fVar7;
-  in_RSI[2] = (float)(~-(uint)(fVar14 <= 0.0) &
-                     (uint)(fVar17 * (float)0x3f000000 *
-                           ((float)0x40400000 - fVar14 * fVar17 * fVar17))) * fVar8;
-  in_RSI[3] = (float)(~-(uint)(fVar13 <= 0.0) &
-                     (uint)(fVar18 * (float)0x3f000000 *
-                           ((float)0x40400000 - fVar13 * fVar18 * fVar18))) * auVar6._12_4_;
+  *(float *)param_2 =
+       (float)(~-(uint)(fVar10 <= 0.0) &
+              (uint)(fVar9 * (float)0x3f000000 * ((float)0x40400000 - fVar10 * fVar9 * fVar9))) *
+       fVar3;
+  *(float *)(param_2 + 4) =
+       (float)(~-(uint)(fVar12 <= 0.0) &
+              (uint)(fVar11 * (float)0x3f000000 * ((float)0x40400000 - fVar12 * fVar11 * fVar11))) *
+       fVar7;
+  *(float *)(param_2 + 8) =
+       (float)(~-(uint)(fVar14 <= 0.0) &
+              (uint)(fVar17 * (float)0x3f000000 * ((float)0x40400000 - fVar14 * fVar17 * fVar17))) *
+       fVar8;
+  *(float *)(param_2 + 0xc) =
+       (float)(~-(uint)(fVar13 <= 0.0) &
+              (uint)(fVar18 * (float)0x3f000000 * ((float)0x40400000 - fVar13 * fVar18 * fVar18))) *
+       auVar6._12_4_;
   return;
 }
 

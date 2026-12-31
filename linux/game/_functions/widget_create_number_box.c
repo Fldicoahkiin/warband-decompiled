@@ -59,9 +59,9 @@ widget_create_number_box
     if (((fVar8 == -1.0) && (*param_7 == 0.0)) && (*param_8 == 0.0)) {
       rglString::rglString(local_218,"_");
                     /* try { // try from 0107a36d to 0107a371 has its CatchHandler @ 0107a485 */
-      rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+      rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 0107a38a to 0107a38e has its CatchHandler @ 0107a480 */
-      rglString::operator+((rglString *)&local_d8,local_178);
+      rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 0107a395 to 0107a399 has its CatchHandler @ 0107a47b */
       FUN_010780f0(this,(rglString *)&local_d8);
       rglString::~rglString((rglString *)&local_d8);

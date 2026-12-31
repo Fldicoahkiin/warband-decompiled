@@ -41,7 +41,7 @@ void FUN_100a177ac(float param_1,long param_2)
   int local_87c;
   float local_878;
   int local_874;
-  ulong local_870;
+  Channel *local_870;
   ulong local_868;
   undefined8 local_860;
   undefined8 local_858;
@@ -240,7 +240,8 @@ LAB_100a1830f:
             fVar24 = fVar24 - ((local_878 - fVar20) * fVar21) /
                               ((-(fVar19 * *(float *)(lVar13 + 0x58 + lVar10)) -
                                *(float *)(lVar13 + 0x54 + lVar10) * fVar17) - fVar21 * fVar22);
-            local_870 = CONCAT44((float)((ulong)*(undefined8 *)(param_2 + 0x90) >> 0x20) +
+            local_870 = (Channel *)
+                        CONCAT44((float)((ulong)*(undefined8 *)(param_2 + 0x90) >> 0x20) +
                                  fVar24 * fVar19,
                                  (float)*(undefined8 *)(param_2 + 0x90) + fVar24 * fVar17);
             local_868 = (ulong)(uint)(fVar24 * fVar22 + *(float *)(param_2 + 0x98));
@@ -347,7 +348,7 @@ LAB_100a18600:
         local_84c = 0;
         local_860 = CONCAT44(fVar30,fVar25);
         local_858 = CONCAT44(fVar26,fVar26);
-        local_870 = param_2 + 0x2064;
+        local_870 = (Channel *)(param_2 + 0x2064);
         local_878 = 0.0;
         FUN_100a452e4(uVar23);
         *(float *)(param_2 + 0x2068) = (float)DAT_101843d90 / 100000.0;
@@ -406,13 +407,13 @@ LAB_100a18600:
           iVar9 = iVar7;
         }
       }
-      if ((-1 < (int)*(uint *)(param_2 + 0x2064)) &&
+      if ((-1 < *(int *)(param_2 + 0x2064)) &&
          ((float)DAT_101843d90 / 100000.0 + -0.6 < *(float *)(param_2 + 0x2068))) {
-        FMOD::System::getChannel((int)DAT_101846728,(Channel **)(ulong)*(uint *)(param_2 + 0x2064));
-        FMOD::Channel::stop();
+        FMOD::System::getChannel(DAT_101846728,*(int *)(param_2 + 0x2064),&local_870);
+        FMOD::Channel::stop(local_870);
       }
       if (-1 < iVar9) {
-        local_870 = 0;
+        local_870 = (Channel *)0x0;
         local_868 = 0xffffffff;
         local_84c = 0;
         local_860 = *(undefined8 *)pfVar1;
@@ -439,7 +440,7 @@ LAB_100a18600:
       iVar6 = FUN_1008db542(&local_648);
       local_648 = CONCAT44(local_648._4_4_ & 0xffffff00 | iVar6 - 1U,(undefined4)local_648);
       local_874 = -1;
-      local_870 = CONCAT44(local_870._4_4_,7);
+      local_870 = (Channel *)CONCAT44(local_870._4_4_,7);
       local_878 = (float)_DAT_1014b36ac;
       FUN_100a18d44(DAT_1018450c8,&local_870,&local_648,(long)&local_648 + 4,param_2 + 0x30,
                     &local_874,&local_878);
@@ -452,7 +453,7 @@ LAB_100a18600:
   local_654 = 0;
   local_65c = 0;
   local_664 = 0;
-  local_870 = (ulong)DAT_10145c420;
+  local_870 = (Channel *)(ulong)DAT_10145c420;
   DAT_10145c420 = DAT_10145c420 + 1;
   switch(*(undefined4 *)(param_2 + 0x20)) {
   case 1:

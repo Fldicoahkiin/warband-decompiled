@@ -8,7 +8,7 @@ void FUN_0056ef60(int param_1,char param_2)
 {
   HWND pHVar1;
   LPARAM lParam;
-  undefined4 uVar2;
+  char *pcVar2;
   int iVar3;
   LRESULT LVar4;
   uint uVar5;
@@ -36,7 +36,8 @@ void FUN_0056ef60(int param_1,char param_2)
   uint local_1164;
   uint local_1158;
   tagRECT local_1130;
-  undefined1 local_1120 [156];
+  undefined1 local_1120 [144];
+  undefined4 local_1090 [3];
   int local_1084;
   undefined1 local_1000 [4092];
   undefined4 uStack_4;
@@ -51,7 +52,7 @@ void FUN_0056ef60(int param_1,char param_2)
   local_1190 = local_1198;
   FUN_00453cc0(&local_1190,&local_1180);
   FUN_004545b0(local_1198,param_1);
-  FUN_00452e40();
+  FUN_00452e40(local_1090);
   lParam_00 = local_1000;
   WVar7 = 0;
   UVar6 = 0x43e;
@@ -155,12 +156,12 @@ LAB_0056f337:
           local_1180 = local_1084;
         }
         FUN_00453c40(local_1120,&local_11a0,&local_119c);
-        uVar2 = FUN_00452f30();
-        iVar3 = FUN_00626c10(uVar2);
+        pcVar2 = (char *)FUN_00452f30();
+        iVar3 = FUN_00626c10(pcVar2);
         FUN_00452ed0();
         FUN_00453c40(local_1120,&local_1190,&local_1180);
-        uVar2 = FUN_00452f30();
-        local_118c = FUN_00626c10(uVar2);
+        pcVar2 = (char *)FUN_00452f30();
+        local_118c = FUN_00626c10(pcVar2);
         FUN_00452ed0();
         if (iVar3 != local_118c) goto LAB_0056f337;
       }

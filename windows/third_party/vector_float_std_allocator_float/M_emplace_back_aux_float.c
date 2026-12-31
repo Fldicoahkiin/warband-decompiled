@@ -3,14 +3,14 @@
 void __thiscall FUN_004765b0(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
-  uint uVar1;
+  char *pcVar1;
   int iVar2;
   uint uVar3;
   int iVar4;
   int iVar5;
   undefined4 uVar6;
-  uint extraout_ECX;
-  uint local_18;
+  char *extraout_ECX;
+  char *local_18;
   void *local_10;
   code *pcStack_c;
   undefined4 local_8;
@@ -21,10 +21,10 @@ void __thiscall FUN_004765b0(int param_1,int param_2,uint param_3,undefined4 *pa
   local_10 = ExceptionList;
   iVar5 = *(int *)(param_1 + 4);
   if (iVar5 == 0) {
-    local_18 = 0;
+    local_18 = (char *)0x0;
   }
   else {
-    local_18 = *(int *)(param_1 + 0xc) - iVar5 >> 2;
+    local_18 = (char *)(*(int *)(param_1 + 0xc) - iVar5 >> 2);
   }
   if (param_3 != 0) {
     iVar2 = *(int *)(param_1 + 8);
@@ -35,18 +35,18 @@ void __thiscall FUN_004765b0(int param_1,int param_2,uint param_3,undefined4 *pa
       iVar5 = FUN_004144f0();
       local_18 = extraout_ECX;
     }
-    uVar1 = iVar5 + uVar3;
-    if (local_18 < uVar1) {
-      if (0x3fffffff - (local_18 >> 1) < local_18) {
-        local_18 = 0;
+    pcVar1 = (char *)(iVar5 + uVar3);
+    if (local_18 < pcVar1) {
+      if ((char *)(0x3fffffff - ((uint)local_18 >> 1)) < local_18) {
+        local_18 = (char *)0x0;
       }
       else {
-        local_18 = local_18 + (local_18 >> 1);
+        local_18 = local_18 + ((uint)local_18 >> 1);
       }
-      if (local_18 < uVar1) {
-        local_18 = uVar1;
+      if (local_18 < pcVar1) {
+        local_18 = pcVar1;
       }
-      param_3 = FUN_00445340(local_18,0);
+      param_3 = FUN_00445340(local_18);
       iVar5 = param_2 - *(int *)(param_1 + 4) >> 2;
       local_8 = 0;
       FUN_00475890(param_3 + iVar5 * 4,uVar3,param_4);
@@ -59,7 +59,7 @@ void __thiscall FUN_004765b0(int param_1,int param_2,uint param_3,undefined4 *pa
       if (iVar5 != 0) {
         FUN_00624159(iVar5);
       }
-      *(uint *)(param_1 + 0xc) = iVar4 + local_18 * 4;
+      *(int *)(param_1 + 0xc) = iVar4 + (int)local_18 * 4;
       *(uint *)(param_1 + 8) = iVar4 + (uVar3 + (iVar2 - iVar5 >> 2)) * 4;
       *(int *)(param_1 + 4) = iVar4;
       ExceptionList = local_10;

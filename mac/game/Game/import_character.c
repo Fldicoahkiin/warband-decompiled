@@ -29,7 +29,7 @@ void FUN_10096c1a2(int param_1,long param_2,long param_3)
   undefined1 *local_290;
   undefined8 local_288;
   undefined1 local_280 [128];
-  undefined1 local_200 [8];
+  undefined4 local_200 [2];
   undefined1 *local_1f8;
   undefined1 local_1e8 [128];
   undefined4 local_168 [2];
@@ -172,7 +172,7 @@ LAB_10096c93c:
               lVar8 = lVar8 + 1;
             } while (lVar8 < local_158._4_4_);
           }
-          FUN_100ab1754(local_200,local_168);
+          FUN_100ab1754(local_200,(long)local_168);
           FUN_100ab1816(lVar1,local_200);
           puVar11 = local_1f8;
           if (local_1f8 != local_1e8) goto LAB_10096c93c;

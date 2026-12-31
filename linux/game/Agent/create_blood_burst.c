@@ -5,9 +5,9 @@
 void __thiscall Agent::create_blood_burst(Agent *this,float *param_1)
 
 {
-  uint uVar1;
+  int iVar1;
   long lVar2;
-  uint uVar3;
+  int iVar3;
   long lVar4;
   long in_FS_OFFSET;
   float fVar5;
@@ -29,8 +29,8 @@ void __thiscall Agent::create_blood_burst(Agent *this,float *param_1)
   long local_20;
   
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
-  if (((*param_1 <= 1.0) || ((*(byte *)(cur_mission + 0xd77c) & 1) != 0)) ||
-     (rgl_config._212_4_ == 0)) goto LAB_010945a7;
+  if (((*param_1 <= 1.0) || (((byte)cur_mission[0xd77c] & 1) != 0)) || (rgl_config._212_4_ == 0))
+  goto LAB_010945a7;
   fVar9 = 1.0;
   fVar5 = (*param_1 + 5.0) * 0.1 * (float)module_ini_options._176_4_ + 1.0;
   if (1.0 <= fVar5) {
@@ -83,23 +83,23 @@ void __thiscall Agent::create_blood_burst(Agent *this,float *param_1)
   local_44 = local_60 * local_58 - local_50 * local_68;
   local_40 = local_68 * local_54 - local_64 * local_58;
   if (DAT_0215a6b0 == 0) {
-    uVar3 = 0;
+    iVar3 = 0;
 LAB_010949a2:
-    uVar1 = DAT_0215a654;
+    iVar1 = DAT_0215a654;
   }
   else {
-    uVar3 = *(uint *)(DAT_0215a698 + 0x470);
-    uVar1 = *(uint *)(DAT_0215a698 + 0x46c);
-    if (*(uint *)(DAT_0215a698 + 0x46c) == 0) goto LAB_010949a2;
+    iVar3 = *(int *)(DAT_0215a698 + 0x470);
+    iVar1 = *(int *)(DAT_0215a698 + 0x46c);
+    if (*(int *)(DAT_0215a698 + 0x46c) == 0) goto LAB_010949a2;
   }
-  if (uVar3 == 0) {
-    uVar3 = DAT_0215a658;
+  if (iVar3 == 0) {
+    iVar3 = DAT_0215a658;
   }
-  if (-1 < (int)uVar1) {
+  if (-1 < iVar1) {
     lVar2 = Mission::add_particle_system_burst
-                      ((int)cur_mission,(rglMatrix_frame *)(ulong)uVar1,(int)&local_68);
+                      (cur_mission,iVar1,(rglMatrix_frame *)&local_68,(int)(fVar9 + fVar9));
     if (lVar2 != 0) {
-      lVar4 = (long)(int)uVar1 * 0x1e0 + psys_manager;
+      lVar4 = (long)iVar1 * 0x1e0 + psys_manager;
       fVar6 = (fVar9 + 10.0) * 0.1;
       fVar5 = *(float *)(lVar4 + 0x1c8);
       fVar8 = *(float *)(lVar4 + 0x140);
@@ -109,11 +109,11 @@ LAB_010949a2:
       *(float *)(lVar2 + 0x1ac) = fVar8 * fVar9;
     }
   }
-  if (-1 < (int)uVar3) {
+  if (-1 < iVar3) {
     lVar2 = Mission::add_particle_system_burst
-                      ((int)cur_mission,(rglMatrix_frame *)(ulong)uVar3,(int)&local_68);
+                      (cur_mission,iVar3,(rglMatrix_frame *)&local_68,(int)(fVar9 * 4.0));
     if (lVar2 != 0) {
-      lVar4 = (long)(int)uVar3 * 0x1e0 + psys_manager;
+      lVar4 = (long)iVar3 * 0x1e0 + psys_manager;
       fVar7 = (fVar9 + 10.0) * 0.1;
       fVar5 = *(float *)(lVar4 + 0x1c4);
       fVar8 = *(float *)(lVar4 + 0x1c0);

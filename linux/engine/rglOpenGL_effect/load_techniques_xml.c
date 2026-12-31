@@ -34,8 +34,8 @@ void __thiscall rglOpenGL_effect::load_techniques_xml(rglOpenGL_effect *this,int
   undefined1 local_9eb;
   undefined1 local_9ea;
   undefined1 local_9e9;
-  undefined ***local_9e8;
-  undefined8 local_9d8;
+  undefined ***local_9e8 [2];
+  undefined8 local_9d8 [2];
   undefined1 **local_9c8 [2];
   undefined1 **local_9b8 [2];
   undefined1 **local_9a8 [2];
@@ -148,21 +148,21 @@ void __thiscall rglOpenGL_effect::load_techniques_xml(rglOpenGL_effect *this,int
     }
   }
   else {
-    local_9e8 = local_998;
+    local_9e8[0] = local_998;
                     /* try { // try from 00e552bc to 00e553b3 has its CatchHandler @ 00e55fda */
-    TiXmlHandle::FirstChildElement();
+    TiXmlHandle::FirstChildElement(local_7d8,(TiXmlHandle *)local_9e8);
                     /* try { // try from 00e553fa to 00e554ae has its CatchHandler @ 00e55fda */
     if ((((local_7d8[0] == (undefined **)0x0) ||
          (*(code **)(*local_7d8[0] + 0x58) == TiXmlNode::ToElement)) ||
         (lVar13 = (**(code **)(*local_7d8[0] + 0x58))(), lVar13 == 0)) ||
        (*(code **)(*local_7d8[0] + 0x58) == TiXmlNode::ToElement)) {
-      local_9d8 = 0;
+      local_9d8[0] = 0;
     }
     else {
-      local_9d8 = (**(code **)(*local_7d8[0] + 0x58))();
+      local_9d8[0] = (**(code **)(*local_7d8[0] + 0x58))();
     }
-    TiXmlHandle::FirstChild((char *)local_848);
-    TiXmlHandle::FirstChild();
+    TiXmlHandle::FirstChild((TiXmlHandle *)local_848,(TiXmlHandle *)local_9d8,"techniques");
+    TiXmlHandle::FirstChild(local_7d8,(TiXmlHandle *)local_848);
                     /* try { // try from 00e55594 to 00e55607 has its CatchHandler @ 00e55fda */
     if (((local_7d8[0] != (undefined **)0x0) &&
         (*(code **)(*local_7d8[0] + 0x58) != TiXmlNode::ToElement)) &&
@@ -227,7 +227,7 @@ void __thiscall rglOpenGL_effect::load_techniques_xml(rglOpenGL_effect *this,int
         __strcat_chk(local_148,&DAT_0141ca56,0x100);
         uVar6 = (*__glewCreateShader)(0x8b31);
         local_848[0] = (undefined **)load_glsl_from_file(this,(char *)local_248);
-        (*__glewShaderSource)(uVar6,1,local_848,0);
+        (*__glewShaderSource)(uVar6,1,(TiXmlHandle *)local_848,0);
         (*__glewCompileShader)(uVar6);
         check_for_compile_errors(this,(char *)local_248,uVar6);
         puVar19 = local_248;

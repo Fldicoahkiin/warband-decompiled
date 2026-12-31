@@ -2,8 +2,8 @@
 
 /* hkpSimpleContactConstraintAtomUtil::allocateAtom(int, int, int, int) */
 
-void hkpSimpleContactConstraintAtomUtil::allocateAtom
-               (int param_1,int param_2,int param_3,int param_4)
+undefined2 *
+hkpSimpleContactConstraintAtomUtil::allocateAtom(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -37,6 +37,6 @@ void hkpSimpleContactConstraintAtomUtil::allocateAtom
   *(undefined4 *)(puVar3 + 0x16) = 0;
   *puVar3 = 0x1e;
   puVar3[2] = 0;
-  return;
+  return puVar3;
 }
 

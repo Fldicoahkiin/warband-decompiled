@@ -1,10 +1,12 @@
 // Agent::get_agent_current_shape(bool)  Windows 0x4ac3d0
 
-void __thiscall FUN_004ac3d0(int param_1,char param_2)
+int __thiscall FUN_004ac3d0(void *this,char param_1)
 
 {
   float fVar1;
-  int iVar2;
+  LPVOID pvVar2;
+  void *pvVar3;
+  int iVar4;
   float local_f4;
   float local_f0;
   float local_ec;
@@ -31,18 +33,18 @@ void __thiscall FUN_004ac3d0(int param_1,char param_2)
   float local_14;
   
   FUN_00410da0();
-  fVar1 = *(float *)(param_1 + 0x288) * 0.0;
+  fVar1 = *(float *)((int)this + 0x288) * 0.0;
   local_98 = rglCapsule::vftable;
-  if (*(int *)(param_1 + 0x28) == 0) {
-    local_b8 = *(float *)(param_1 + 0x288) * 0.95;
-    local_dc = *(float *)(param_1 + 0x288) * 0.0;
+  if (*(int *)((int)this + 0x28) == 0) {
+    local_b8 = *(float *)((int)this + 0x288) * 0.95;
+    local_dc = *(float *)((int)this + 0x288) * 0.0;
     local_34 = fVar1 + local_dc;
     local_dc = fVar1 + local_dc;
-    local_d8 = local_b8 + *(float *)(param_1 + 0x288) * -0.2;
-    local_d0 = *(float *)(param_1 + 0x288) * 0.0;
+    local_d8 = local_b8 + *(float *)((int)this + 0x288) * -0.2;
+    local_d0 = *(float *)((int)this + 0x288) * 0.0;
     local_24 = local_d0 + fVar1;
     local_ec = fVar1 + local_d0;
-    local_e8 = local_b8 + *(float *)(param_1 + 0x288) * 0.5;
+    local_e8 = local_b8 + *(float *)((int)this + 0x288) * 0.5;
     local_f4 = 0.25;
     local_2c = local_d8;
     local_f0 = local_24;
@@ -51,7 +53,7 @@ void __thiscall FUN_004ac3d0(int param_1,char param_2)
     local_c8 = local_e8;
     local_c0 = fVar1;
     local_bc = local_dc;
-    if (param_2 != '\0') {
+    if (param_1 != '\0') {
       local_2c = local_d8 - 0.25;
       local_c8 = local_e8 + 0.25;
       local_f4 = 0.125;
@@ -59,25 +61,25 @@ void __thiscall FUN_004ac3d0(int param_1,char param_2)
     }
   }
   else {
-    local_bc = *(float *)(param_1 + 0x288) * -0.3;
-    local_2c = *(float *)(param_1 + 0x288) * 1.05;
-    local_24 = *(float *)(param_1 + 0x288) * 0.0;
-    local_ec = *(float *)(param_1 + 0x288) * 0.67;
-    local_e8 = *(float *)(param_1 + 0x288) * 1.15;
+    local_bc = *(float *)((int)this + 0x288) * -0.3;
+    local_2c = *(float *)((int)this + 0x288) * 1.05;
+    local_24 = *(float *)((int)this + 0x288) * 0.0;
+    local_ec = *(float *)((int)this + 0x288) * 0.67;
+    local_e8 = *(float *)((int)this + 0x288) * 1.15;
     local_f4 = 0.4;
     local_34 = fVar1;
     local_f0 = local_24;
     local_cc = local_ec;
     local_c8 = local_e8;
-    if (param_2 != '\0') {
-      local_dc = *(float *)(param_1 + 0x288) * 0.0;
-      local_d8 = *(float *)(param_1 + 0x288) * 0.95;
-      local_ec = *(float *)(param_1 + 0x288) * 0.0;
+    if (param_1 != '\0') {
+      local_dc = *(float *)((int)this + 0x288) * 0.0;
+      local_d8 = *(float *)((int)this + 0x288) * 0.95;
+      local_ec = *(float *)((int)this + 0x288) * 0.0;
       local_34 = local_dc + local_ec;
       local_ec = local_dc + local_ec;
-      local_e8 = local_d8 + *(float *)(param_1 + 0x288) * -0.2;
-      local_b0 = *(float *)(param_1 + 0x288) * 0.0;
-      local_a8 = *(float *)(param_1 + 0x288) * 0.5;
+      local_e8 = local_d8 + *(float *)((int)this + 0x288) * -0.2;
+      local_b0 = *(float *)((int)this + 0x288) * 0.0;
+      local_a8 = *(float *)((int)this + 0x288) * 0.5;
       local_24 = local_b0 + local_dc;
       local_dc = local_dc + local_b0;
       local_d8 = local_d8 + local_a8;
@@ -99,19 +101,19 @@ void __thiscall FUN_004ac3d0(int param_1,char param_2)
   FUN_00651a80();
   FUN_004265c0(&local_f0,&local_34);
   FUN_004265c0(&local_b0,&local_24);
-  if (*(int *)(param_1 + 0x28) == 0) {
-    TlsGetValue(DAT_02dad240);
-    iVar2 = FUN_00645ab0(0x40,0x28);
-    *(undefined2 *)(iVar2 + 4) = 0x40;
-    iVar2 = FUN_0066b5c0(&local_f0,&local_b0,local_14);
-    *(int *)(iVar2 + 8) = param_1;
-    return;
+  if (*(int *)((int)this + 0x28) == 0) {
+    pvVar2 = TlsGetValue(DAT_02dad240);
+    pvVar3 = (void *)FUN_00645ab0(pvVar2,0x40,0x28);
+    *(undefined2 *)((int)pvVar3 + 4) = 0x40;
+    iVar4 = FUN_0066b5c0(pvVar3,&local_f0,&local_b0,local_14);
+    *(void **)(iVar4 + 8) = this;
+    return iVar4;
   }
-  TlsGetValue(DAT_02dad240);
-  iVar2 = FUN_00645ab0(0x40,0x28);
-  *(undefined2 *)(iVar2 + 4) = 0x40;
-  iVar2 = FUN_0066b5c0(&local_f0,&local_b0,local_14 * 0.75);
-  *(int *)(iVar2 + 8) = param_1;
-  return;
+  pvVar2 = TlsGetValue(DAT_02dad240);
+  pvVar3 = (void *)FUN_00645ab0(pvVar2,0x40,0x28);
+  *(undefined2 *)((int)pvVar3 + 4) = 0x40;
+  iVar4 = FUN_0066b5c0(pvVar3,&local_f0,&local_b0,local_14 * 0.75);
+  *(void **)(iVar4 + 8) = this;
+  return iVar4;
 }
 

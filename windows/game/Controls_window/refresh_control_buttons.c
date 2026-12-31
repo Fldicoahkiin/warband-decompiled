@@ -10,12 +10,12 @@ void __fastcall FUN_00582d30(int param_1)
   undefined4 *puVar5;
   char cStack_99;
   undefined4 local_98 [2];
-  undefined1 local_90 [144];
+  undefined4 local_90 [36];
   
   iVar3 = 0;
   puVar5 = (undefined4 *)(param_1 + 0x3f4);
   do {
-    FUN_00452e40();
+    FUN_00452e40(local_90);
     FUN_005829e0(iVar3,local_90);
     (**(code **)(*(int *)*puVar5 + 200))(local_98,local_90);
     FUN_00452ed0();
@@ -26,7 +26,7 @@ void __fastcall FUN_00582d30(int param_1)
   iVar3 = 0x34;
   do {
     if (*piVar4 != 0) {
-      FUN_00452e40();
+      FUN_00452e40(local_90);
       FUN_005464c0(piVar4[0x34],local_90,&cStack_99);
       FUN_005814f0(*piVar4,local_90,0x3ced9168,0x406ccccd,0x3d9374bc,0x3dae147b);
       if (cStack_99 == '\0') {

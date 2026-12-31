@@ -25,7 +25,7 @@
 /* WARNING: Removing unreachable block (ram,0x0050730d) */
 /* WARNING: Removing unreachable block (ram,0x005073bf) */
 
-void __thiscall FUN_00506900(int *param_1,undefined4 param_2,undefined4 param_3,int param_4)
+undefined4 __thiscall FUN_00506900(void *this,undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -33,12 +33,13 @@ void __thiscall FUN_00506900(int *param_1,undefined4 param_2,undefined4 param_3,
   int iVar3;
   int iVar4;
   int iVar5;
-  uint uVar6;
-  float *pfVar7;
-  int iVar8;
-  float10 fVar9;
-  float10 extraout_ST0;
+  undefined4 uVar6;
+  uint uVar7;
+  float *pfVar8;
+  int iVar9;
   float10 fVar10;
+  float10 extraout_ST0;
+  float10 fVar11;
   float10 extraout_ST0_00;
   float10 extraout_ST0_01;
   float10 extraout_ST0_02;
@@ -46,73 +47,76 @@ void __thiscall FUN_00506900(int *param_1,undefined4 param_2,undefined4 param_3,
   float local_110 [4];
   float local_100;
   
-  DAT_0086c2a4 = (param_4 + 0x8a767) * 0x1ddcf5f + 0x2f784719;
+  DAT_0086c2a4 = (param_3 + 0x8a767) * 0x1ddcf5f + 0x2f784719;
   FUN_005037b0();
-  local_110[3] = (float)param_1[3];
-  local_100 = (float)param_1[0x4a];
-  iVar5 = param_1[1];
-  iVar8 = *param_1;
-  local_110[0] = (float)param_1[0x4b];
-  iVar1 = param_1[5];
+  local_110[3] = *(float *)((int)this + 0xc);
+  local_100 = *(float *)((int)this + 0x128);
+  iVar5 = *(int *)((int)this + 4);
+  iVar9 = *(int *)this;
+  local_110[0] = *(float *)((int)this + 300);
+  iVar1 = *(int *)((int)this + 0x14);
   iVar4 = 0;
-  pfVar7 = (float *)(param_1 + 0xc);
+  pfVar8 = (float *)((int)this + 0x30);
   do {
     iVar3 = iVar4 + 9;
-    afStackY_328[iVar4 + 0x8b] = pfVar7[-1];
-    local_110[iVar4 + 6] = *pfVar7;
-    local_110[iVar4 + 7] = pfVar7[1];
-    local_110[iVar4 + 8] = pfVar7[2];
-    local_110[iVar3] = pfVar7[3];
-    local_110[iVar4 + 10] = pfVar7[4];
-    local_110[iVar4 + 0xb] = pfVar7[5];
-    local_110[iVar4 + 0xc] = pfVar7[6];
-    local_110[iVar4 + 0xd] = pfVar7[7];
+    afStackY_328[iVar4 + 0x8b] = pfVar8[-1];
+    local_110[iVar4 + 6] = *pfVar8;
+    local_110[iVar4 + 7] = pfVar8[1];
+    local_110[iVar4 + 8] = pfVar8[2];
+    local_110[iVar3] = pfVar8[3];
+    local_110[iVar4 + 10] = pfVar8[4];
+    local_110[iVar4 + 0xb] = pfVar8[5];
+    local_110[iVar4 + 0xc] = pfVar8[6];
+    local_110[iVar4 + 0xd] = pfVar8[7];
     iVar4 = iVar3;
-    pfVar7 = pfVar7 + 9;
+    pfVar8 = pfVar8 + 9;
   } while (iVar3 < 0x3f);
   FUN_005037b0();
   DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
-  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) * (float)(param_1[1] - iVar5);
-  fVar9 = (float10)FUN_00626f90((double)local_110[1]);
-  local_110[2] = (float)fVar9;
+  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) *
+                 (float)(*(int *)((int)this + 4) - iVar5);
+  fVar10 = (float10)FUN_00626f90((double)local_110[1]);
+  local_110[2] = (float)fVar10;
   iVar4 = FUN_00624870();
-  fVar10 = (float10)local_110[1] - extraout_ST0;
-  fVar9 = (float10)0.5;
-  if ((NAN(fVar10) || NAN(fVar9)) || fVar10 < fVar9 == (fVar10 == fVar9)) {
+  fVar11 = (float10)local_110[1] - extraout_ST0;
+  fVar10 = (float10)0.5;
+  if ((NAN(fVar11) || NAN(fVar10)) || fVar11 < fVar10 == (fVar11 == fVar10)) {
     iVar4 = iVar4 + 1;
   }
-  param_1[1] = iVar4 + iVar5;
+  *(int *)((int)this + 4) = iVar4 + iVar5;
   DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
-  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) * (float)(*param_1 - iVar8);
-  fVar9 = (float10)FUN_00626f90((double)local_110[1]);
-  local_110[2] = (float)fVar9;
+  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) * (float)(*(int *)this - iVar9);
+  fVar10 = (float10)FUN_00626f90((double)local_110[1]);
+  local_110[2] = (float)fVar10;
   iVar5 = FUN_00624870();
-  fVar10 = (float10)local_110[1] - extraout_ST0_00;
-  fVar9 = (float10)0.5;
-  if ((NAN(fVar10) || NAN(fVar9)) || fVar10 < fVar9 == (fVar10 == fVar9)) {
+  fVar11 = (float10)local_110[1] - extraout_ST0_00;
+  fVar10 = (float10)0.5;
+  if ((NAN(fVar11) || NAN(fVar10)) || fVar11 < fVar10 == (fVar11 == fVar10)) {
     iVar5 = iVar5 + 1;
   }
-  *param_1 = iVar5 + iVar8;
+  *(int *)this = iVar5 + iVar9;
   DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
-  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) * (float)(param_1[5] - iVar1);
-  fVar9 = (float10)FUN_00626f90((double)local_110[1]);
-  local_110[2] = (float)fVar9;
+  local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) *
+                 (float)(*(int *)((int)this + 0x14) - iVar1);
+  fVar10 = (float10)FUN_00626f90((double)local_110[1]);
+  local_110[2] = (float)fVar10;
   iVar5 = FUN_00624870();
   fVar2 = local_110[3];
   if ((float10)0.5 < (float10)local_110[1] - extraout_ST0_01) {
     iVar5 = iVar5 + 1;
   }
   iVar5 = iVar5 + iVar1;
-  param_1[5] = iVar5;
-  param_1[3] = -1;
-  iVar5 = *(int *)(param_1[2] * 0x2fc + 0x2c0 + param_1[7]) + 0x9c + iVar5 * 0x130;
-  uVar6 = *(int *)(iVar5 + 8) - *(int *)(iVar5 + 4) >> 2;
-  if ((int)uVar6 < 1) {
+  *(int *)((int)this + 0x14) = iVar5;
+  *(undefined4 *)((int)this + 0xc) = 0xffffffff;
+  iVar5 = *(int *)(*(int *)((int)this + 8) * 0x2fc + 0x2c0 + *(int *)((int)this + 0x1c)) + 0x9c +
+          iVar5 * 0x130;
+  uVar7 = *(int *)(iVar5 + 8) - *(int *)(iVar5 + 4) >> 2;
+  if ((int)uVar7 < 1) {
     DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
-    local_110[3] = (float)(param_1[3] - (int)local_110[3]);
+    local_110[3] = (float)(*(int *)((int)this + 0xc) - (int)local_110[3]);
     local_110[1] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0) * (float)(int)local_110[3];
-    fVar9 = (float10)FUN_00626f90((double)local_110[1]);
-    local_110[3] = (float)fVar9;
+    fVar10 = (float10)FUN_00626f90((double)local_110[1]);
+    local_110[3] = (float)fVar10;
     iVar5 = FUN_00624870();
     if ((float10)0.5 < (float10)local_110[1] - extraout_ST0_02) {
       iVar5 = iVar5 + 1;
@@ -121,69 +125,72 @@ void __thiscall FUN_00506900(int *param_1,undefined4 param_2,undefined4 param_3,
   }
   else {
     DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
-    iVar5 = *(int *)(*(int *)(*(int *)(param_1[2] * 0x2fc + 0x2c0 + param_1[7]) + 0xa0 +
-                             param_1[5] * 0x130) + (DAT_0086c2a4 % uVar6) * 4);
+    iVar5 = *(int *)(*(int *)(*(int *)(*(int *)((int)this + 8) * 0x2fc + 0x2c0 +
+                                      *(int *)((int)this + 0x1c)) + 0xa0 +
+                             *(int *)((int)this + 0x14) * 0x130) + (DAT_0086c2a4 % uVar7) * 4);
   }
-  param_1[3] = iVar5;
+  *(int *)((int)this + 0xc) = iVar5;
   DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
   local_110[3] = (float)(DAT_0086c2a4 % 0x3dc9) / 15817.0;
-  param_1[0x4a] = (int)(((float)param_1[0x4a] - local_100) * local_110[3] + local_100);
+  *(float *)((int)this + 0x128) =
+       (*(float *)((int)this + 0x128) - local_100) * local_110[3] + local_100;
   DAT_0086c2a4 = (DAT_0086c2a4 * 0x1c13 + -0xd098556) * 0x1105;
   local_100 = (float)(DAT_0086c2a4 % 0x3dc9) / 15817.0;
   iVar5 = 0;
-  param_1[0x4b] = (int)(((float)param_1[0x4b] - local_110[0]) * local_100 + local_110[0]);
-  pfVar7 = (float *)(param_1 + 0xc);
+  *(float *)((int)this + 300) =
+       (*(float *)((int)this + 300) - local_110[0]) * local_100 + local_110[0];
+  pfVar8 = (float *)((int)this + 0x30);
   do {
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[-1] = (pfVar7[-1] - local_110[iVar5 + 5]) *
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[-1] = (pfVar8[-1] - local_110[iVar5 + 5]) *
                  ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                 (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 5];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    *pfVar7 = (*pfVar7 - local_110[iVar5 + 6]) *
+                 (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 5];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    *pfVar8 = (*pfVar8 - local_110[iVar5 + 6]) *
               ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-              (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 6];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[1] = (pfVar7[1] - local_110[iVar5 + 7]) *
+              (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 6];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[1] = (pfVar8[1] - local_110[iVar5 + 7]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 7];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[2] = (pfVar7[2] - local_110[iVar5 + 8]) *
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 7];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[2] = (pfVar8[2] - local_110[iVar5 + 8]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 8];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[3] = (pfVar7[3] - local_110[iVar5 + 9]) *
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 8];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[3] = (pfVar8[3] - local_110[iVar5 + 9]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 9];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[4] = (pfVar7[4] - local_110[iVar5 + 10]) *
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 9];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[4] = (pfVar8[4] - local_110[iVar5 + 10]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 10];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[5] = (pfVar7[5] - local_110[iVar5 + 0xb]) *
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 10];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[5] = (pfVar8[5] - local_110[iVar5 + 0xb]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 0xb];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
-    pfVar7[6] = (pfVar7[6] - local_110[iVar5 + 0xc]) *
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 0xb];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
+    pfVar8[6] = (pfVar8[6] - local_110[iVar5 + 0xc]) *
                 ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 +
-                (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 0xc];
-    iVar8 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
-    local_110[2] = (float)((uint)(iVar8 * 0x1105) % 0x3dc9) / 15817.0;
-    DAT_0086c2a4 = (iVar8 * 0x1ddcf5f + -0xd098556) * 0x1105;
+                (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0) * 0.5 + local_110[iVar5 + 0xc];
+    iVar9 = DAT_0086c2a4 * 0x1c13 + -0xd098556;
+    local_110[2] = (float)((uint)(iVar9 * 0x1105) % 0x3dc9) / 15817.0;
+    DAT_0086c2a4 = (iVar9 * 0x1ddcf5f + -0xd098556) * 0x1105;
     local_110[1] = local_110[iVar5 + 0xd];
     iVar5 = iVar5 + 9;
     local_110[0] = ((float)(DAT_0086c2a4 % 0x3dc9) / 15817.0 + local_110[2]) * 0.5;
-    pfVar7[7] = (pfVar7[7] - local_110[1]) * local_110[0] + local_110[1];
-    pfVar7 = pfVar7 + 9;
+    pfVar8[7] = (pfVar8[7] - local_110[1]) * local_110[0] + local_110[1];
+    pfVar8 = pfVar8 + 9;
   } while (iVar5 < 0x3f);
-  FUN_00503550(0xffffffff,param_1 + 0xb);
-  return;
+  uVar6 = FUN_00503550(0xffffffff,(int)this + 0x2c);
+  return uVar6;
 }
 

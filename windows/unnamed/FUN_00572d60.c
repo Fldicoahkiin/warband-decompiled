@@ -7,24 +7,23 @@ void __thiscall FUN_00572d60(int param_1,int *param_2)
   undefined4 uVar2;
   int *piVar3;
   undefined4 unaff_ESI;
-  undefined1 auStack_130 [2];
-  undefined1 auStack_12e [146];
+  undefined4 uStack_130;
   undefined1 auStack_9c [4];
-  undefined1 auStack_98 [152];
+  undefined4 auStack_98 [38];
   
   (**(code **)(*param_2 + 0x54))(param_1);
   (**(code **)(*param_2 + 0x4c))((byte *)(param_1 + 0xac));
-  FUN_00452e40();
+  FUN_00452e40(auStack_98);
   (**(code **)(*param_2 + 0x54))(auStack_98);
   uVar2 = FUN_0043d050(auStack_9c);
   *(undefined4 *)(param_1 + 0x90) = uVar2;
   (**(code **)(*param_2 + 0x38))(param_1 + 0xa8);
   *(undefined4 *)(param_1 + 0x94) = 0;
-  FUN_00452e40();
-  (**(code **)(*param_2 + 0x54))(auStack_130);
+  FUN_00452e40(&uStack_130);
+  (**(code **)(*param_2 + 0x54))(&uStack_130);
   cVar1 = FUN_00453120(&DAT_007c34bc);
   if (cVar1 != '\0') {
-    uVar2 = FUN_0043d050(auStack_130 + -4);
+    uVar2 = FUN_0043d050((int)register0x00000010 + -0x134);
     *(undefined4 *)(param_1 + 0x94) = uVar2;
   }
   if ((*(byte *)(param_1 + 0xac) & 4) == 0) {

@@ -38,10 +38,11 @@ long FUN_1007ce2b0(long param_1,undefined1 *param_2)
     if (2 < uVar9) {
       uVar19 = uVar9 * 2;
     }
-    if (*(ushort *)(param_1 + 0xc) <= uVar19) {
-      uVar19 = (uint)*(ushort *)(param_1 + 0xc);
+    uVar3 = *(ushort *)(param_1 + 0xc);
+    if (uVar3 <= uVar19) {
+      uVar19 = (uint)uVar3;
     }
-    lVar10 = FUN_1007ce100(uVar19,*(undefined1 *)(param_1 + 8),*(undefined1 *)(param_1 + 9));
+    lVar10 = FUN_1007ce100(uVar19,(uint)*(byte *)(param_1 + 8),(uint)*(byte *)(param_1 + 9),uVar3);
     *(undefined4 *)(lVar10 + 0x10) = *(undefined4 *)(param_1 + 0x10);
     *(undefined2 *)(lVar10 + 0x14) = *(undefined2 *)(param_1 + 0x14);
     *(undefined2 *)(lVar10 + 0x16) = *(undefined2 *)(param_1 + 0x16);

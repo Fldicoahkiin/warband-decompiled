@@ -1,6 +1,6 @@
 // FUN_004e28e0  Windows 0x4e28e0
 
-void __thiscall FUN_004e28e0(undefined4 *param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 * __thiscall FUN_004e28e0(void *this,undefined4 param_1,undefined4 *param_2)
 
 {
   undefined1 *puStack_ac;
@@ -29,22 +29,22 @@ void __thiscall FUN_004e28e0(undefined4 *param_1,undefined4 param_2,undefined4 *
   undefined1 local_40 [44];
   undefined4 *puStack_14;
   
-  local_a0 = *param_3;
-  local_9c = param_3[1];
-  local_98 = param_3[2];
+  local_a0 = *param_2;
+  local_9c = param_2[1];
+  local_98 = param_2[2];
   local_94 = 0;
-  local_80 = *param_1;
+  local_80 = *(undefined4 *)this;
   puStack_ac = local_40;
-  local_7c = param_1[1];
-  local_78 = param_1[2];
+  local_7c = *(undefined4 *)((int)this + 4);
+  local_78 = *(undefined4 *)((int)this + 8);
   local_74 = 0;
-  local_70 = param_1[4];
-  local_6c = param_1[5];
-  local_68 = param_1[6];
+  local_70 = *(undefined4 *)((int)this + 0x10);
+  local_6c = *(undefined4 *)((int)this + 0x14);
+  local_68 = *(undefined4 *)((int)this + 0x18);
   local_64 = 0;
-  local_60 = param_1[8];
-  local_5c = param_1[9];
-  local_58 = param_1[10];
+  local_60 = *(undefined4 *)((int)this + 0x20);
+  local_5c = *(undefined4 *)((int)this + 0x24);
+  local_58 = *(undefined4 *)((int)this + 0x28);
   puStack_a4 = &local_80;
   uStack_a8 = 0;
   local_54 = 0;
@@ -58,6 +58,6 @@ void __thiscall FUN_004e28e0(undefined4 *param_1,undefined4 param_2,undefined4 *
   puStack_14[1] = puStack_a4;
   puStack_14[2] = local_a0;
   puStack_14[3] = local_9c;
-  return;
+  return puStack_14;
 }
 

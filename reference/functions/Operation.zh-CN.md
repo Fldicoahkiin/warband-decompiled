@@ -9,5 +9,5 @@
 | 函数 | Linux | macOS | Windows |
 |---|---:|---:|---:|
 | `evaluate_param(long long const*, int const&, int&)` | [`0x1029ea0`](../../linux/game/Operation/evaluate_param.c) 125 | [`0x100ab8012`](../../mac/game/Operation/evaluate_param.c) 157 | [`0x51b8f0`](../../windows/game/Operation/evaluate_param.c) 160 |
-| `run(long long*, int const&, int&)` | [`0x102b050`](../../linux/game/Operation/run.c) 517 | [`0x100ab80b0`](../../mac/game/Operation/run.c) 8,561 | [`0x51c890`](../../windows/game/Operation/run.c) 411 |
+| `run(long long*, int const&, int&)` | [`0x102b050`](../../linux/game/Operation/run.c) 170,570 | [`0x100ab80b0`](../../mac/game/Operation/run.c) 179,902 | [`0x51c890`](../../windows/game/Operation/run.c) 132,767 |
 | `set_param(long long*, long long const&)` | [`0x1029dc0`](../../linux/game/Operation/set_param.c) 175 |  |  |

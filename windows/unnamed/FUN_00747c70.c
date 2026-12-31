@@ -3,7 +3,7 @@
 undefined4 * __fastcall FUN_00747c70(undefined4 *param_1)
 
 {
-  FUN_0067bd90();
+  FUN_0067bd90(param_1);
   param_1[0xc] = hkpEntityListener::vftable;
   *param_1 = hkpDisableEntityCollisionFilter::vftable;
   param_1[2] = hkpDisableEntityCollisionFilter::vftable;

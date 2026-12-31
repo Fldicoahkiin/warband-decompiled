@@ -3,7 +3,7 @@
 undefined4 * __fastcall FUN_0066ee10(undefined4 *param_1)
 
 {
-  FUN_0067bd90();
+  FUN_0067bd90(param_1);
   *param_1 = hkpGroupFilter::vftable;
   param_1[2] = hkpGroupFilter::vftable;
   param_1[3] = hkpGroupFilter::vftable;

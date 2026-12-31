@@ -3,7 +3,7 @@
 /* hkp3AxisSweep::hkpBpAxis::find(hkp3AxisSweep::hkpBpEndPoint const*, hkp3AxisSweep::hkpBpEndPoint
    const*, unsigned short) const */
 
-void __thiscall
+hkpBpEndPoint * __thiscall
 hkp3AxisSweep::hkpBpAxis::find
           (hkpBpAxis *this,hkpBpEndPoint *param_1,hkpBpEndPoint *param_2,ushort param_3)
 
@@ -26,6 +26,6 @@ LAB_011e5236:
     param_2 = param_2 + 4;
     uVar1 = *(ushort *)param_2;
   }
-  return;
+  return param_2;
 }
 

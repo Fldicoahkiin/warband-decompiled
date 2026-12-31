@@ -1,6 +1,6 @@
 // TurkceEkler::eklehal_ce(rglString const&)  macOS 0x100a050d2
 
-void FUN_100a050d2(undefined4 *param_1,undefined8 param_2)
+void FUN_100a050d2(undefined4 *param_1,long param_2)
 
 {
   char cVar1;
@@ -18,13 +18,13 @@ void FUN_100a050d2(undefined4 *param_1,undefined8 param_2)
   undefined1 local_160 [8];
   undefined1 *local_158;
   undefined1 local_148 [128];
-  undefined1 local_c8 [8];
+  undefined4 local_c8 [2];
   undefined1 *local_c0;
   undefined1 local_b0 [128];
   long local_30;
   
   local_30 = *(long *)PTR____stack_chk_guard_100c10798;
-  FUN_100ab1754(local_c8);
+  FUN_100ab1754(local_c8,param_2);
   FUN_100a0415c(local_160,param_2);
   FUN_100a048f8(local_1f8,param_2);
   *(undefined4 **)(param_1 + 2) = param_1 + 6;
@@ -38,7 +38,7 @@ void FUN_100a050d2(undefined4 *param_1,undefined8 param_2)
       FUN_100ab16ee(local_290,"c");
     }
     else {
-      FUN_100ab1754(local_290,&DAT_103839d68);
+      FUN_100ab1754(local_290,0x103839d68);
     }
     FUN_100ab1816(param_1,local_290);
     if (local_288 != local_278) {
@@ -52,7 +52,7 @@ void FUN_100a050d2(undefined4 *param_1,undefined8 param_2)
       FUN_100ab16ee(local_290,"c");
     }
     else {
-      FUN_100ab1754(local_290,&DAT_103839d68);
+      FUN_100ab1754(local_290,0x103839d68);
     }
     FUN_100ab1816(param_1,local_290);
     if (local_288 != local_278) {

@@ -5,7 +5,9 @@
 void rglSound_manager::close(void)
 
 {
-  FMOD::System::close();
+  long in_RDI;
+  
+  FMOD::System::close(*(void **)(in_RDI + 0x1018));
   return;
 }
 

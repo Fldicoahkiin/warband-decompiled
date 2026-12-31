@@ -83,7 +83,7 @@ float __thiscall FUN_006f1440(int param_1,int param_2,int param_3,int *param_4,i
   float fStack_3d0;
   float fStack_3cc;
   int iStack_3c4;
-  undefined1 local_3b0 [28];
+  int local_3b0 [7];
   float afStack_394 [56];
   int iStack_2b4;
   float fStack_2a4;
@@ -127,7 +127,7 @@ float __thiscall FUN_006f1440(int param_1,int param_2,int param_3,int *param_4,i
         piVar16 = param_5 + 2;
         do {
           if (iVar12 == 0) {
-            FUN_006ba800(piVar16 + -2,piVar13);
+            FUN_006ba800((int)(piVar16 + -2),(int)piVar13);
           }
           else {
             bVar3 = *(byte *)((int)piVar13 + 0xf);
@@ -162,7 +162,7 @@ float __thiscall FUN_006f1440(int param_1,int param_2,int param_3,int *param_4,i
     }
     if ((*puVar1 <= *(uint *)(param_2 + 0x30)) && (param_3 != 0)) {
       if (iVar12 == 0) {
-        FUN_006ba800(param_5,puVar1);
+        FUN_006ba800((int)param_5,(int)puVar1);
         param_5[3] = 0;
         return 1.4013e-45;
       }
@@ -192,7 +192,7 @@ float __thiscall FUN_006f1440(int param_1,int param_2,int param_3,int *param_4,i
       iVar12 = iVar15;
       iVar6 = *(int *)(iVar15 + 0xc);
     }
-    FUN_0069e700(*(undefined4 *)(iVar12 + 8),local_3b0);
+    FUN_0069e700(*(int *)(iVar12 + 8),local_3b0);
   }
   iVar12 = (**(code **)(*param_4 + 8))();
   while (iVar12 != -1) {

@@ -1,6 +1,6 @@
 // FUN_10085deb0  macOS 0x10085deb0
 
-void FUN_10085deb0(long param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 * FUN_10085deb0(long param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   uint uVar1;
@@ -114,6 +114,6 @@ void FUN_10085deb0(long param_1,undefined8 *param_2,undefined8 *param_3)
     } while (iVar7 != 0);
   }
   *(uint *)(param_3 + 1) = uVar2;
-  return;
+  return puVar4;
 }
 

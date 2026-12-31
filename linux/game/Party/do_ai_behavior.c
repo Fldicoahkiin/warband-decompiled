@@ -54,7 +54,7 @@ void __thiscall Party::do_ai_behavior(Party *this)
      (((byte)this[0x259] & 4) != 0)) goto LAB_00e6ed6e;
   local_814[2] = 0x20;
   get_visible_parties(this,(int *)local_7e8,local_814 + 2,local_814);
-  fVar17 = (float)Game::get_total_party_strength(cur_game,*(int *)(this + 0xc));
+  fVar17 = Game::get_total_party_strength(cur_game,*(int *)(this + 0xc));
   local_830 = fVar17 + 0.1;
   update_speed_multiplier(this);
   if (local_814[0] < 1) {
@@ -120,7 +120,7 @@ LAB_00e6f871:
                            (long)*(int *)(lVar11 + 0x214) * 4);
       }
       afStack_568[lVar14] = fVar24;
-      fVar18 = (float)Game::get_total_party_strength(cur_game,uVar3);
+      fVar18 = Game::get_total_party_strength(cur_game,uVar3);
       pGVar6 = cur_game;
       uVar7 = *(uint *)(lVar10 + 0x230);
       afStack_6e8[lVar14] = fVar18;
@@ -146,7 +146,7 @@ LAB_00e6ef05:
         }
         if ((uVar7 < *(uint *)(cur_game + 0x14160)) &&
            (iVar8 = FUN_00e6b2e0(cur_game + 0x870,uVar7), iVar8 != 0)) {
-          fVar19 = (float)Game::get_total_party_strength(pGVar6,uVar7);
+          fVar19 = Game::get_total_party_strength(pGVar6,uVar7);
           lVar11 = rglHash_vector<Party>::operator[]
                              ((rglHash_vector<Party> *)(cur_game + 0x870),uVar7);
           iVar8 = *(int *)(lVar11 + 0x214);

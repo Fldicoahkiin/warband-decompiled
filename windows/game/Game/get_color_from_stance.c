@@ -1,8 +1,9 @@
 // Game::get_color_from_stance(float, int)  Windows 0x559a60
 
-void FUN_00559a60(float param_1,int param_2)
+undefined4 FUN_00559a60(float param_1,int param_2)
 
 {
+  undefined4 uVar1;
   float local_40;
   float local_3c;
   float local_38;
@@ -56,11 +57,11 @@ void FUN_00559a60(float param_1,int param_2)
     local_3c = local_3c * 0.65 + 0.2;
     local_38 = local_38 * 0.65 * 0.7 + 0.2;
     local_34 = 0x3f800000;
-    FUN_0041ea90(&local_40);
-    return;
+    uVar1 = FUN_0041ea90(&local_40);
+    return uVar1;
   }
   local_34 = 0x3f800000;
-  FUN_0041ea90(&local_40);
-  return;
+  uVar1 = FUN_0041ea90(&local_40);
+  return uVar1;
 }
 

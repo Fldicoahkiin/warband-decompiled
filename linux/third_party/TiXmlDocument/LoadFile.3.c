@@ -2,10 +2,12 @@
 
 /* TiXmlDocument::LoadFile(TiXmlEncoding) */
 
-void __thiscall TiXmlDocument::LoadFile(TiXmlDocument *this,undefined4 param_2)
+undefined1 __thiscall TiXmlDocument::LoadFile(TiXmlDocument *this,undefined4 param_2)
 
 {
-  LoadFile(this,*(long *)(this + 0x38) + 0x10,param_2);
-  return;
+  undefined1 uVar1;
+  
+  uVar1 = LoadFile(this,*(long *)(this + 0x38) + 0x10,param_2);
+  return uVar1;
 }
 

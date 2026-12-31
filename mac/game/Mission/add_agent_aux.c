@@ -46,13 +46,13 @@ ulong FUN_100944fa4(long param_1,long param_2,int param_3,int param_4,int param_
   local_ec = (float)param_6;
   local_d4 = param_4;
   if (param_16 == 0xffffffff) {
-    param_16 = FUN_100945a12(param_1 + 8);
+    param_16 = FUN_100945a12((int *)(param_1 + 8));
     lVar16 = *(long *)(*(long *)(param_1 + 0x28) + (ulong)(param_16 >> 4) * 8);
     lVar11 = (ulong)(param_16 & 0xf) * 0x94a0;
     (**(code **)(*(long *)(lVar16 + lVar11) + 0x10))(lVar16 + lVar11);
   }
   else {
-    FUN_100945a7a(param_1 + 8,param_16);
+    FUN_100945a7a((int *)(param_1 + 8),param_16);
   }
   uVar20 = DAT_101464ca8;
   if (*param_18 == -1) {

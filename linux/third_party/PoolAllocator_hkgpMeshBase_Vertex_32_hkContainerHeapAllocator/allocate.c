@@ -3,7 +3,7 @@
 /* hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex, 32,
    hkContainerHeapAllocator>::allocate(hkgpMeshBase::Vertex const&) */
 
-void __thiscall
+undefined8 * __thiscall
 hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>::allocate
           (PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> *this,Vertex *param_1)
 
@@ -39,6 +39,6 @@ LAB_013f0bad:
   puVar3[9] = uVar1;
   *(undefined4 *)(puVar3 + 10) = *(undefined4 *)(param_1 + 0x50);
   *(undefined4 *)((long)puVar3 + 0x54) = *(undefined4 *)(param_1 + 0x54);
-  return;
+  return puVar3;
 }
 

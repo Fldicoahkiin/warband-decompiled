@@ -23,6 +23,7 @@ hkLs_localizedSolveToi
   int iVar10;
   int iVar11;
   long lVar12;
+  hkpEntity **extraout_RAX;
   hkpEntity hVar13;
   int iVar14;
   hkpEntity *phVar15;
@@ -87,7 +88,8 @@ hkLs_localizedSolveToi
     local_f98 = *(hkpEntity ***)(phVar2 + 0x18);
     if ((*(int *)(phVar2 + 0x10) < (int)uVar19) ||
        (*(ulong *)(phVar2 + 0x20) < (ulong)((long)(int)uVar19 + (long)local_f98))) {
-      local_f98 = (hkpEntity **)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar19);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,uVar19);
+      local_f98 = extraout_RAX;
     }
     else {
       *(long *)(phVar2 + 0x18) = (long)(int)uVar19 + (long)local_f98;

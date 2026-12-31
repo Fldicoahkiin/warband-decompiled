@@ -18,7 +18,7 @@ void __fastcall FUN_005af450(int param_1)
   undefined4 local_3c;
   undefined4 local_38;
   undefined4 local_34;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   *(undefined1 *)(param_1 + 0xbd48) = 0;
   FUN_005a9910();

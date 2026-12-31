@@ -1,6 +1,6 @@
 // hkpHingeLimitsData::hkpHingeLimitsData()  Windows 0x6b7e40
 
-void __fastcall FUN_006b7e40(undefined4 *param_1)
+undefined4 * __fastcall FUN_006b7e40(undefined4 *param_1)
 
 {
   *param_1 = hkpHingeLimitsData::vftable;
@@ -45,6 +45,6 @@ void __fastcall FUN_006b7e40(undefined4 *param_1)
   param_1[0x21] = 0xc0490fdb;
   param_1[0x22] = 0x40490fdb;
   param_1[0x23] = 0x3f800000;
-  return;
+  return param_1;
 }
 

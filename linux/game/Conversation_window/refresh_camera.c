@@ -143,7 +143,7 @@ LAB_00fb1ec0:
     fStack_84 = *(float *)(lVar7 + 0x48) - *(float *)(lVar13 + 0x48);
     local_88 = *(float *)(lVar7 + 0x44) - *(float *)(lVar13 + 0x44);
     local_40._0_4_ = fVar15 + (float)local_40;
-    fVar16 = (float)rglVec3::normalize((rglVec3 *)&local_88);
+    fVar16 = rglVec3::normalize((rglVec3 *)&local_88);
     local_50 = CONCAT44(uStack_7c,local_80);
     local_58 = CONCAT44(fStack_84,local_88);
     fVar16 = (float)(~-(uint)(1.0 < fVar16) & (uint)fVar16 | -(uint)(1.0 < fVar16) & 0x3f800000);
@@ -177,7 +177,7 @@ LAB_00fb1ec0:
       local_94 = (fVar15 + 0.01) - local_48._4_4_;
       local_98 = (fVar16 + 0.01) - (float)local_48;
       local_90 = ((fVar17 - 0.1) + fVar18 + 0.0) - (float)local_40;
-      fVar16 = (float)rglVec3::normalize((rglVec3 *)&local_98);
+      fVar16 = rglVec3::normalize((rglVec3 *)&local_98);
       if (fVar16 < 1.4) {
         fVar16 = (-local_58._4_4_ * local_94 - (float)local_58 * local_98) -
                  (float)local_50 * local_90;

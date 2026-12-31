@@ -1,6 +1,6 @@
-// Multiplayer_client_window::~Multiplayer_client_window()  macOS 0x10094a752
+// Multiplayer_client_window::~Multiplayer_client_window()  macOS 0x10094a802
 
-void FUN_10094a752(undefined8 *param_1)
+void FUN_10094a802(undefined8 *param_1)
 
 {
   *param_1 = &PTR_FUN_100dd0a88;
@@ -20,10 +20,10 @@ void FUN_10094a752(undefined8 *param_1)
   if ((undefined8 *)param_1[0x18] != param_1 + 0x1a) {
     _free((undefined8 *)param_1[0x18]);
   }
-  if ((undefined8 *)param_1[5] == param_1 + 7) {
-    return;
+  if ((undefined8 *)param_1[5] != param_1 + 7) {
+    _free((undefined8 *)param_1[5]);
   }
-  _free((undefined8 *)param_1[5]);
+  operator_delete(param_1);
   return;
 }
 

@@ -14,6 +14,7 @@
 | `goto L2`, `L2:` | Jump to a place in the same operation |
 | `troop[P0].flags`, `party[P0]` | A field of the record with that number |
 | `f_10290c0` | A function without a name, at this address |
+| `&stk10440` | A temporary object handed to a function. What was put into it is not listed; [`run.c`](../run.c), the whole function, has it under the `case` whose number is that of the operation less 30, in hexadecimal |
 
 ## All operations
 

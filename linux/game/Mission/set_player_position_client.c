@@ -153,7 +153,7 @@ LAB_00fe20c5:
             *(undefined8 *)(this_00 + 0x9218) = uVar20;
             *(undefined4 *)(this_00 + 0x2cc) = uVar12;
             if (*(long *)(this_00 + 0x7f0) != 0) {
-              get_hk_vec((rglVec3 *)local_58);
+              get_hk_vec(local_58,(rglVec3 *)(this_00 + 0x9210));
               hkpCharacterProxy::setLinearVelocity
                         (*(hkpCharacterProxy **)(this_00 + 0x7f0),(hkVector4f *)local_58);
               rglPhysicsManager::set_character_position

@@ -9,7 +9,9 @@ void FUN_00428320(undefined4 param_1,int *param_2)
   undefined4 uVar2;
   undefined4 *puVar3;
   undefined4 *puVar4;
-  int iVar5;
+  void *pvVar5;
+  LPVOID pvVar6;
+  int iVar7;
   undefined4 *puStack_44;
   int iStack_40;
   int iStack_3c;
@@ -26,10 +28,10 @@ void FUN_00428320(undefined4 param_1,int *param_2)
   uVar2 = (**(code **)(*param_2 + 4))();
   switch(uVar2) {
   case 0:
-    TlsGetValue(DAT_02dad240);
-    iVar5 = FUN_00645ab0(0x20,0x28);
-    *(undefined2 *)(iVar5 + 4) = 0x20;
-    puVar3 = (undefined4 *)FUN_0066c4e0(param_2[0x19]);
+    pvVar6 = TlsGetValue(DAT_02dad240);
+    pvVar5 = (void *)FUN_00645ab0(pvVar6,0x20,0x28);
+    *(undefined2 *)((int)pvVar5 + 4) = 0x20;
+    puVar3 = (undefined4 *)FUN_0066c4e0(pvVar5,param_2[0x19]);
     cVar1 = FUN_00429b70();
     if (cVar1 == '\0') {
       puStack_44 = puVar3;
@@ -40,8 +42,8 @@ void FUN_00428320(undefined4 param_1,int *param_2)
     iStack_3c = param_2[0x12];
     iStack_38 = param_2[0x13];
     uStack_34 = 0;
-    TlsGetValue(DAT_02dad240);
-    puVar4 = (undefined4 *)FUN_00645ab0(0x30,0x28);
+    pvVar6 = TlsGetValue(DAT_02dad240);
+    puVar4 = (undefined4 *)FUN_00645ab0(pvVar6,0x30,0x28);
     *(undefined2 *)(puVar4 + 1) = 0x30;
     FUN_00666ae0(0xb,puVar3[4],puVar3,1);
     *puVar4 = hkpConvexTranslateShape::vftable;
@@ -53,7 +55,7 @@ void FUN_00428320(undefined4 param_1,int *param_2)
     puVar4[0xb] = 0;
     puVar4[7] = 0;
     puStack_44 = puVar4;
-    FUN_00644830();
+    FUN_00644830(puVar3);
     FUN_004526c0(&puStack_44);
     return;
   case 1:
@@ -65,10 +67,10 @@ void FUN_00428320(undefined4 param_1,int *param_2)
     iStack_2c = param_2[0x1e];
     iStack_28 = param_2[0x1f];
     uStack_24 = 0;
-    TlsGetValue(DAT_02dad240);
-    iVar5 = FUN_00645ab0(0x40,0x28);
-    *(undefined2 *)(iVar5 + 4) = 0x40;
-    puStack_44 = (undefined4 *)FUN_0066b5c0(&iStack_40,&iStack_30,param_2[0x21]);
+    pvVar6 = TlsGetValue(DAT_02dad240);
+    pvVar5 = (void *)FUN_00645ab0(pvVar6,0x40,0x28);
+    *(undefined2 *)((int)pvVar5 + 4) = 0x40;
+    puStack_44 = (undefined4 *)FUN_0066b5c0(pvVar5,&iStack_40,&iStack_30,param_2[0x21]);
     FUN_004526c0(&puStack_44);
     return;
   case 2:
@@ -83,8 +85,8 @@ void FUN_00428320(undefined4 param_1,int *param_2)
     iStack_20 = param_2[0x29];
     iStack_1c = param_2[0x2a];
     iStack_18 = param_2[0x2b];
-    TlsGetValue(DAT_02dad240);
-    puStack_44 = (undefined4 *)FUN_00645ab0(0x60,0x28);
+    pvVar6 = TlsGetValue(DAT_02dad240);
+    puStack_44 = (undefined4 *)FUN_00645ab0(pvVar6,0x60,0x28);
     *(undefined2 *)(puStack_44 + 1) = 0x60;
     uVar2 = _DAT_008670d8;
     puStack_44[2] = 0;
@@ -124,8 +126,8 @@ void FUN_00428320(undefined4 param_1,int *param_2)
       iStack_20 = param_2[0x2d];
       iStack_1c = param_2[0x2e];
       iStack_18 = param_2[0x2f];
-      TlsGetValue(DAT_02dad240);
-      puStack_44 = (undefined4 *)FUN_00645ab0(0x60,0x28);
+      pvVar6 = TlsGetValue(DAT_02dad240);
+      puStack_44 = (undefined4 *)FUN_00645ab0(pvVar6,0x60,0x28);
       *(undefined2 *)(puStack_44 + 1) = 0x60;
       uVar2 = _DAT_008670d8;
       puStack_44[2] = 0;
@@ -157,12 +159,12 @@ void FUN_00428320(undefined4 param_1,int *param_2)
     }
     break;
   case 3:
-    iVar5 = 0;
+    iVar7 = 0;
     if (0 < param_2[0x12]) {
       do {
-        FUN_00428320(param_1,*(undefined4 *)(param_2[0x11] + iVar5 * 4));
-        iVar5 = iVar5 + 1;
-      } while (iVar5 < param_2[0x12]);
+        FUN_00428320(param_1,*(undefined4 *)(param_2[0x11] + iVar7 * 4));
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < param_2[0x12]);
     }
   }
   return;

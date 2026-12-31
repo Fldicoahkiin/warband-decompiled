@@ -584,8 +584,9 @@ LAB_013e78d7:
                         local_fb8 = DAT_0488f6a8;
 LAB_013e88fd:
                         hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>
-                        ::insertVertex((int)local_1038,(int)&local_f48,SUB41(uVar46,0),
-                                       (Location *)(ulong)uVar19,true);
+                        ::insertVertex((hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,_1,4,15,false>
+                                        *)local_1038,(int)&local_f48,uVar46,SUB41(uVar19,0),
+                                       (Location *)0x1,SUB81(local_fc8,0));
                         if (local_1038[0] == 0) {
                           lVar35 = *(long *)(local_1030 + 0x10 + (long)local_1028 * 8);
                           *(ulong *)(lVar35 + 0x18) =

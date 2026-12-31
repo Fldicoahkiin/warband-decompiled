@@ -20,7 +20,7 @@ byte * FUN_006fc7d0(int *param_1,byte *param_2,undefined4 param_3)
   undefined4 *local_a3c;
   undefined4 uStack_a34;
   undefined4 local_a14;
-  undefined1 auStack_a00 [72];
+  int aiStack_a00 [18];
   undefined1 auStack_9b8 [504];
   undefined1 auStack_7c0 [720];
   undefined1 auStack_4f0 [496];
@@ -55,8 +55,9 @@ byte * FUN_006fc7d0(int *param_1,byte *param_2,undefined4 param_3)
     iStack_a64 = iVar2;
     iStack_a58 = iVar1;
     if ((*param_2 & 8) != 0) {
-      piVar4 = (int *)FUN_00719070(piVar4,auStack_a00,auStack_7c0,4,auStack_a6e + -3);
-      piVar5 = (int *)FUN_00719070(&iStack_a68,&local_a40,auStack_300,4,auStack_a6e + -3);
+      piVar4 = (int *)FUN_00719070(piVar4,aiStack_a00,(int)auStack_7c0,4,auStack_a6e + -3);
+      piVar5 = (int *)FUN_00719070(&iStack_a68,(int *)&local_a40,(int)auStack_300,4,auStack_a6e + -3
+                                  );
     }
     if (((*param_2 & 7) != 3) && ((*param_2 & 7) != 5)) {
       (*(code *)((int)&uStack_a44 + 3))

@@ -105,8 +105,7 @@ void __fastcall FUN_004d3cb0(int param_1)
     local_30 = local_20 - local_10;
     local_2c = local_1c - local_c;
     local_28 = local_18 - local_8;
-    fVar13 = (float10)FUN_0040f340();
-    local_54 = (float)fVar13;
+    local_54 = FUN_0040f340(&local_30);
     if (-1 < *(int *)(*(int *)(*(int *)(iVar9 + 0x20) + (uVar3 >> 4) * 4) + 0x114 +
                      (uVar3 & 0xf) * 0x6200)) {
       local_44 = (float)CONCAT31(local_44._1_3_,1);

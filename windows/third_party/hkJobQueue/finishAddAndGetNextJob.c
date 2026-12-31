@@ -40,7 +40,7 @@ int FUN_00759850(int param_1,int param_2,undefined4 *param_3,undefined4 param_4)
           else {
             iVar9 = iVar9 * 2;
           }
-          FUN_00759ed0(iVar9);
+          FUN_00759ed0(piVar1,iVar9);
         }
         if (piVar1[2] == 0) {
           piVar1[2] = piVar1[1];
@@ -63,7 +63,7 @@ int FUN_00759850(int param_1,int param_2,undefined4 *param_3,undefined4 param_4)
           else {
             iVar9 = iVar9 * 2;
           }
-          FUN_00759ed0(iVar9);
+          FUN_00759ed0(piVar1,iVar9);
         }
         if (piVar1[3] == piVar1[1]) {
           piVar1[3] = 0;

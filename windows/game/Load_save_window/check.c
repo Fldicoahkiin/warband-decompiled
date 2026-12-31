@@ -14,11 +14,13 @@ void __fastcall FUN_005b8490(int param_1)
   undefined1 auStack_5b4 [144];
   undefined1 auStack_524 [144];
   undefined1 auStack_494 [144];
-  undefined **appuStack_404 [37];
+  undefined **ppuStack_404;
+  undefined4 auStack_400 [36];
   undefined4 uStack_370;
   undefined1 uStack_36c;
   undefined4 uStack_368;
   undefined1 uStack_364;
+  undefined4 auStack_360 [36];
   undefined4 uStack_2d0;
   undefined1 uStack_2cc;
   undefined1 auStack_204 [512];
@@ -48,8 +50,8 @@ LAB_005b8740:
         ((*(byte *)(*(int *)(param_1 + 0xc20) + 0x1bc) & 2) != 0)))) {
       if (*(int *)(param_1 + 0xc2c) != 0) {
         if (*(int *)(param_1 + 0xc30) == 0) {
-          FUN_00552020(*(undefined4 *)(param_1 + 0xc28),param_1 + 0xc34);
-          FUN_00452fb0(param_1 + 0xc34);
+          FUN_00552020(*(undefined4 *)(param_1 + 0xc28),(undefined4 *)(param_1 + 0xc34));
+          FUN_00452fb0((void *)(DAT_008b82a0 + 8),(undefined4 *)(param_1 + 0xc34));
           uStack_5b8 = 0xffffffff;
           FUN_00452e60("ui_game_saved");
           puVar7 = auStack_5b4 + -5;
@@ -98,23 +100,23 @@ LAB_005b8740:
       iVar6 = *(int *)(param_1 + 0xc28) * 0x130 + param_1;
       if (((*(char *)(iVar6 + 0x268) == '\0') && (*(char *)(iVar6 + 0x269) == '\0')) &&
          (*(char *)(iVar6 + 0x26a) == '\0')) {
-        appuStack_404[0] = rglIO_Stream::vftable;
-        FUN_00452e40();
-        FUN_00452e40();
+        ppuStack_404 = rglIO_Stream::vftable;
+        FUN_00452e40(auStack_400);
+        FUN_00452e40(auStack_360);
         uStack_36c = 0;
         uStack_368 = 0;
         uStack_2cc = 1;
         uStack_2d0 = 0;
         uStack_370 = 0;
         uStack_364 = 1;
-        appuStack_404[0] = rglInput_binary_file_stream::vftable;
+        ppuStack_404 = rglInput_binary_file_stream::vftable;
         uVar2 = FUN_00452f30();
         FUN_00540000(auStack_204,*(undefined4 *)(param_1 + 0xc28),uVar2);
         *(undefined4 *)(DAT_00dd9afc + 4) = 1;
         FUN_00453000(auStack_204);
         *(undefined4 *)(DAT_00dd9afc + 800) = *(undefined4 *)(param_1 + 0xc28);
         FUN_00551890(3);
-        appuStack_404[0] = rglIO_Input_binary_file_stream::vftable;
+        ppuStack_404 = rglIO_Input_binary_file_stream::vftable;
         FUN_00452ed0();
         FUN_00452ed0();
         return;
@@ -126,7 +128,7 @@ LAB_005b8740:
     FUN_00452e60("ui_set_save_file_name");
     FUN_0045b0b0(auStack_524);
     uVar2 = FUN_00452f30();
-    FUN_00404380(appuStack_404,0x200,uVar2);
+    FUN_00404380(&ppuStack_404,0x200,uVar2);
     FUN_00452ed0();
     iVar6 = *(int *)(param_1 + 0xc28) * 0x130 + param_1;
     if (*(int *)(iVar6 + 0x25c) == 0) {
@@ -137,7 +139,7 @@ LAB_005b8740:
     }
     FUN_00452e60("ui_cancel");
     FUN_00452e60("ui_ok");
-    FUN_00452e60(appuStack_404);
+    FUN_00452e60(&ppuStack_404);
     param_1 = param_1 + 0xc34;
     uVar2 = FUN_0045b0b0(auStack_5b4);
     uVar3 = FUN_0045b0b0(auStack_494);

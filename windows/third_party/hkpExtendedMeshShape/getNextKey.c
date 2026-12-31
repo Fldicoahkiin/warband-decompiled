@@ -45,7 +45,8 @@ LAB_00672a5f:
     if (*(int *)(iVar1 + 0xc) != 3) {
       return uVar3;
     }
-    pcVar2 = (char *)FUN_00683e60(&uStack_219,iVar1 + 0x20,iVar1 + 0x30,iVar1 + 0x40,_DAT_00867490);
+    pcVar2 = (char *)FUN_00683e60(&uStack_219,(float *)(iVar1 + 0x20),(float *)(iVar1 + 0x30),
+                                  (float *)(iVar1 + 0x40),_DAT_00867490);
     if (*pcVar2 == '\0') {
       return uVar3;
     }

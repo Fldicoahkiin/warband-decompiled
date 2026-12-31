@@ -24,7 +24,7 @@ void __thiscall FUN_004a3580(int param_1,float param_2)
     local_10 = local_18 * *(float *)(iVar1 + 200) - local_1c * *(float *)(iVar1 + 0xcc);
     local_c = local_20 * *(float *)(iVar1 + 0xcc) - *(float *)(iVar1 + 0xc4) * local_18;
     local_8 = local_1c * *(float *)(iVar1 + 0xc4) - *(float *)(iVar1 + 200) * local_20;
-    FUN_0040f340();
+    FUN_0040f340(&local_10);
     pfVar2 = (float *)(param_1 + 0x5f9c);
     fVar3 = (float10)FUN_00629bf0();
     *pfVar2 = ((float)fVar3 - *pfVar2) * 8.0 * param_2 + *pfVar2;

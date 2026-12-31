@@ -1,6 +1,6 @@
 // hkpShapeCollection::getMaximumProjection(hkVector4f const&) const  macOS 0x1008b15d0
 
-void FUN_1008b15d0(long param_1,undefined8 param_2)
+float FUN_1008b15d0(long param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -51,8 +51,8 @@ void FUN_1008b15d0(long param_1,undefined8 param_2)
   }
   if (*(long *)puVar3 != local_38) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(local_23c);
+    ___stack_chk_fail();
   }
-  return;
+  return local_23c;
 }
 

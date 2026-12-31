@@ -1,9 +1,9 @@
 // rglFont::add_hypertext(rglString const&, float const&, rglVec2 const&, rglMesh&, unsigned int const&, unsigned int const&, unsigned int const&, float const&, float const&, unsigned int, int, std::vector<rglVec3, std::allocator<rglVec3>>&, std::vector<rglVec3, std::allocator<rglVec3>>&, std::vector<int, std::allocator<int>>&, std::vector<rglHyperlink_value_types, std::allocator<rglHyperlink_value_types>>&, std::vector<int, std::allocator<int>>&)  macOS 0x100966d2c
 
-void FUN_100966d2c(long param_1,undefined8 param_2,float *param_3,float *param_4,undefined8 param_5,
-                  undefined8 param_6,undefined8 param_7,undefined8 param_8,float *param_9,
-                  float *param_10,uint param_11,float param_12,undefined8 *param_13,
-                  undefined8 *param_14,undefined8 *param_15,long *param_16,undefined8 *param_17)
+float FUN_100966d2c(long param_1,undefined8 param_2,float *param_3,float *param_4,undefined8 param_5
+                   ,undefined8 param_6,undefined8 param_7,undefined8 param_8,float *param_9,
+                   float *param_10,uint param_11,float param_12,undefined8 *param_13,
+                   undefined8 *param_14,undefined8 *param_15,long *param_16,undefined8 *param_17)
 
 {
   long lVar1;
@@ -93,7 +93,8 @@ void FUN_100966d2c(long param_1,undefined8 param_2,float *param_3,float *param_4
   if ((param_11 & 0x102) == 0) {
     fStack_101d8 = fStack_101d8 * 1.001;
     uStack_100d0 = (long *)((ulong)uStack_100d0 & 0xffffffff00000000);
-    fVar32 = (float)FUN_1008d73ea(param_1,aiStack_10038,iStack_101a8);
+    fVar32 = FUN_1008d73ea(param_1,(long)aiStack_10038,iStack_101a8,(int *)&uStack_100d0,
+                           &iStack_101a8);
     fStack_101bc = 0.0;
     fVar31 = 0.0;
     if ((param_11 & 0x10000) != 0) {
@@ -161,8 +162,8 @@ LAB_100967049:
       uStack_100d0 = (long *)CONCAT44(uStack_100d0._4_4_,(int)uVar9);
       fStack_101d8 = fStack_10190;
       fStack_10194 = fVar32;
-      fVar30 = (float)FUN_1008d73ea(lStack_101a0,aiStack_10038,iStack_101a8,&fStack_101a4,
-                                    &uStack_100d0);
+      fVar30 = FUN_1008d73ea(lStack_101a0,(long)aiStack_10038,iStack_101a8,(int *)&fStack_101a4,
+                             (int *)&uStack_100d0);
       fVar31 = *param_4;
       fVar32 = 0.0;
       if ((param_11 & 0x10000) != 0) {
@@ -259,7 +260,7 @@ LAB_1009672e7:
                   lVar26 = lVar26 + 1;
                 } while (lVar26 < iVar8);
               }
-              lVar26 = FUN_100a5d7b0(&DAT_10384ba20,&uStack_100d0);
+              lVar26 = FUN_100a5d7b0(&DAT_10384ba20,(long)&uStack_100d0);
               if (lVar26 != 0) {
                 fStack_10180 = (*(float *)(lVar26 + 0x3a4) - *(float *)(lVar26 + 0x394)) * 0.25 +
                                fStack_10180;
@@ -663,10 +664,16 @@ LAB_100967dda:
   uStack_101d0 = 0;
   uStack_101cc = 0;
   FUN_1008d7842(uStack_101e0);
+  if ((param_11 & 0x110) == 0x110) {
+    fVar32 = *param_10 - *param_9;
+  }
+  else {
+    fVar32 = (fStack_101d8 - *param_9) + 0.0001;
+  }
   if (*(long *)PTR____stack_chk_guard_100c10798 != lVar3) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();
   }
-  return;
+  return fVar32;
 }
 

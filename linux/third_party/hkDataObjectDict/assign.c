@@ -13,23 +13,23 @@ hkDataObjectDict::assign
   Type *this_00;
   char cVar4;
   undefined8 *puVar5;
-  int *piVar6;
-  long lVar7;
-  long *plVar8;
-  uint uVar9;
+  long lVar6;
+  long *plVar7;
+  uint uVar8;
+  undefined1 auVar9 [16];
   
   *(int *)(param_2 + 0xc) = *(int *)(param_2 + 0xc) + 1;
   uVar1 = *(uint *)(this + 0x20);
   if ((int)uVar1 < 1) {
 LAB_01353ab8:
-    uVar9 = uVar1;
+    uVar8 = uVar1;
     if ((*(uint *)(this + 0x24) & 0x3fffffff) == uVar1) {
       hkArrayUtil::_reserveMore
                 (*(hkMemoryAllocator **)(*(long *)(*(long *)(this + 0x10) + 0x10) + 0x18),
                  this + 0x18,0x10);
-      uVar9 = *(uint *)(this + 0x20);
+      uVar8 = *(uint *)(this + 0x20);
     }
-    *(undefined8 *)((long)(int)uVar9 * 0x10 + *(long *)(this + 0x18)) = 0;
+    *(undefined8 *)((long)(int)uVar8 * 0x10 + *(long *)(this + 0x18)) = 0;
     iVar2 = *(int *)(this + 0x20);
     *(int *)(this + 0x20) = iVar2 + 1;
     puVar5 = (undefined8 *)((long)iVar2 * 0x10 + *(long *)(this + 0x18));
@@ -38,27 +38,27 @@ LAB_01353ab8:
     *puVar5 = uVar3;
   }
   else {
-    plVar8 = *(long **)(this + 0x18);
-    uVar9 = 0;
-    if (*plVar8 == *(long *)param_1) {
-      uVar9 = 0;
+    plVar7 = *(long **)(this + 0x18);
+    uVar8 = 0;
+    if (*plVar7 == *(long *)param_1) {
+      uVar8 = 0;
     }
     else {
       do {
-        plVar8 = plVar8 + 2;
-        uVar9 = uVar9 + 1;
-        if (uVar9 == uVar1) goto LAB_01353ab8;
-      } while (*plVar8 != *(long *)param_1);
+        plVar7 = plVar7 + 2;
+        uVar8 = uVar8 + 1;
+        if (uVar8 == uVar1) goto LAB_01353ab8;
+      } while (*plVar7 != *(long *)param_1);
     }
-    FUN_0134cbe0(*(undefined8 *)(param_1 + 0x10),plVar8 + 1,0);
-    uVar1 = uVar9;
+    FUN_0134cbe0(*(undefined8 *)(param_1 + 0x10),plVar7 + 1,0);
+    uVar1 = uVar8;
   }
-  piVar6 = (int *)(**(code **)(*(long *)param_2 + 0x10))(param_2);
+  auVar9 = (**(code **)(*(long *)param_2 + 0x10))(param_2);
   this_00 = *(Type **)(*(long *)(param_1 + 0x10) + 8);
-  cVar4 = hkTypeManager::Type::isEqual(this_00);
+  cVar4 = hkTypeManager::Type::isEqual(this_00,auVar9._0_8_,auVar9._8_8_);
   if ((cVar4 == '\0') &&
-     (((*(int *)this_00 != 6 || (lVar7 = hkTypeManager::Type::getTypeName(this_00), lVar7 != 0)) ||
-      (*piVar6 != 6)))) {
+     (((*(int *)this_00 != 6 || (lVar6 = hkTypeManager::Type::getTypeName(this_00), lVar6 != 0)) ||
+      (*(int *)auVar9._0_8_ != 6)))) {
     return;
   }
   *(hkDataArrayImpl **)((long)(int)uVar1 * 0x10 + *(long *)(this + 0x18) + 8) = param_2;

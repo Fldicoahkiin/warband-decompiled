@@ -9,7 +9,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | Function | Linux | macOS | Windows |
 |---|---:|---:|---:|
 | `add_item(rglString const&)` | [`0xf2cbb0`](../../linux/engine/rglCombo_button/add_item.c) 299 |  | [`0x54e8c0`](../../windows/engine/rglCombo_button/add_item.c) 205 |
-| `clear_all()` | [`0xf1b030`](../../linux/engine/rglCombo_button/clear_all.c) 169 |  | [`0x54d160`](../../windows/engine/rglCombo_button/clear_all.c) 36 ? |
+| `clear_all()` | [`0xf1b030`](../../linux/engine/rglCombo_button/clear_all.c) 169 |  | [`0x54d160`](../../windows/engine/rglCombo_button/clear_all.c) 36 |
 | `clear_items()` | [`0xecf390`](../../linux/engine/rglCombo_button/clear_items.c) 103 |  | [`0x54d230`](../../windows/engine/rglCombo_button/clear_items.c) 51 |
 | `create_menu_popup()` | [`0xf8f580`](../../linux/engine/rglCombo_button/create_menu_popup.c) 13,367 | [`0x100959056`](../../mac/engine/rglCombo_button/create_menu_popup.c) 1,402 | [`0x554650`](../../windows/engine/rglCombo_button/create_menu_popup.c) 1,053 |
 | `get_type()` | [`0xece540`](../../linux/engine/rglCombo_button/get_type.c) 6 |  |  |

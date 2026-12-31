@@ -7,6 +7,7 @@ int __thiscall FUN_00436e30(int *param_1,char param_2)
 {
   int iVar1;
   int iVar2;
+  undefined4 unaff_EDI;
   int iVar3;
   undefined4 local_4;
   
@@ -28,7 +29,7 @@ int __thiscall FUN_00436e30(int *param_1,char param_2)
         param_1[0x28] = iVar1;
       }
       if (0x5a < iVar3) {
-        FUN_00455da0("Out of video memory; Unable to create vertex buffer.");
+        FUN_00455da0("Out of video memory; Unable to create vertex buffer.",(char)unaff_EDI);
       }
     } while (iVar3 < 100);
   }

@@ -7,7 +7,7 @@ undefined4 * __fastcall FUN_005066b0(undefined4 *param_1)
   int iVar2;
   undefined4 *puVar3;
   undefined4 *puVar4;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   FUN_00419510();
   param_1[1] = 0xbf800000;

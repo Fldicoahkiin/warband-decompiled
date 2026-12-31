@@ -13,7 +13,7 @@ void FUN_100a3a272(undefined8 *param_1,long param_2,char param_3,char param_4)
   ulong uVar8;
   long lVar9;
   long local_58;
-  undefined8 *local_50;
+  int *local_50;
   long local_48;
   float local_3c;
   undefined8 *local_38;
@@ -36,7 +36,7 @@ void FUN_100a3a272(undefined8 *param_1,long param_2,char param_3,char param_4)
   lVar5 = (**(code **)(*plVar6 + 0x78))();
   puVar2 = local_38;
   if ((1.5 < ABS(*(float *)(lVar5 + 8) - local_3c)) || (param_4 != '\0')) {
-    uVar3 = FUN_100a3a5a4(local_38 + 0x1b2a);
+    uVar3 = FUN_100a3a5a4((int *)(local_38 + 0x1b2a));
     lVar5 = *(long *)(puVar2[0x1b2e] + (ulong)(uVar3 >> 4) * 8);
     lVar9 = (ulong)(uVar3 & 0xf) * 0x38;
     (**(code **)(*(long *)(lVar5 + lVar9) + 0x10))(lVar5 + lVar9);
@@ -77,7 +77,7 @@ void FUN_100a3a272(undefined8 *param_1,long param_2,char param_3,char param_4)
     }
     puVar2 = local_38;
     if ((ulong)(long)DAT_101465180 < (ulong)(lVar5 - *plVar6 >> 3)) {
-      local_50 = local_38 + 0x1b2a;
+      local_50 = (int *)(local_38 + 0x1b2a);
       do {
         uVar3 = FUN_100a3a5a4(local_50);
         lVar5 = *(long *)(puVar2[0x1b2e] + (ulong)(uVar3 >> 4) * 8);

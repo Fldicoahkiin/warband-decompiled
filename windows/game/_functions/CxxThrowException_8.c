@@ -5,9 +5,10 @@
    
    Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release */
 
-void __CxxThrowException_8(undefined4 param_1,byte *param_2)
+undefined4 __CxxThrowException_8(undefined4 param_1,byte *param_2)
 
 {
+  undefined4 extraout_EAX;
   int iVar1;
   DWORD *pDVar2;
   DWORD *pDVar3;
@@ -30,6 +31,6 @@ void __CxxThrowException_8(undefined4 param_1,byte *param_2)
     local_10 = &DAT_01994000;
   }
   RaiseException(local_24[0],local_24[1],local_14,(ULONG_PTR *)&local_10);
-  return;
+  return extraout_EAX;
 }
 

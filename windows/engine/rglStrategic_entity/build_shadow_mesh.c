@@ -1,6 +1,6 @@
 // rglStrategic_entity::build_shadow_mesh(rglMesh*&, bool)  Windows 0x44b850
 
-void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
+void __thiscall FUN_0044b850(void *param_1,int *param_2,char param_3)
 
 {
   float *pfVar1;
@@ -29,7 +29,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
   float fStack_f0;
   int *piStack_e8;
   int iStack_e4;
-  int local_e0;
+  void *local_e0;
   int *local_dc;
   int *local_d8;
   float local_d4 [7];
@@ -60,7 +60,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
   undefined4 auStack_38 [13];
   
   local_e0 = param_1;
-  FUN_004192a0(&local_88,&local_104);
+  FUN_004192a0(param_1,&local_88,&local_104);
   if (*param_2 == 0) {
     iVar3 = FUN_00624936(0x378);
     if (iVar3 == 0) {
@@ -70,8 +70,8 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
       iVar3 = FUN_0041c030();
     }
     *param_2 = iVar3;
-    uVar4 = FUN_00448ed0();
-    FUN_00419c10(uVar4);
+    iVar3 = FUN_00448ed0();
+    FUN_00419c10((void *)*param_2,iVar3);
     iVar3 = *param_2;
     if (*(int *)(iVar3 + 0x28c) != 1) {
       *(undefined4 *)(iVar3 + 0x28c) = 1;
@@ -88,7 +88,8 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
   FUN_00449550(&local_104);
   local_118 = 1;
   local_d4[6] = (local_100 + local_104 + local_fc) * 0.35;
-  if ((0.5 < *(float *)(param_1 + 0x154)) && (local_118 = 2, 0.7 < *(float *)(param_1 + 0x154))) {
+  if ((0.5 < *(float *)((int)param_1 + 0x154)) &&
+     (local_118 = 2, 0.7 < *(float *)((int)param_1 + 0x154))) {
     local_118 = 3;
   }
   if (local_118 == 1) {
@@ -113,10 +114,11 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
     local_d4[5] = -0.0025390624;
   }
   local_120 = 0;
-  if (0 < *(int *)(param_1 + 0x294)) {
-    local_dc = (int *)(param_1 + 0x194);
+  if (0 < *(int *)((int)param_1 + 0x294)) {
+    local_dc = (int *)((int)param_1 + 0x194);
     do {
-      piVar8 = (int *)(*local_dc * 0x88 + *(int *)(*(int *)(*(int *)(param_1 + 4) + 0xd0) + 0x14));
+      piVar8 = (int *)(*local_dc * 0x88 +
+                      *(int *)(*(int *)(*(int *)((int)param_1 + 4) + 0xd0) + 0x14));
       local_d8 = piVar8;
       iVar3 = (**(code **)(*(int *)piVar8[0x21] + 4))();
       if (iVar3 == 2) {
@@ -134,7 +136,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
           do {
             if ((*(uint *)(piVar8[0x21] + 8) & 0x860000) == 0) {
               fStack_128 = 0.05;
-              pfVar1 = (float *)(*(int *)(*(int *)(*(int *)(param_1 + 4) + 0xd0) + 4) +
+              pfVar1 = (float *)(*(int *)(*(int *)(*(int *)((int)param_1 + 4) + 0xd0) + 4) +
                                 *piStack_e8 * 0x24);
               fStack_110 = *pfVar1;
               fStack_10c = pfVar1[1];
@@ -160,7 +162,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
             fStack_9c = fStack_110 - fStack_58;
             fStack_98 = fStack_10c - fStack_54;
             fStack_94 = fStack_108 - fStack_50;
-            fStack_f0 = 0.5 / *(float *)(param_1 + 0xbc);
+            fStack_f0 = 0.5 / *(float *)((int)param_1 + 0xbc);
             fStack_f4 = fStack_f0 *
                         (fStack_9c * local_88 + fStack_98 * fStack_84 + fStack_94 * fStack_80);
             fStack_f0 = fStack_f0 *
@@ -171,7 +173,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
             }
             fStack_f4 = fStack_f4 + 0.5;
             fStack_f0 = fStack_f0 + 0.5;
-            pfVar1 = (float *)(*(int *)(*(int *)(*(int *)(param_1 + 4) + 0xd0) + 4) + 0x20 +
+            pfVar1 = (float *)(*(int *)(*(int *)(*(int *)((int)param_1 + 4) + 0xd0) + 4) + 0x20 +
                               *piStack_e8 * 0x24);
             if (*pfVar1 == 0.0) {
               fStack_128 = fStack_60 * local_fc + fStack_64 * local_100 + local_104 * fStack_68;
@@ -202,12 +204,12 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
               fVar9 = (float10)FUN_00623ff0();
               fStack_124 = (3.0 - (float)fVar9) * 0.125;
             }
-            fStack_a8 = fStack_110 - *(float *)(param_1 + 0x88);
-            fStack_a4 = fStack_10c - *(float *)(param_1 + 0x8c);
-            fStack_a0 = fStack_108 - *(float *)(param_1 + 0x90);
+            fStack_a8 = fStack_110 - *(float *)((int)param_1 + 0x88);
+            fStack_a4 = fStack_10c - *(float *)((int)param_1 + 0x8c);
+            fStack_a0 = fStack_108 - *(float *)((int)param_1 + 0x90);
             fStack_128 = fStack_a0 * fStack_a0 + fStack_a4 * fStack_a4 + fStack_a8 * fStack_a8;
             fVar9 = (float10)FUN_00623ff0();
-            fVar2 = (((float)fVar9 / *(float *)(param_1 + 0xbc)) * 4.0) / 3.0 - 3.8;
+            fVar2 = (((float)fVar9 / *(float *)((int)param_1 + 0xbc)) * 4.0) / 3.0 - 3.8;
             if (0.2 <= fVar2) {
               if (!(NAN(fVar2) || 1.0 < fVar2 == (fVar2 == 1.0))) {
                 fVar2 = 1.0;
@@ -218,12 +220,12 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
             }
             fStack_128 = (1.0 - fVar2) * fStack_124;
             if (param_3 == '\0') {
-              fStack_124 = *(float *)(param_1 + 0x15c) * 0.9;
+              fStack_124 = *(float *)((int)param_1 + 0x15c) * 0.9;
             }
             else {
-              fStack_124 = *(float *)(param_1 + 0x158);
+              fStack_124 = *(float *)((int)param_1 + 0x158);
             }
-            fStack_124 = fStack_124 * fStack_128 * *(float *)(param_1 + 0x2b4);
+            fStack_124 = fStack_124 * fStack_128 * *(float *)((int)param_1 + 0x2b4);
             iVar3 = FUN_00624870();
             iVar6 = 0;
             if (iVar3 < 0) {
@@ -271,7 +273,7 @@ void __thiscall FUN_0044b850(int param_1,int *param_2,char param_3)
       }
       local_dc = local_dc + 1;
       local_120 = local_120 + 1;
-    } while (local_120 < *(int *)(param_1 + 0x294));
+    } while (local_120 < *(int *)((int)param_1 + 0x294));
   }
   *(undefined1 *)(*param_2 + 0x26c) = 1;
   *(undefined1 *)(*param_2 + 0x294) = 1;

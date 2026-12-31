@@ -1,7 +1,7 @@
 // rglResource_manager::get_dynamic_material(rglString const&, rglString const&, unsigned int)  Windows 0x4429d0
 
 undefined4 * __thiscall
-FUN_004429d0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+FUN_004429d0(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -29,7 +29,7 @@ FUN_004429d0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_
       puVar3 = puVar3 + 1;
     } while (puVar3 != *(undefined4 **)(param_1 + 0x498));
   }
-  puVar3 = (undefined4 *)FUN_00623e32(0x178);
+  puVar3 = (undefined4 *)FUN_00623e32();
   if (puVar3 == (undefined4 *)0x0) {
     puVar6 = (undefined4 *)0x0;
   }
@@ -44,9 +44,9 @@ FUN_004429d0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_
   FUN_0043eeb0(1);
   *(int *)(iVar1 + 4) = iVar4;
   **(int **)(iVar4 + 4) = iVar4;
-  FUN_00452fb0(param_2);
+  FUN_00452fb0(puVar6 + 1,param_2);
   puVar6[0x29] = param_4;
-  FUN_00452fb0(param_3);
+  FUN_00452fb0(puVar6 + 0x2a,param_3);
   uStack_a0 = 0x3f800000;
   uStack_9c = 0x3f800000;
   uStack_98 = 0x3f800000;

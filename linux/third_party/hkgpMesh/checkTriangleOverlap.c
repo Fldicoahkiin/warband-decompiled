@@ -10,10 +10,8 @@ hkgpMesh::checkTriangleOverlap
   hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0> *this_00;
   undefined8 local_c8;
   undefined8 uStack_c0;
-  undefined4 local_b8;
-  undefined4 uStack_b4;
-  undefined4 uStack_b0;
-  undefined4 uStack_ac;
+  undefined8 local_b8;
+  undefined8 uStack_b0;
   undefined8 local_a8;
   undefined4 local_a0;
   undefined4 local_9c;
@@ -23,10 +21,8 @@ hkgpMesh::checkTriangleOverlap
   undefined4 local_80;
   undefined8 local_78;
   undefined8 uStack_70;
-  undefined4 local_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
+  undefined8 local_68;
+  undefined8 uStack_60;
   undefined4 local_58 [4];
   undefined8 local_48;
   undefined8 uStack_40;
@@ -48,9 +44,7 @@ hkgpMesh::checkTriangleOverlap
   uStack_70 = uStack_c0;
   local_80 = 1;
   local_68 = local_b8;
-  uStack_64 = uStack_b4;
   uStack_60 = uStack_b0;
-  uStack_5c = uStack_ac;
   local_a8 = 0;
   local_a0 = 0;
   local_9c = 0x80000000;

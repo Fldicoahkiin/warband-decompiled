@@ -7,7 +7,7 @@ void __fastcall FUN_005cea30(int param_1)
   undefined4 uVar2;
   undefined1 local_90 [144];
   
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   FUN_00452e60("credits");
   uVar2 = FUN_005beb10(local_90,0);
   *(undefined4 *)(param_1 + 0x13c) = uVar2;

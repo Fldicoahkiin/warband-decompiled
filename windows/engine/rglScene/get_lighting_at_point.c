@@ -10,7 +10,6 @@ FUN_00507bf0(int param_1,float param_2,float param_3,float param_4,undefined4 pa
   float fVar2;
   int iVar3;
   int *piVar4;
-  float10 fVar5;
   float local_e0;
   float local_dc;
   float local_d8;
@@ -94,8 +93,7 @@ FUN_00507bf0(int param_1,float param_2,float param_3,float param_4,undefined4 pa
           local_a0 = local_c8;
           local_9c = local_c4;
           local_98 = local_c0;
-          fVar5 = (float10)FUN_0040f340();
-          local_cc = (float)fVar5;
+          local_cc = FUN_0040f340(&local_c8);
           local_e0 = 1.0;
         }
         local_20 = -local_c8;
@@ -167,7 +165,7 @@ LAB_00508090:
       piVar4 = piVar4 + 1;
     } while (piVar4 < *(int **)(local_b8 + 0xe0));
   }
-  FUN_0040f340();
+  FUN_0040f340(param_10);
   return;
 }
 

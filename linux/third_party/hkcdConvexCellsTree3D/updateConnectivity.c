@@ -20,8 +20,9 @@ void hkcdConvexCellsTree3D::updateConnectivity
   uint uVar10;
   long lVar11;
   ulong uVar12;
-  void *pvVar13;
-  uint *puVar14;
+  void *extraout_RAX;
+  uint *puVar13;
+  void *pvVar14;
   int iVar15;
   uint uVar16;
   int iVar17;
@@ -87,10 +88,11 @@ void hkcdConvexCellsTree3D::updateConnectivity
     *(int *)(lVar1 + 0x30) = iVar8;
     uVar9 = iVar8 * 4 + 0x7fU & 0xffffff80;
     phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar13 = *(void **)(phVar5 + 0x18);
+    pvVar14 = *(void **)(phVar5 + 0x18);
     if ((*(int *)(phVar5 + 0x10) < (int)uVar9) ||
-       (uVar12 = (long)(int)uVar9 + (long)pvVar13, *(ulong *)(phVar5 + 0x20) < uVar12)) {
-      pvVar13 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar5,uVar9);
+       (uVar12 = (long)(int)uVar9 + (long)pvVar14, *(ulong *)(phVar5 + 0x20) < uVar12)) {
+      hkLifoAllocator::allocateFromNewSlab(phVar5,uVar9);
+      pvVar14 = extraout_RAX;
     }
     else {
       *(ulong *)(phVar5 + 0x18) = uVar12;
@@ -108,7 +110,7 @@ void hkcdConvexCellsTree3D::updateConnectivity
           lVar11 = (long)iVar8;
           lVar20 = lVar20 + 1;
           iVar8 = iVar8 + 1;
-          *(undefined4 *)((long)pvVar13 + lVar11 * 4) = uVar6;
+          *(undefined4 *)((long)pvVar14 + lVar11 * 4) = uVar6;
           lVar11 = *(long *)(param_1 + 0x20);
           lVar19 = lVar11;
           if (iVar15 <= (int)lVar20) goto LAB_01158521;
@@ -119,33 +121,33 @@ LAB_01158521:
       if (iVar8 != 0) {
         lVar19 = 0;
         while( true ) {
-          puVar14 = (uint *)(*(long *)(lVar11 + 0x20) +
-                            (ulong)*(uint *)(lVar18 + (long)*(int *)((long)pvVar13 + lVar19 * 4) * 4
+          puVar13 = (uint *)(*(long *)(lVar11 + 0x20) +
+                            (ulong)*(uint *)(lVar18 + (long)*(int *)((long)pvVar14 + lVar19 * 4) * 4
                                             ) * 0x24);
-          if ((*(short *)(*(long *)(lVar11 + 0x10) + 0x38 + (ulong)*puVar14 * 0x40) == 1) ||
-             (*(short *)(*(long *)(lVar11 + 0x10) + 0x38 + (ulong)puVar14[1] * 0x40) == 1)) {
-            uVar10 = puVar14[2];
-            if (puVar14[2] == param_3) {
+          if ((*(short *)(*(long *)(lVar11 + 0x10) + 0x38 + (ulong)*puVar13 * 0x40) == 1) ||
+             (*(short *)(*(long *)(lVar11 + 0x10) + 0x38 + (ulong)puVar13[1] * 0x40) == 1)) {
+            uVar10 = puVar13[2];
+            if (puVar13[2] == param_3) {
               uVar10 = param_5;
             }
-            puVar14[2] = uVar10;
-            uVar10 = puVar14[3];
-            if (puVar14[3] == param_3) {
+            puVar13[2] = uVar10;
+            uVar10 = puVar13[3];
+            if (puVar13[3] == param_3) {
               uVar10 = param_5;
             }
-            puVar14[3] = uVar10;
+            puVar13[3] = uVar10;
           }
           else {
-            uVar10 = puVar14[2];
-            if (puVar14[2] == param_3) {
+            uVar10 = puVar13[2];
+            if (puVar13[2] == param_3) {
               uVar10 = param_4;
             }
-            puVar14[2] = uVar10;
-            uVar10 = puVar14[3];
-            if (puVar14[3] == param_3) {
+            puVar13[2] = uVar10;
+            uVar10 = puVar13[3];
+            if (puVar13[3] == param_3) {
               uVar10 = param_4;
             }
-            puVar14[3] = uVar10;
+            puVar13[3] = uVar10;
           }
           if (iVar8 <= (int)lVar19 + 1) break;
           lVar19 = lVar19 + 1;
@@ -160,12 +162,12 @@ LAB_01158521:
                 ((hkArray<hkcdConvexCellsTree3D::Edge,hkContainerHeapAllocator> *)(lVar19 + 0x20));
     }
     else {
-      puVar14 = *(uint **)(lVar19 + 0x50);
+      puVar13 = *(uint **)(lVar19 + 0x50);
       iVar8 = *(int *)(lVar19 + 0x58) + -1;
-      uVar10 = *puVar14;
+      uVar10 = *puVar13;
       *(int *)(lVar19 + 0x58) = iVar8;
       if (iVar8 != 0) {
-        *puVar14 = puVar14[iVar8];
+        *puVar13 = puVar13[iVar8];
       }
     }
     lVar11 = *(long *)(lVar19 + 0x20) + (long)(int)uVar10 * 0x24;
@@ -196,22 +198,22 @@ LAB_01158521:
     if (uVar10 == param_4) {
       uVar10 = puVar4[3];
     }
-    puVar14 = (uint *)((ulong)uVar10 * 0x20 + *(long *)(*(long *)(param_1 + 0x20) + 0x30));
-    if (puVar14[1] == local_48) {
-      uVar10 = *puVar14;
+    puVar13 = (uint *)((ulong)uVar10 * 0x20 + *(long *)(*(long *)(param_1 + 0x20) + 0x30));
+    if (puVar13[1] == local_48) {
+      uVar10 = *puVar13;
     }
     else {
-      uVar10 = ~*puVar14 & 0x10000000 | *puVar14 & 0xefffffff;
+      uVar10 = ~*puVar13 & 0x10000000 | *puVar13 & 0xefffffff;
     }
     puVar3[4] = uVar10;
     phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
     if (((*(int *)(phVar5 + 0x10) < (int)uVar9) ||
-        (*(long *)(phVar5 + 0x18) != (long)(int)uVar9 + (long)pvVar13)) ||
-       (pvVar13 == *(void **)(phVar5 + 0x28))) {
-      hkLifoAllocator::slowBlockFree(phVar5,pvVar13,uVar9);
+        (*(long *)(phVar5 + 0x18) != (long)(int)uVar9 + (long)pvVar14)) ||
+       (pvVar14 == *(void **)(phVar5 + 0x28))) {
+      hkLifoAllocator::slowBlockFree(phVar5,pvVar14,uVar9);
       return;
     }
-    *(void **)(phVar5 + 0x18) = pvVar13;
+    *(void **)(phVar5 + 0x18) = pvVar14;
   }
   return;
 }

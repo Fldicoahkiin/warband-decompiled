@@ -61,7 +61,7 @@ void FUN_004f1f40(int param_1,int *param_2,int *param_3,byte param_4,int param_5
   FUN_00433480();
   FUN_0049f420(0x40600000);
   local_18 = -0.9;
-  FUN_0040f340();
+  FUN_0040f340(&local_20);
   iVar6 = *param_3;
   *(float *)(iVar6 + 0x44) = local_20;
   *(float *)(iVar6 + 0x48) = local_1c;

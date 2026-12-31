@@ -182,8 +182,7 @@ LAB_004bdf12:
       local_304 = *(float *)(param_1 + 0x5f6c);
       local_300 = *(float *)(param_1 + 0x5f70);
       local_2fc = *(float *)(param_1 + 0x5f74);
-      fVar13 = (float10)FUN_0040f340();
-      local_30c = (float)fVar13;
+      local_30c = FUN_0040f340(&local_308);
       if (50.0 < local_30c) {
         local_30c = 50.0;
       }
@@ -290,7 +289,7 @@ LAB_004be2af:
         local_314 = *(undefined4 *)(param_1 + 0x1c);
       }
       else {
-        FUN_0040f340();
+        FUN_0040f340(&local_320);
       }
       local_308 = local_320 * 0.4;
       local_304 = fStack_31c * 0.4;
@@ -298,7 +297,7 @@ LAB_004be2af:
       local_320 = local_308 + *(float *)(param_1 + 0x40);
       fStack_31c = *(float *)(param_1 + 0x44) + local_304;
       local_318 = *(float *)(param_1 + 0x48) + local_300;
-      FUN_0042a180(&local_320,&local_324,&local_2f8);
+      FUN_0042a180(&local_320,&local_324,(int *)&local_2f8);
       local_324 = *(float *)(param_1 + 0x48) - local_324;
       if (((local_2f8 == *(float *)(param_1 + 0x334)) || (local_324 < -0.25)) || (0.75 <= local_324)
          ) {
@@ -386,7 +385,7 @@ LAB_004bd72d:
           local_314 = *(undefined4 *)(param_1 + 0x1c);
         }
         else {
-          FUN_0040f340();
+          FUN_0040f340(&local_320);
         }
         local_308 = local_320 * 0.8;
         local_304 = fStack_31c * 0.8;
@@ -394,7 +393,7 @@ LAB_004bd72d:
         local_2f8 = local_308 + *(float *)(param_1 + 0x40);
         local_2f4 = *(float *)(param_1 + 0x44) + local_304;
         local_2f0 = *(float *)(param_1 + 0x48) + local_300;
-        FUN_0042a180(&local_2f8,&local_320,&local_324);
+        FUN_0042a180(&local_2f8,&local_320,(int *)&local_324);
         local_320 = local_2e4 - local_320;
         if ((local_320 < -0.2) || (0.25 <= local_320)) {
           local_30c = 0.0;

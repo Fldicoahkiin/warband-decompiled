@@ -50,7 +50,7 @@ void FUN_10096a1e0(long param_1)
     _free(local_c8);
   }
   FUN_100ab16ee(&local_d0,"meeting_window");
-  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar6 = FUN_1008d7db0(uVar6);
   if (local_c8 != local_b8) {
     _free(local_c8);

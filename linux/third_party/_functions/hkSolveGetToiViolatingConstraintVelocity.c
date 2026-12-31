@@ -1,7 +1,8 @@
 // _hkSolveGetToiViolatingConstraintVelocity  Linux 0x12e8f20
 
-void hkSolveGetToiViolatingConstraintVelocity
-               (undefined8 param_1,char *param_2,long param_3,int param_4,float *param_5)
+undefined4
+hkSolveGetToiViolatingConstraintVelocity
+          (undefined8 param_1,char *param_2,long param_3,int param_4,float *param_5)
 
 {
   float *pfVar1;
@@ -128,7 +129,7 @@ void hkSolveGetToiViolatingConstraintVelocity
   
   iVar45 = 0;
   if (*param_2 == '\0') {
-    return;
+    return 0;
   }
   puVar50 = (undefined1 *)((ulong)*(ushort *)(param_2 + 4) * 0x80 + param_3);
   puVar46 = (undefined1 *)(param_3 + (ulong)*(ushort *)(param_2 + 6) * 0x80);
@@ -167,7 +168,7 @@ switchD_012e8f6d_caseD_4:
   case 5:
   case 6:
     if (param_4 <= iVar45) {
-      return;
+      return iVar45;
     }
     fVar51 = *(float *)(puVar50 + 0x28) * pfVar49[6] + *(float *)(puVar46 + 0x28) * pfVar49[10] +
              (*(float *)(puVar50 + 0x18) - *(float *)(puVar46 + 0x18)) * pfVar49[2] +
@@ -178,7 +179,7 @@ switchD_012e8f6d_caseD_4:
     break;
   case 7:
     if (param_4 <= iVar45) {
-      return;
+      return iVar45;
     }
     iVar45 = iVar45 + 1;
     *param_5 = *(float *)(puVar50 + 0x28) * pfVar49[6] + *(float *)(puVar46 + 0x28) * pfVar49[10] +
@@ -195,7 +196,7 @@ switchD_012e8f6d_caseD_4:
     goto switchD_012e8f6d_caseD_4;
   case 0x10:
     if (param_4 <= iVar45 + 2) {
-      return;
+      return iVar45;
     }
     fVar51 = pfVar49[7];
     iVar45 = iVar45 + 3;
@@ -256,7 +257,7 @@ switchD_012e8f6d_caseD_4:
   case 0x16:
   case 0x17:
     if (param_4 <= iVar45) {
-      return;
+      return iVar45;
     }
     fVar51 = *(float *)(puVar50 + 0x20) * pfVar49[4] + *(float *)(puVar46 + 0x20) * pfVar49[8] +
              (*(float *)(puVar50 + 0x10) - *(float *)(puVar46 + 0x10)) * *pfVar49;
@@ -274,7 +275,7 @@ switchD_012e8f6d_caseD_4:
   case 0x18:
   case 0x19:
     if (param_4 <= iVar45 + 1) {
-      return;
+      return iVar45;
     }
     iVar45 = iVar45 + 2;
     fVar51 = *(float *)(puVar50 + 0x20) * pfVar49[4] + *(float *)(puVar46 + 0x20) * pfVar49[8] +
@@ -422,6 +423,6 @@ LAB_012e923b:
   uVar47 = uVar48;
   goto switchD_012e8f6d_caseD_4;
 LAB_012e8f79:
-  return;
+  return iVar45;
 }
 

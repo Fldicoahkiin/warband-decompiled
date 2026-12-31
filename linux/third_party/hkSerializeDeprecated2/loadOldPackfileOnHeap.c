@@ -443,7 +443,7 @@ LAB_011a87f0:
     hkBinaryPackfileReader::~hkBinaryPackfileReader((hkBinaryPackfileReader *)local_3d8);
 LAB_011a8739:
     if (iVar6 == 0) {
-      hkDataWorldDict::getContents();
+      hkDataWorldDict::getContents(local_1a8,local_2c8);
       uVar7 = hkDataObjectUtil::toObject((hkDataObject *)local_1a8,1);
       if ((undefined **)local_1a8[0]._0_8_ != (undefined **)0x0) {
         piVar1 = (int *)(local_1a8[0]._0_8_ + 0xc);

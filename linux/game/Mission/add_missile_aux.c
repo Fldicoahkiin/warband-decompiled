@@ -52,7 +52,7 @@ uint Mission::add_missile_aux
   float local_21d8;
   float local_21d4;
   ulong local_21d0;
-  rglMatrix_frame local_21a8 [68];
+  undefined8 local_21a8 [8];
   undefined1 local_2164 [4];
   rglMeta_mesh *local_2160;
   undefined **local_2158;
@@ -511,9 +511,9 @@ LAB_00ff071f:
     *(undefined4 *)(pMVar18 + 0x205c) = 0;
   }
   if (((bVar5) && (-1 < param_9)) && (param_9 < *(int *)(cur_mission + 0xc))) {
+    uVar16 = (ulong)((uint)param_9 >> 4);
     lVar15 = (ulong)(param_9 & 0xf) * 0x94c0;
-    this_03 = (Agent *)(lVar15 + *(long *)(*(long *)(cur_mission + 0x28) +
-                                          (ulong)((uint)param_9 >> 4) * 8));
+    this_03 = (Agent *)(lVar15 + *(long *)(*(long *)(cur_mission + 0x28) + uVar16 * 8));
     if (*(int *)(this_03 + 8) != 0) {
       if (*(long *)(this_03 + 0xa38) == 0) {
         basic_game._3328_8_ = 0x3f800000;
@@ -529,74 +529,20 @@ LAB_00ff071f:
         this = *(rglSkeleton **)(*(long *)(this_03 + 0xa38) + 0x338);
         if (this[0x8c] == (rglSkeleton)0x0) {
           rglSkeleton::setup_frames(this);
+          this_03 = (Agent *)(lVar15 + *(long *)(*(long *)(cur_mission + 0x28) + uVar16 * 8));
         }
-        rglMatrix_frame::transform_to_parent(local_21a8);
-        basic_game[0xd00] = local_21a8[0];
-        basic_game[0xd01] = local_21a8[1];
-        basic_game[0xd02] = local_21a8[2];
-        basic_game[0xd03] = local_21a8[3];
-        basic_game[0xd04] = local_21a8[4];
-        basic_game[0xd05] = local_21a8[5];
-        basic_game[0xd06] = local_21a8[6];
-        basic_game[0xd07] = local_21a8[7];
-        basic_game[0xd08] = local_21a8[8];
-        basic_game[0xd09] = local_21a8[9];
-        basic_game[0xd0a] = local_21a8[10];
-        basic_game[0xd0b] = local_21a8[0xb];
-        basic_game[0xd0c] = local_21a8[0xc];
-        basic_game[0xd0d] = local_21a8[0xd];
-        basic_game[0xd0e] = local_21a8[0xe];
-        basic_game[0xd0f] = local_21a8[0xf];
-        basic_game[0xd10] = local_21a8[0x10];
-        basic_game[0xd11] = local_21a8[0x11];
-        basic_game[0xd12] = local_21a8[0x12];
-        basic_game[0xd13] = local_21a8[0x13];
-        basic_game[0xd14] = local_21a8[0x14];
-        basic_game[0xd15] = local_21a8[0x15];
-        basic_game[0xd16] = local_21a8[0x16];
-        basic_game[0xd17] = local_21a8[0x17];
-        basic_game[0xd18] = local_21a8[0x18];
-        basic_game[0xd19] = local_21a8[0x19];
-        basic_game[0xd1a] = local_21a8[0x1a];
-        basic_game[0xd1b] = local_21a8[0x1b];
-        basic_game[0xd1c] = local_21a8[0x1c];
-        basic_game[0xd1d] = local_21a8[0x1d];
-        basic_game[0xd1e] = local_21a8[0x1e];
-        basic_game[0xd1f] = local_21a8[0x1f];
-        basic_game[0xd20] = local_21a8[0x20];
-        basic_game[0xd21] = local_21a8[0x21];
-        basic_game[0xd22] = local_21a8[0x22];
-        basic_game[0xd23] = local_21a8[0x23];
-        basic_game[0xd24] = local_21a8[0x24];
-        basic_game[0xd25] = local_21a8[0x25];
-        basic_game[0xd26] = local_21a8[0x26];
-        basic_game[0xd27] = local_21a8[0x27];
-        basic_game[0xd28] = local_21a8[0x28];
-        basic_game[0xd29] = local_21a8[0x29];
-        basic_game[0xd2a] = local_21a8[0x2a];
-        basic_game[0xd2b] = local_21a8[0x2b];
-        basic_game[0xd2c] = local_21a8[0x2c];
-        basic_game[0xd2d] = local_21a8[0x2d];
-        basic_game[0xd2e] = local_21a8[0x2e];
-        basic_game[0xd2f] = local_21a8[0x2f];
-        basic_game[0xd30] = local_21a8[0x30];
-        basic_game[0xd31] = local_21a8[0x31];
-        basic_game[0xd32] = local_21a8[0x32];
-        basic_game[0xd33] = local_21a8[0x33];
-        basic_game[0xd34] = local_21a8[0x34];
-        basic_game[0xd35] = local_21a8[0x35];
-        basic_game[0xd36] = local_21a8[0x36];
-        basic_game[0xd37] = local_21a8[0x37];
-        basic_game[0xd38] = local_21a8[0x38];
-        basic_game[0xd39] = local_21a8[0x39];
-        basic_game[0xd3a] = local_21a8[0x3a];
-        basic_game[0xd3b] = local_21a8[0x3b];
-        basic_game[0xd3c] = local_21a8[0x3c];
-        basic_game[0xd3d] = local_21a8[0x3d];
-        basic_game[0xd3e] = local_21a8[0x3e];
-        basic_game[0xd3f] = local_21a8[0x3f];
-        this_03 = (Agent *)(lVar15 + *(long *)(*(long *)(cur_mission + 0x28) +
-                                              (ulong)((uint)param_9 >> 4) * 8));
+        rglMatrix_frame::transform_to_parent
+                  (local_21a8,(rglMatrix_frame *)(this_03 + 200),
+                   (rglMatrix_frame *)(*(long *)(this + 8) + 0x2be0));
+        basic_game._3328_8_ = local_21a8[0];
+        basic_game._3336_8_ = local_21a8[1];
+        basic_game._3344_8_ = local_21a8[2];
+        basic_game._3352_8_ = local_21a8[3];
+        basic_game._3360_8_ = local_21a8[4];
+        basic_game._3368_8_ = local_21a8[5];
+        basic_game._3376_8_ = local_21a8[6];
+        basic_game._3384_8_ = local_21a8[7];
+        this_03 = (Agent *)(lVar15 + *(long *)(*(long *)(cur_mission + 0x28) + uVar16 * 8));
       }
       iVar23 = *(int *)this_00;
       iVar6 = *(int *)param_6;

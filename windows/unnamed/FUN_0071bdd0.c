@@ -1,6 +1,7 @@
 // FUN_0071bdd0  Windows 0x71bdd0
 
-void FUN_0071bdd0(undefined1 *param_1,int *param_2,int *param_3,undefined4 param_4,int *param_5)
+undefined1 *
+FUN_0071bdd0(undefined1 *param_1,int *param_2,int *param_3,undefined4 param_4,int *param_5)
 
 {
   int *piVar1;
@@ -25,7 +26,7 @@ void FUN_0071bdd0(undefined1 *param_1,int *param_2,int *param_3,undefined4 param
         if (-1 < iVar3) {
           if (param_5 == (int *)0x0) {
             *param_1 = 0;
-            return;
+            return param_1;
           }
           local_409 = 0;
           if (param_5[1] == (param_5[2] & 0x3fffffffU)) {
@@ -55,6 +56,6 @@ void FUN_0071bdd0(undefined1 *param_1,int *param_2,int *param_3,undefined4 param
     } while (local_404 < param_3[1]);
   }
   *param_1 = local_409;
-  return;
+  return param_1;
 }
 

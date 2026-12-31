@@ -26,6 +26,7 @@ Mission::add_mob_entity_to_scene(Mission *this,int *param_1,bool param_2,int *pa
   Item_kind *this_01;
   ulong uVar17;
   rglMeta_mesh *prVar18;
+  hkpRigidBody *this_02;
   long lVar19;
   rglStrategic_entity *prVar20;
   long lVar21;
@@ -368,7 +369,8 @@ LAB_00feb354:
     if (local_164 < 1) goto LAB_00fec027;
 LAB_00feb362:
                     /* try { // try from 00feb375 to 00feb379 has its CatchHandler @ 00fed5dd */
-    rglResource_manager::get_meshes_with_base_name((rglString *)&local_1d8);
+    rglResource_manager::get_meshes_with_base_name
+              (&local_1d8,(rglResource_manager *)rgl_rm,local_178);
     local_228 = local_1d0;
     prVar23 = local_1d8;
   }
@@ -926,8 +928,9 @@ LAB_00feb7f7:
     }
     iVar9 = *(int *)(this_00 + 0x1b4);
     if (iVar9 == 9) {
+      this_02 = *(hkpRigidBody **)(local_1d8 + 0x150);
       prVar20 = local_1d8;
-      if (*(long *)(local_1d8 + 0x150) == 0) goto LAB_00febb0b;
+      if (this_02 == (hkpRigidBody *)0x0) goto LAB_00febb0b;
       if (local_c4 == 0) {
         if (*(code **)(*(long *)local_240 + 8) == rglBody::~rglBody) {
           *(undefined ***)local_240 = &PTR__rglBody_0141c248;
@@ -938,14 +941,16 @@ LAB_00feb7f7:
           *(undefined ***)local_240 = &PTR__rglResource_01417340;
           rglString::~rglString((rglString *)(local_240 + 8));
           ::operator_delete(local_240);
+          this_02 = *(hkpRigidBody **)(local_1d8 + 0x150);
           local_240 = (rglBody *)0x0;
         }
         else {
           (**(code **)(*(long *)local_240 + 8))(local_240);
+          this_02 = *(hkpRigidBody **)(local_1d8 + 0x150);
           local_240 = (rglBody *)0x0;
         }
       }
-      hkpRigidBody::setMass(8.0);
+      hkpRigidBody::setMass(this_02,8.0);
       hkpRigidBody::setFriction(*(hkpRigidBody **)(local_1d8 + 0x150),0.2);
       hkpRigidBody::setRestitution(*(hkpRigidBody **)(local_1d8 + 0x150),0.65);
       lVar10 = *(long *)(local_1d8 + 0x150);

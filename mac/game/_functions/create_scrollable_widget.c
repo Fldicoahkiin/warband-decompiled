@@ -1,10 +1,10 @@
 // create_scrollable_widget(rglContainer_widget*, rglString const&, rglScrollbar_widget*)  macOS 0x100935494
 
-long * FUN_100935494(long param_1,undefined8 param_2,long param_3)
+long * FUN_100935494(long param_1,long param_2,long param_3)
 
 {
   long *plVar1;
-  undefined1 local_200 [8];
+  undefined4 local_200 [2];
   undefined1 *local_1f8;
   undefined1 local_1e8 [128];
   undefined1 local_168 [8];

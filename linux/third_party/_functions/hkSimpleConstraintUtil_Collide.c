@@ -1,7 +1,7 @@
 // _hkSimpleConstraintUtil_Collide  Linux 0x12dae80
 
-void hkSimpleConstraintUtil_Collide
-               (long param_1,float *param_2,undefined8 param_3,undefined8 param_4)
+float hkSimpleConstraintUtil_Collide
+                (long param_1,float *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   float fVar1;
@@ -65,7 +65,7 @@ void hkSimpleConstraintUtil_Collide
     hkpCheckKeycode();
     hkpProcessFlyingColors(&HK_flyingcolors_constraintutil);
     if (HK_flyingcolors_constraintutil == '\0') {
-      return;
+      return 0.0;
     }
   }
   uVar8 = SUB84(local_48,0);
@@ -75,7 +75,7 @@ void hkSimpleConstraintUtil_Collide
     fVar15 = param_2[4];
     local_48._0_4_ = fVar35;
     if (fVar15 <= fVar35) {
-      return;
+      return 0.0;
     }
   }
   else {
@@ -282,6 +282,6 @@ void hkSimpleConstraintUtil_Collide
     *(bool *)(param_2 + 6) = iVar7 != 0 || bVar6;
   }
   hkSimpleConstraintUtil_applyImpulse(param_1,&local_38,param_3,param_4);
-  return;
+  return local_38;
 }
 

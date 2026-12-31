@@ -20,7 +20,7 @@ void FUN_100a1eb98(long *param_1,char *param_2)
     cVar1 = '\x01';
     if (param_1[0x3e] == 0) {
       FUN_100ab16ee(&local_c0,"white_plane");
-      uVar2 = FUN_100a5d7b0(&DAT_10384ba20,&local_c0);
+      uVar2 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_c0);
       uVar2 = FUN_1008d7db0(uVar2);
       if (local_b8 != local_a8) {
         _free(local_b8);

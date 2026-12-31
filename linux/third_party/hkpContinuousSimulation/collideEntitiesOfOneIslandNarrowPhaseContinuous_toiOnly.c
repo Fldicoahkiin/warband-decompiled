@@ -18,6 +18,7 @@ hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly
   undefined8 uVar6;
   int iVar7;
   undefined8 *puVar8;
+  void *extraout_RAX;
   long lVar9;
   int iVar10;
   long lVar11;
@@ -49,7 +50,8 @@ hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly
     local_3108 = *(void **)(phVar5 + 0x18);
     if ((*(int *)(phVar5 + 0x10) < (int)local_30ec) ||
        (*(ulong *)(phVar5 + 0x20) < (ulong)((long)(int)local_30ec + (long)local_3108))) {
-      local_3108 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar5,local_30ec);
+      hkLifoAllocator::allocateFromNewSlab(phVar5,local_30ec);
+      local_3108 = extraout_RAX;
     }
     else {
       *(long *)(phVar5 + 0x18) = (long)(int)local_30ec + (long)local_3108;

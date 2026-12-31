@@ -36,9 +36,9 @@ widget_create_transparent_button
   if (((fVar1 == -1.0) && (*param_5 == -1.0)) && (*param_6 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ee3340 to 00ee3344 has its CatchHandler @ 00ee33f6 */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ee335d to 00ee3361 has its CatchHandler @ 00ee33ec */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00ee3368 to 00ee336c has its CatchHandler @ 00ee33e7 */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

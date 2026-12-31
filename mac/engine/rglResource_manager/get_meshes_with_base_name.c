@@ -1,6 +1,6 @@
 // rglResource_manager::get_meshes_with_base_name(rglString const&)  macOS 0x100a5e1f0
 
-void FUN_100a5e1f0(undefined8 *param_1)
+void FUN_100a5e1f0(undefined8 *param_1,long param_2)
 
 {
   uint uVar1;
@@ -24,7 +24,7 @@ void FUN_100a5e1f0(undefined8 *param_1)
   undefined1 *local_160;
   undefined8 local_158;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   char ****local_c8;
   uint local_bc;
   char ***local_b8 [16];
@@ -35,7 +35,7 @@ void FUN_100a5e1f0(undefined8 *param_1)
   param_1[1] = 0;
   *param_1 = 0;
   local_178 = param_1;
-  FUN_100ab1754(local_d0);
+  FUN_100ab1754(local_d0,param_2);
   uVar2 = local_bc;
   ppppcVar7 = local_c8;
   if ((DAT_1014b3798 != 0) && (0 < (int)local_bc)) {

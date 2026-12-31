@@ -2,9 +2,11 @@
 
 /* nv_dds::CDDSImage::swap(void*, void*, unsigned int) */
 
-void __thiscall nv_dds::CDDSImage::swap(CDDSImage *this,void *param_1,void *param_2,uint param_3)
+undefined4 __thiscall
+nv_dds::CDDSImage::swap(CDDSImage *this,void *param_1,void *param_2,uint param_3)
 
 {
+  undefined4 extraout_EAX;
   void *__dest;
   ulong uVar1;
   ulong uVar2;
@@ -31,7 +33,7 @@ void __thiscall nv_dds::CDDSImage::swap(CDDSImage *this,void *param_1,void *para
     memcpy(param_2,__dest,uVar2);
     if (local_30 == *(long *)(in_FS_OFFSET + 0x28)) {
       operator_delete__(__dest);
-      return;
+      return extraout_EAX;
     }
     goto LAB_010ef119;
   }
@@ -120,7 +122,7 @@ LAB_010eef66:
     }
   }
   if (local_30 == *(long *)(in_FS_OFFSET + 0x28)) {
-    return;
+    return 0;
   }
 LAB_010ef119:
                     /* WARNING: Subroutine does not return */

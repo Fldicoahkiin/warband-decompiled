@@ -1,13 +1,17 @@
 // rglMatrix_frame::transform_to_parent(rglVec3 const&) const  Windows 0x40f400
 
-void __thiscall FUN_0040f400(float *param_1,float *param_2,float *param_3)
+float * __thiscall FUN_0040f400(void *this,float *param_1,float *param_2)
 
 {
-  *param_2 = param_1[8] * param_3[2] + *param_3 * *param_1 + param_1[4] * param_3[1] + param_1[0xc];
-  param_2[1] = param_1[9] * param_3[2] + param_1[5] * param_3[1] + param_1[1] * *param_3 +
-               param_1[0xd];
-  param_2[2] = param_1[10] * param_3[2] + param_1[6] * param_3[1] + param_1[2] * *param_3 +
-               param_1[0xe];
-  return;
+  *param_1 = *(float *)((int)this + 0x20) * param_2[2] +
+             *param_2 * *(float *)this + *(float *)((int)this + 0x10) * param_2[1] +
+             *(float *)((int)this + 0x30);
+  param_1[1] = *(float *)((int)this + 0x24) * param_2[2] +
+               *(float *)((int)this + 0x14) * param_2[1] + *(float *)((int)this + 4) * *param_2 +
+               *(float *)((int)this + 0x34);
+  param_1[2] = *(float *)((int)this + 0x28) * param_2[2] +
+               *(float *)((int)this + 0x18) * param_2[1] + *(float *)((int)this + 8) * *param_2 +
+               *(float *)((int)this + 0x38);
+  return param_1;
 }
 

@@ -167,7 +167,7 @@ rglOpenGL_effect::SetScriptShaderParam
       pvVar10 = memmove(pvVar10,local_128,uVar14);
     }
     local_50 = (void *)(uVar14 + (long)pvVar10);
-    std::__cxx11::string::swap((string *)&local_b8);
+    std::__cxx11::string::swap(&local_b8,(string *)&local_78);
     local_88 = local_48;
     local_90 = (long)local_50;
     pvVar5 = local_58;

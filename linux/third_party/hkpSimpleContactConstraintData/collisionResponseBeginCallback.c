@@ -12,10 +12,10 @@ hkpSimpleContactConstraintData::collisionResponseBeginCallback
 
 {
   ushort uVar1;
-  hkContactPoint *this_00;
+  hkpCenterOfMassChangerModifierConstraintAtom *this_00;
   
-  this_00 = *(hkContactPoint **)(*(long *)(this + 0x38) + 0x20);
-  if (this_00 == (hkContactPoint *)0x0) {
+  this_00 = *(hkpCenterOfMassChangerModifierConstraintAtom **)(*(long *)(this + 0x38) + 0x20);
+  if (this_00 == (hkpCenterOfMassChangerModifierConstraintAtom *)0x0) {
     return;
   }
   uVar1 = *(ushort *)this_00;
@@ -26,32 +26,30 @@ joined_r0x012983d8:
   do {
     if (uVar1 == 0x20) {
       hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback
-                (this_00,(hkpSimpleConstraintInfoInitInput *)param_1,(hkpBodyVelocity *)param_2,
-                 (hkpSimpleConstraintInfoInitInput *)param_3,(hkpBodyVelocity *)param_4);
+                ((hkContactPoint *)this_00,(hkpSimpleConstraintInfoInitInput *)param_1,
+                 (hkpBodyVelocity *)param_2,(hkpSimpleConstraintInfoInitInput *)param_3,
+                 (hkpBodyVelocity *)param_4);
     }
     else if (uVar1 < 0x21) {
       if (uVar1 == 0x1f) {
         hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback
-                  (this_00,(hkpSimpleConstraintInfoInitInput *)param_1,(hkpBodyVelocity *)param_2,
-                   (hkpSimpleConstraintInfoInitInput *)param_3,(hkpBodyVelocity *)param_4);
+                  (this_00,param_1,param_2,param_3,param_4,param_5);
       }
     }
     else if (uVar1 == 0x22) {
       hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback
-                (this_00,(hkpSimpleConstraintInfoInitInput *)param_1,(hkpBodyVelocity *)param_2,
-                 (hkpSimpleConstraintInfoInitInput *)param_3,(hkpBodyVelocity *)param_4);
+                (this_00,param_1,param_2,param_3,param_4,param_5);
     }
     else if (uVar1 == 0x24) break;
-    this_00 = *(hkContactPoint **)(this_00 + 0x18);
+    this_00 = *(hkpCenterOfMassChangerModifierConstraintAtom **)(this_00 + 0x18);
     uVar1 = *(ushort *)this_00;
     if (uVar1 < 0x1f) {
       return;
     }
   } while( true );
   hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback
-            ((hkpCenterOfMassChangerModifierConstraintAtom *)this_00,param_1,param_2,param_3,param_4
-             ,param_5);
-  this_00 = *(hkContactPoint **)(this_00 + 0x18);
+            (this_00,param_1,param_2,param_3,param_4,param_5);
+  this_00 = *(hkpCenterOfMassChangerModifierConstraintAtom **)(this_00 + 0x18);
   uVar1 = *(ushort *)this_00;
   goto joined_r0x012983d8;
 }

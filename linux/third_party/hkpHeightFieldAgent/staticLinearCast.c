@@ -34,6 +34,7 @@ void hkpHeightFieldAgent::staticLinearCast
   float fVar24;
   int iVar25;
   ulong uVar26;
+  void *extraout_RAX;
   float *pfVar27;
   uint uVar28;
   undefined8 *in_FS_OFFSET;
@@ -111,7 +112,8 @@ void hkpHeightFieldAgent::staticLinearCast
   local_138 = *(void **)(phVar6 + 0x18);
   if ((*(int *)(phVar6 + 0x10) < (int)uVar28) ||
      (uVar26 = (long)local_138 + (long)(int)uVar28, *(ulong *)(phVar6 + 0x20) < uVar26)) {
-    local_138 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,uVar28);
+    hkLifoAllocator::allocateFromNewSlab(phVar6,uVar28);
+    local_138 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = uVar26;

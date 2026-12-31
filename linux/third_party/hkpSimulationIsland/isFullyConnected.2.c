@@ -8,6 +8,7 @@ undefined4 __thiscall hkpSimulationIsland::isFullyConnected(hkpSimulationIsland 
   int iVar1;
   hkLifoAllocator *phVar2;
   undefined4 uVar3;
+  void *extraout_RAX;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
   void *local_48;
@@ -20,7 +21,8 @@ undefined4 __thiscall hkpSimulationIsland::isFullyConnected(hkpSimulationIsland 
   local_48 = *(void **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < (int)uVar4) ||
      (*(ulong *)(phVar2 + 0x20) < (ulong)((long)(int)uVar4 + (long)local_48))) {
-    local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar4);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,uVar4);
+    local_48 = extraout_RAX;
   }
   else {
     *(long *)(phVar2 + 0x18) = (long)(int)uVar4 + (long)local_48;

@@ -9,25 +9,24 @@ void __thiscall FUN_0055af50(int param_1,uint *param_2)
   char cVar4;
   uint uVar5;
   int iVar6;
-  undefined1 local_11 [17];
+  undefined1 auStack_9 [9];
   
   iVar6 = DAT_008b82a0;
   uVar5 = *param_2;
-  local_11[0] = 1;
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar5) {
-    FUN_00455da0("Hash vector failed at index %d",uVar5);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar5);
   }
   uVar5 = FUN_004a1f70(uVar5);
   cVar4 = FUN_00541eb0(*(int *)(param_1 + 0x5330) + 4,
                        *(int *)(*(int *)(*(int *)(iVar6 + 0x140b8) + ((int)uVar5 >> 4) * 4) + 0x5330
-                               + (uVar5 & 0xf) * 0x5d28) + 4,local_11);
+                               + (uVar5 & 0xf) * 0x5d28) + 4,auStack_9);
   if (cVar4 != '\0') {
     *(undefined4 *)(param_1 + 0x5354) = 2;
     *(uint *)(param_1 + 0x5364) = *param_2;
     iVar6 = DAT_008b82a0;
     uVar5 = *param_2;
     if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar5) {
-      FUN_00455da0("Hash vector failed at index %d",uVar5);
+      FUN_00455da0("Hash vector failed at index %d",(char)uVar5);
     }
     uVar5 = FUN_004a1f70(uVar5);
     if (*(int *)(param_1 + 0x5340) !=

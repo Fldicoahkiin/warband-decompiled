@@ -21,7 +21,7 @@ void FUN_1008cd800(long param_1,long *param_2,long *param_3,undefined8 param_4,l
   float local_204;
   float local_200;
   float local_1fc;
-  undefined1 local_1f8 [64];
+  float local_1f8 [16];
   ulong local_1b8;
   ulong uStack_1b0;
   undefined4 local_1a8;
@@ -50,7 +50,7 @@ void FUN_1008cd800(long param_1,long *param_2,long *param_3,undefined8 param_4,l
   }
   plVar4 = (long *)*param_2;
   plVar5 = (long *)*param_3;
-  FUN_100804800(local_1f8,param_2[2],param_3[2]);
+  FUN_100804800(local_1f8,(float *)param_2[2],(float *)param_3[2]);
   local_1a8 = 1;
   local_1b8 = (ulong)*(byte *)(param_1 + 0x20) | (ulong)*(byte *)(param_1 + 0x21) << 0x20;
   uStack_1b0 = (ulong)(*(byte *)(param_1 + 0x22) & 0xf) |

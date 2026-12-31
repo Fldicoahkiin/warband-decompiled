@@ -98,7 +98,7 @@ LAB_0044c375:
   *(undefined4 *)(param_2 + 0x1d0) = *(undefined4 *)(param_1 + 0x7c);
   *(undefined4 *)(param_2 + 0x1d4) = *(undefined4 *)(param_1 + 0x80);
   *(undefined4 *)(param_2 + 0x1d8) = *(undefined4 *)(param_1 + 0x84);
-  FUN_00417b70();
+  FUN_00417b70((char *)(param_2 + 0x78));
   FUN_0042f7f0(param_2);
   if (*(int *)(param_1 + 0xf0) - *(int *)(param_1 + 0xec) >> 2 != 0) {
     do {
@@ -405,14 +405,15 @@ LAB_0044cb2b:
       local_1e0 = --fStack_190;
       fStack_194 = local_1e4;
       fStack_190 = local_1e0;
+      iVar9 = *(int *)(param_2 + 0x38);
       pfVar12 = afStack_1a8;
-      pfVar14 = (float *)(*(int *)(param_2 + 0x38) + 0x140);
-      for (iVar9 = 0x10; iVar9 != 0; iVar9 = iVar9 + -1) {
+      pfVar14 = (float *)(iVar9 + 0x140);
+      for (iVar16 = 0x10; iVar16 != 0; iVar16 = iVar16 + -1) {
         *pfVar14 = *pfVar12;
         pfVar12 = pfVar12 + 1;
         pfVar14 = pfVar14 + 1;
       }
-      FUN_00417b70();
+      FUN_00417b70((char *)(iVar9 + 0x78));
       iVar9 = *(int *)(param_2 + 0x38);
       *(undefined4 *)(iVar9 + 0x1bc) = *(undefined4 *)(param_1 + 0x68);
       *(undefined4 *)(iVar9 + 0x1c0) = *(undefined4 *)(param_1 + 0x6c);

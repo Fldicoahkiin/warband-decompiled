@@ -7,24 +7,26 @@ undefined8 hkString::endsWith(char *param_1,char *param_2)
 {
   long lVar1;
   int iVar2;
-  int iVar3;
-  ulong uVar4;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  ulong uVar5;
   
-  iVar2 = strLen(param_1);
-  iVar3 = strLen(param_2);
-  if (iVar3 <= iVar2) {
-    if (iVar3 < 1) {
+  uVar3 = strLen(param_1);
+  uVar4 = strLen(param_2);
+  iVar2 = (int)uVar4;
+  if (iVar2 <= (int)uVar3) {
+    if (iVar2 < 1) {
       return 1;
     }
-    if (param_1[iVar2 - iVar3] == *param_2) {
-      uVar4 = 0;
+    if (param_1[(int)uVar3 - iVar2] == *param_2) {
+      uVar5 = 0;
       do {
-        if (uVar4 == iVar3 - 1) {
+        if (uVar5 == iVar2 - 1) {
           return 1;
         }
-        lVar1 = uVar4 + 1;
-        uVar4 = uVar4 + 1;
-      } while ((param_1 + (iVar2 - iVar3))[lVar1] == param_2[uVar4]);
+        lVar1 = uVar5 + 1;
+        uVar5 = uVar5 + 1;
+      } while ((param_1 + ((int)uVar3 - iVar2))[lVar1] == param_2[uVar5]);
     }
   }
   return 0;

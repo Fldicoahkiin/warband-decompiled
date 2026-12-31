@@ -31,7 +31,7 @@ long * FUN_100935928(float param_1,undefined4 param_2,float param_3,undefined8 p
     _free(local_c0);
   }
   FUN_100ab16ee(local_c8,"left_arrow_hl");
-  uVar2 = FUN_100a5d7b0(&DAT_10384ba20,local_c8);
+  uVar2 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_c8);
   uVar2 = FUN_1008d7db0(uVar2);
   if (local_c0 != local_b0) {
     _free(local_c0);

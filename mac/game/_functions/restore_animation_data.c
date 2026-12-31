@@ -1,6 +1,7 @@
 // restore_animation_data()  macOS 0x1009230eb
 
-void FUN_1009230eb(void)
+void FUN_1009230eb(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   void *pvVar1;
@@ -9,15 +10,21 @@ void FUN_1009230eb(void)
   char cVar4;
   ulong uVar5;
   ulong *puVar6;
-  long lVar7;
-  undefined8 ****ppppuVar8;
-  long lVar9;
-  ulong uVar10;
+  undefined8 uVar7;
+  long lVar8;
+  undefined8 extraout_RDX;
+  undefined8 ****ppppuVar9;
+  long lVar10;
   ulong uVar11;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  ulong uVar12;
+  undefined8 extraout_XMM0_Qa;
+  undefined1 in_stack_fffffffffffffd38;
   undefined1 local_2c0 [8];
   undefined1 *local_2b8;
   undefined1 local_2a8 [128];
-  undefined1 local_228 [8];
+  undefined4 local_228 [2];
   undefined8 ****local_220 [2];
   undefined8 ***local_210 [16];
   undefined **local_190;
@@ -39,6 +46,7 @@ void FUN_1009230eb(void)
   
   local_38 = *(long *)PTR____stack_chk_guard_100c10798;
   local_178 = 0x80;
+  uVar7 = 0;
   local_170[0] = 0;
   local_188 = 0;
   local_d0 = 0x80;
@@ -53,52 +61,54 @@ void FUN_1009230eb(void)
   local_190 = &PTR_FUN_1012c2848;
   local_180 = local_170;
   local_d8 = local_c8;
-  FUN_100ab1754(local_228,&DAT_103839490);
+  FUN_100ab1754(local_228,0x103839490);
   FUN_100ab16ee(local_2c0,"actions.txt");
   FUN_100ab192e(local_228,local_2c0);
   if (local_2b8 != local_2a8) {
     _free(local_2b8);
   }
-  ppppuVar8 = local_220[0];
+  ppppuVar9 = local_220[0];
   if (local_220[0] == (undefined8 ****)0x0) {
-    ppppuVar8 = local_220;
+    ppppuVar9 = local_220;
   }
-  cVar4 = FUN_100923420(&local_190,ppppuVar8);
-  lVar7 = (long)DAT_102826208;
+  cVar4 = FUN_100923420(&local_190,ppppuVar9);
+  lVar8 = (long)DAT_102826208;
   if (cVar4 == '\0') {
                     /* WARNING: Subroutine does not return */
-    FUN_100a66ea3("Unable to open %s",ppppuVar8);
+    FUN_100a66ea3(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                  "Unable to open %s",ppppuVar9,extraout_RDX,uVar7,in_R8,in_R9,
+                  in_stack_fffffffffffffd38);
   }
   if (DAT_102826208 != (ulong *)0x0) {
     pvVar1 = (void *)((long)DAT_102826208 + -8);
     if (*(long *)((long)DAT_102826208 + -8) != 0) {
-      lVar9 = *(long *)((long)DAT_102826208 + -8) * 0x148;
+      lVar10 = *(long *)((long)DAT_102826208 + -8) * 0x148;
       do {
-        FUN_100923494(lVar7 + -0x148 + lVar9);
-        lVar9 = lVar9 + -0x148;
-      } while (lVar9 != 0);
+        FUN_100923494(lVar8 + -0x148 + lVar10);
+        lVar10 = lVar10 + -0x148;
+      } while (lVar10 != 0);
     }
     operator_delete__(pvVar1);
   }
   (*(code *)local_190[0x11])(&local_190,&DAT_102826210);
   iVar3 = DAT_102826210;
-  uVar11 = (ulong)DAT_102826210;
+  uVar12 = (ulong)DAT_102826210;
   auVar2._8_8_ = 0;
-  auVar2._0_8_ = uVar11;
+  auVar2._0_8_ = uVar12;
   uVar5 = SUB168(auVar2 * ZEXT816(0x148),0);
-  uVar10 = uVar5 + 8;
+  uVar11 = uVar5 + 8;
   if (0xfffffffffffffff7 < uVar5) {
-    uVar10 = 0xffffffffffffffff;
+    uVar11 = 0xffffffffffffffff;
   }
   if (SCARRY1(SUB168(auVar2 * ZEXT816(0x148),8) != 0,'\x7f')) {
-    uVar10 = 0xffffffffffffffff;
+    uVar11 = 0xffffffffffffffff;
   }
-  puVar6 = operator_new__(uVar10);
-  *puVar6 = uVar11;
+  puVar6 = operator_new__(uVar11);
+  *puVar6 = uVar12;
   DAT_102826208 = puVar6 + 1;
   if (iVar3 != 0) {
     puVar6 = puVar6 + 0x19;
-    lVar7 = uVar11 * 0x148;
+    lVar8 = uVar12 * 0x148;
     do {
       puVar6[-0x17] = (ulong)(puVar6 + -0x15);
       puVar6[-0x16] = 0x80;
@@ -110,16 +120,16 @@ void FUN_1009230eb(void)
       *(undefined4 *)(puVar6 + -3) = 0;
       puVar6[-5] = 0;
       puVar6 = puVar6 + 0x29;
-      lVar7 = lVar7 + -0x148;
-    } while (lVar7 != 0);
+      lVar8 = lVar8 + -0x148;
+    } while (lVar8 != 0);
     if ((0 < iVar3) && (FUN_1009234e1(&local_190), 1 < DAT_102826210)) {
-      lVar9 = 1;
-      lVar7 = 0x148;
+      lVar10 = 1;
+      lVar8 = 0x148;
       do {
-        FUN_1009234e1(&local_190,(long)DAT_102826208 + lVar7);
-        lVar9 = lVar9 + 1;
-        lVar7 = lVar7 + 0x148;
-      } while (lVar9 < DAT_102826210);
+        FUN_1009234e1(&local_190,(long)DAT_102826208 + lVar8);
+        lVar10 = lVar10 + 1;
+        lVar8 = lVar8 + 0x148;
+      } while (lVar10 < DAT_102826210);
     }
   }
   local_40 = 1;

@@ -11,6 +11,7 @@ void __thiscall FUN_00594050(int param_1,float param_2)
   int iVar4;
   undefined4 uVar5;
   undefined4 *puVar6;
+  char *this;
   undefined4 *puVar7;
   float10 fVar8;
   float local_68;
@@ -172,11 +173,11 @@ void __thiscall FUN_00594050(int param_1,float param_2)
   param_2 = 1.5707964;
   local_8 = *(float *)(param_1 + 0x3dc);
   local_4 = *(undefined4 *)(param_1 + 0x3e0);
-  FUN_00423c90(&param_2);
+  FUN_00423c90(local_40,&param_2);
   param_2 = -*(float *)(param_1 + 0x3f4);
   FUN_00423dd0(&param_2);
   param_2 = -*(float *)(param_1 + 0x3f8);
-  FUN_00423c90(&param_2);
+  FUN_00423c90(local_40,&param_2);
   local_10 = local_20 * *(float *)(param_1 + 0x3fc) + local_10;
   local_c = local_c + local_1c * *(float *)(param_1 + 0x3fc);
   local_8 = local_18 * *(float *)(param_1 + 0x3fc) + local_8;
@@ -207,6 +208,7 @@ void __thiscall FUN_00594050(int param_1,float param_2)
   *(float *)(iVar4 + 0x100) = (float)fVar8;
   *(undefined4 *)(iVar4 + 0x104) = uVar5;
   *(float *)(iVar4 + 0x10c) = param_2;
+  this = (char *)(param_1 + 0x2ac);
   puVar6 = local_40;
   puVar7 = (undefined4 *)(param_1 + 0x374);
   for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
@@ -214,15 +216,14 @@ void __thiscall FUN_00594050(int param_1,float param_2)
     puVar6 = puVar6 + 1;
     puVar7 = puVar7 + 1;
   }
-  FUN_00417b70();
+  FUN_00417b70(this);
   param_2 = _DAT_0086cd88 / _DAT_0086cd8c;
-  FUN_005890f0(0x3f32b8c2,param_2,0x3e4ccccd,0x43960000);
-  puVar6 = (undefined4 *)(param_1 + 0x2ac);
-  puVar7 = (undefined4 *)(*(int *)(param_1 + 0x140) + 0x34c);
+  FUN_005890f0(this,0x3f32b8c2,param_2,0.2,0x43960000);
+  puVar6 = (undefined4 *)(*(int *)(param_1 + 0x140) + 0x34c);
   for (iVar4 = 0x4a; iVar3 = DAT_00dd7f94, iVar4 != 0; iVar4 = iVar4 + -1) {
-    *puVar7 = *puVar6;
+    *puVar6 = *(undefined4 *)this;
+    this = this + 4;
     puVar6 = puVar6 + 1;
-    puVar7 = puVar7 + 1;
   }
   local_50 = -local_20;
   local_4c = -local_1c;

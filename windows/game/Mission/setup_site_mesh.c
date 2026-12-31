@@ -27,8 +27,8 @@ void FUN_004f41f0(int param_1,undefined4 param_2,undefined4 *param_3)
   if (local_c != 0) {
     FUN_00624159(local_c);
   }
-  uVar4 = FUN_00452f30();
-  FUN_00455da0("Error unable to find interior mesh %s",uVar4);
+  cVar2 = FUN_00452f30();
+  FUN_00455da0("Error unable to find interior mesh %s",cVar2);
   *param_3 = 0;
   param_3 = (undefined4 *)0x47c35000;
   (**(code **)(*piVar3 + 0x18))(&param_3,1);

@@ -4,7 +4,7 @@ void __thiscall FUN_00500270(undefined4 *param_1,int param_2)
 
 {
   char *pcVar1;
-  undefined4 uVar2;
+  undefined4 *puVar2;
   int iVar3;
   uint uVar4;
   int iVar5;
@@ -12,7 +12,8 @@ void __thiscall FUN_00500270(undefined4 *param_1,int param_2)
   int iVar7;
   int local_12c;
   int local_128;
-  int local_124 [4];
+  int local_124;
+  undefined4 local_120 [3];
   int local_114;
   undefined1 local_90 [144];
   
@@ -25,7 +26,7 @@ void __thiscall FUN_00500270(undefined4 *param_1,int param_2)
   param_1[5] = 0;
   local_12c = *(int *)(param_2 + 0xc);
   iVar5 = 0;
-  FUN_00452e40();
+  FUN_00452e40(local_120);
   local_128 = 0;
   pcVar1 = (char *)FUN_00452f80(0);
   if ((*pcVar1 == '0') &&
@@ -36,12 +37,12 @@ void __thiscall FUN_00500270(undefined4 *param_1,int param_2)
   }
   if (iVar6 < local_12c) {
     while (iVar5 < 6) {
-      local_124[0] = local_12c + -8;
+      local_124 = local_12c + -8;
       if (local_12c + -8 < iVar6) {
-        local_124[0] = iVar6;
+        local_124 = iVar6;
       }
-      uVar2 = FUN_00453c40(local_90,local_124,&local_12c);
-      FUN_00452fb0(uVar2);
+      puVar2 = (undefined4 *)FUN_00453c40(local_90,&local_124,&local_12c);
+      FUN_00452fb0(local_120,puVar2);
       FUN_00452ed0();
       iVar7 = 0;
       iVar6 = 0;

@@ -21,7 +21,7 @@ void __fastcall FUN_00450be0(int param_1)
         FUN_004509b0(0);
       }
     }
-    FMOD::System::set3DSettings(*(float *)(param_1 + 0xe58),1.0,1.0);
+    FMOD::System::set3DSettings(*(void **)(param_1 + 0xe58),1.0,1.0,1.0);
   }
   return;
 }

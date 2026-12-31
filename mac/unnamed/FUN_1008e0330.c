@@ -18,7 +18,7 @@ void FUN_1008e0330(long *param_1,undefined8 *param_2)
     lVar3 = param_2[1];
     do {
       *(undefined4 *)(lVar3 + -0xb8) = *(undefined4 *)(lVar4 + -0xb8);
-      FUN_100ab1754(lVar3 + -0xb0,lVar4 + -0xb0);
+      FUN_100ab1754((undefined4 *)(lVar3 + -0xb0),lVar4 + -0xb0);
       *(undefined4 *)(lVar3 + -8) = *(undefined4 *)(lVar4 + -8);
       uVar2 = *(undefined8 *)(lVar4 + -0x18);
       puVar1 = (undefined8 *)(lVar4 + -0x10);

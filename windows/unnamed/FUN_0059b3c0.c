@@ -5,10 +5,10 @@ undefined1 * __fastcall FUN_0059b3c0(undefined1 *param_1)
 {
   int iVar1;
   
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)(param_1 + 4));
+  FUN_00452e40((undefined4 *)(param_1 + 0x94));
+  FUN_00452e40((undefined4 *)(param_1 + 0x124));
+  FUN_00452e40((undefined4 *)(param_1 + 0x1b4));
   iVar1 = 0;
   do {
     *(undefined4 *)(param_1 + iVar1 * 8 + 0x2d0) = 0xffffffff;

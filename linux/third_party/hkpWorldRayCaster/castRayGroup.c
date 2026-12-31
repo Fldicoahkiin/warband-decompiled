@@ -18,8 +18,9 @@ hkpWorldRayCaster::castRayGroup
   int iVar7;
   hkpWorldRayCastInput *phVar8;
   hkpWorldRayCastInput *phVar9;
-  char *pcVar10;
-  hkpWorldRayCastInput *phVar11;
+  char *extraout_RAX;
+  hkpWorldRayCastInput *phVar10;
+  char *pcVar11;
   hkpWorldRayCastInput *phVar12;
   undefined8 *in_FS_OFFSET;
   undefined1 auVar13 [16];
@@ -29,11 +30,11 @@ hkpWorldRayCaster::castRayGroup
   
   lVar2 = *(long *)*in_FS_OFFSET;
   phVar12 = *(hkpWorldRayCastInput **)(lVar2 + 8);
-  phVar11 = param_2;
+  phVar10 = param_2;
   if (phVar12 < *(hkpWorldRayCastInput **)(lVar2 + 0x18)) {
     *(char **)phVar12 = "TtRayCastGroup";
     uVar5 = rdtsc();
-    phVar11 = (hkpWorldRayCastInput *)(uVar5 >> 0x20);
+    phVar10 = (hkpWorldRayCastInput *)(uVar5 >> 0x20);
     *(int *)(phVar12 + 8) = (int)uVar5;
     phVar12 = phVar12 + 0x10;
     *(hkpWorldRayCastInput **)(lVar2 + 8) = phVar12;
@@ -45,44 +46,45 @@ hkpWorldRayCaster::castRayGroup
     phVar8 = param_2 + 0x30;
     do {
       phVar9 = phVar8 + 0x30;
-      phVar11 = phVar8 + -(long)param_2;
-      auVar14 = minps(local_58,*(undefined1 (*) [16])(param_2 + 0x10 + (long)phVar11));
-      auVar13 = maxps(local_48,*(undefined1 (*) [16])(param_2 + 0x10 + (long)phVar11));
+      phVar10 = phVar8 + -(long)param_2;
+      auVar14 = minps(local_58,*(undefined1 (*) [16])(param_2 + 0x10 + (long)phVar10));
+      auVar13 = maxps(local_48,*(undefined1 (*) [16])(param_2 + 0x10 + (long)phVar10));
       local_58 = minps(auVar14,*(undefined1 (*) [16])phVar8);
       local_48 = maxps(auVar13,*(undefined1 (*) [16])phVar8);
       phVar8 = phVar9;
     } while (phVar9 != phVar12);
   }
-  iVar7 = (**(code **)(*(long *)param_1 + 0xe0))(param_1,phVar12,phVar11);
+  iVar7 = (**(code **)(*(long *)param_1 + 0xe0))(param_1,phVar12,phVar10);
   uVar1 = iVar7 + 0x7fU & 0xffffff80;
   phVar3 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  pcVar10 = *(char **)(phVar3 + 0x18);
-  if ((*(int *)(phVar3 + 0x10) < (int)uVar1) || (*(char **)(phVar3 + 0x20) < pcVar10 + (int)uVar1))
+  pcVar11 = *(char **)(phVar3 + 0x18);
+  if ((*(int *)(phVar3 + 0x10) < (int)uVar1) || (*(char **)(phVar3 + 0x20) < pcVar11 + (int)uVar1))
   {
-    pcVar10 = (char *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar1);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,uVar1);
+    pcVar11 = extraout_RAX;
   }
   else {
-    *(char **)(phVar3 + 0x18) = pcVar10 + (int)uVar1;
+    *(char **)(phVar3 + 0x18) = pcVar11 + (int)uVar1;
   }
-  (**(code **)(*(long *)param_1 + 0xe8))(param_1,local_58,pcVar10);
+  (**(code **)(*(long *)param_1 + 0xe8))(param_1,local_58,pcVar11);
   if (0 < param_3) {
     phVar12 = param_2;
-    phVar11 = param_2 + 0x30;
+    phVar10 = param_2 + 0x30;
     while( true ) {
-      castRay(this,param_1,phVar12,param_4,pcVar10,param_5);
+      castRay(this,param_1,phVar12,param_4,pcVar11,param_5);
       param_5 = param_5 + param_6;
-      if (phVar11 == param_2 + ((ulong)(param_3 - 1) * 3 + 3) * 0x10) break;
-      phVar12 = phVar11;
-      phVar11 = phVar11 + 0x30;
+      if (phVar10 == param_2 + ((ulong)(param_3 - 1) * 3 + 3) * 0x10) break;
+      phVar12 = phVar10;
+      phVar10 = phVar10 + 0x30;
     }
   }
   phVar3 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  if (((*(int *)(phVar3 + 0x10) < (int)uVar1) || (*(char **)(phVar3 + 0x18) != pcVar10 + (int)uVar1)
-      ) || (pcVar10 == *(char **)(phVar3 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar3,pcVar10,uVar1);
+  if (((*(int *)(phVar3 + 0x10) < (int)uVar1) || (*(char **)(phVar3 + 0x18) != pcVar11 + (int)uVar1)
+      ) || (pcVar11 == *(char **)(phVar3 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar3,pcVar11,uVar1);
   }
   else {
-    *(char **)(phVar3 + 0x18) = pcVar10;
+    *(char **)(phVar3 + 0x18) = pcVar11;
   }
   lVar2 = *(long *)*in_FS_OFFSET;
   puVar4 = *(undefined8 **)(lVar2 + 8);

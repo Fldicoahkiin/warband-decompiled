@@ -1,6 +1,6 @@
 // hkpMeshWeldingUtility::calcAngleFromVertices(hkVector4f const*, float&, float&)  Windows 0x682440
 
-void FUN_00682440(float *param_1,float *param_2,float *param_3)
+float FUN_00682440(float *param_1,float *param_2,float *param_3)
 
 {
   float *pfVar1;
@@ -32,7 +32,7 @@ void FUN_00682440(float *param_1,float *param_2,float *param_3)
              local_30 * (fVar5 * fVar3 * local_18 - fVar5 * fVar4 * local_1c);
   fVar2 = local_20 * local_30 + local_1c * local_2c + local_28 * local_18;
   *param_3 = fVar2;
-  FUN_007568b0(*param_2,fVar2);
-  return;
+  fVar6 = (float10)FUN_007568b0(*param_2,fVar2);
+  return (float)fVar6;
 }
 

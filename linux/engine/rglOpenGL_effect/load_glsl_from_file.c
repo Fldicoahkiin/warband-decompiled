@@ -19,7 +19,7 @@ char * __thiscall rglOpenGL_effect::load_glsl_from_file(rglOpenGL_effect *this,c
   locale local_1e0 [48];
   __basic_file<char> local_1b0 [112];
   undefined8 auStack_140 [3];
-  undefined *local_128 [4];
+  undefined1 *local_128 [4];
   byte local_108;
   undefined8 local_50;
   undefined1 local_48;
@@ -34,7 +34,7 @@ char * __thiscall rglOpenGL_effect::load_glsl_from_file(rglOpenGL_effect *this,c
   std::ios_base::ios_base((ios_base *)local_128);
   uVar1 = std::ifstream::VTT._8_8_;
   local_48 = 0;
-  local_128[0] = (undefined *)0x20b00f0;
+  local_128[0] = std::ios::vtable + 0x10;
   local_50 = 0;
   local_47 = 0;
   local_40 = 0;
@@ -46,13 +46,14 @@ char * __thiscall rglOpenGL_effect::load_glsl_from_file(rglOpenGL_effect *this,c
        std::ifstream::VTT._16_8_;
   local_228[1] = (undefined *)0x0;
                     /* try { // try from 00e54e27 to 00e54e2b has its CatchHandler @ 00e550d5 */
-  std::ios::init((streambuf *)((long)local_228 + *(long *)(std::ifstream::VTT._8_8_ + -0x18)));
+  std::ios::init((void *)((long)local_228 + *(long *)(std::ifstream::VTT._8_8_ + -0x18)),
+                 (streambuf *)0x0);
   local_228[0] = &DAT_020aff38;
   local_128[0] = &DAT_020aff60;
                     /* try { // try from 00e54e4d to 00e54e51 has its CatchHandler @ 00e550d3 */
   std::filebuf::filebuf((filebuf *)local_218);
                     /* try { // try from 00e54e64 to 00e54ea2 has its CatchHandler @ 00e55081 */
-  std::ios::init((streambuf *)local_128);
+  std::ios::init(local_128,(streambuf *)local_218);
   lVar2 = std::filebuf::open(local_218,param_1,8);
   if (lVar2 == 0) {
                     /* try { // try from 00e5503a to 00e5503e has its CatchHandler @ 00e55081 */
@@ -71,7 +72,7 @@ char * __thiscall rglOpenGL_effect::load_glsl_from_file(rglOpenGL_effect *this,c
                     /* try { // try from 00e54fbe to 00e5502c has its CatchHandler @ 00e55060 */
     __dest = operator_new__(local_240 + 1);
     strcpy(__dest,local_248);
-    lVar2 = std::filebuf::close();
+    lVar2 = std::filebuf::close(local_218);
     if (lVar2 == 0) {
       std::ios::clear((long)local_228 + *(long *)(local_228[0] + -0x18),
                       *(uint *)((long)auStack_208 + *(long *)(local_228[0] + -0x18)) | 4);
@@ -88,12 +89,12 @@ char * __thiscall rglOpenGL_effect::load_glsl_from_file(rglOpenGL_effect *this,c
   local_228[0] = &DAT_020aff38;
   local_128[0] = &DAT_020aff60;
   local_218[0] = 0x20b0130;
-  std::filebuf::close();
+  std::filebuf::close(local_218);
   std::__basic_file<char>::~__basic_file(local_1b0);
   local_218[0] = 0x20b0050;
   std::locale::~locale(local_1e0);
   *(undefined8 *)((long)local_228 + *(long *)(uVar1 + -0x18)) = std::ifstream::VTT._16_8_;
-  local_128[0] = (undefined *)0x20b00f0;
+  local_128[0] = std::ios::vtable + 0x10;
   std::ios_base::~ios_base((ios_base *)local_128);
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */

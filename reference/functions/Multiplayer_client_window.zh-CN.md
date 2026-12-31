@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Multiplayer_client_window.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 11 个函数，其中 11 个在 macOS 版、8 个在 Windows 版中找到对应。
+共 11 个函数，其中 10 个在 macOS 版、8 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -17,5 +17,5 @@
 | `full_screen()` | [`0xecea60`](../../linux/game/Multiplayer_client_window/full_screen.c) 6 | [`0x10094fe7c`](../../mac/game/Multiplayer_client_window/full_screen.c) 8 ? |  |
 | `join_server(int const&)` | [`0xf34bd0`](../../linux/game/Multiplayer_client_window/join_server.c) 3,414 | [`0x10094fe84`](../../mac/game/Multiplayer_client_window/join_server.c) 3,330 | [`0x5b92a0`](../../windows/game/Multiplayer_client_window/join_server.c) 2,341 |
 | `set_table_size_and_position()` | [`0xf05a20`](../../linux/game/Multiplayer_client_window/set_table_size_and_position.c) 895 | [`0x100950d2a`](../../mac/game/Multiplayer_client_window/set_table_size_and_position.c) 1,110 | [`0x584c00`](../../windows/game/Multiplayer_client_window/set_table_size_and_position.c) 1,116 |
-| `~Multiplayer_client_window()` | [`0xeceff0`](../../linux/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 88 | [`0x10094a752`](../../mac/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 176 ? |  |
-| `~Multiplayer_client_window()` | [`0xed1950`](../../linux/game/Multiplayer_client_window/destroy_Multiplayer_client_window.2.c) 96 | [`0x10094a802`](../../mac/game/Multiplayer_client_window/destroy_Multiplayer_client_window.2.c) 181 ? | [`0x5854a0`](../../windows/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 94 ? |
+| `~Multiplayer_client_window()` | [`0xeceff0`](../../linux/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 88 |  |  |
+| `~Multiplayer_client_window()` | [`0xed1950`](../../linux/game/Multiplayer_client_window/destroy_Multiplayer_client_window.2.c) 96 | [`0x10094a802`](../../mac/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 181 ? | [`0x5854a0`](../../windows/game/Multiplayer_client_window/destroy_Multiplayer_client_window.c) 94 ? |

@@ -12,9 +12,10 @@ void FUN_1007b6d50(undefined8 *param_1,undefined8 param_2,long param_3,long para
   *(undefined4 *)(param_1 + 4) = 0;
   *(undefined4 *)((long)param_1 + 0x24) = 0x80000008;
   param_1[7] = param_2;
-  lVar1 = FUN_1007ce100(1,*(byte *)(param_3 + 0x131),*(byte *)(param_4 + 0x131),
-                        0x3800 / (ulong)(long)(int)(((uint)*(byte *)(param_4 + 0x131) +
-                                                    (uint)*(byte *)(param_3 + 0x131)) * 4 + 0x38));
+  lVar1 = FUN_1007ce100(1,(uint)*(byte *)(param_3 + 0x131),(uint)*(byte *)(param_4 + 0x131),
+                        (short)(0x3800 / (ulong)(long)(int)(((uint)*(byte *)(param_4 + 0x131) +
+                                                            (uint)*(byte *)(param_3 + 0x131)) * 4 +
+                                                           0x38)));
   param_1[8] = lVar1;
   *(undefined2 *)(lVar1 + 0x10) = 0;
   *(undefined2 *)(lVar1 + 0x12) = 3;

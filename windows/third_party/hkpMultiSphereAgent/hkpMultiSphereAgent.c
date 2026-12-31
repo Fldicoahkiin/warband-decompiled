@@ -59,7 +59,7 @@ FUN_0069c750(undefined4 *param_1,int *param_2,int *param_3,int *param_4,undefine
     }
     FUN_00645390(piVar1,iVar10,8);
   }
-  FUN_0066c4e0(0);
+  FUN_0066c4e0(local_30,0);
   FUN_0069a990(param_2[2]);
   local_e4 = param_2;
   iVar10 = 0;

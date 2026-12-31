@@ -19,8 +19,9 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
   hkVector4f *phVar6;
   undefined8 uVar7;
   uint uVar8;
-  hkcdRay *phVar9;
-  ulong uVar10;
+  hkcdRay *extraout_RAX;
+  ulong uVar9;
+  hkcdRay *phVar10;
   hkcdRay *phVar11;
   uint uVar12;
   undefined8 *in_FS_OFFSET;
@@ -36,18 +37,19 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
   
   uVar12 = param_4 * 0x30 + 0x7fU & 0xffffff80;
   phVar3 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  phVar9 = *(hkcdRay **)(phVar3 + 0x18);
+  phVar11 = *(hkcdRay **)(phVar3 + 0x18);
   if ((*(int *)(phVar3 + 0x10) < (int)uVar12) ||
-     (*(hkcdRay **)(phVar3 + 0x20) < phVar9 + (int)uVar12)) {
-    phVar9 = (hkcdRay *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar12);
+     (*(hkcdRay **)(phVar3 + 0x20) < phVar11 + (int)uVar12)) {
+    hkLifoAllocator::allocateFromNewSlab(phVar3,uVar12);
+    phVar11 = extraout_RAX;
   }
   else {
-    *(hkcdRay **)(phVar3 + 0x18) = phVar9 + (int)uVar12;
+    *(hkcdRay **)(phVar3 + 0x18) = phVar11 + (int)uVar12;
   }
   if (0 < param_4) {
-    uVar10 = (ulong)(param_4 - 1) * 0x10;
-    phVar2 = param_3 + uVar10 + 0x10;
-    phVar11 = phVar9;
+    uVar9 = (ulong)(param_4 - 1) * 0x10;
+    phVar2 = param_3 + uVar9 + 0x10;
+    phVar10 = phVar11;
     do {
       fVar13 = *(float *)param_3;
       phVar5 = param_3 + 4;
@@ -64,7 +66,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
       auVar18._8_4_ = fVar15;
       auVar18._12_4_ = 0x3f800000;
       auVar18 = rcpps(in_XMM2,auVar18);
-      phVar1 = phVar9 + (long)(phVar11 + (0x10 - (long)phVar9));
+      phVar1 = phVar11 + (long)(phVar10 + (0x10 - (long)phVar11));
       *(float *)phVar1 = fVar13;
       *(float *)(phVar1 + 4) = fVar14;
       *(float *)(phVar1 + 8) = fVar15;
@@ -90,28 +92,28 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
       auVar17._8_4_ = -(uint)(0.0 <= fVar15);
       auVar17._12_4_ = 0xffffffff;
       uStack_60 = SUB168(auVar16 | auVar4,8);
-      uVar8 = movmskps((int)uVar10,auVar17);
-      uVar10 = ((ulong)(uVar8 & 7) | 0x3f000000) << 0x20;
+      uVar8 = movmskps((int)uVar9,auVar17);
+      uVar9 = ((ulong)(uVar8 & 7) | 0x3f000000) << 0x20;
       local_68 = SUB168(auVar16 | auVar4,0);
-      *(undefined8 *)(phVar9 + (long)(phVar11 + (0x20 - (long)phVar9))) = local_68;
-      *(ulong *)(phVar9 + (long)(phVar11 + (0x20 - (long)phVar9)) + 8) =
-           uStack_60 & 0xffffffff | uVar10;
+      *(undefined8 *)(phVar11 + (long)(phVar10 + (0x20 - (long)phVar11))) = local_68;
+      *(ulong *)(phVar11 + (long)(phVar10 + (0x20 - (long)phVar11)) + 8) =
+           uStack_60 & 0xffffffff | uVar9;
       uVar7 = *(undefined8 *)(param_2 + 8);
-      *(undefined8 *)phVar11 = *(undefined8 *)param_2;
-      *(undefined8 *)(phVar11 + 8) = uVar7;
-      phVar11 = phVar11 + 0x30;
+      *(undefined8 *)phVar10 = *(undefined8 *)param_2;
+      *(undefined8 *)(phVar10 + 8) = uVar7;
+      phVar10 = phVar10 + 0x30;
     } while (param_3 != phVar2);
   }
   rayCastBatch<hkpTreeBroadPhaseSpatialTree16,hkpTreeBroadPhaseInternals::RayCastFanQuery>
-            (param_1,phVar9,param_4,param_5);
+            (param_1,phVar11,param_4,param_5);
   phVar3 = *(hkLifoAllocator **)*in_FS_OFFSET;
   if (((*(int *)(phVar3 + 0x10) < (int)uVar12) ||
-      (*(hkcdRay **)(phVar3 + 0x18) != phVar9 + (int)uVar12)) ||
-     (phVar9 == *(hkcdRay **)(phVar3 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar3,phVar9,uVar12);
+      (*(hkcdRay **)(phVar3 + 0x18) != phVar11 + (int)uVar12)) ||
+     (phVar11 == *(hkcdRay **)(phVar3 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar3,phVar11,uVar12);
     return;
   }
-  *(hkcdRay **)(phVar3 + 0x18) = phVar9;
+  *(hkcdRay **)(phVar3 + 0x18) = phVar11;
   return;
 }
 

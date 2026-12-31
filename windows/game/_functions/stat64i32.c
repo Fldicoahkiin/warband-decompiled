@@ -5,7 +5,7 @@
    
    Library: Visual Studio 2008 Release */
 
-void __stat64i32(uchar *param_1,int *param_2)
+undefined4 __stat64i32(uchar *param_1,int *param_2)
 
 {
   undefined2 uVar1;
@@ -20,7 +20,8 @@ void __stat64i32(uchar *param_1,int *param_2)
   UINT UVar9;
   BOOL BVar10;
   DWORD DVar11;
-  __time64_t _Var12;
+  undefined4 uVar12;
+  __time64_t _Var13;
   _FILETIME local_268;
   _SYSTEMTIME local_260;
   void *local_250;
@@ -35,7 +36,7 @@ void __stat64i32(uchar *param_1,int *param_2)
     *puVar2 = 0;
     piVar3 = __errno();
     *piVar3 = 0x16;
-    __invalid_parameter(0,0,0,0,0);
+    __invalid_parameter((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
     goto LAB_006279ea;
   }
   puVar4 = __mbspbrk(param_1,"?*");
@@ -64,10 +65,10 @@ void __stat64i32(uchar *param_1,int *param_2)
         local_24c.nFileSizeHigh = 0;
         local_24c.nFileSizeLow = 0;
         local_24c.cFileName[0] = '\0';
-        _Var12 = ___loctotime64_t(0x7bc,1,1,0,0,0,-1);
-        *(__time64_t *)(param_2 + 8) = _Var12;
-        *(__time64_t *)(param_2 + 6) = _Var12;
-        *(__time64_t *)(param_2 + 10) = _Var12;
+        _Var13 = ___loctotime64_t(0x7bc,1,1,0,0,0,-1);
+        *(__time64_t *)(param_2 + 8) = _Var13;
+        *(__time64_t *)(param_2 + 6) = _Var13;
+        *(__time64_t *)(param_2 + 10) = _Var13;
         param_1 = (uchar *)local_268.dwHighDateTime;
         goto LAB_0062798e;
       }
@@ -86,10 +87,10 @@ LAB_00627688:
        (local_24c.ftLastWriteTime.dwHighDateTime != 0)) {
       BVar10 = FileTimeToLocalFileTime(&local_24c.ftLastWriteTime,&local_268);
       if ((BVar10 != 0) && (BVar10 = FileTimeToSystemTime(&local_268,&local_260), BVar10 != 0)) {
-        _Var12 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
+        _Var13 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
                                   (uint)local_260.wHour,(uint)local_260.wMinute,
                                   (uint)local_260.wSecond,-1);
-        *(__time64_t *)(param_2 + 8) = _Var12;
+        *(__time64_t *)(param_2 + 8) = _Var13;
         goto LAB_00627856;
       }
 LAB_006279ce:
@@ -110,10 +111,10 @@ LAB_00627856:
       BVar10 = FileTimeToLocalFileTime(&local_24c.ftLastAccessTime,&local_268);
       if ((BVar10 == 0) || (BVar10 = FileTimeToSystemTime(&local_268,&local_260), BVar10 == 0))
       goto LAB_006279ce;
-      _Var12 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
+      _Var13 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
                                 (uint)local_260.wHour,(uint)local_260.wMinute,
                                 (uint)local_260.wSecond,-1);
-      *(__time64_t *)(param_2 + 6) = _Var12;
+      *(__time64_t *)(param_2 + 6) = _Var13;
     }
     if ((local_24c.ftCreationTime.dwLowDateTime == 0) &&
        (local_24c.ftCreationTime.dwHighDateTime == 0)) {
@@ -124,10 +125,10 @@ LAB_00627856:
       BVar10 = FileTimeToLocalFileTime(&local_24c.ftCreationTime,&local_268);
       if ((BVar10 == 0) || (BVar10 = FileTimeToSystemTime(&local_268,&local_260), BVar10 == 0))
       goto LAB_006279ce;
-      _Var12 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
+      _Var13 = ___loctotime64_t((uint)local_260.wYear,(uint)local_260.wMonth,(uint)local_260.wDay,
                                 (uint)local_260.wHour,(uint)local_260.wMinute,
                                 (uint)local_260.wSecond,-1);
-      *(__time64_t *)(param_2 + 10) = _Var12;
+      *(__time64_t *)(param_2 + 10) = _Var13;
     }
     FindClose(local_250);
 LAB_0062798e:
@@ -142,7 +143,7 @@ LAB_0062798e:
     param_2[4] = iVar6 + -1;
   }
 LAB_006279ea:
-  __security_check_cookie(local_8 ^ (uint)(local_10c + 0x108));
-  return;
+  uVar12 = __security_check_cookie(local_8 ^ (uint)(local_10c + 0x108));
+  return uVar12;
 }
 

@@ -1,6 +1,6 @@
 // FUN_0059d350  Windows 0x59d350
 
-void __thiscall FUN_0059d350(int param_1,int param_2)
+void __thiscall FUN_0059d350(int param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 uVar1;
@@ -11,7 +11,7 @@ void __thiscall FUN_0059d350(int param_1,int param_2)
   undefined4 *puVar6;
   undefined4 *puVar7;
   undefined4 *puVar8;
-  undefined4 auStack_20 [8];
+  undefined4 auStack_18 [6];
   
   iVar3 = DAT_008b82a0;
   iVar5 = *(int *)(param_1 + 0x21f8 +
@@ -22,14 +22,14 @@ void __thiscall FUN_0059d350(int param_1,int param_2)
     uVar2 = *(uint *)(param_1 + 0x10);
   }
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar2) {
-    FUN_00455da0("Hash vector failed at index %d",uVar2);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar2);
   }
   uVar2 = FUN_004a1f70(uVar2);
   iVar3 = (uVar2 & 0xf) * 0x5d28 + *(int *)(*(int *)(iVar3 + 0x140b8) + ((int)uVar2 >> 4) * 4);
-  param_2 = param_2 + iVar5;
-  puVar6 = (undefined4 *)(param_2 * 0x20 + *(int *)(iVar3 + 0x244));
+  param_4 = param_4 + iVar5;
+  puVar6 = (undefined4 *)(param_4 * 0x20 + *(int *)(iVar3 + 0x244));
   puVar7 = puVar6;
-  puVar8 = auStack_20;
+  puVar8 = auStack_18;
   for (iVar4 = 8; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar8 = *puVar7;
     puVar7 = puVar7 + 1;
@@ -41,16 +41,16 @@ void __thiscall FUN_0059d350(int param_1,int param_2)
     puVar7 = puVar7 + 1;
     puVar6 = puVar6 + 1;
   }
-  puVar7 = auStack_20;
+  puVar7 = auStack_18;
   puVar6 = (undefined4 *)(*(int *)(iVar3 + 0x244) + iVar5 * 0x20);
   for (iVar4 = 8; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar6 = *puVar7;
     puVar7 = puVar7 + 1;
     puVar6 = puVar6 + 1;
   }
-  if ((param_2 < 0x20) && (iVar5 < 0x20)) {
+  if ((param_4 < 0x20) && (iVar5 < 0x20)) {
     iVar3 = iVar5 * 0x80 + 0x16254;
-    iVar5 = param_2 * 0x80 + 0x16254;
+    iVar5 = param_4 * 0x80 + 0x16254;
     iVar4 = 0x20;
     do {
       uVar1 = *(undefined4 *)(iVar5 + DAT_008b82a0);

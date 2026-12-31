@@ -12,13 +12,15 @@ void __fastcall FUN_00593990(int param_1)
   undefined4 uStack_c0;
   undefined4 uStack_bc;
   
+  piVar3 = DAT_00a6ed00;
   iVar1 = (**(code **)(*DAT_00a6ed00 + 0x98))();
   if (iVar1 < 0) {
-    FUN_00455da0();
+    FUN_00455da0("get_render_target failed",(char)piVar3);
   }
+  piVar3 = DAT_00a6ed00;
   iVar1 = (**(code **)(*DAT_00a6ed00 + 0xa0))();
   if (iVar1 < 0) {
-    FUN_00455da0();
+    FUN_00455da0("get_depth_stencil_surface failed",(char)piVar3);
   }
   uStack_bc = 0;
   uStack_c0 = 0x3f800000;

@@ -2,7 +2,7 @@
 
 /* rglComposite_body::read(rglIO_Stream&) */
 
-void rglComposite_body::read(rglIO_Stream *param_1)
+void __thiscall rglComposite_body::read(rglComposite_body *this,rglIO_Stream *param_1)
 
 {
   long *plVar1;
@@ -13,7 +13,6 @@ void rglComposite_body::read(rglIO_Stream *param_1)
   void *pvVar6;
   undefined8 *puVar7;
   long lVar8;
-  long *in_RSI;
   int iVar9;
   long in_FS_OFFSET;
   undefined8 uVar10;
@@ -24,18 +23,18 @@ void rglComposite_body::read(rglIO_Stream *param_1)
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(arStack_c8);
                     /* try { // try from 00e568a9 to 00e56c77 has its CatchHandler @ 00e56c78 */
-  (**(code **)(*in_RSI + 0x88))();
-  if (0xfe0000000000000 < (ulong)(long)*(int *)(param_1 + 0x58)) {
+  (**(code **)(*(long *)param_1 + 0x88))(param_1,this + 0x58);
+  if (0xfe0000000000000 < (ulong)(long)*(int *)(this + 0x58)) {
                     /* WARNING: Subroutine does not return */
     __cxa_throw_bad_array_new_length();
   }
-  pvVar6 = operator_new__((long)*(int *)(param_1 + 0x58) << 3);
-  *(void **)(param_1 + 0x50) = pvVar6;
-  if (0 < *(int *)(param_1 + 0x58)) {
+  pvVar6 = operator_new__((long)*(int *)(this + 0x58) << 3);
+  *(void **)(this + 0x50) = pvVar6;
+  if (0 < *(int *)(this + 0x58)) {
     lVar8 = 0;
     iVar9 = 0;
     do {
-      (**(code **)(*in_RSI + 0x78))();
+      (**(code **)(*(long *)param_1 + 0x78))(param_1,arStack_c8);
       cVar5 = rglString::operator==(arStack_c8,"sphere");
       if (cVar5 == '\0') {
         cVar5 = rglString::operator==(arStack_c8,"capsule");
@@ -49,7 +48,7 @@ void rglComposite_body::read(rglIO_Stream *param_1)
             }
             else {
               puVar7 = ::operator_new(0x98);
-              lVar3 = *(long *)(param_1 + 0x50);
+              lVar3 = *(long *)(this + 0x50);
               *(undefined4 *)(puVar7 + 1) = 0xffffffff;
               *(undefined4 *)((long)puVar7 + 0xc) = 8;
               *(undefined4 *)(puVar7 + 2) = 0xffffffff;
@@ -79,7 +78,7 @@ void rglComposite_body::read(rglIO_Stream *param_1)
           }
           else {
             puVar7 = ::operator_new(0x128);
-            lVar3 = *(long *)(param_1 + 0x50);
+            lVar3 = *(long *)(this + 0x50);
             *(undefined4 *)(puVar7 + 1) = 0xffffffff;
             *(undefined4 *)((long)puVar7 + 0xc) = 8;
             *(undefined4 *)(puVar7 + 2) = 0xffffffff;
@@ -102,7 +101,7 @@ void rglComposite_body::read(rglIO_Stream *param_1)
         }
         else {
           puVar7 = ::operator_new(0x98);
-          lVar3 = *(long *)(param_1 + 0x50);
+          lVar3 = *(long *)(this + 0x50);
           *(undefined4 *)(puVar7 + 1) = 0xffffffff;
           *(undefined4 *)((long)puVar7 + 0xc) = 8;
           *(undefined4 *)(puVar7 + 2) = 0xffffffff;
@@ -123,7 +122,7 @@ void rglComposite_body::read(rglIO_Stream *param_1)
       }
       else {
         puVar7 = ::operator_new(0x78);
-        lVar3 = *(long *)(param_1 + 0x50);
+        lVar3 = *(long *)(this + 0x50);
         *(undefined4 *)(puVar7 + 1) = 0xffffffff;
         *(undefined4 *)((long)puVar7 + 0xc) = 8;
         *(undefined4 *)(puVar7 + 2) = 0xffffffff;
@@ -141,25 +140,26 @@ void rglComposite_body::read(rglIO_Stream *param_1)
         *puVar7 = &PTR__rglSphere_01419970;
         *(undefined8 **)(lVar3 + lVar8) = puVar7;
       }
-      (**(code **)(**(long **)(*(long *)(param_1 + 0x50) + lVar8) + 0x20))();
+      (**(code **)(**(long **)(*(long *)(this + 0x50) + lVar8) + 0x20))
+                (*(long **)(*(long *)(this + 0x50) + lVar8),param_1);
       iVar9 = iVar9 + 1;
-      plVar1 = (long *)(*(long *)(param_1 + 0x50) + lVar8);
+      plVar1 = (long *)(*(long *)(this + 0x50) + lVar8);
       lVar8 = lVar8 + 8;
-      iVar2 = *(int *)(param_1 + 0x58);
-      *(rglIO_Stream **)(*plVar1 + 0x28) = param_1;
+      iVar2 = *(int *)(this + 0x58);
+      *(rglComposite_body **)(*plVar1 + 0x28) = this;
     } while (iVar9 < iVar2);
   }
-  pcVar4 = *(code **)(*(long *)param_1 + 0x78);
+  pcVar4 = *(code **)(*(long *)this + 0x78);
   if (pcVar4 == rglBody_part::refresh_min_max) {
-    uVar10 = (**(code **)(*(long *)param_1 + 0x68))(param_1);
-    *(undefined8 *)(param_1 + 0x30) = uVar10;
-    *(undefined8 *)(param_1 + 0x38) = in_XMM1_Qa;
-    uVar10 = (**(code **)(*(long *)param_1 + 0x70))(param_1);
-    *(undefined8 *)(param_1 + 0x40) = uVar10;
-    *(undefined8 *)(param_1 + 0x48) = in_XMM1_Qa;
+    uVar10 = (**(code **)(*(long *)this + 0x68))(this);
+    *(undefined8 *)(this + 0x30) = uVar10;
+    *(undefined8 *)(this + 0x38) = in_XMM1_Qa;
+    uVar10 = (**(code **)(*(long *)this + 0x70))(this);
+    *(undefined8 *)(this + 0x40) = uVar10;
+    *(undefined8 *)(this + 0x48) = in_XMM1_Qa;
   }
   else {
-    (*pcVar4)(param_1);
+    (*pcVar4)(this);
   }
   rglString::~rglString(arStack_c8);
   if (local_30 != *(long *)(in_FS_OFFSET + 0x28)) {

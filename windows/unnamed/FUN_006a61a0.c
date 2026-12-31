@@ -1,6 +1,6 @@
 // FUN_006a61a0  Windows 0x6a61a0
 
-void FUN_006a61a0(undefined4 param_1,int param_2)
+undefined4 FUN_006a61a0(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -22,6 +22,6 @@ void FUN_006a61a0(undefined4 param_1,int param_2)
     } while (piVar2 != (int *)(*(int *)(param_2 + 0x28) + *(int *)(param_2 + 0x2c) * 4));
   }
   *(bool *)param_1 = 0 < *(int *)(param_2 + 0x2c);
-  return;
+  return param_1;
 }
 

@@ -10,9 +10,8 @@ int __thiscall FUN_0043d9f0(int param_1,undefined4 param_2)
   int iVar5;
   int iVar6;
   int iVar7;
-  int iVar8;
-  int iStack_98;
-  undefined1 local_90 [144];
+  char unaff_DI;
+  int local_90 [36];
   
   iVar3 = FUN_0043d0e0(param_2,1);
   if (DAT_008b8270 == 0) {
@@ -34,31 +33,31 @@ int __thiscall FUN_0043d9f0(int param_1,undefined4 param_2)
     iVar7 = *(int *)(param_1 + 0x4fc);
   }
   if (iVar7 == 0) {
-    FUN_00455da0("Unable to Find default shader!");
+    FUN_00455da0("Unable to Find default shader!",unaff_DI);
   }
   cVar2 = FUN_0043bed0();
   if (cVar2 != '\0') {
     return iVar3;
   }
   bVar1 = false;
-  iStack_98 = 0;
-  iVar8 = iVar3 + 0xb0;
+  local_90[0] = 0;
+  iVar3 = iVar3 + 0xb0;
   do {
-    if (*(int *)(iVar3 + 0xac) <= iStack_98) break;
-    iVar5 = FUN_0043d0e0(iVar8,1);
+    if (*(int *)(param_1 + 0xac) <= local_90[0]) break;
+    iVar5 = FUN_0043d0e0(iVar3,1);
     cVar2 = FUN_0043bed0();
     if (cVar2 != '\0') {
       bVar1 = true;
       iVar7 = iVar5;
     }
-    iStack_98 = iStack_98 + 1;
-    iVar8 = iVar8 + 0x90;
+    local_90[0] = local_90[0] + 1;
+    iVar3 = iVar3 + 0x90;
   } while (!bVar1);
-  iVar8 = 0;
+  iVar3 = 0;
   if (!bVar1) {
-    iVar5 = iVar3 + 0xb0;
+    iVar5 = param_1 + 0xb0;
     do {
-      if (*(int *)(iVar3 + 0xac) <= iVar8) {
+      if (*(int *)(param_1 + 0xac) <= iVar3) {
         return iVar7;
       }
       iVar6 = FUN_0043d9f0(iVar5);
@@ -66,7 +65,7 @@ int __thiscall FUN_0043d9f0(int param_1,undefined4 param_2)
         bVar1 = true;
         iVar7 = iVar6;
       }
-      iVar8 = iVar8 + 1;
+      iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x90;
     } while (!bVar1);
   }

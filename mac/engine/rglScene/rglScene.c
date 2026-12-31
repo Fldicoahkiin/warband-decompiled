@@ -1,7 +1,7 @@
 // rglScene::rglScene(rglVec2 const&, rglVec2 const&, int const&, int const&, int const&)  macOS 0x100935b7e
 
-void FUN_100935b7e(long param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
-                  undefined4 *param_5,undefined4 *param_6)
+float FUN_100935b7e(long param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+                   undefined4 *param_5,undefined4 *param_6)
 
 {
   *(long *)(param_1 + 0x30) = param_1 + 0x30;
@@ -46,8 +46,10 @@ void FUN_100935b7e(long param_1,undefined8 param_2,undefined8 param_3,undefined4
   *(undefined4 *)(param_1 + 0x3b8) = 0;
   *(undefined8 *)(param_1 + 0x3c0) = 0;
   *(undefined4 *)(param_1 + 0x3c8) = 0;
-  *(undefined8 *)(param_1 + 0xa0) = 0;
-  *(undefined8 *)(param_1 + 0xa8) = 0x3f80000000000000;
+  *(undefined4 *)(param_1 + 0xa0) = 0;
+  *(undefined4 *)(param_1 + 0xa4) = 0;
+  *(undefined4 *)(param_1 + 0xa8) = 0;
+  *(undefined4 *)(param_1 + 0xac) = 0x3f800000;
   *(undefined8 *)(param_1 + 0xb8) = *(undefined8 *)(param_1 + 0xa8);
   *(undefined8 *)(param_1 + 0xb0) = *(undefined8 *)(param_1 + 0xa0);
   *(undefined8 *)(param_1 + 0xc0) = 0;
@@ -56,6 +58,6 @@ void FUN_100935b7e(long param_1,undefined8 param_2,undefined8 param_3,undefined4
   *(undefined1 *)(param_1 + 0x3f4) = 0;
   *(undefined4 *)(param_1 + 200) = 0;
   *(undefined8 *)(param_1 + 0xd8) = 0x447a000000000000;
-  return;
+  return 0.0;
 }
 

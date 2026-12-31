@@ -15,7 +15,7 @@ void __thiscall FUN_004be6e0(int param_1,float *param_2)
   float10 fVar10;
   uint local_28;
   float local_24;
-  undefined4 local_20;
+  float local_20;
   undefined4 local_1c;
   float *local_18;
   undefined4 local_14;
@@ -47,11 +47,11 @@ void __thiscall FUN_004be6e0(int param_1,float *param_2)
   *(undefined4 *)(param_1 + 0x60f0) = 1;
   iVar2 = DAT_008b829c;
   piVar1 = (int *)(DAT_008b829c + 4);
-  local_20 = 0;
+  local_20 = 0.0;
   local_1c = 0;
   local_18 = (float *)0x0;
   local_14 = 0;
-  local_28 = FUN_0040f7b0();
+  local_28 = FUN_0040f7b0(piVar1);
   if ((int)local_28 < *piVar1) {
     do {
       iVar7 = (local_28 & 0xf) * 0x6200 + *(int *)(*(int *)(iVar2 + 0x20) + (local_28 >> 4) * 4);
@@ -88,7 +88,7 @@ void __thiscall FUN_004be6e0(int param_1,float *param_2)
           local_1c = FUN_00624870();
         }
         else {
-          local_20 = FUN_00624870();
+          local_20 = (float)FUN_00624870();
         }
       }
       FUN_0040f770(&local_28);
@@ -127,7 +127,7 @@ LAB_004bea87:
   local_1c = local_c;
   local_20 = local_10;
   local_18 = (float *)local_8;
-  FUN_0042a180(&local_20,&param_2,&local_24);
+  FUN_0042a180(&local_20,(float *)&param_2,(int *)&local_24);
   pfVar3 = param_2;
   local_18 = param_2;
   *(float *)(param_1 + 0x59a0) = fVar4;

@@ -1,6 +1,6 @@
 // FUN_0058fc90  Windows 0x58fc90
 
-void FUN_0058fc90(void)
+int FUN_0058fc90(void)
 
 {
   int iVar1;
@@ -20,6 +20,6 @@ void FUN_0058fc90(void)
     *(int *)(iVar1 + 4) = iVar1;
   }
   ExceptionList = local_10;
-  return;
+  return iVar1;
 }
 

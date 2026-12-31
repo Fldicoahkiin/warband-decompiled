@@ -1,6 +1,6 @@
 // FUN_004c3a80  Windows 0x4c3a80
 
-void __fastcall FUN_004c3a80(int *param_1)
+uint __fastcall FUN_004c3a80(int *param_1)
 
 {
   uint uVar1;
@@ -20,6 +20,6 @@ void __fastcall FUN_004c3a80(int *param_1)
   if (*param_1 <= (int)uVar1) {
     *param_1 = uVar1 + 1;
   }
-  return;
+  return uVar1;
 }
 

@@ -16,7 +16,7 @@ void FUN_0055a780(float *param_1)
   float local_4c;
   float local_48;
   float local_44;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   local_50 = *param_1;
   fVar2 = param_1[4];
@@ -60,7 +60,7 @@ void FUN_0055a780(float *param_1)
     local_48 = param_1[0x10] * *pfVar6 - param_1[0xc] * param_1[0xf];
     param_1[9] = local_48;
     param_1[10] = local_44;
-    FUN_0040f340();
+    FUN_0040f340(pfVar1);
     local_50 = param_1[0x10] * param_1[9] - param_1[0x11] * param_1[8];
     local_4c = param_1[0x11] * *pfVar1 - param_1[9] * param_1[0xf];
     local_48 = param_1[8] * param_1[0xf] - *pfVar1 * param_1[0x10];
@@ -68,7 +68,7 @@ void FUN_0055a780(float *param_1)
     param_1[0xc] = local_4c;
     param_1[0xd] = local_48;
     param_1[0xe] = local_44;
-    FUN_0040f340();
+    FUN_0040f340(pfVar6);
   }
   fVar2 = (float)((uint)param_1[6] & 0xff) * 0.01 + 0.5;
   if (2.5 < fVar2) {

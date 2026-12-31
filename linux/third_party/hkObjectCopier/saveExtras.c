@@ -29,11 +29,15 @@ hkObjectCopier::saveExtras
   hkClassMember *this_01;
   undefined8 uVar17;
   long *plVar18;
-  undefined1 *puVar19;
+  undefined1 *extraout_RAX;
+  undefined1 *extraout_RAX_00;
+  undefined1 *extraout_RAX_01;
+  undefined1 *extraout_RAX_02;
+  hkClass *phVar19;
   hkClass *phVar20;
-  hkClass *phVar21;
-  int *piVar22;
-  int iVar23;
+  int *piVar21;
+  int iVar22;
+  undefined1 *puVar23;
   char *pcVar24;
   long lVar25;
   ulong uVar26;
@@ -56,12 +60,12 @@ hkObjectCopier::saveExtras
                 ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7 + 0x20,0x10);
       uVar12 = *(uint *)(param_7 + 0x28);
     }
-    piVar22 = (int *)((long)(int)uVar12 * 0x10 + *(long *)(param_7 + 0x20));
-    *piVar22 = param_5;
-    *(undefined8 *)(piVar22 + 2) = uVar17;
+    piVar21 = (int *)((long)(int)uVar12 * 0x10 + *(long *)(param_7 + 0x20));
+    *piVar21 = param_5;
+    *(undefined8 *)(piVar21 + 2) = uVar17;
     *(int *)(param_7 + 0x28) = *(int *)(param_7 + 0x28) + 1;
   }
-  iVar23 = param_9 + 1;
+  iVar22 = param_9 + 1;
   iVar29 = 0;
   iVar10 = hkClass::getNumMembers(param_4);
   if (0 < iVar10) {
@@ -154,27 +158,28 @@ joined_r0x01362e22:
                 plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                 uVar12 = (**(code **)(*plVar18 + 0x50))(plVar18);
                 phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
-                puVar19 = *(undefined1 **)(phVar5 + 0x18);
+                puVar23 = *(undefined1 **)(phVar5 + 0x18);
                 if ((*(int *)(phVar5 + 0x10) < 0x80) ||
-                   (*(undefined1 **)(phVar5 + 0x20) < puVar19 + 0x80)) {
-                  puVar19 = (undefined1 *)hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                   (*(undefined1 **)(phVar5 + 0x20) < puVar23 + 0x80)) {
+                  hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                  puVar23 = extraout_RAX_00;
                 }
                 else {
-                  *(undefined1 **)(phVar5 + 0x18) = puVar19 + 0x80;
+                  *(undefined1 **)(phVar5 + 0x18) = puVar23 + 0x80;
                 }
-                *puVar19 = 0;
-                puVar19[1] = 0;
+                *puVar23 = 0;
+                puVar23[1] = 0;
                 if ((uVar12 & 1) != 0) {
-                  (**(code **)(*plVar18 + 0x30))(plVar18,puVar19,1);
+                  (**(code **)(*plVar18 + 0x30))(plVar18,puVar23,1);
                 }
                 phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
                 if (((*(int *)(phVar5 + 0x10) < 0x80) ||
-                    (*(undefined1 **)(phVar5 + 0x18) != puVar19 + 0x80)) ||
-                   (puVar19 == *(undefined1 **)(phVar5 + 0x28))) {
-                  hkLifoAllocator::slowBlockFree(phVar5,puVar19,0x80);
+                    (*(undefined1 **)(phVar5 + 0x18) != puVar23 + 0x80)) ||
+                   (puVar23 == *(undefined1 **)(phVar5 + 0x28))) {
+                  hkLifoAllocator::slowBlockFree(phVar5,puVar23,0x80);
                 }
                 else {
-                  *(undefined1 **)(phVar5 + 0x18) = puVar19;
+                  *(undefined1 **)(phVar5 + 0x18) = puVar23;
                 }
                 plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                 iVar16 = (**(code **)(*plVar18 + 0x50))(plVar18);
@@ -184,9 +189,9 @@ joined_r0x01362e22:
                             ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
                   uVar12 = *(uint *)(param_7 + 8);
                 }
-                piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-                *piVar22 = iVar28 + param_5;
-                piVar22[1] = param_6 + iVar16;
+                piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+                *piVar21 = iVar28 + param_5;
+                piVar21[1] = param_6 + iVar16;
                 *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
                 hkString::strLen(pcVar24);
                 hkOArchive::writeRaw(param_3,(int)pcVar24);
@@ -199,11 +204,11 @@ joined_r0x01362e22:
                             ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                   uVar12 = *(uint *)(param_7 + 0x18);
                 }
-                piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-                *piVar22 = iVar28 + param_5;
-                *(char **)(piVar22 + 2) = pcVar24;
-                *(undefined8 *)(piVar22 + 4) = uVar17;
-                piVar22[6] = 0;
+                piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+                *piVar21 = iVar28 + param_5;
+                *(char **)(piVar21 + 2) = pcVar24;
+                *(undefined8 *)(piVar21 + 4) = uVar17;
+                piVar21[6] = 0;
                 *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
               }
             }
@@ -226,10 +231,10 @@ joined_r0x01362e22:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
           iVar14 = 0;
-          piVar22[1] = iVar11 + param_6;
+          piVar21[1] = iVar11 + param_6;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           local_278[0] = 0;
           iVar11 = hkClassMember::getArrayMemberSize(this_01);
@@ -247,11 +252,11 @@ joined_r0x01362e22:
                             ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                   uVar12 = *(uint *)(param_7 + 0x18);
                 }
-                piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-                *piVar22 = iVar15 + param_6;
-                *(long *)(piVar22 + 2) = lVar7;
-                *(undefined8 *)(piVar22 + 4) = uVar17;
-                piVar22[6] = 0;
+                piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+                *piVar21 = iVar15 + param_6;
+                *(long *)(piVar21 + 2) = lVar7;
+                *(undefined8 *)(piVar21 + 4) = uVar17;
+                piVar21[6] = 0;
                 *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
               }
               iVar14 = iVar14 + 1;
@@ -271,10 +276,10 @@ joined_r0x01362e22:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
           iVar14 = 0;
-          piVar22[1] = param_6 + iVar11;
+          piVar21[1] = param_6 + iVar11;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           local_278[0] = 0;
           plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
@@ -294,27 +299,28 @@ joined_r0x01362e22:
                   plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                   uVar12 = (**(code **)(*plVar18 + 0x50))(plVar18);
                   phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
-                  puVar19 = *(undefined1 **)(phVar5 + 0x18);
+                  puVar23 = *(undefined1 **)(phVar5 + 0x18);
                   if ((*(int *)(phVar5 + 0x10) < 0x80) ||
-                     (*(undefined1 **)(phVar5 + 0x20) < puVar19 + 0x80)) {
-                    puVar19 = (undefined1 *)hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                     (*(undefined1 **)(phVar5 + 0x20) < puVar23 + 0x80)) {
+                    hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                    puVar23 = extraout_RAX_01;
                   }
                   else {
-                    *(undefined1 **)(phVar5 + 0x18) = puVar19 + 0x80;
+                    *(undefined1 **)(phVar5 + 0x18) = puVar23 + 0x80;
                   }
-                  *puVar19 = 0;
-                  puVar19[1] = 0;
+                  *puVar23 = 0;
+                  puVar23[1] = 0;
                   if ((uVar12 & 1) != 0) {
-                    (**(code **)(*plVar18 + 0x30))(plVar18,puVar19,1);
+                    (**(code **)(*plVar18 + 0x30))(plVar18,puVar23,1);
                   }
                   phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
                   if (((*(int *)(phVar5 + 0x10) < 0x80) ||
-                      (*(undefined1 **)(phVar5 + 0x18) != puVar19 + 0x80)) ||
-                     (puVar19 == *(undefined1 **)(phVar5 + 0x28))) {
-                    hkLifoAllocator::slowBlockFree(phVar5,puVar19,0x80);
+                      (*(undefined1 **)(phVar5 + 0x18) != puVar23 + 0x80)) ||
+                     (puVar23 == *(undefined1 **)(phVar5 + 0x28))) {
+                    hkLifoAllocator::slowBlockFree(phVar5,puVar23,0x80);
                   }
                   else {
-                    *(undefined1 **)(phVar5 + 0x18) = puVar19;
+                    *(undefined1 **)(phVar5 + 0x18) = puVar23;
                   }
                   plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                   iVar15 = (**(code **)(*plVar18 + 0x50))(plVar18);
@@ -324,9 +330,9 @@ joined_r0x01362e22:
                               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
                     uVar12 = *(uint *)(param_7 + 8);
                   }
-                  piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-                  *piVar22 = (uint)(byte)hVar3 * iVar14 + iVar11 + param_6;
-                  piVar22[1] = param_6 + iVar15;
+                  piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+                  *piVar21 = (uint)(byte)hVar3 * iVar14 + iVar11 + param_6;
+                  piVar21[1] = param_6 + iVar15;
                   *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
                   hkString::strLen(pcVar24);
                   hkOArchive::writeRaw(param_3,(int)pcVar24);
@@ -347,10 +353,10 @@ joined_r0x01362e22:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
           iVar14 = 0;
-          piVar22[1] = param_6 + iVar11;
+          piVar21[1] = param_6 + iVar11;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           local_278[0] = 0;
           plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
@@ -370,27 +376,28 @@ joined_r0x01362e22:
                   plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                   uVar12 = (**(code **)(*plVar18 + 0x50))(plVar18);
                   phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
-                  puVar19 = *(undefined1 **)(phVar5 + 0x18);
+                  puVar23 = *(undefined1 **)(phVar5 + 0x18);
                   if ((*(int *)(phVar5 + 0x10) < 0x80) ||
-                     (*(undefined1 **)(phVar5 + 0x20) < puVar19 + 0x80)) {
-                    puVar19 = (undefined1 *)hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                     (*(undefined1 **)(phVar5 + 0x20) < puVar23 + 0x80)) {
+                    hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+                    puVar23 = extraout_RAX_02;
                   }
                   else {
-                    *(undefined1 **)(phVar5 + 0x18) = puVar19 + 0x80;
+                    *(undefined1 **)(phVar5 + 0x18) = puVar23 + 0x80;
                   }
-                  *puVar19 = 0;
-                  puVar19[1] = 0;
+                  *puVar23 = 0;
+                  puVar23[1] = 0;
                   if ((uVar12 & 1) != 0) {
-                    (**(code **)(*plVar18 + 0x30))(plVar18,puVar19,1);
+                    (**(code **)(*plVar18 + 0x30))(plVar18,puVar23,1);
                   }
                   phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
                   if (((*(int *)(phVar5 + 0x10) < 0x80) ||
-                      (*(undefined1 **)(phVar5 + 0x18) != puVar19 + 0x80)) ||
-                     (puVar19 == *(undefined1 **)(phVar5 + 0x28))) {
-                    hkLifoAllocator::slowBlockFree(phVar5,puVar19,0x80);
+                      (*(undefined1 **)(phVar5 + 0x18) != puVar23 + 0x80)) ||
+                     (puVar23 == *(undefined1 **)(phVar5 + 0x28))) {
+                    hkLifoAllocator::slowBlockFree(phVar5,puVar23,0x80);
                   }
                   else {
-                    *(undefined1 **)(phVar5 + 0x18) = puVar19;
+                    *(undefined1 **)(phVar5 + 0x18) = puVar23;
                   }
                   plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
                   iVar15 = (**(code **)(*plVar18 + 0x50))(plVar18);
@@ -400,9 +407,9 @@ joined_r0x01362e22:
                               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
                     uVar12 = *(uint *)(param_7 + 8);
                   }
-                  piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-                  piVar22[1] = param_6 + iVar15;
-                  *piVar22 = (uint)(byte)hVar3 * iVar14 + iVar11 + param_6;
+                  piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+                  piVar21[1] = param_6 + iVar15;
+                  *piVar21 = (uint)(byte)hVar3 * iVar14 + iVar11 + param_6;
                   *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
                   hkString::strLen(pcVar24);
                   hkOArchive::writeRaw(param_3,(int)pcVar24);
@@ -423,31 +430,31 @@ joined_r0x01362e22:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
-          piVar22[1] = iVar11 + param_6;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
+          piVar21[1] = iVar11 + param_6;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
-          phVar20 = (hkClass *)hkClassMember::getClass(this_01);
-          phVar21 = (hkClass *)hkClassMember::getClass(this_00);
-          if (((phVar21 != (hkClass *)0x0) && (phVar20 != (hkClass *)0x0)) &&
+          phVar19 = (hkClass *)hkClassMember::getClass(this_01);
+          phVar20 = (hkClass *)hkClassMember::getClass(this_00);
+          if (((phVar20 != (hkClass *)0x0) && (phVar19 != (hkClass *)0x0)) &&
              (uVar26 = *puVar27, 0 < (int)puVar27[1])) {
             iVar14 = 0;
             do {
-              iVar15 = hkClass::getObjectSize(phVar20);
+              iVar15 = hkClass::getObjectSize(phVar19);
               iVar15 = iVar15 * iVar14;
               iVar14 = iVar14 + 1;
-              saveBody(this,(void *)(uVar26 + (long)iVar15),phVar20,param_3,phVar21,param_8);
+              saveBody(this,(void *)(uVar26 + (long)iVar15),phVar19,param_3,phVar20,param_8);
             } while (iVar14 < (int)puVar27[1]);
             if (0 < (int)puVar27[1]) {
               iVar14 = 0;
               do {
-                iVar15 = hkClass::getObjectSize(phVar21);
+                iVar15 = hkClass::getObjectSize(phVar20);
                 iVar15 = iVar15 * iVar14;
-                iVar13 = hkClass::getObjectSize(phVar20);
+                iVar13 = hkClass::getObjectSize(phVar19);
                 iVar13 = iVar13 * iVar14;
                 iVar14 = iVar14 + 1;
-                saveExtras(this,(void *)(uVar26 + (long)iVar13),phVar20,param_3,phVar21,
-                           iVar11 + param_6 + iVar15,param_6,param_7,param_8,iVar23);
+                saveExtras(this,(void *)(uVar26 + (long)iVar13),phVar19,param_3,phVar20,
+                           iVar11 + param_6 + iVar15,param_6,param_7,param_8,iVar22);
               } while (iVar14 < (int)puVar27[1]);
             }
           }
@@ -464,9 +471,9 @@ joined_r0x01362e22:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
-          piVar22[1] = iVar11;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
+          piVar21[1] = iVar11;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           if (0 < (int)puVar27[1]) {
             iVar14 = 0;
@@ -492,11 +499,11 @@ joined_r0x01362e22:
                               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                     uVar12 = *(uint *)(param_7 + 0x18);
                   }
-                  piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-                  *piVar22 = iVar11 + iVar14;
-                  *(long *)(piVar22 + 2) = lVar7;
-                  *(long *)(piVar22 + 4) = lVar8;
-                  piVar22[6] = 0;
+                  piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+                  *piVar21 = iVar11 + iVar14;
+                  *(long *)(piVar21 + 2) = lVar7;
+                  *(long *)(piVar21 + 4) = lVar8;
+                  piVar21[6] = 0;
                   *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
                   plVar18 = (long *)(*puVar27 + lVar25 * 0x10);
                 }
@@ -509,11 +516,11 @@ joined_r0x01362e22:
                               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                     uVar12 = *(uint *)(param_7 + 0x18);
                   }
-                  piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-                  *piVar22 = iVar14 + iVar11 + (uint)(byte)hVar3;
-                  *(long *)(piVar22 + 2) = lVar7;
-                  *(undefined1 **)(piVar22 + 4) = ::hkClassClass;
-                  piVar22[6] = 0;
+                  piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+                  *piVar21 = iVar14 + iVar11 + (uint)(byte)hVar3;
+                  *(long *)(piVar21 + 2) = lVar7;
+                  *(undefined1 **)(piVar21 + 4) = ::hkClassClass;
+                  piVar21[6] = 0;
                   *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
                 }
                 lVar25 = lVar25 + 1;
@@ -533,9 +540,9 @@ joined_r0x01362e22:
                     ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
           uVar12 = *(uint *)(param_7 + 8);
         }
-        piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-        *piVar22 = (uint)uVar4 + param_5;
-        piVar22[1] = param_6 + iVar11;
+        piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+        *piVar21 = (uint)uVar4 + param_5;
+        piVar21[1] = param_6 + iVar11;
         *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
         if (this_00[0x19] == (hkClassMember)0x1e) {
           FUN_01360740(param_3,this[0x10],(int)puVar27[1],*puVar27);
@@ -562,9 +569,9 @@ LAB_01362dd4:
         iVar11 = hkErrorFwd::messageError(0x747e1e03,local_248,"Copier/hkObjectCopier.cpp",0x103);
         goto joined_r0x01362e22;
       case (hkClassMember)0x19:
-        phVar20 = (hkClass *)hkClassMember::getClass(this_01);
-        phVar21 = (hkClass *)hkClassMember::getClass(this_00);
-        if ((phVar21 != (hkClass *)0x0) && (phVar20 != (hkClass *)0x0)) {
+        phVar19 = (hkClass *)hkClassMember::getClass(this_01);
+        phVar20 = (hkClass *)hkClassMember::getClass(this_00);
+        if ((phVar20 != (hkClass *)0x0) && (phVar19 != (hkClass *)0x0)) {
           uVar4 = *(ushort *)(this_00 + 0x1e);
           iVar14 = hkClassMember::getCstyleArraySize(this_01);
           iVar11 = 1;
@@ -582,20 +589,20 @@ LAB_01362dd4:
           if (0 < iVar11) {
             iVar14 = 0;
             do {
-              iVar15 = hkClass::getObjectSize(phVar20);
+              iVar15 = hkClass::getObjectSize(phVar19);
               iVar15 = iVar15 * iVar14;
-              iVar13 = hkClass::getObjectSize(phVar21);
+              iVar13 = hkClass::getObjectSize(phVar20);
               iVar13 = iVar13 * iVar14;
               iVar14 = iVar14 + 1;
-              saveExtras(this,(void *)((long)puVar27 + (long)iVar15),phVar20,param_3,phVar21,
-                         iVar13 + (uint)uVar4 + param_5,param_6,param_7,param_8,iVar23);
+              saveExtras(this,(void *)((long)puVar27 + (long)iVar15),phVar19,param_3,phVar20,
+                         iVar13 + (uint)uVar4 + param_5,param_6,param_7,param_8,iVar22);
             } while (iVar14 != iVar11);
           }
         }
         break;
       case (hkClassMember)0x1b:
-        phVar20 = (hkClass *)*puVar27;
-        if (phVar20 != (hkClass *)0x0) {
+        phVar19 = (hkClass *)*puVar27;
+        if (phVar19 != (hkClass *)0x0) {
           uVar4 = *(ushort *)(this_00 + 0x1e);
           uVar12 = *(uint *)(param_7 + 0x18);
           if (uVar12 == (*(uint *)(param_7 + 0x1c) & 0x3fffffff)) {
@@ -603,11 +610,11 @@ LAB_01362dd4:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
             uVar12 = *(uint *)(param_7 + 0x18);
           }
-          piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-          *(undefined1 **)(piVar22 + 4) = ::hkClassClass;
-          *piVar22 = (uint)uVar4 + param_5;
-          *(hkClass **)(piVar22 + 2) = phVar20;
-          piVar22[6] = 1;
+          piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+          *(undefined1 **)(piVar21 + 4) = ::hkClassClass;
+          *piVar21 = (uint)uVar4 + param_5;
+          *(hkClass **)(piVar21 + 2) = phVar19;
+          piVar21[6] = 1;
           *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
           plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
           iVar11 = (**(code **)(*plVar18 + 0x50))(plVar18);
@@ -619,29 +626,29 @@ LAB_01362dd4:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5 + (uint)(byte)hVar3;
-          piVar22[1] = iVar11 + param_6;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5 + (uint)(byte)hVar3;
+          piVar21[1] = iVar11 + param_6;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           uVar26 = puVar27[1];
           if (0 < (int)puVar27[2]) {
             iVar14 = 0;
             do {
-              iVar15 = hkClass::getObjectSize(phVar20);
+              iVar15 = hkClass::getObjectSize(phVar19);
               iVar15 = iVar15 * iVar14;
               iVar14 = iVar14 + 1;
-              saveBody(this,(void *)(uVar26 + (long)iVar15),phVar20,param_3,phVar20,param_8);
+              saveBody(this,(void *)(uVar26 + (long)iVar15),phVar19,param_3,phVar19,param_8);
             } while (iVar14 < (int)puVar27[2]);
             if (0 < (int)puVar27[2]) {
               iVar14 = 0;
               do {
-                iVar15 = hkClass::getObjectSize(phVar20);
+                iVar15 = hkClass::getObjectSize(phVar19);
                 iVar15 = iVar15 * iVar14;
-                iVar13 = hkClass::getObjectSize(phVar20);
+                iVar13 = hkClass::getObjectSize(phVar19);
                 iVar13 = iVar13 * iVar14;
                 iVar14 = iVar14 + 1;
-                saveExtras(this,(void *)(uVar26 + (long)iVar13),phVar20,param_3,phVar20,
-                           iVar11 + param_6 + iVar15,param_6,param_7,param_8,iVar23);
+                saveExtras(this,(void *)(uVar26 + (long)iVar13),phVar19,param_3,phVar19,
+                           iVar11 + param_6 + iVar15,param_6,param_7,param_8,iVar22);
               } while (iVar14 < (int)puVar27[2]);
             }
           }
@@ -676,11 +683,11 @@ LAB_01362dd4:
                           ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                 uVar12 = *(uint *)(param_7 + 0x18);
               }
-              piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-              *piVar22 = (uint)(byte)hVar3 * iVar14 + (uint)uVar4 + param_5;
-              *(long *)(piVar22 + 2) = lVar25;
-              *(long *)(piVar22 + 4) = lVar7;
-              piVar22[6] = 0;
+              piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+              *piVar21 = (uint)(byte)hVar3 * iVar14 + (uint)uVar4 + param_5;
+              *(long *)(piVar21 + 2) = lVar25;
+              *(long *)(piVar21 + 4) = lVar7;
+              piVar21[6] = 0;
               *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
             }
             if (lVar7 != 0) {
@@ -692,11 +699,11 @@ LAB_01362dd4:
                           ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,phVar1,0x20);
                 uVar12 = *(uint *)(param_7 + 0x18);
               }
-              piVar22 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
-              *piVar22 = (uint)uVar4 + param_5 + (uint)(byte)hVar3 * (iVar14 + 1);
-              *(long *)(piVar22 + 2) = lVar7;
-              *(undefined1 **)(piVar22 + 4) = ::hkClassClass;
-              piVar22[6] = 0;
+              piVar21 = (int *)((long)(int)uVar12 * 0x20 + *(long *)(param_7 + 0x10));
+              *piVar21 = (uint)uVar4 + param_5 + (uint)(byte)hVar3 * (iVar14 + 1);
+              *(long *)(piVar21 + 2) = lVar7;
+              *(undefined1 **)(piVar21 + 4) = ::hkClassClass;
+              piVar21[6] = 0;
               *(int *)(param_7 + 0x18) = *(int *)(param_7 + 0x18) + 1;
             }
             iVar14 = iVar14 + 2;
@@ -716,27 +723,28 @@ joined_r0x013628ec:
           plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
           uVar12 = (**(code **)(*plVar18 + 0x50))(plVar18);
           phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
-          puVar19 = *(undefined1 **)(phVar5 + 0x18);
-          if ((*(int *)(phVar5 + 0x10) < 0x80) || (*(undefined1 **)(phVar5 + 0x20) < puVar19 + 0x80)
+          puVar23 = *(undefined1 **)(phVar5 + 0x18);
+          if ((*(int *)(phVar5 + 0x10) < 0x80) || (*(undefined1 **)(phVar5 + 0x20) < puVar23 + 0x80)
              ) {
-            puVar19 = (undefined1 *)hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+            hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+            puVar23 = extraout_RAX;
           }
           else {
-            *(undefined1 **)(phVar5 + 0x18) = puVar19 + 0x80;
+            *(undefined1 **)(phVar5 + 0x18) = puVar23 + 0x80;
           }
-          *puVar19 = 0;
-          puVar19[1] = 0;
+          *puVar23 = 0;
+          puVar23[1] = 0;
           if ((uVar12 & 1) != 0) {
-            (**(code **)(*plVar18 + 0x30))(plVar18,puVar19,1);
+            (**(code **)(*plVar18 + 0x30))(plVar18,puVar23,1);
           }
           phVar5 = *(hkLifoAllocator **)*in_FS_OFFSET;
           if (((*(int *)(phVar5 + 0x10) < 0x80) ||
-              (*(undefined1 **)(phVar5 + 0x18) != puVar19 + 0x80)) ||
-             (puVar19 == *(undefined1 **)(phVar5 + 0x28))) {
-            hkLifoAllocator::slowBlockFree(phVar5,puVar19,0x80);
+              (*(undefined1 **)(phVar5 + 0x18) != puVar23 + 0x80)) ||
+             (puVar23 == *(undefined1 **)(phVar5 + 0x28))) {
+            hkLifoAllocator::slowBlockFree(phVar5,puVar23,0x80);
           }
           else {
-            *(undefined1 **)(phVar5 + 0x18) = puVar19;
+            *(undefined1 **)(phVar5 + 0x18) = puVar23;
           }
           plVar18 = (long *)hkOArchive::getStreamWriter(param_3);
           iVar11 = (**(code **)(*plVar18 + 0x50))(plVar18);
@@ -746,9 +754,9 @@ joined_r0x013628ec:
                       ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,param_7,8);
             uVar12 = *(uint *)(param_7 + 8);
           }
-          piVar22 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
-          *piVar22 = (uint)uVar4 + param_5;
-          piVar22[1] = param_6 + iVar11;
+          piVar21 = (int *)(*(long *)param_7 + (long)(int)uVar12 * 8);
+          *piVar21 = (uint)uVar4 + param_5;
+          piVar21[1] = param_6 + iVar11;
           *(int *)(param_7 + 8) = *(int *)(param_7 + 8) + 1;
           hkString::strLen(pcVar24);
           hkOArchive::writeRaw(param_3,(int)pcVar24);

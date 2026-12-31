@@ -1,6 +1,6 @@
 // hkpWorld::removePhysicsSystem(hkpPhysicsSystem const*)  Windows 0x6ab6a0
 
-void FUN_006ab6a0(int param_1)
+void __thiscall FUN_006ab6a0(void *param_1,int param_2)
 
 {
   int iVar1;
@@ -8,12 +8,12 @@ void FUN_006ab6a0(int param_1)
   int *piVar3;
   int iVar4;
   
-  iVar1 = param_1;
+  iVar1 = param_2;
   iVar4 = 0;
-  if (0 < *(int *)(param_1 + 0x18)) {
+  if (0 < *(int *)(param_2 + 0x18)) {
     do {
       if (*(int *)(*(int *)(iVar1 + 0x14) + iVar4 * 4) != 0) {
-        FUN_006ab450(&param_1,*(undefined4 *)(*(int *)(iVar1 + 0x14) + iVar4 * 4));
+        FUN_006ab450(&param_2,*(undefined4 *)(*(int *)(iVar1 + 0x14) + iVar4 * 4));
       }
       iVar4 = iVar4 + 1;
     } while (iVar4 < *(int *)(iVar1 + 0x18));
@@ -42,7 +42,8 @@ LAB_006ab72a:
         if (0 < iVar4) {
           do {
             if (*(int *)(*(int *)(iVar1 + 8) + iVar2 * 4) != 0) {
-              FUN_006a5390(&param_1,*(undefined4 *)(*(int *)(iVar1 + 8) + iVar2 * 4));
+              FUN_006a5390(param_1,(undefined1 *)&param_2,*(int **)(*(int *)(iVar1 + 8) + iVar2 * 4)
+                          );
             }
             iVar2 = iVar2 + 1;
           } while (iVar2 < *(int *)(iVar1 + 0xc));

@@ -22,7 +22,7 @@ create_scrollable_widget
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(arStack_168,"_s");
                     /* try { // try from 00f1373d to 00f13741 has its CatchHandler @ 00f139d1 */
-  rglString::operator+(local_c8,(rglString *)(param_1 + 0x318));
+  rglString::operator+(local_c8,(rglString *)(param_1 + 0x318),arStack_168);
                     /* try { // try from 00f13747 to 00f1374b has its CatchHandler @ 00f139cc */
   this = operator_new(0x848);
                     /* try { // try from 00f1375a to 00f1375e has its CatchHandler @ 00f1399a */

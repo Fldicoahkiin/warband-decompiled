@@ -13,6 +13,7 @@ void __fastcall FUN_00611910(int param_1)
   uint uVar6;
   WPARAM wParam;
   int lParam;
+  char unaff_DI;
   LPCSTR pCVar7;
   code *pcVar8;
   LPARAM LVar9;
@@ -31,7 +32,7 @@ void __fastcall FUN_00611910(int param_1)
       if (DAT_008b8270 != 0) {
         iVar1 = FUN_005b5cd0();
         if (iVar1 < 0) {
-          FUN_00455da0("Unable to compile the effect file.");
+          FUN_00455da0("Unable to compile the effect file.",unaff_DI);
         }
         else {
           local_98 = -1;

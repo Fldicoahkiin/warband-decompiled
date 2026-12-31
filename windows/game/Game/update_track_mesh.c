@@ -4,7 +4,7 @@ void __fastcall FUN_005d3c80(int param_1)
 
 {
   uint uVar1;
-  uint uVar2;
+  float fVar2;
   int iVar3;
   int iVar4;
   uint uVar5;
@@ -107,21 +107,22 @@ void __fastcall FUN_005d3c80(int param_1)
           local_e8 = local_100;
           local_c8 = local_cc;
         }
-        uVar2 = FUN_0041ea90(&local_108);
-        uVar1 = *(uint *)(param_1 + 0x6cc);
-        if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-          FUN_00455da0("Hash vector failed at index %d",uVar1);
+        uVar1 = FUN_0041ea90(&local_108);
+        fVar2 = *(float *)(param_1 + 0x6cc);
+        if ((uint)*(float *)(param_1 + 0x140c4) <= (uint)fVar2) {
+          FUN_00455da0("Hash vector failed at index %d",SUB41(fVar2,0));
+          fVar2 = local_10c;
         }
-        FUN_004a1f70(uVar1);
+        FUN_004a1f70(fVar2);
         iVar3 = FUN_0055b430(0x10);
         if (iVar3 < 2) {
-          uVar2 = 0xffa8a8a8;
+          uVar1 = 0xffa8a8a8;
         }
         iVar3 = *(int *)(param_1 + 0x130);
         if (uVar5 < (uint)((*(int *)(iVar3 + 0x1a0) - *(int *)(iVar3 + 0x19c)) / 0x48)) {
           iVar4 = uVar5 * 0x48;
           do {
-            *(uint *)(*(int *)(iVar3 + 0x19c) + 0x3c + iVar4) = uVar2 | 0xff000000;
+            *(uint *)(*(int *)(iVar3 + 0x19c) + 0x3c + iVar4) = uVar1 | 0xff000000;
             iVar3 = *(int *)(param_1 + 0x130);
             uVar5 = uVar5 + 1;
             iVar4 = iVar4 + 0x48;

@@ -37,7 +37,7 @@ void __thiscall hkcdDynamicSimdTree::checkIntegrity(hkcdDynamicSimdTree *this)
   lVar15 = 0;
   iVar11 = 0;
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  hkcdSimdTree::checkIntegrity();
+  hkcdSimdTree::checkIntegrity((hkcdSimdTree *)this);
   iVar4 = *(int *)(this + 0x250);
   if (0 < iVar4) {
     do {

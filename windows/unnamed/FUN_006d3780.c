@@ -3,13 +3,15 @@
 int FUN_006d3780(int param_1)
 
 {
-  int iVar1;
+  LPVOID this;
+  undefined4 *puVar1;
+  int iVar2;
   
-  TlsGetValue(DAT_02dad240);
-  iVar1 = FUN_00645ab0(0xa0,0x2c);
-  *(undefined2 *)(iVar1 + 4) = 0xa0;
-  iVar1 = FUN_006b7e40();
-  _memcpy((void *)(iVar1 + 0x10),(void *)(param_1 + 0x10),0x84);
-  return iVar1;
+  this = TlsGetValue(DAT_02dad240);
+  puVar1 = (undefined4 *)FUN_00645ab0(this,0xa0,0x2c);
+  *(undefined2 *)(puVar1 + 1) = 0xa0;
+  iVar2 = FUN_006b7e40(puVar1);
+  _memcpy((void *)(iVar2 + 0x10),(void *)(param_1 + 0x10),0x84);
+  return iVar2;
 }
 

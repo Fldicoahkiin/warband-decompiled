@@ -432,7 +432,7 @@ LAB_10098c4ad:
       if (DAT_1038398b8 < DAT_1038398c0) {
         *DAT_1038398b8 = 0xb;
         local_900 = fVar25;
-        FUN_100ab1754(puVar5 + 2,&local_638);
+        FUN_100ab1754(puVar5 + 2,(long)&local_638);
         puVar5[0x2c] = local_590;
         *(undefined8 *)(puVar5 + 0x2a) = local_598;
         *(undefined8 *)(puVar5 + 0x28) = local_5a0;

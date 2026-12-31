@@ -1,6 +1,7 @@
 // Mission::issue_order_to_group_class(int const&, int const&, int const&)  Windows 0x4ed900
 
-void __thiscall FUN_004ed900(int param_1,int *param_2,int *param_3,undefined4 *param_4)
+void __thiscall
+FUN_004ed900(int param_1,int *param_2,int *param_3,undefined4 *param_4,float param_5,uint param_6)
 
 {
   uint uVar1;
@@ -13,6 +14,7 @@ void __thiscall FUN_004ed900(int param_1,int *param_2,int *param_3,undefined4 *p
   int iVar8;
   int iVar9;
   int iVar10;
+  char unaff_DI;
   float *pfVar11;
   float local_30;
   float local_2c;
@@ -221,13 +223,12 @@ LAB_004ededd:
     *(undefined4 *)(*param_3 * 0x10b8 + *(int *)(param_1 + 0xa2b0 + *param_2 * 0x14) + 0x9c) = 5;
     break;
   default:
-    FUN_00455da0("Invalid order.");
+    FUN_00455da0("Invalid order.",unaff_DI);
   }
   if ((DAT_00dd8048 != 1) &&
-     (param_4 = (undefined4 *)FUN_0040f7b0(), (int)param_4 < *(int *)(param_1 + 4))) {
+     (param_6 = FUN_0040f7b0((int *)(param_1 + 4)), (int)param_6 < *(int *)(param_1 + 4))) {
     do {
-      iVar7 = ((uint)param_4 & 0xf) * 0x6200 +
-              *(int *)(*(int *)(param_1 + 0x20) + ((uint)param_4 >> 4) * 4);
+      iVar7 = (param_6 & 0xf) * 0x6200 + *(int *)(*(int *)(param_1 + 0x20) + (param_6 >> 4) * 4);
       iVar8 = *(int *)(iVar7 + 0x7b8);
       if (DAT_00dd8048 == 0) {
         if ((iVar8 < 0) || (7 < iVar8)) {
@@ -241,11 +242,11 @@ LAB_004ededd:
         *(undefined4 *)(iVar7 + 0x8d8) = (&DAT_008b84c8)[*(int *)(iVar7 + 0x8d0) * 2];
         *(undefined4 *)(iVar7 + 0x8dc) = (&DAT_008b84cc)[*(int *)(iVar7 + 0x8d0) * 2];
         DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;
-        *(float *)(iVar7 + 0x8e0) =
-             (float)((DAT_0085f3a0 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0 + 1.0;
+        param_5 = (float)((DAT_0085f3a0 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0;
+        *(float *)(iVar7 + 0x8e0) = param_5 + 1.0;
       }
-      FUN_0040f770(&param_4);
-    } while ((int)param_4 < *(int *)(param_1 + 4));
+      FUN_0040f770(&param_6);
+    } while ((int)param_6 < *(int *)(param_1 + 4));
   }
   return;
 }

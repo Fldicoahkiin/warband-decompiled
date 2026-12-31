@@ -116,7 +116,7 @@ LAB_01097ae1:
   }
   if ((uVar12 & 0x200000) == 0) {
     if ((uVar12 & 0x400000) != 0) {
-      fVar17 = (float)get_weapon_speed(this,0,false);
+      fVar17 = get_weapon_speed(this,0,false);
       if ((*(int *)(this + 0xa10) == 0) && (iVar6 = get_weapon_item(this,1), -1 < iVar6)) {
         iVar6 = 1;
         goto LAB_010977e2;
@@ -129,7 +129,7 @@ LAB_01097ae1:
   else {
     iVar6 = 0;
 LAB_010977e2:
-    fVar17 = (float)get_weapon_speed(this,iVar6,false);
+    fVar17 = get_weapon_speed(this,iVar6,false);
 LAB_01097800:
     fVar18 = 0.1;
     lVar10 = (long)*param_1;

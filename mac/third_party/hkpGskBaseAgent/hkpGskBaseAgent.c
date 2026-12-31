@@ -9,14 +9,14 @@ void FUN_1008cd3b0(undefined8 *param_1,undefined8 *param_2,long *param_3,undefin
   undefined8 *puVar4;
   long *plVar5;
   float fVar6;
-  undefined1 local_68 [64];
+  float local_68 [16];
   
   *(undefined4 *)(param_1 + 1) = 0xffff0001;
   param_1[2] = param_4;
   *param_1 = &PTR_FUN_100dcf150;
   uVar2 = *param_2;
   lVar3 = *param_3;
-  FUN_100804800(local_68,param_2[2],param_3[2]);
+  FUN_100804800(local_68,(float *)param_2[2],(float *)param_3[2]);
   if (*(char *)(lVar3 + 0xc) == '\x02') {
     FUN_100768e20();
   }

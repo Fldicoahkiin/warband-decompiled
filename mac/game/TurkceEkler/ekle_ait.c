@@ -47,7 +47,7 @@ LAB_100a04df4:
     }
     puVar3 = &DAT_10383a060;
 LAB_100a04ddf:
-    FUN_100ab1754(local_1f8,puVar3);
+    FUN_100ab1754(local_1f8,(long)puVar3);
   }
   FUN_100ab1816(param_1,local_1f8);
   if (local_1f0 != local_1e0) {

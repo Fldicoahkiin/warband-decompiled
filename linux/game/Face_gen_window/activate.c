@@ -119,7 +119,8 @@ void __thiscall Face_gen_window::activate(Face_gen_window *this)
   rglString::~rglString((rglString *)&local_d8);
   rglString::rglString((rglString *)local_178,"_deform");
                     /* try { // try from 00f7756a to 00f7756e has its CatchHandler @ 00f79325 */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)local_178);
                     /* try { // try from 00f77574 to 00f77578 has its CatchHandler @ 00f7932a */
   prVar12 = ::operator_new(0x3d0);
                     /* try { // try from 00f77587 to 00f7758b has its CatchHandler @ 00f79368 */
@@ -138,7 +139,8 @@ void __thiscall Face_gen_window::activate(Face_gen_window *this)
   (**(code **)(*plVar20 + 0xf0))(plVar20,&local_d8);
   rglString::rglString((rglString *)local_178,"_buttons");
                     /* try { // try from 00f77659 to 00f7765d has its CatchHandler @ 00f79372 */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)local_178);
                     /* try { // try from 00f77663 to 00f77667 has its CatchHandler @ 00f79374 */
   prVar12 = ::operator_new(0x3d0);
                     /* try { // try from 00f77676 to 00f7767a has its CatchHandler @ 00f79376 */
@@ -668,7 +670,8 @@ void __thiscall Face_gen_window::activate(Face_gen_window *this)
   *(undefined4 *)(lVar9 + 0xa0) = 0;
   rglString::rglString((rglString *)&local_d8,"ch_meet_plain_a");
                     /* try { // try from 00f788dc to 00f788e0 has its CatchHandler @ 00f7939e */
-  rglResource_manager::get_meshes_with_base_name((rglString *)&local_248);
+  rglResource_manager::get_meshes_with_base_name
+            (&local_248,(rglResource_manager *)rgl_rm,(rglString *)&local_d8);
   rglString::~rglString((rglString *)&local_d8);
   prVar18 = local_248;
   if (local_248 != local_240) {

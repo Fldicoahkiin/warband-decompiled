@@ -58,7 +58,7 @@ void __fastcall FUN_004e8170(int param_1)
   float local_60 [4];
   float local_50 [4];
   int aiStack_40 [4];
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   local_1a4 = *(float *)(param_1 + 0xc5e0) - *(float *)(param_1 + 0xc5d8);
   local_1a8 = *(float *)(param_1 + 0xc5dc) - *(float *)(param_1 + 0xc5d4);
@@ -179,7 +179,7 @@ void __fastcall FUN_004e8170(int param_1)
     pfVar8 = pfVar8 + 1;
     pfVar10 = pfVar10 + 1;
   }
-  FUN_00423f10(&local_1a4);
+  FUN_00423f10(local_160,&local_1a4);
   local_1a4 = -local_1a8;
   fVar2 = local_1a4 - *(float *)(param_1 + 0xc5d4);
   local_1b0 = fVar2 * local_160[2];
@@ -192,7 +192,7 @@ void __fastcall FUN_004e8170(int param_1)
   local_12c = local_12c + local_160[1] * fVar2 + local_1c4;
   local_128 = local_128 + local_1b0 + local_1c0;
   local_1cc = 1.5707964;
-  FUN_00423f10(&local_1cc);
+  FUN_00423f10(local_120,&local_1cc);
   fVar2 = *(float *)(param_1 + 0xc5d4) + local_1a8;
   local_1c0 = -*(float *)(param_1 + 0xc5d4);
   local_1c8 = local_1c0 * local_110;
@@ -202,7 +202,7 @@ void __fastcall FUN_004e8170(int param_1)
   local_ec = local_ec + local_120[1] * fVar2 + local_1c4;
   local_e8 = local_e8 + fVar2 * local_120[2] + local_1c0;
   local_1cc = 3.1415927;
-  FUN_00423f10(&local_1cc);
+  FUN_00423f10(local_e0,&local_1cc);
   fVar2 = local_1a4 - *(float *)(param_1 + 0xc5d4);
   fVar3 = -*(float *)(param_1 + 0xc5d4);
   local_b0 = fVar3 * local_d0 + fVar2 * local_e0[0] + local_b0;

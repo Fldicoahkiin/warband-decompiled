@@ -44,9 +44,9 @@ int __thiscall FUN_004423a0(int param_1,int *param_2)
       }
       iVar6 = -1;
       if ((*(int *)(iVar5 + 0x94) == 0) ||
-         (iVar6 = FUN_0041d5b0(*(int *)(iVar5 + 0x94),*(undefined4 *)(iVar5 + 0x98),0xffffffff,
-                               0xffffffff,0xfffffffd,0,0,1,0x80004,(uVar3 & 0x1f) << 0x1a | 5,0,0,0,
-                               iVar1 + 0xe8), iVar6 < 0)) {
+         (iVar6 = FUN_0041d5b0(&DAT_00a6ec00,*(int *)(iVar5 + 0x94),*(undefined4 *)(iVar5 + 0x98),
+                               0xffffffff,0xffffffff,0xfffffffd,0,0,1,0x80004,
+                               (uVar3 & 0x1f) << 0x1a | 5,0,0,0,iVar1 + 0xe8), iVar6 < 0)) {
         uVar4 = FUN_00452f30(iVar6);
         FUN_00455b50("Unable to open texture file %s (EDX%d)",uVar4);
       }

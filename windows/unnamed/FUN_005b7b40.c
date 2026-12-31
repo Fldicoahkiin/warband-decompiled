@@ -34,10 +34,10 @@ void __fastcall FUN_005b7b40(int param_1)
       goto LAB_005b7bc3;
     }
   }
-  FUN_00455da0("Unable to find matching mission template for mission type %d.",iVar4);
+  FUN_00455da0("Unable to find matching mission template for mission type %d.",(char)iVar4);
   iVar4 = 0;
 LAB_005b7bc3:
-  FUN_005b7a60(aiStack_80[iVar4],0,0,*(undefined4 *)(param_1 + 0x1c),param_1,
+  FUN_005b7a60(aiStack_80[iVar4 + 2],0,0,*(undefined4 *)(param_1 + 0x1c),param_1,
                *(undefined4 *)(param_1 + 0x24),*(undefined4 *)(param_1 + 0x138));
   return;
 }

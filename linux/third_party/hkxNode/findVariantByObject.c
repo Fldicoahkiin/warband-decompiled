@@ -2,40 +2,38 @@
 
 /* hkxNode::findVariantByObject(hkReferencedObject const*) const */
 
-hkReferencedObject * hkxNode::findVariantByObject(hkReferencedObject *param_1)
+void * hkxNode::findVariantByObject(void *result,hkxNode *this,hkReferencedObject *param_3)
 
 {
   uint uVar1;
   int iVar2;
-  long in_RDX;
-  int iVar3;
-  long in_RSI;
+  long lVar3;
   bool bVar4;
   long *local_38 [3];
   
-  if (in_RDX == *(long *)(in_RSI + 0x38)) {
-    if ((in_RDX != 0) && (*(short *)(in_RDX + 10) != 0)) {
+  if (param_3 == *(hkReferencedObject **)(this + 0x38)) {
+    if ((param_3 != (hkReferencedObject *)0x0) && (*(short *)(param_3 + 10) != 0)) {
       do {
-        uVar1 = *(uint *)(in_RDX + 8);
+        uVar1 = *(uint *)(param_3 + 8);
         LOCK();
-        bVar4 = uVar1 == *(uint *)(in_RDX + 8);
+        bVar4 = uVar1 == *(uint *)(param_3 + 8);
         if (bVar4) {
-          *(uint *)(in_RDX + 8) = uVar1 + 1 & 0xffff | uVar1 & 0xffff0000;
+          *(uint *)(param_3 + 8) = uVar1 + 1 & 0xffff | uVar1 & 0xffff0000;
         }
         UNLOCK();
       } while (!bVar4);
-      in_RDX = *(long *)(in_RSI + 0x38);
+      param_3 = *(hkReferencedObject **)(this + 0x38);
     }
-    *(long *)param_1 = in_RDX;
-    return param_1;
+    *(hkReferencedObject **)result = param_3;
+    return result;
   }
-  iVar3 = 0;
-  if (0 < *(int *)(in_RSI + 0x58)) {
+  lVar3 = 0;
+  if (0 < *(int *)(this + 0x58)) {
     do {
-      findVariantByObject((hkReferencedObject *)local_38);
+      findVariantByObject(local_38,*(hkxNode **)(*(long *)(this + 0x50) + lVar3 * 8),param_3);
       if (local_38[0] != (long *)0x0) {
         if (*(short *)((long)local_38[0] + 10) == 0) {
-          *(long **)param_1 = local_38[0];
+          *(long **)result = local_38[0];
         }
         else {
           do {
@@ -47,13 +45,13 @@ hkReferencedObject * hkxNode::findVariantByObject(hkReferencedObject *param_1)
             }
             UNLOCK();
           } while (!bVar4);
-          *(long **)param_1 = local_38[0];
+          *(long **)result = local_38[0];
           if (local_38[0] == (long *)0x0) {
-            return param_1;
+            return result;
           }
         }
         if (*(short *)((long)local_38[0] + 10) == 0) {
-          return param_1;
+          return result;
         }
         do {
           uVar1 = *(uint *)(local_38[0] + 1);
@@ -66,15 +64,15 @@ hkReferencedObject * hkxNode::findVariantByObject(hkReferencedObject *param_1)
         } while (!bVar4);
         if ((short)(uVar1 - 1) == 0) {
           (**(code **)(*local_38[0] + 0x20))(local_38[0]);
-          return param_1;
+          return result;
         }
-        return param_1;
+        return result;
       }
-      iVar2 = iVar3 + 1;
-      iVar3 = iVar3 + 1;
-    } while (iVar2 < *(int *)(in_RSI + 0x58));
+      iVar2 = (int)lVar3;
+      lVar3 = lVar3 + 1;
+    } while (iVar2 + 1 < *(int *)(this + 0x58));
   }
-  *(undefined8 *)param_1 = 0;
-  return param_1;
+  *(undefined8 *)result = 0;
+  return result;
 }
 

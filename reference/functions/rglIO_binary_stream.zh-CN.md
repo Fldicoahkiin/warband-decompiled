@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglIO_binary_stream.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 25 个函数，其中 0 个在 macOS 版、12 个在 Windows 版中找到对应。
+共 25 个函数，其中 0 个在 macOS 版、11 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -31,5 +31,5 @@
 | `operator>>(unsigned int&)` | [`0xe44520`](../../linux/engine/rglIO_binary_stream/operator.2.c) 30 |  |  |
 | `operator>>(unsigned long long&)` | [`0xe445c0`](../../linux/engine/rglIO_binary_stream/operator.7.c) 32 |  | [`0x43b820`](../../windows/engine/rglIO_binary_stream/operator.2.c) 31 |
 | `seek_forward(int)` | [`0xe43190`](../../linux/engine/rglIO_binary_stream/seek_forward.c) 7 |  | [`0x43b7e0`](../../windows/engine/rglIO_binary_stream/seek_forward.c) 50 ? |
-| `seek_forward_string()` | [`0xe431a0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.c) 75 |  | [`0x43b7c0`](../../windows/engine/rglIO_binary_stream/seek_forward_string.c) 31 ? |
+| `seek_forward_string()` | [`0xe431a0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.c) 75 |  |  |
 | `seek_forward_string(int)` | [`0xe431f0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.2.c) 105 |  |  |

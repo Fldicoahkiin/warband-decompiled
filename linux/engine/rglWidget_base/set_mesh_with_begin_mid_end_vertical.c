@@ -3,7 +3,7 @@
 /* rglWidget_base::set_mesh_with_begin_mid_end_vertical(rglWidget_mesh_kind, rglString const&,
    rglString const&, rglString const&, rglVec2 const&, rglVec2 const&) */
 
-void __thiscall
+float __thiscall
 rglWidget_base::set_mesh_with_begin_mid_end_vertical
           (rglWidget_base *this,int param_2,rglString *param_3,rglString *param_4,rglString *param_5
           ,rglVec2 *param_6,float *param_7)
@@ -120,8 +120,8 @@ rglWidget_base::set_mesh_with_begin_mid_end_vertical
   (**(code **)(*(long *)prVar3 + 8))(prVar3);
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar4 + fVar5 + fVar7);
+    __stack_chk_fail();
   }
-  return;
+  return fVar4 + fVar5 + fVar7;
 }
 

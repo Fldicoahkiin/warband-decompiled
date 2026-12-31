@@ -29,6 +29,7 @@ hkObjectCopier::saveBody
   hkClassMember *phVar18;
   hkClassMember *phVar19;
   undefined8 *puVar20;
+  undefined1 (*extraout_RAX) [16];
   hkClassEnum *phVar21;
   hkClassEnum *phVar22;
   hkClass *phVar23;
@@ -596,7 +597,8 @@ LAB_013615df:
       pauVar31 = *(undefined1 (**) [16])(phVar5 + 0x18);
       if ((*(int *)(phVar5 + 0x10) < 0x80) ||
          (*(undefined1 (**) [16])(phVar5 + 0x20) < pauVar31 + 8)) {
-        pauVar31 = (undefined1 (*) [16])hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar5,0x80);
+        pauVar31 = extraout_RAX;
       }
       else {
         *(undefined1 (**) [16])(phVar5 + 0x18) = pauVar31 + 8;

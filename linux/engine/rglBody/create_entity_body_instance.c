@@ -2,7 +2,7 @@
 
 /* rglBody::create_entity_body_instance() */
 
-rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
+rglBody_part * __thiscall rglBody::create_entity_body_instance(rglBody *this)
 
 {
   undefined4 uVar1;
@@ -18,7 +18,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
   undefined8 *puVar11;
   long lVar12;
   long lVar13;
-  rglQuad *unaff_RBX;
+  rglBody_part *unaff_RBX;
   long lVar14;
   long lVar15;
   int iVar16;
@@ -143,7 +143,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
           } while (((ulong)(iVar6 - 1) + 1) * 0x10 != lVar15);
         }
         *(undefined4 *)(unaff_RBX + 0x124) = 0xffffffff;
-        rglQuad::refresh_edge_normals(unaff_RBX);
+        rglQuad::refresh_edge_normals((rglQuad *)unaff_RBX);
         iVar6 = *(int *)(unaff_RBX + 0x120);
         if (iVar6 < 1) {
                     /* WARNING: Subroutine does not return */
@@ -158,7 +158,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
         fVar20 = fVar19;
         fVar22 = fVar21;
         if (iVar6 != 1) {
-          prVar9 = unaff_RBX + 0x60;
+          prVar9 = (rglQuad *)(unaff_RBX + 0x60);
           do {
             if (*(float *)prVar9 <= fVar22) {
               fVar22 = *(float *)prVar9;
@@ -171,13 +171,13 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
               fVar18 = *(float *)(prVar9 + 8);
             }
             prVar9 = prVar8;
-          } while (prVar8 != unaff_RBX + ((ulong)(iVar6 - 2) + 7) * 0x10);
+          } while (prVar8 != (rglQuad *)(unaff_RBX + ((ulong)(iVar6 - 2) + 7) * 0x10));
         }
         *(ulong *)(unaff_RBX + 0x30) = CONCAT44(fVar20,fVar22);
         *(ulong *)(unaff_RBX + 0x38) =
              *(ulong *)(unaff_RBX + 0x58) & 0xffffffff00000000 | (ulong)(uint)fVar18;
         if (iVar6 != 1) {
-          prVar9 = unaff_RBX + 0x60;
+          prVar9 = (rglQuad *)(unaff_RBX + 0x60);
           do {
             if (fVar21 <= *(float *)prVar9) {
               fVar21 = *(float *)prVar9;
@@ -190,7 +190,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
               fVar17 = *(float *)(prVar9 + 8);
             }
             prVar9 = prVar8;
-          } while (unaff_RBX + ((ulong)(iVar6 - 2) + 7) * 0x10 != prVar8);
+          } while ((rglQuad *)(unaff_RBX + ((ulong)(iVar6 - 2) + 7) * 0x10) != prVar8);
         }
         *(ulong *)(unaff_RBX + 0x40) = CONCAT44(fVar19,fVar21);
         *(ulong *)(unaff_RBX + 0x48) =
@@ -215,7 +215,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
           *(undefined4 *)(unaff_RBX + 8) = 0xffffffff;
           *(undefined4 *)(unaff_RBX + 0xc) = 8;
           *(undefined4 *)(unaff_RBX + 0x10) = 0xffffffff;
-          *(long *)(unaff_RBX + 0x28) = 0;
+          *(undefined8 *)(unaff_RBX + 0x28) = 0;
           *(undefined ***)unaff_RBX = &PTR__rglComposite_body_0141cd10;
           *(int *)(unaff_RBX + 0x58) = iVar6;
           if (0xfe0000000000000 < (ulong)(long)iVar6) {
@@ -242,7 +242,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
           }
           *(undefined4 *)(unaff_RBX + 8) = *(undefined4 *)(lVar3 + 8);
           *(undefined4 *)(unaff_RBX + 0xc) = *(undefined4 *)(lVar3 + 0xc);
-          rglBody_part::refresh_min_max();
+          rglBody_part::refresh_min_max(unaff_RBX);
         }
         else {
           iVar6 = (**(code **)(**(long **)(this + 0xb0) + 0x10))();
@@ -304,7 +304,7 @@ rglQuad * __thiscall rglBody::create_entity_body_instance(rglBody *this)
                 lVar5 = *(long *)(lVar15 + lVar4);
                 uVar1 = *(undefined4 *)(lVar14 + 0x1c);
                 uVar2 = *(undefined4 *)(lVar14 + 4);
-                *(rglQuad **)(lVar5 + 0x28) = unaff_RBX;
+                *(rglBody_part **)(lVar5 + 0x28) = unaff_RBX;
                 lVar14 = lVar15 * 4 + *(long *)(lVar3 + 0x80);
                 *(undefined4 *)(lVar5 + 8) = uVar1;
                 *(undefined4 *)(lVar5 + 0xc) = uVar2;

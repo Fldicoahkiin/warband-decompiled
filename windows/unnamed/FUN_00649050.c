@@ -1,6 +1,6 @@
 // FUN_00649050  Windows 0x649050
 
-void FUN_00649050(undefined4 param_1)
+undefined4 FUN_00649050(undefined4 param_1)
 
 {
   int iVar1;
@@ -15,6 +15,6 @@ void FUN_00649050(undefined4 param_1)
     iVar1 = extraout_ECX_00;
   }
   *(bool *)param_1 = *(int *)(iVar1 + 0xc) != 0;
-  return;
+  return param_1;
 }
 

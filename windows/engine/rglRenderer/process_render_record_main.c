@@ -33,7 +33,7 @@ FUN_0042d3b0(int param_1,int param_2,int param_3,undefined4 param_4,undefined4 p
   int local_dc;
   int local_d8;
   float local_d4;
-  undefined1 local_d0 [4];
+  float local_d0;
   undefined1 auStack_cc [12];
   undefined1 auStack_c0 [52];
   undefined1 auStack_8c [12];
@@ -148,7 +148,7 @@ LAB_0042d4be:
           if (9 < local_ec) break;
           piVar15 = *(int **)(*(int *)(param_2 + 0x1e8) + local_f0 * 4);
           if (*piVar15 == 0) {
-            FUN_00410ae0(local_d0,*(int *)(iVar1 + 0x928) + 0x80);
+            FUN_00410ae0(piVar15 + 9,&local_d0,(float *)(*(int *)(iVar1 + 0x928) + 0x80));
             fVar14 = (float10)FUN_00410a80();
             local_e8 = (float)fVar14;
             if ((local_e8 - local_d4 < (float)piVar15[0x15] * (float)piVar15[0x15]) ||

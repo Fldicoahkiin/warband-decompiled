@@ -74,7 +74,7 @@ void FUN_100a65bf8(long param_1,float *param_2,undefined8 *param_3)
   float fVar62;
   float fVar63;
   float fVar64;
-  undefined1 auVar65 [16];
+  two_doubles tVar65;
   undefined8 local_148;
   undefined8 local_140;
   float local_138;
@@ -119,7 +119,7 @@ void FUN_100a65bf8(long param_1,float *param_2,undefined8 *param_3)
   float local_34;
   
   bVar19 = 0;
-  auVar65 = FUN_1008e15d6(param_3,param_1 + 0x178);
+  tVar65 = FUN_1008e15d6(param_3,(float *)(param_1 + 0x178));
   fVar20 = *(float *)(param_1 + 0x148);
   fVar21 = *(float *)(param_1 + 0x14c);
   fVar23 = *(float *)(param_1 + 0x150);
@@ -171,7 +171,7 @@ void FUN_100a65bf8(long param_1,float *param_2,undefined8 *param_3)
   *(ulong *)(param_1 + 0x120) = (ulong)(uint)(fVar23 * fVar31 + fVar21 * fVar27 + fVar20 * fVar25);
   *(ulong *)(param_1 + 0x128) = CONCAT44(fVar26 * fVar48 + fVar43,fVar26 * fVar42 + fVar41);
   *(ulong *)(param_1 + 0x130) = (ulong)(uint)fVar35;
-  *(undefined1 (*) [16])(param_1 + 0x138) = auVar65;
+  *(two_doubles *)(param_1 + 0x138) = tVar65;
   local_d0 = (long *)(param_1 + 0x18);
   pfVar13 = *(float **)(param_1 + 0x18);
   if (pfVar13 == *(float **)(param_1 + 0x20)) {

@@ -85,7 +85,7 @@ LAB_00e2768b:
                *(int *)(this + 0x98) - (*(int *)(this + 0x84) + *(int *)(this + 0x8c)),
                *(undefined4 *)(this + 0x88));
   }
-  rglCamera::get_projection_matrix();
+  rglCamera::get_projection_matrix(&local_68,(rglCamera *)(this + 0xb8));
   if (this[0x1e8] == (rglRender_context)0x0) {
     if (this[0xb9] != (rglRender_context)0x0) goto LAB_00e2780d;
 LAB_00e276d4:

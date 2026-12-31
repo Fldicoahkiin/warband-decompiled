@@ -11,7 +11,7 @@ void FUN_0074c8a0(int param_1)
   uVar1 = *(undefined1 *)(param_1 + 0x19);
   *(undefined1 *)(param_1 + 0x19) = *(undefined1 *)(param_1 + 0x1a);
   *(undefined1 *)(param_1 + 0x1a) = uVar1;
-  FUN_0074c860();
+  FUN_0074c860(param_1 + 0x20);
   return;
 }
 

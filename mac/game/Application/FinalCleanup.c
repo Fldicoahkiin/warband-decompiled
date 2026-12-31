@@ -29,7 +29,7 @@ undefined8 FUN_10091ef38(void)
     _fclose(pFVar8);
   }
   FUN_1008e045c(&DAT_10145cd20,"OK!\n");
-  FMOD::System::close();
+  FMOD::System::close(DAT_101846728);
   plVar9 = (long *)FUN_1008e045c(&DAT_10145cd20,"\nFrame# :");
   (**(code **)(*plVar9 + 0x38))(plVar9,&DAT_1014a4f80);
   pvVar1 = DAT_1018450c8;

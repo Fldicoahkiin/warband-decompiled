@@ -16,6 +16,7 @@ hkpStaticCompoundShape::castRay
   float fVar6;
   uint uVar7;
   undefined4 uVar8;
+  void *extraout_RAX;
   long lVar9;
   undefined8 uVar10;
   undefined8 *in_FS_OFFSET;
@@ -31,12 +32,10 @@ hkpStaticCompoundShape::castRay
   float fVar20;
   undefined8 extraout_XMM1_Qa;
   undefined8 extraout_XMM1_Qa_00;
-  undefined8 extraout_XMM1_Qa_01;
   float fVar22;
   float fVar23;
   undefined8 extraout_XMM1_Qb;
   undefined8 extraout_XMM1_Qb_00;
-  undefined8 extraout_XMM1_Qb_01;
   undefined1 auVar21 [16];
   undefined1 in_XMM3 [16];
   undefined1 auVar24 [16];
@@ -146,9 +145,8 @@ hkpStaticCompoundShape::castRay
   uStack_a0 = uVar3;
   local_68 = param_2;
   if ((*(int *)(phVar4 + 0x10) < 0xc00) || (*(ulong *)(phVar4 + 0x20) < (long)local_118 + 0xc00U)) {
-    local_118 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,0xc00);
-    auVar21._8_8_ = extraout_XMM1_Qb;
-    auVar21._0_8_ = extraout_XMM1_Qa;
+    hkLifoAllocator::allocateFromNewSlab(phVar4,0xc00);
+    local_118 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar4 + 0x18) = (long)local_118 + 0xc00U;
@@ -170,8 +168,8 @@ hkpStaticCompoundShape::castRay
      (local_118 == *(void **)(phVar4 + 0x28))) {
     local_120 = uVar8;
     hkLifoAllocator::slowBlockFree(phVar4,local_118,uVar7);
-    auVar21._8_8_ = extraout_XMM1_Qb_00;
-    auVar21._0_8_ = extraout_XMM1_Qa_00;
+    auVar21._8_8_ = extraout_XMM1_Qb;
+    auVar21._0_8_ = extraout_XMM1_Qa;
   }
   else {
     *(void **)(phVar4 + 0x18) = local_118;
@@ -180,8 +178,8 @@ hkpStaticCompoundShape::castRay
   if (-1 < local_11c) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_128,local_11c * 0x30);
-    auVar21._8_8_ = extraout_XMM1_Qb_01;
-    auVar21._0_8_ = extraout_XMM1_Qa_01;
+    auVar21._8_8_ = extraout_XMM1_Qb_00;
+    auVar21._0_8_ = extraout_XMM1_Qa_00;
   }
   if (local_68 != (hkpShapeRayCastOutput *)0x0) {
     *(float *)(local_68 + 0x10) = local_60;

@@ -4,7 +4,7 @@ void __thiscall FUN_00557fa0(int param_1,int param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   FUN_0040a580();
   if (param_2 != 0) {

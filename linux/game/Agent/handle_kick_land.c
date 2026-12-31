@@ -44,8 +44,8 @@ void __thiscall Agent::handle_kick_land(Agent *this)
   float fVar33;
   rglBody_part *local_118;
   rglEntity *local_110;
-  rglVec3 local_108 [16];
-  rglVec3 local_f8 [16];
+  hkVector4f local_108 [16];
+  undefined1 local_f8 [16];
   float local_e8;
   float local_e4;
   float local_e0;
@@ -93,8 +93,7 @@ void __thiscall Agent::handle_kick_land(Agent *this)
   local_d4 = local_e4 + fVar19 + local_d4;
   local_d8 = local_e8 + fVar21 + local_d8;
   local_d0 = local_e0 + fVar18 + fVar28;
-  fVar21 = (float)world_raycast_closest
-                            ((rglVec3 *)&local_e8,(rglVec3 *)&local_d8,&local_118,&local_110);
+  fVar21 = world_raycast_closest((rglVec3 *)&local_e8,(rglVec3 *)&local_d8,&local_118,&local_110);
   prVar7 = local_110;
   iVar6 = DAT_044de7e8;
   this_00 = cur_mission;
@@ -227,14 +226,13 @@ LAB_010cb904:
     local_c0 = *(float *)(this + 0x1c) * 40.0;
     local_c4 = *(float *)(this + 0x18) * 40.0;
     local_c8 = *(float *)(this + 0x14) * 40.0;
-    get_hk_vec(local_108);
+    get_hk_vec(local_108,(rglVec3 *)&local_c8);
     local_c4 = *(float *)(this + 0x18) * 0.2 + local_e4;
     local_c0 = *(float *)(this + 0x1c) * 0.2 + local_e0;
     local_c8 = *(float *)(this + 0x14) * 0.2 + local_e8;
-    get_hk_vec(local_f8);
+    get_hk_vec(local_f8,(rglVec3 *)&local_c8);
     hkpEntity::activate(this_01);
-    hkpKeyframedRigidMotion::applyPointImpulse
-              ((hkVector4f *)(this_01 + 0x150),(hkVector4f *)local_108);
+    hkpKeyframedRigidMotion::applyPointImpulse((hkVector4f *)(this_01 + 0x150),local_108);
   }
 LAB_010cb83d:
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {

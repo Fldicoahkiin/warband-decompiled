@@ -42,9 +42,9 @@ void FUN_00513c10(int param_1,int *param_2,int param_3,char param_4)
     *(undefined1 *)(param_3 + 0x1e8) = 1;
   }
   FUN_0041c530();
-  puVar3 = (undefined4 *)FUN_00623e32(0x40000);
+  puVar3 = (undefined4 *)FUN_00623e32();
   puStack_a4 = puVar3;
-  iVar4 = FUN_00623e32(0x40000);
+  iVar4 = FUN_00623e32();
   iVar7 = *(int *)(param_3 + 0x1c0) - *(int *)(param_3 + 0x1bc);
   iVar5 = iVar7 >> 0x1f;
   uVar10 = 0;
@@ -96,7 +96,7 @@ void FUN_00513c10(int param_1,int *param_2,int param_3,char param_4)
       pfVar8 = (float *)(iStack_bc + *(int *)(param_3 + 0x19c));
       if ((int)puStack_a4[uStack_9c] < 0) {
         *pfVar8 = 0.0;
-        FUN_0040f340();
+        FUN_0040f340((float *)(*(int *)(param_3 + 0x19c) + iStack_bc));
         iVar5 = *(int *)(param_3 + 0x19c) + iStack_bc;
         *(undefined4 *)(iVar5 + 0x24) = *(undefined4 *)(*(int *)(param_3 + 0x19c) + iStack_bc);
         *(undefined4 *)(iVar5 + 0x28) = *(undefined4 *)(iVar5 + 4);

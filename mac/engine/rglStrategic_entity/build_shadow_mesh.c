@@ -25,8 +25,7 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
   float fVar20;
   float fVar21;
   float fVar22;
-  undefined4 uVar23;
-  float fVar24;
+  float fVar23;
   float local_160;
   float local_15c;
   float local_158;
@@ -154,7 +153,7 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
           lVar12 = 0;
           local_f8 = lVar8;
           while( true ) {
-            uVar23 = local_ac;
+            uVar6 = local_ac;
             lVar11 = local_d0;
             local_b0 = 0xffffff;
             if ((*(byte *)(lVar8 + 0xe) & 0x86) == 0) {
@@ -190,7 +189,7 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
             fVar18 = fVar18 * (local_148 * (local_90 - local_128) +
                               local_14c * (local_98._4_4_ - local_12c) +
                               local_150 * ((float)local_98 - local_130));
-            if ((char)uVar23 == '\0') {
+            if ((char)uVar6 == '\0') {
               fVar22 = fVar22 * 1.5;
               fVar18 = fVar18 * 1.5;
             }
@@ -215,26 +214,24 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
             else if (local_89 == '\x02') {
               fVar20 = 1.0 - SQRT(1.0 - fVar20);
             }
-            fVar24 = (float)local_98 - *(float *)(lVar11 + 0x98);
+            fVar23 = (float)local_98 - *(float *)(lVar11 + 0x98);
             fVar21 = local_98._4_4_ - *(float *)(lVar11 + 0x9c);
             fVar19 = local_90 - *(float *)(lVar11 + 0xa0);
-            fVar19 = ((SQRT(fVar19 * fVar19 + fVar21 * fVar21 + fVar24 * fVar24) /
+            fVar19 = ((SQRT(fVar19 * fVar19 + fVar21 * fVar21 + fVar23 * fVar23) /
                       *(float *)(lVar11 + 0xd0)) * 4.0) / 3.0 + -3.8;
             fVar21 = 1.0;
             if (fVar19 <= 1.0) {
               fVar21 = fVar19;
             }
-            if ((char)uVar23 == '\0') {
-              fVar24 = *(float *)(lVar11 + 0x1a0) * 0.9;
+            if ((char)uVar6 == '\0') {
+              fVar23 = *(float *)(lVar11 + 0x1a0) * 0.9;
             }
             else {
-              fVar24 = *(float *)(lVar11 + 0x19c);
+              fVar23 = *(float *)(lVar11 + 0x19c);
             }
-            fVar22 = fVar22 + 0.5;
-            uVar23 = 0;
             iVar5 = (int)((float)(-(uint)(fVar19 < 0.2) & 0x3f4ccccd |
                                  ~-(uint)(fVar19 < 0.2) & (uint)(1.0 - fVar21)) * fVar20 *
-                          *(float *)(lVar11 + 0x308) * fVar24 * 256.0);
+                          *(float *)(lVar11 + 0x308) * fVar23 * 256.0);
             iVar3 = 0xff;
             if (iVar5 < 0x100) {
               iVar3 = iVar5;
@@ -248,10 +245,10 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
             local_100 = puVar14;
             do {
               local_110 = CONCAT44((float)((ulong)local_58[uVar10] >> 0x20) + fVar18 + 0.5,
-                                   (float)local_58[uVar10] + fVar22);
+                                   (float)local_58[uVar10] + fVar22 + 0.5);
               local_d8 = 0;
-              uVar6 = FUN_1008d94a4(*local_a8,uVar4,&local_110,&local_b0,&local_c8,&local_d8,fVar22,
-                                    uVar23);
+              uVar6 = FUN_1008d94a4(*local_a8,(short)uVar4,&local_110,&local_b0,
+                                    (undefined8 *)&local_c8,&local_d8);
               *puVar14 = uVar6;
               uVar10 = uVar10 + 1;
               puVar14 = puVar14 + 4;
@@ -266,11 +263,11 @@ void FUN_100a690d4(long param_1,long *param_2,undefined4 param_3)
         puVar14 = local_88 + 3;
         uVar15 = 0;
         do {
-          uVar23 = puVar14[-3];
+          uVar6 = puVar14[-3];
           uVar4 = puVar14[-1];
-          FUN_1008d9584(*local_a8,puVar14[-2],uVar4,uVar23);
+          FUN_1008d9584(*local_a8,puVar14[-2],uVar4,uVar6);
           if (3 < *local_b8) {
-            FUN_1008d9584(*local_a8,uVar23,uVar4,*puVar14);
+            FUN_1008d9584(*local_a8,uVar6,uVar4,*puVar14);
           }
           uVar15 = uVar15 + 1;
           puVar14 = puVar14 + 4;

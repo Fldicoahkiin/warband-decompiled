@@ -142,7 +142,7 @@ void FUN_10090e31a(long param_1)
         uVar10 = uVar7;
       }
       local_498 = uVar10 & 0xff | 0x10000000;
-      FUN_10090f0d4(DAT_1018450c0);
+      FUN_10090f0d4(DAT_1018450c0,&local_4b0);
       if (*(undefined4 **)(lVar8 + 0x14240) == *(undefined4 **)(lVar8 + 0x14248)) {
         FUN_10090f426(lVar8 + 0x14238,&local_4b0);
       }

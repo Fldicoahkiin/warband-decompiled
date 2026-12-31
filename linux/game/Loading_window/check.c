@@ -2,12 +2,11 @@
 
 /* Loading_window::check(float) */
 
-void Loading_window::check(float param_1)
+void __thiscall Loading_window::check(Loading_window *this,float param_1)
 
 {
   int iVar1;
   char cVar2;
-  Loading_window *in_RDI;
   long in_FS_OFFSET;
   bool local_1c9;
   rglString local_1c8 [160];
@@ -17,11 +16,11 @@ void Loading_window::check(float param_1)
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(local_1c8);
                     /* try { // try from 00fcac1f to 00fcae57 has its CatchHandler @ 00fcae62 */
-  cVar2 = do_load(in_RDI,(int *)(in_RDI + 0x178),(int *)(in_RDI + 0x17c),local_1c8);
-  __snprintf_chk(local_128,0x100,1,0x100,"%d",*(undefined4 *)(in_RDI + 0x178));
-  (**(code **)(**(long **)(in_RDI + 0x158) + 0x198))(*(long **)(in_RDI + 0x158),local_1c8);
+  cVar2 = do_load(this,(int *)(this + 0x178),(int *)(this + 0x17c),local_1c8);
+  __snprintf_chk(local_128,0x100,1,0x100,"%d",*(undefined4 *)(this + 0x178));
+  (**(code **)(**(long **)(this + 0x158) + 0x198))(*(long **)(this + 0x158),local_1c8);
   if (cVar2 != '\0') {
-    iVar1 = *(int *)(in_RDI + 8);
+    iVar1 = *(int *)(this + 8);
     if (iVar1 == 0) {
       rglIO_text_stream::operator<<((rglIO_text_stream *)&rgl_log,"Switching to menu window...\n");
       *(undefined4 *)(cur_game + 0x14464) = 0;

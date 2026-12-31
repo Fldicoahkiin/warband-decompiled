@@ -11,6 +11,8 @@ void __thiscall hkpWorld::removePhantomBatch(hkpWorld *this,hkpPhantom **param_1
   hkpPhantom *phVar4;
   int iVar5;
   undefined4 uVar6;
+  void *extraout_RAX;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_00;
   int iVar7;
   long *plVar8;
   hkpPhantom **pphVar9;
@@ -45,7 +47,8 @@ void __thiscall hkpWorld::removePhantomBatch(hkpWorld *this,hkpPhantom **param_1
     local_50 = param_2;
     if ((*(int *)(phVar3 + 0x10) < (int)uVar10) ||
        (*(ulong *)(phVar3 + 0x20) < (ulong)((long)(int)uVar10 + (long)local_58))) {
-      local_58 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar10);
+      hkLifoAllocator::allocateFromNewSlab(phVar3,uVar10);
+      local_58 = extraout_RAX;
     }
     else {
       *(long *)(phVar3 + 0x18) = (long)(int)uVar10 + (long)local_58;
@@ -74,8 +77,8 @@ void __thiscall hkpWorld::removePhantomBatch(hkpWorld *this,hkpPhantom **param_1
         local_38 = *(hkpTypedBroadPhaseHandlePair **)(phVar3 + 0x18);
         if ((*(int *)(phVar3 + 0x10) < (int)uVar10) ||
            (*(hkpTypedBroadPhaseHandlePair **)(phVar3 + 0x20) < local_38 + (int)uVar10)) {
-          local_38 = (hkpTypedBroadPhaseHandlePair *)
-                     hkLifoAllocator::allocateFromNewSlab(phVar3,uVar10);
+          hkLifoAllocator::allocateFromNewSlab(phVar3,uVar10);
+          local_38 = extraout_RAX_00;
         }
         else {
           *(hkpTypedBroadPhaseHandlePair **)(phVar3 + 0x18) = local_38 + (int)uVar10;

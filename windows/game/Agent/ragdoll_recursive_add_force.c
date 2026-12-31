@@ -14,7 +14,7 @@ void __thiscall FUN_004a4400(int param_1,float *param_2,int *param_3)
   float local_30;
   float local_2c;
   float local_28;
-  undefined1 local_20 [28];
+  undefined4 local_20 [7];
   
   iVar2 = *(int *)(*(int *)(param_1 + 0x868) + 0x2d4);
   iVar5 = *param_3 * 0x21c + *(int *)(iVar2 + 4);

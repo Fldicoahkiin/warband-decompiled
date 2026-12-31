@@ -1,20 +1,19 @@
 // rglSound_manager::stop_all_sounds(bool)  Linux 0xe22e00
 
-/* WARNING: Removing unreachable block (ram,0x00e22ec4) */
-/* WARNING: Removing unreachable block (ram,0x00e22ee3) */
-/* WARNING: Removing unreachable block (ram,0x00e22ee7) */
 /* rglSound_manager::stop_all_sounds(bool) */
 
 void __thiscall rglSound_manager::stop_all_sounds(rglSound_manager *this,bool param_1)
 
 {
-  rglSound_manager *prVar1;
-  uint uVar2;
-  uint uVar3;
+  void *object;
+  bool bVar1;
+  rglSound_manager *prVar2;
+  int iVar3;
+  int iVar4;
   long in_FS_OFFSET;
-  uint local_94;
-  undefined4 local_90;
-  undefined4 uStack_8c;
+  bool local_95;
+  int local_94;
+  undefined8 local_90;
   undefined4 local_88;
   undefined4 local_84;
   undefined4 local_80;
@@ -31,26 +30,36 @@ void __thiscall rglSound_manager::stop_all_sounds(rglSound_manager *this,bool pa
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   if (rgl_config._232_4_ == 0) {
-    uVar2 = 0;
+    iVar3 = 0;
     do {
       while( true ) {
-        prVar1 = this + 0x1368;
+        bVar1 = false;
+        prVar2 = this + 0x1368;
         do {
-          FMOD::Channel::getIndex(*(int **)prVar1);
-          if (local_94 == uVar2) goto LAB_00e22e6d;
-          FMOD::System::getChannel((int)*(undefined8 *)(this + 0x1018),(Channel **)(ulong)uVar2);
-          FMOD::Channel::isPlaying((bool *)CONCAT44(uStack_8c,local_90));
-          prVar1 = prVar1 + 8;
-        } while (this + 0x1378 != prVar1);
-        if (param_1) break;
+          FMOD::Channel::getIndex(*(void **)prVar2,&local_94);
+          if (local_94 == iVar3) goto LAB_00e22e6d;
+          FMOD::System::getChannel(*(void **)(this + 0x1018),iVar3,(Channel **)&local_90);
+          object = (void *)CONCAT44(local_90._4_4_,(uint)local_90);
+          local_95 = false;
+          FMOD::Channel::isPlaying(object,&local_95);
+          if (local_95 != false) {
+            local_90._0_4_ = 0;
+            FMOD::Channel::getMode(object,(uint *)&local_90);
+            if (((uint)local_90 & 6) != 0) {
+              bVar1 = true;
+            }
+          }
+          prVar2 = prVar2 + 8;
+        } while (this + 0x1378 != prVar2);
+        if ((bVar1) || (param_1)) break;
 LAB_00e22e6d:
-        uVar2 = uVar2 + 1;
-        if (uVar2 == 100) goto LAB_00e22f06;
+        iVar3 = iVar3 + 1;
+        if (iVar3 == 100) goto LAB_00e22f06;
       }
-      uVar3 = uVar2 + 1;
-      stop_sound(this,uVar2);
-      uVar2 = uVar3;
-    } while (uVar3 != 100);
+      iVar4 = iVar3 + 1;
+      stop_sound(this,iVar3);
+      iVar3 = iVar4;
+    } while (iVar4 != 100);
 LAB_00e22f06:
     local_88 = 0x3f800000;
     local_84 = 0;

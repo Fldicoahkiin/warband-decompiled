@@ -3,10 +3,11 @@
 void __thiscall FUN_0057dd30(int *param_1,int *param_2)
 
 {
-  int unaff_EBX;
-  int iVar1;
+  int *piVar1;
+  int *unaff_EBX;
   int iVar2;
   int iVar3;
+  int iVar4;
   int *local_180;
   int *local_17c;
   undefined1 auStack_170 [4];
@@ -18,19 +19,21 @@ void __thiscall FUN_0057dd30(int *param_1,int *param_2)
   
   local_17c = param_1;
   (**(code **)(*param_2 + 0x4c))(&local_180);
-  if (*param_1 < unaff_EBX) {
-    FUN_00455da0("Load error: Number of triggers in file: %d, exceeds %d",unaff_EBX,*param_1);
+  piVar1 = unaff_EBX;
+  if (*param_1 < (int)unaff_EBX) {
+    FUN_00455da0("Load error: Number of triggers in file: %d, exceeds %d",(char)unaff_EBX);
+    piVar1 = local_17c;
   }
-  iVar1 = 0;
-  if (0 < unaff_EBX) {
-    iVar2 = 0;
+  iVar2 = 0;
+  if (0 < (int)piVar1) {
+    iVar3 = 0;
     do {
-      if (iVar1 < *param_1) {
-        iVar3 = param_1[1] + iVar2;
-        (**(code **)(*param_2 + 0x4c))(iVar3 + 0xc);
-        (**(code **)(*param_2 + 0x48))(iVar3 + 0x150);
-        (**(code **)(*param_2 + 0x48))(iVar3 + 0x160);
-        (**(code **)(*param_2 + 0x48))(iVar3 + 0x170);
+      if (iVar2 < *param_1) {
+        iVar4 = param_1[1] + iVar3;
+        (**(code **)(*param_2 + 0x4c))(iVar4 + 0xc);
+        (**(code **)(*param_2 + 0x48))(iVar4 + 0x150);
+        (**(code **)(*param_2 + 0x48))(iVar4 + 0x160);
+        (**(code **)(*param_2 + 0x48))(iVar4 + 0x170);
         param_1 = local_180;
       }
       else {
@@ -48,9 +51,9 @@ void __thiscall FUN_0057dd30(int *param_1,int *param_2)
         }
         FUN_00452ed0();
       }
-      iVar1 = iVar1 + 1;
-      iVar2 = iVar2 + 0x178;
-    } while (iVar1 < unaff_EBX);
+      iVar2 = iVar2 + 1;
+      iVar3 = iVar3 + 0x178;
+    } while (iVar2 < (int)unaff_EBX);
   }
   return;
 }

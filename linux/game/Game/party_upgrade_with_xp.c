@@ -152,9 +152,9 @@ LAB_0105e706:
             }
             piVar17[4] = piVar17[4] + iVar5;
             if (iVar8 == iVar7) {
-              iVar4 = iVar4 + -1;
-              Party::remove_stack((int)local_68,(int *)this_00);
+              Party::remove_stack(local_68,this_00,iVar4,(int *)0x0);
               iVar14 = *(int *)(this_00 + 0x278);
+              iVar4 = iVar4 + -1;
             }
             else {
               iVar7 = iVar7 - iVar8;

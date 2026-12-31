@@ -20,7 +20,7 @@ void __thiscall FUN_00514990(int param_1,int param_2,undefined4 param_3,undefine
   undefined4 local_3c;
   undefined4 local_38;
   undefined4 local_34;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   iVar3 = *(int *)(param_1 + 0x98);
   iVar2 = *(int *)(param_2 + 0x98);

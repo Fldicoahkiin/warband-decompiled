@@ -733,7 +733,7 @@ LAB_100952729:
     _free(local_c8);
   }
   FUN_100ab16ee(&local_d0,"white_plane");
-  uVar13 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar13 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   plVar10 = (long *)FUN_1008d7db0(uVar13);
   if (local_c8 != local_b8) {
     _free(local_c8);

@@ -6,7 +6,7 @@ void __thiscall FUN_0057bed0(int param_1,undefined4 param_2,float *param_3)
   float fVar1;
   int *piVar2;
   int iVar3;
-  undefined1 local_40 [48];
+  undefined4 local_40 [12];
   undefined4 local_10;
   undefined4 local_c;
   float local_8;

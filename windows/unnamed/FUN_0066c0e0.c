@@ -1,6 +1,6 @@
 // FUN_0066c0e0  Windows 0x66c0e0
 
-void FUN_0066c0e0(undefined1 *param_1,float param_2,float *param_3,float *param_4)
+undefined1 * FUN_0066c0e0(undefined1 *param_1,float param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -21,7 +21,7 @@ void FUN_0066c0e0(undefined1 *param_1,float param_2,float *param_3,float *param_
   fVar1 = fVar4 * param_3[1] + fVar3 * *param_3 + fVar5 * param_3[2];
   if (0.0 <= fVar1) {
     *param_1 = 0;
-    return;
+    return param_1;
   }
   fVar3 = fVar3 * fVar3 + fVar4 * fVar4 + fVar5 * fVar5;
   if (fVar1 * fVar1 <= fVar2 * fVar3 * 100.0) {
@@ -55,18 +55,18 @@ void FUN_0066c0e0(undefined1 *param_1,float param_2,float *param_3,float *param_
       param_4[1] = fVar1 * param_3[1] + param_3[5] * local_2c;
       param_4[2] = param_3[2] * fVar1 + param_3[6] * local_2c;
       param_4[3] = fVar1 * param_3[3] + param_3[7] * local_2c;
-      param_2 = 1.0 / param_2;
-      *param_4 = param_2 * *param_4;
-      param_4[1] = param_4[1] * param_2;
-      param_4[2] = param_2 * param_4[2];
-      param_4[3] = param_2 * param_4[3];
+      fVar1 = 1.0 / param_2;
+      *param_4 = fVar1 * *param_4;
+      param_4[1] = param_4[1] * fVar1;
+      param_4[2] = fVar1 * param_4[2];
+      param_4[3] = fVar1 * param_4[3];
       param_4[(int)param_4[0x10] + 8] = -NAN;
       *param_1 = 1;
-      return;
+      return param_1;
     }
   }
 LAB_0066c38e:
   *param_1 = 0;
-  return;
+  return param_1;
 }
 

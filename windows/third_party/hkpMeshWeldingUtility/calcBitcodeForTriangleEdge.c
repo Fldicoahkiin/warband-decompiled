@@ -11,6 +11,7 @@ bool FUN_00683250(int *param_1,int param_2,int param_3,int param_4,int param_5,u
   int *piVar6;
   int iVar7;
   undefined4 uVar8;
+  LPVOID this;
   char *pcVar9;
   int iVar10;
   char *pcVar11;
@@ -30,7 +31,7 @@ bool FUN_00683250(int *param_1,int param_2,int param_3,int param_4,int param_5,u
   float local_48c;
   float local_488;
   float local_484;
-  int iStack_428;
+  undefined4 *puStack_428;
   int iStack_424;
   undefined1 *local_420;
   undefined4 local_41c;
@@ -64,7 +65,7 @@ bool FUN_00683250(int *param_1,int param_2,int param_3,int param_4,int param_5,u
   puVar2 = local_420;
   iVar4 = iStack_424;
   while (iVar4 = iVar4 + -1, local_420 = puVar2, -1 < iVar4) {
-    iVar10 = *(int *)(iStack_428 + iVar4 * 4);
+    iVar10 = puStack_428[iVar4];
     if (iVar10 != param_3) {
       piVar6 = (int *)(**(code **)(*param_1 + 0x10))();
       iVar7 = (**(code **)(*piVar6 + 0x14))(iVar10,auStack_218);
@@ -98,8 +99,8 @@ bool FUN_00683250(int *param_1,int param_2,int param_3,int param_4,int param_5,u
     }
   }
   if (-1 < (int)puVar2) {
-    TlsGetValue(DAT_02dad240);
-    FUN_00645b20(iStack_428,(int)puVar2 * 4,0x18);
+    this = TlsGetValue(DAT_02dad240);
+    FUN_00645b20(this,puStack_428,(int)puVar2 * 4,0x18);
   }
   return !bVar1;
 }

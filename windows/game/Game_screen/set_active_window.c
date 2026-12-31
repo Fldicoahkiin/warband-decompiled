@@ -49,7 +49,7 @@ void __thiscall FUN_00551890(int param_1,int param_2)
       }
       iVar4 = *(int *)(param_1 + 0x9c);
     }
-    FUN_0045c160();
+    FUN_0045c160(0x86c2a8);
   }
   if (DAT_008b8518 != 0) {
     if (*(int *)(DAT_008b8518 + 4) != *(int *)(DAT_008b8518 + 8)) {

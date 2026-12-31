@@ -31,8 +31,8 @@ void hkcdPlanarGeometryPredicates::computeExactDet4
   hkInt64Vector4 local_218 [32];
   hkInt64Vector4 local_1f8 [32];
   hkInt64Vector4 local_1d8 [32];
-  hkInt128Vector4 local_1b8 [32];
-  hkInt128Vector4 local_198 [32];
+  hkSimdInt local_1b8 [32];
+  hkSimdInt local_198 [32];
   hkInt128Vector4 local_178 [64];
   hkInt128Vector4 local_138 [64];
   hkInt128Vector4 local_f8 [64];
@@ -64,9 +64,9 @@ void hkcdPlanarGeometryPredicates::computeExactDet4
   hkInt128Vector4::setMul<3>(local_b8,local_248,local_1f8);
   hkInt128Vector4::setMul<3>((hkInt128Vector4 *)&local_78,local_258,local_1d8);
   hkInt128Vector4::setSub<3>(local_b8,local_b8,(hkInt128Vector4 *)&local_78);
-  hkInt128Vector4::dot<3>(local_1b8);
-  hkInt128Vector4::dot<3>(local_198);
-  hkSimdInt<256>::setAdd((hkSimdInt<256> *)&local_78,(hkSimdInt *)local_1b8,(hkSimdInt *)local_198);
+  hkInt128Vector4::dot<3>(local_1b8,local_178,local_b8);
+  hkInt128Vector4::dot<3>(local_198,local_138,local_f8);
+  hkSimdInt<256>::setAdd((hkSimdInt<256> *)&local_78,local_1b8,local_198);
   auVar10._12_4_ = (int)uStack_6c >> 0x1f;
   auVar10._4_4_ = auVar10._12_4_;
   auVar10._0_4_ = auVar10._12_4_;

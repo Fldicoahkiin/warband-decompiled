@@ -18,7 +18,7 @@ int * __thiscall FUN_0072d3f0(int *param_1,int *param_2,undefined4 param_3,undef
   FUN_0072d2c0(param_3,param_4);
   *param_1 = *param_2 + 1;
   *(undefined1 *)(param_1 + 1) = 0;
-  FUN_0072d360();
+  FUN_0072d360((int)param_1);
   return param_1;
 }
 

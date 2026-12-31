@@ -18,7 +18,7 @@ uint FUN_00593080(void)
     return 0xffffffff;
   }
   piVar1 = (int *)(DAT_008b829c + 4);
-  uVar5 = FUN_0040f7b0();
+  uVar5 = FUN_0040f7b0(piVar1);
   if (*piVar1 <= (int)uVar5) {
     return 0xffffffff;
   }

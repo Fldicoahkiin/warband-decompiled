@@ -164,7 +164,7 @@ undefined4 __fastcall FUN_005bd100(int param_1)
       local_74 = local_74 / local_7c;
       local_70 = local_70 / local_7c;
       local_6c = local_6c / local_7c;
-      FUN_0040f340();
+      FUN_0040f340(&local_74);
       iVar10 = local_78;
       local_24 = *(float *)((int)local_44[1] + 4) - *(float *)((int)fVar12 + 4);
       local_50[1] = 0;

@@ -1,6 +1,6 @@
 // Mission::create_agent(Agent&)  macOS 0x10094635c
 
-void FUN_10094635c(undefined8 *param_1,long param_2)
+void FUN_10094635c(long *param_1,long param_2)
 
 {
   long lVar1;
@@ -22,7 +22,7 @@ void FUN_10094635c(undefined8 *param_1,long param_2)
   undefined4 uStack_104;
   int local_ec;
   long local_e8;
-  undefined8 *local_e0;
+  long *local_e0;
   undefined4 local_d8;
   undefined1 local_d1;
   int local_d0 [2];
@@ -57,7 +57,7 @@ void FUN_10094635c(undefined8 *param_1,long param_2)
         iVar7 = iVar7 + 1;
       } while( true );
     }
-    if ((*(int *)(param_2 + 0xc) != *(int *)(param_1 + 0x1a)) && (*(int *)(param_2 + 0x2a8) == 1)) {
+    if ((*(int *)(param_2 + 0xc) != (int)param_1[0x1a]) && (*(int *)(param_2 + 0x2a8) == 1)) {
       lVar1 = (long)*(int *)(param_2 + 0x2d0) * 0x1070;
       if ((*(ulong *)(*(long *)(DAT_1018450c0 + 0x141a8) + 0x268 + lVar1) & 0x1010) != 0x1010) {
         FUN_100946dd8(*(long *)(DAT_1018450c0 + 0x141a8) + lVar1,*(undefined4 *)(param_2 + 0x2e0),

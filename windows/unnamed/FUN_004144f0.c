@@ -1,6 +1,6 @@
 // FUN_004144f0  Windows 0x4144f0
 
-void FUN_004144f0(void)
+undefined4 FUN_004144f0(void)
 
 {
   undefined1 local_44 [4];

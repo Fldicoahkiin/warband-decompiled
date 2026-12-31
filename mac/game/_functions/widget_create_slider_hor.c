@@ -85,7 +85,7 @@ LAB_10098da2e:
   (**(code **)(*plVar4 + 0x108))(plVar4);
   pcVar3 = *(code **)(*plVar4 + 0x130);
   FUN_100ab16ee(&local_200,"slider_hor");
-  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar6 = FUN_1008d7db0(uVar6);
   (*pcVar3)(plVar4,0,uVar6);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
@@ -97,7 +97,7 @@ LAB_10098da2e:
   FUN_100901314(plVar4[0x39],&local_200,0);
   pcVar3 = *(code **)(*plVar4 + 0x130);
   FUN_100ab16ee(&local_200,"handle_hor");
-  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar6 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar6 = FUN_1008d7db0(uVar6);
   (*pcVar3)(plVar4,4,uVar6);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {

@@ -19,10 +19,18 @@ hkpCharacterProxy::integrateImplementation
   undefined1 auVar7 [16];
   undefined4 uVar8;
   int iVar9;
-  float *pfVar10;
-  long *plVar11;
-  void *pvVar12;
-  void *pvVar13;
+  void *pvVar10;
+  void *pvVar11;
+  float *pfVar12;
+  long *plVar13;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
+  void *extraout_RAX_02;
+  void *extraout_RAX_03;
+  void *extraout_RAX_04;
+  void *extraout_RAX_05;
+  void *extraout_RAX_06;
   void *pvVar14;
   undefined4 *puVar15;
   undefined8 *puVar16;
@@ -268,7 +276,7 @@ LAB_0131ddd0:
   local_110 = uVar24;
   if (uVar24 == 0) {
     local_118 = (void *)0x0;
-    pvVar13 = (void *)0x0;
+    pvVar10 = (void *)0x0;
     uVar28 = 0x80000000;
     uStack_90 = 0;
     fStack_80 = 0.0;
@@ -276,34 +284,36 @@ LAB_0131ddd0:
   else {
     uVar25 = uVar24 * 8 + 0x7f & 0xffffff80;
     phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar12 = *(void **)(phVar23 + 0x18);
+    pvVar11 = *(void **)(phVar23 + 0x18);
     if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar12))) {
-      pvVar12 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar11))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
       phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      pvVar11 = extraout_RAX_02;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar12;
+      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar11;
     }
     uVar28 = uVar24 | 0x80000000;
     local_98 = (void *)0x0;
     uVar25 = uVar24 * 0x40 + 0x7f & 0xffffff80;
     uStack_90 = 0x8000000000000000;
-    pvVar13 = *(void **)(phVar23 + 0x18);
-    local_128 = pvVar12;
+    pvVar10 = *(void **)(phVar23 + 0x18);
+    local_128 = pvVar11;
     local_11c = uVar28;
-    local_118 = pvVar12;
+    local_118 = pvVar11;
     fStack_80 = (float)uVar24;
     if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar13))) {
-      pvVar13 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar10))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+      pvVar10 = extraout_RAX_03;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar13;
+      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar10;
     }
   }
-  local_98 = pvVar13;
-  local_88 = pvVar13;
+  local_98 = pvVar10;
+  local_88 = pvVar10;
   uStack_90._4_4_ = uVar28;
   removeTriggerVolumes(this,param_5,(hkLocalArray *)&local_128,(hkLocalArray *)&local_98);
   updateTriggerVolumes(this,(hkLocalArray *)&local_128,(hkArrayBase *)&local_198);
@@ -357,7 +367,7 @@ LAB_0131ddd0:
   local_110 = uVar24;
   if (uVar24 == 0) {
     local_118 = (void *)0x0;
-    pvVar13 = (void *)0x0;
+    pvVar10 = (void *)0x0;
     uVar28 = 0x80000000;
     uStack_90 = 0;
     fStack_80 = 0.0;
@@ -365,35 +375,37 @@ LAB_0131ddd0:
   else {
     uVar25 = uVar24 * 8 + 0x7f & 0xffffff80;
     phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar12 = *(void **)(phVar23 + 0x18);
+    pvVar11 = *(void **)(phVar23 + 0x18);
     if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar12))) {
-      pvVar12 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar11))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
       phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      pvVar11 = extraout_RAX_00;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar12;
+      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar11;
     }
     uVar28 = uVar24 | 0x80000000;
     local_98 = (void *)0x0;
     uVar25 = uVar24 * 0x40 + 0x7f & 0xffffff80;
     uStack_90 = 0x8000000000000000;
-    pvVar13 = *(void **)(phVar23 + 0x18);
-    local_128 = pvVar12;
+    pvVar10 = *(void **)(phVar23 + 0x18);
+    local_128 = pvVar11;
     local_11c = uVar28;
-    local_118 = pvVar12;
+    local_118 = pvVar11;
     fStack_80 = (float)uVar24;
     if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar13))) {
-      pvVar13 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar10))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+      pvVar10 = extraout_RAX_01;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar13;
+      *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar10;
     }
   }
   uStack_90 = CONCAT44(uVar28,(undefined4)uStack_90);
-  local_98 = pvVar13;
-  local_88 = pvVar13;
+  local_98 = pvVar10;
+  local_88 = pvVar10;
   fVar30 = (float)removeTriggerVolumes
                             (this,param_4,(hkLocalArray *)&local_128,(hkLocalArray *)&local_98);
   if (0 < *(int *)(param_4 + 0x18)) {
@@ -488,7 +500,7 @@ LAB_0131ddd0:
               (&hkContainerHeapAllocator::s_alloc,local_128,local_11c << 3);
   }
   uVar24 = *(uint *)(this + 0x28);
-  pvVar12 = (void *)0x0;
+  pvVar11 = (void *)0x0;
   local_168 = (void *)0x0;
   local_160 = 0;
   local_15c = 0x80000000;
@@ -497,20 +509,21 @@ LAB_0131ddd0:
   if (uVar25 != 0) {
     uVar24 = uVar25 * 0x40 + 0x7f & 0xffffff80;
     phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar12 = *(void **)(phVar23 + 0x18);
+    pvVar11 = *(void **)(phVar23 + 0x18);
     if ((*(int *)(phVar23 + 0x10) < (int)uVar24) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar24 + (long)pvVar12))) {
-      pvVar12 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar24);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar24 + (long)pvVar11))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,uVar24);
+      pvVar11 = extraout_RAX;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)uVar24 + (long)pvVar12;
+      *(long *)(phVar23 + 0x18) = (long)(int)uVar24 + (long)pvVar11;
     }
     uVar24 = *(uint *)(this + 0x28);
   }
   local_15c = uVar25 | 0x80000000;
-  local_168 = pvVar12;
+  local_168 = pvVar11;
   local_160 = uVar24;
-  local_158 = pvVar12;
+  local_158 = pvVar11;
   if (0 < (int)uVar24) {
     lVar26 = 0;
     iVar9 = 0;
@@ -518,9 +531,9 @@ LAB_0131ddd0:
       (**(code **)(*(long *)this + 0x30))
                 (*(float *)(param_1 + 8) - local_1f4,this,*(long *)(this + 0x20) + lVar26,
                  (long)local_168 + lVar26);
-      pfVar10 = (float *)((long)local_168 + lVar26);
-      fVar30 = pfVar10[2] * *(float *)(this + 0x98) +
-               pfVar10[1] * *(float *)(this + 0x94) + *pfVar10 * *(float *)(this + 0x90);
+      pfVar12 = (float *)((long)local_168 + lVar26);
+      fVar30 = pfVar12[2] * *(float *)(this + 0x98) +
+               pfVar12[1] * *(float *)(this + 0x94) + *pfVar12 * *(float *)(this + 0x90);
       if ((*(float *)(this + 0xd8) <= fVar30) || (fVar30 <= 0.01)) {
         if (*(int *)(this + 0x28) <= iVar9 + 1) break;
       }
@@ -528,27 +541,27 @@ LAB_0131ddd0:
         if (local_160 == (local_15c & 0x3fffffff)) {
           hkArrayUtil::_reserveMore
                     ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,&local_168,0x40);
-          pfVar10 = (float *)((long)local_168 + lVar26);
+          pfVar12 = (float *)((long)local_168 + lVar26);
         }
         lVar22 = (long)(int)local_160;
         local_160 = local_160 + 1;
-        fVar31 = *pfVar10;
-        fVar32 = pfVar10[1];
-        fVar33 = pfVar10[2];
-        fVar35 = pfVar10[3];
+        fVar31 = *pfVar12;
+        fVar32 = pfVar12[1];
+        fVar33 = pfVar12[2];
+        fVar35 = pfVar12[3];
         pfVar19 = (float *)((long)local_168 + lVar22 * 0x40);
         *pfVar19 = fVar31;
         pfVar19[1] = fVar32;
         pfVar19[2] = fVar33;
         pfVar19[3] = fVar35;
-        uVar4 = *(undefined8 *)(pfVar10 + 6);
-        *(undefined8 *)(pfVar19 + 4) = *(undefined8 *)(pfVar10 + 4);
+        uVar4 = *(undefined8 *)(pfVar12 + 6);
+        *(undefined8 *)(pfVar19 + 4) = *(undefined8 *)(pfVar12 + 4);
         *(undefined8 *)(pfVar19 + 6) = uVar4;
-        pfVar19[8] = pfVar10[8];
-        pfVar19[9] = pfVar10[9];
-        pfVar19[10] = pfVar10[10];
-        pfVar19[0xb] = pfVar10[0xb];
-        pfVar19[0xc] = pfVar10[0xc];
+        pfVar19[8] = pfVar12[8];
+        pfVar19[9] = pfVar12[9];
+        pfVar19[10] = pfVar12[10];
+        pfVar19[0xb] = pfVar12[0xb];
+        pfVar19[0xc] = pfVar12[0xc];
         fVar34 = *(float *)(this + 0x9c);
         fVar31 = *(float *)(this + 0x90) * (0.0 - fVar30) + fVar31;
         fVar32 = *(float *)(this + 0x94) * (0.0 - fVar30) + fVar32;
@@ -612,19 +625,20 @@ LAB_0131ddd0:
   local_98 = (void *)0x0;
   uStack_90 = 0;
   if (local_160 + *(int *)(this + 0xb4) == 0) {
-    pvVar12 = (void *)0x0;
+    pvVar11 = (void *)0x0;
     local_1e4 = 0;
   }
   else {
     local_1e4 = (local_160 + *(int *)(this + 0xb4)) * 0x10 + 0x7f & 0xffffff80;
     phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar12 = *(void **)(phVar23 + 0x18);
+    pvVar11 = *(void **)(phVar23 + 0x18);
     if ((*(int *)(phVar23 + 0x10) < (int)local_1e4) ||
-       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)local_1e4 + (long)pvVar12))) {
-      pvVar12 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,local_1e4);
+       (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)local_1e4 + (long)pvVar11))) {
+      hkLifoAllocator::allocateFromNewSlab(phVar23,local_1e4);
+      pvVar11 = extraout_RAX_04;
     }
     else {
-      *(long *)(phVar23 + 0x18) = (long)(int)local_1e4 + (long)pvVar12;
+      *(long *)(phVar23 + 0x18) = (long)(int)local_1e4 + (long)pvVar11;
     }
   }
   fVar30 = *(float *)(this + 0x60);
@@ -661,7 +675,7 @@ LAB_0131ddd0:
   local_78._12_4_ = 0;
   local_48 = local_160;
   fireConstraintsProcessed(this,phVar2,(hkSimplexSolverInput *)&local_98);
-  local_e0 = pvVar12;
+  local_e0 = pvVar11;
   hkSimplexSolverSolve(&local_98,&local_108);
   lVar26 = *(long *)*in_FS_OFFSET;
   puVar17 = *(undefined8 **)(lVar26 + 8);
@@ -672,15 +686,15 @@ LAB_0131ddd0:
     *(undefined8 **)(lVar26 + 8) = puVar17 + 2;
   }
   applySurfaceInteractions(this,param_1,param_2,param_3,phVar2);
-  plVar11 = (long *)*in_FS_OFFSET;
-  lVar26 = *plVar11;
+  plVar13 = (long *)*in_FS_OFFSET;
+  lVar26 = *plVar13;
   puVar17 = *(undefined8 **)(lVar26 + 8);
   uVar20 = extraout_RDX;
   if (puVar17 < *(undefined8 **)(lVar26 + 0x18)) {
     *puVar17 = "StCastMove";
     uVar5 = rdtsc();
     uVar20 = uVar5 >> 0x20;
-    plVar11 = (long *)(uVar5 & 0xffffffff);
+    plVar13 = (long *)(uVar5 & 0xffffffff);
     *(int *)(puVar17 + 1) = (int)uVar5;
     puVar17 = puVar17 + 2;
     *(undefined8 **)(lVar26 + 8) = puVar17;
@@ -689,7 +703,7 @@ LAB_0131ddd0:
   auVar7._0_4_ = -(uint)(ABS(*(float *)(this + 0x70) - local_108) <= 0.001);
   auVar7._8_4_ = -(uint)(ABS(*(float *)(this + 0x78) - fStack_100) <= 0.001);
   auVar7._12_4_ = -(uint)(ABS(*(float *)(this + 0x7c) - fStack_fc) <= 0.001);
-  uVar24 = movmskps((int)plVar11,auVar7);
+  uVar24 = movmskps((int)plVar13,auVar7);
   if ((uVar24 & 7) != 7) {
     local_188 = local_108 + (float)local_a8;
     fStack_184 = fStack_104 + local_a8._4_4_;
@@ -714,15 +728,16 @@ LAB_0131ddd0:
       local_13c = 0x80000000;
       uVar25 = uVar24 * 8 + 0x7f & 0xffffff80;
       phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
-      pvVar13 = *(void **)(phVar23 + 0x18);
+      pvVar10 = *(void **)(phVar23 + 0x18);
       local_130 = uVar24;
       if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
-         (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar13))) {
-        pvVar13 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+         (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar10))) {
+        hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
         phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
+        pvVar10 = extraout_RAX_05;
       }
       else {
-        *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar13;
+        *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar10;
       }
       local_128 = (void *)0x0;
       local_13c = uVar24 | 0x80000000;
@@ -730,12 +745,13 @@ LAB_0131ddd0:
       local_11c = 0x80000000;
       uVar25 = uVar24 * 0x40 + 0x7f & 0xffffff80;
       pvVar14 = *(void **)(phVar23 + 0x18);
-      local_148 = pvVar13;
-      local_138 = pvVar13;
+      local_148 = pvVar10;
+      local_138 = pvVar10;
       local_110 = uVar24;
       if ((*(int *)(phVar23 + 0x10) < (int)uVar25) ||
          (*(ulong *)(phVar23 + 0x20) < (ulong)((long)(int)uVar25 + (long)pvVar14))) {
-        pvVar14 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+        hkLifoAllocator::allocateFromNewSlab(phVar23,uVar25);
+        pvVar14 = extraout_RAX_06;
       }
       else {
         *(long *)(phVar23 + 0x18) = (long)(int)uVar25 + (long)pvVar14;
@@ -804,8 +820,8 @@ LAB_0131efbb:
               this_01 = (hkpEntity *)(*(char *)(lVar26 + 0x20) + lVar26);
               uVar24 = *(uint *)(this + 0x38);
               if ((int)uVar24 < 1) goto LAB_0131f561;
-              plVar11 = *(long **)phVar1;
-              if (this_01 == (hkpEntity *)*plVar11) goto LAB_0131f2f3;
+              plVar13 = *(long **)phVar1;
+              if (this_01 == (hkpEntity *)*plVar13) goto LAB_0131f2f3;
               uVar25 = 0;
               goto LAB_0131f55a;
             }
@@ -814,8 +830,8 @@ LAB_0131efbb:
                this_00 == (hkpPhantom *)0x0)) goto LAB_0131f2f3;
             uVar24 = *(uint *)(this + 0x48);
             if ((int)uVar24 < 1) goto LAB_0131f4f5;
-            plVar11 = *(long **)phVar3;
-            if (this_00 == (hkpPhantom *)*plVar11) goto LAB_0131f2f3;
+            plVar13 = *(long **)phVar3;
+            if (this_00 == (hkpPhantom *)*plVar13) goto LAB_0131f2f3;
             uVar25 = 0;
             goto LAB_0131f4ee;
           }
@@ -833,9 +849,9 @@ LAB_0131efbb:
     }
   }
   goto LAB_0131e747;
-  while (this_01 != (hkpEntity *)*plVar11) {
+  while (this_01 != (hkpEntity *)*plVar13) {
 LAB_0131f55a:
-    plVar11 = plVar11 + 1;
+    plVar13 = plVar13 + 1;
     uVar25 = uVar25 + 1;
     if (uVar25 == uVar24) goto LAB_0131f561;
   }
@@ -850,9 +866,9 @@ LAB_0131f561:
     hkpEntity::addEntityListener(this_01,(hkpEntityListener *)(this + 0x10));
   }
   goto LAB_0131f2f3;
-  while (this_00 != (hkpPhantom *)*plVar11) {
+  while (this_00 != (hkpPhantom *)*plVar13) {
 LAB_0131f4ee:
-    plVar11 = plVar11 + 1;
+    plVar13 = plVar13 + 1;
     uVar25 = uVar25 + 1;
     if (uVar25 == uVar24) goto LAB_0131f4f5;
   }
@@ -932,14 +948,14 @@ LAB_0131e747:
   phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
   iVar9 = *(int *)(phVar23 + 0x10);
   if (((iVar9 < (int)local_1e4) ||
-      (*(long *)(phVar23 + 0x18) != (long)(int)local_1e4 + (long)pvVar12)) ||
-     (pvVar12 == *(void **)(phVar23 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar23,pvVar12,local_1e4);
+      (*(long *)(phVar23 + 0x18) != (long)(int)local_1e4 + (long)pvVar11)) ||
+     (pvVar11 == *(void **)(phVar23 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar23,pvVar11,local_1e4);
     phVar23 = *(hkLifoAllocator **)*in_FS_OFFSET;
     iVar9 = *(int *)(phVar23 + 0x10);
   }
   else {
-    *(void **)(phVar23 + 0x18) = pvVar12;
+    *(void **)(phVar23 + 0x18) = pvVar11;
   }
   uVar24 = 0;
   if (local_168 != local_158) {

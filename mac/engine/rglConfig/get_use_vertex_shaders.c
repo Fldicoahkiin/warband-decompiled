@@ -33,7 +33,7 @@ bool FUN_100a07bc0(void)
   undefined8 auStack_130140 [2];
   undefined1 auStack_130130 [1245016];
   char local_1d8 [264];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   char ****local_c8 [2];
   char ***local_b8 [16];
   long local_38;
@@ -41,7 +41,7 @@ bool FUN_100a07bc0(void)
   local_38 = *(long *)PTR____stack_chk_guard_100c10798;
   if (DAT_10383a11c == '\0') {
     DAT_1012c269c = 1;
-    FUN_100ab1754(local_d0,&DAT_103839490);
+    FUN_100ab1754(local_d0,0x103839490);
     FUN_100ab16ee(auStack_1301e0,"module.ini");
     FUN_100ab192e(local_d0,auStack_1301e0);
     if (apuStack_1301d8[0] != auStack_1301c8) {

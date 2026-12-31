@@ -2,7 +2,7 @@
 
 /* rglManifold_body::copy() const */
 
-long * rglManifold_body::copy(void)
+long * __thiscall rglManifold_body::copy(rglManifold_body *this)
 
 {
   undefined4 uVar1;
@@ -16,7 +16,6 @@ long * rglManifold_body::copy(void)
   long lVar9;
   long lVar10;
   long lVar11;
-  long in_RDI;
   int iVar12;
   long lVar13;
   int iVar14;
@@ -38,8 +37,8 @@ long * rglManifold_body::copy(void)
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   plVar6 = ::operator_new(0x60);
-  lVar13 = *(long *)(in_RDI + 0x88);
-  lVar3 = *(long *)(in_RDI + 0x80);
+  lVar13 = *(long *)(this + 0x88);
+  lVar3 = *(long *)(this + 0x80);
   *(undefined4 *)(plVar6 + 1) = 0xffffffff;
   *(undefined4 *)((long)plVar6 + 0xc) = 8;
   *(undefined4 *)(plVar6 + 2) = 0xffffffff;
@@ -89,19 +88,19 @@ long * rglManifold_body::copy(void)
       *(undefined4 *)((long)puVar8 + 0x124) = 0xffffffff;
       *(undefined8 **)(lVar3 + lVar13) = puVar8;
       lVar3 = plVar6[10];
-      lVar11 = lVar13 * 4 + *(long *)(in_RDI + 0x80);
+      lVar11 = lVar13 * 4 + *(long *)(this + 0x80);
       lVar4 = *(long *)(lVar13 + lVar3);
       uVar1 = *(undefined4 *)(lVar11 + 0x1c);
       uVar2 = *(undefined4 *)(lVar11 + 4);
       *(long **)(lVar4 + 0x28) = plVar6;
-      lVar11 = lVar13 * 4 + *(long *)(in_RDI + 0x80);
+      lVar11 = lVar13 * 4 + *(long *)(this + 0x80);
       *(undefined4 *)(lVar4 + 8) = uVar1;
       *(undefined4 *)(lVar4 + 0xc) = uVar2;
       lVar3 = *(long *)(lVar13 + lVar3);
       iVar12 = *(int *)(lVar11 + 8);
       *(int *)(lVar3 + 0x120) = iVar12;
       if (0 < iVar12) {
-        lVar4 = *(long *)(in_RDI + 0x50);
+        lVar4 = *(long *)(this + 0x50);
         lVar9 = 0;
         do {
           lVar10 = (long)*(int *)(lVar11 + 0xc + lVar9) * 0x10;
@@ -163,15 +162,15 @@ long * rglManifold_body::copy(void)
         iVar12 = iVar12 + 1;
         puVar8 = (undefined8 *)(plVar6[10] + lVar13);
         lVar13 = lVar13 + 8;
-        (**(code **)(*(long *)*puVar8 + 0x50))((long *)*puVar8,in_RDI + 0x10);
+        (**(code **)(*(long *)*puVar8 + 0x50))((long *)*puVar8,this + 0x10);
       } while (iVar12 < (int)plVar6[0xb]);
     }
   }
   else {
-    (**(code **)(*plVar6 + 0x50))(plVar6,in_RDI + 0x10);
+    (**(code **)(*plVar6 + 0x50))(plVar6,this + 0x10);
   }
   lVar13 = *(long *)(in_FS_OFFSET + 0x28);
-  *(undefined4 *)((long)plVar6 + 0xc) = *(undefined4 *)(in_RDI + 0xc);
+  *(undefined4 *)((long)plVar6 + 0xc) = *(undefined4 *)(this + 0xc);
   if (local_30 != lVar13) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();

@@ -2,7 +2,7 @@
 
 /* WARNING: Removing unreachable block (ram,0x006bd411) */
 
-void __thiscall FUN_006bd270(int param_1,int param_2,undefined4 param_3)
+void __thiscall FUN_006bd270(int param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -77,7 +77,7 @@ void __thiscall FUN_006bd270(int param_1,int param_2,undefined4 param_3)
   undefined1 auStack_5c [12];
   undefined1 local_50 [76];
   
-  FUN_00788680(param_2,param_3,*(undefined4 *)(param_2 + 0x4c),8);
+  FUN_00788680(param_2,param_3,*(float *)(param_2 + 0x4c),8);
   FUN_00644f70(*(undefined4 *)(param_2 + 0x3c),param_1 + 0x70);
   FUN_00644f70(*(undefined4 *)(param_2 + 0x38),param_1 + 0x30);
   fVar2 = *(float *)(param_2 + 0x4c);

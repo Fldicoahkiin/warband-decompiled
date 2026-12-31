@@ -17,6 +17,7 @@ hkXmlPackfileReader::loadEntireFileWithRegistry
   int iVar6;
   int iVar7;
   int iVar8;
+  hkClass *extraout_RAX;
   Dummy *pDVar9;
   undefined8 *puVar10;
   hkClassMember *this_02;
@@ -94,7 +95,8 @@ hkXmlPackfileReader::loadEntireFileWithRegistry
   phVar2 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_308 = *(hkClass **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < 0x4000) || (*(hkClass **)(phVar2 + 0x20) < local_308 + 0x4000)) {
-    local_308 = (hkClass *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x4000);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,0x4000);
+    local_308 = extraout_RAX;
   }
   else {
     *(hkClass **)(phVar2 + 0x18) = local_308 + 0x4000;
@@ -1153,8 +1155,8 @@ LAB_011b4098:
       pcVar22 = (char *)(**(code **)(*(long *)this + 0x60))(this);
       ppuVar30 = &PTR_s_Havok_5_0_0_r1_0194b148;
       do {
-        iVar26 = hkString::strLen(pcVar16);
-        iVar26 = hkString::strNcmp(pcVar22,pcVar16,iVar26);
+        uVar12 = hkString::strLen(pcVar16);
+        iVar26 = hkString::strNcmp(pcVar22,pcVar16,(int)uVar12);
         if (iVar26 == 0) {
           iVar26 = hkString::strCmp(pcVar19,"__types__");
           local_2ac = (uint)(iVar26 == 0);

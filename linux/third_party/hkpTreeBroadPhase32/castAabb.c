@@ -15,6 +15,10 @@ void hkpTreeBroadPhase32::castAabb(hkpCastAabbInput *param_1,hkpBroadPhaseCastCo
   undefined1 auVar7 [16];
   undefined1 auVar8 [16];
   undefined4 uVar9;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
+  void *extraout_RAX_02;
   void *pvVar10;
   undefined4 in_ECX;
   uint uVar11;
@@ -124,7 +128,8 @@ void hkpTreeBroadPhase32::castAabb(hkpCastAabbInput *param_1,hkpBroadPhaseCastCo
   local_c8 = *(void **)(phVar1 + 0x18);
   local_88[0] = local_b8;
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)local_c8 + 0x100U)) {
-    local_c8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    local_c8 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)local_c8 + 0x100U;
@@ -201,7 +206,8 @@ void hkpTreeBroadPhase32::castAabb(hkpCastAabbInput *param_1,hkpBroadPhaseCastCo
   pvVar10 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar10 + 0x100U)) {
     local_88[0] = local_b8;
-    pvVar10 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    pvVar10 = extraout_RAX_00;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar10 + 0x100U;
@@ -280,7 +286,8 @@ void hkpTreeBroadPhase32::castAabb(hkpCastAabbInput *param_1,hkpBroadPhaseCastCo
   pvVar10 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar10 + 0x100U)) {
     local_88[0] = local_b8;
-    pvVar10 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    pvVar10 = extraout_RAX_01;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar10 + 0x100U;
@@ -358,7 +365,8 @@ void hkpTreeBroadPhase32::castAabb(hkpCastAabbInput *param_1,hkpBroadPhaseCastCo
   pvVar10 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar10 + 0x100U)) {
     local_88[0] = local_b8;
-    pvVar10 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    pvVar10 = extraout_RAX_02;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)pvVar10 + 0x100U;

@@ -21,6 +21,7 @@ void hkMatrixDecompositionImpl<float>::decomposeMatrix(hkMatrix4f *param_1,Decom
   long lVar7;
   char cVar8;
   undefined4 uVar9;
+  hkMatrix3f *extraout_RDX;
   int iVar10;
   uint uVar11;
   uint uVar12;
@@ -158,7 +159,8 @@ void hkMatrixDecompositionImpl<float>::decomposeMatrix(hkMatrix4f *param_1,Decom
     hkMatrix3f::setMul((hkMatrix3f *)&local_c8,(hkSimdFloat32 *)&local_108,(hkMatrix3f *)&local_58);
     iVar10 = iVar10 + -1;
     if ((iVar10 == 0) ||
-       (cVar8 = hkMatrix3f::isApproximatelyEqual((hkMatrix3f *)&local_c8,(float)0x34000000),
+       (cVar8 = hkMatrix3f::isApproximatelyEqual
+                          (&local_c8,(hkMatrix3f *)&local_f8,extraout_RDX,(float)0x34000000),
        cVar8 != '\0')) break;
     local_e8 = _local_b8;
   }

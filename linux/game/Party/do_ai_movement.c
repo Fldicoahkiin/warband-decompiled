@@ -84,7 +84,7 @@ LAB_00e6e610:
                                   ) * local_b0);
               fVar14 = *(float *)(this + 0x2c0);
               if (((byte)this[0x259] & 2) == 0) {
-                fVar15 = (float)FUN_00e6b6d0(this);
+                fVar15 = FUN_00e6b6d0(this);
               }
               else {
                 fVar15 = *(float *)(this + 0x284) * 15.0;
@@ -228,7 +228,7 @@ LAB_00e6e850:
       fVar13 = local_8c[0] * fVar13;
       fVar19 = (float)((vc_rand_seed >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0;
       if (((byte)this[0x259] & 2) == 0) {
-        fVar16 = (float)FUN_00e6b6d0(this);
+        fVar16 = FUN_00e6b6d0(this);
       }
       else {
         fVar16 = *(float *)(this + 0x284) * 15.0;

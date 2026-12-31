@@ -19,9 +19,9 @@ TurkceEkler * __thiscall TurkceEkler::ekle_sahis2_tekil(TurkceEkler *this,rglStr
                     /* try { // try from 00eace15 to 00eace19 has its CatchHandler @ 00eacedc */
   rglString::rglString(local_1e8,"s");
                     /* try { // try from 00eace2d to 00eace31 has its CatchHandler @ 00eaced7 */
-  rglString::operator+(local_148,local_1e8);
+  rglString::operator+(local_148,local_1e8,(rglString *)aTStack_288);
                     /* try { // try from 00eace45 to 00eace49 has its CatchHandler @ 00eace9d */
-  rglString::operator+((rglString *)this,local_148);
+  rglString::operator+(this,local_148,local_a8);
   rglString::~rglString(local_148);
   rglString::~rglString(local_1e8);
   rglString::~rglString(local_a8);

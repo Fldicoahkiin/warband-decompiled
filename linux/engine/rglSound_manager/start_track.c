@@ -7,22 +7,24 @@ void __thiscall rglSound_manager::start_track(rglSound_manager *this,int param_1
 {
   int iVar1;
   byte *pbVar2;
-  uint uVar3;
+  char *pcVar3;
   long lVar4;
   float fVar5;
   
   *(int *)(this + (long)*param_2 * 4 + 0x13d0) = param_1;
-  pbVar2 = *(byte **)(*(long *)(this + 0x38) +
-                     (long)*(int *)(this + (long)*param_2 * 4 + 0x13d0) * 8);
+  iVar1 = *param_2;
+  pbVar2 = *(byte **)(*(long *)(this + 0x38) + (long)*(int *)(this + (long)iVar1 * 4 + 0x13d0) * 8);
   if ((*pbVar2 & 0x40) == 0) {
-    uVar3 = rglString::char_p((rglString *)(pbVar2 + 0x10));
+    pcVar3 = (char *)rglString::char_p((rglString *)(pbVar2 + 0x10));
     FMOD::System::createSound
-              (*(char **)(this + 0x1018),uVar3,(FMOD_CREATESOUNDEXINFO *)0x10080,(Sound **)0x0);
+              (*(void **)(this + 0x1018),pcVar3,0x10080,(FMOD_CREATESOUNDEXINFO *)0x0,
+               (Sound **)(this + (long)iVar1 * 8 + 0x1358));
   }
   else {
-    uVar3 = rglString::char_p((rglString *)(pbVar2 + 0x10));
+    pcVar3 = (char *)rglString::char_p((rglString *)(pbVar2 + 0x10));
     FMOD::System::createSound
-              (*(char **)(this + 0x1018),uVar3,(FMOD_CREATESOUNDEXINFO *)0x10082,(Sound **)0x0);
+              (*(void **)(this + 0x1018),pcVar3,0x10082,(FMOD_CREATESOUNDEXINFO *)0x0,
+               (Sound **)(this + (long)iVar1 * 8 + 0x1358));
   }
   lVar4 = (long)*param_2;
   fVar5 = (float)rgl_cur_msec;

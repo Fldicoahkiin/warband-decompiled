@@ -19,6 +19,8 @@ void __fastcall FUN_00603080(int param_1)
   float fStack_a8;
   float fStack_a4;
   uint uStack_98;
+  undefined4 uStack_94;
+  undefined4 auStack_90 [32];
   undefined4 uStack_10;
   undefined4 uStack_c;
   
@@ -30,14 +32,14 @@ void __fastcall FUN_00603080(int param_1)
       *(uint *)(param_1 + 0x164 + iVar6 * 4) = (DAT_0085f3a0 >> 0x10 & 0x7fff) % 0x1b5781;
       FUN_0058e550();
       FUN_0058e680();
-      FUN_00452e40();
+      FUN_00452e40(&uStack_94);
       FUN_0058e2d0();
       (**(code **)(**(int **)(param_1 + 0x2cc) + 200))(auStack_b6 + 6);
       FUN_00452ed0();
     }
     cVar1 = (**(code **)(**(int **)(param_1 + 0x318 + iVar6 * 4) + 0x58))();
     if (cVar1 != '\0') {
-      FUN_00452e40();
+      FUN_00452e40(auStack_90);
       FUN_0058e680();
       (**(code **)(**(int **)(param_1 + 0x318 + iVar6 * 4) + 0xcc))();
       _Format = "%d";
@@ -182,7 +184,7 @@ void __fastcall FUN_00603080(int param_1)
   }
   FUN_0058e4c0();
   FUN_0058e680();
-  FUN_00452e40();
+  FUN_00452e40(&uStack_94);
   FUN_0058e2d0();
   (**(code **)(**(int **)(param_1 + 0x2cc) + 200))(auStack_b6 + 6);
   FUN_00452ed0();
@@ -214,11 +216,11 @@ LAB_00603555:
     puVar4[0xb] = 0x447a0000;
     puVar4[0xc] = unaff_ESI;
     *puVar4 = 2;
-    puVar4[0x11] = 0x3f800000;
+    puVar4[0x11] = 1.0;
     puVar4[0x12] = 0x3f800000;
     puVar4[0x13] = 0xbf800000;
     puVar4[0x14] = unaff_ESI;
-    FUN_0040f340();
+    FUN_0040f340((float *)(puVar4 + 0x11));
     FUN_0058e680();
     FUN_00510ee0(*(undefined4 *)(param_1 + 0x2c4),0,0);
     uStack_a9 = 0;

@@ -2,13 +2,15 @@
 
 /* hkBindingClassNameRegistry::getNewName(char const*) const */
 
-void __thiscall
+undefined8 __thiscall
 hkBindingClassNameRegistry::getNewName(hkBindingClassNameRegistry *this,char *param_1)
 
 {
-  hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::getWithDefault
-            ((hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> *)(this + 0x48),
-             (ulong)param_1,(ulong)param_1);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::getWithDefault
+                    ((hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> *)
+                     (this + 0x48),(ulong)param_1,(ulong)param_1);
+  return uVar1;
 }
 

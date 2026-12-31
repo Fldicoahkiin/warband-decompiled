@@ -4,7 +4,7 @@
 
 void __thiscall
 FUN_00517020(int param_1,int *param_2,int *param_3,int *param_4,undefined4 param_5,int param_6,
-            int param_7,int param_8,int param_9,float param_10,undefined1 param_11,char param_12)
+            int param_7,int param_8,int param_9,float param_10,float param_11,char param_12)
 
 {
   uint *puVar1;
@@ -120,7 +120,7 @@ FUN_00517020(int param_1,int *param_2,int *param_3,int *param_4,undefined4 param
         iVar3 = iVar3 + 0x10;
       } while ((int)uStack_400a4 < *(int *)(*param_2 + 0x98));
     }
-    uStack_400a4 = FUN_004fe0c0(&param_11);
+    uStack_400a4 = FUN_004fe0c0((void *)(*(int *)(param_1 + 0x2c0) + param_8),&param_11);
   }
   if ((((-1 < param_6) && (0 < *(int *)(param_1 + 0x28c))) && (0 < *(int *)(param_1 + 0x294))) &&
      ((param_6 < *(int *)(param_1 + 0x28c) && (-1 < param_9)))) {

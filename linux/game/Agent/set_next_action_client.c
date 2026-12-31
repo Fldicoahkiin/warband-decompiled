@@ -98,7 +98,7 @@ LAB_0109dab5:
       goto LAB_0109d9a6;
     }
     iVar2 = *param_1;
-    fVar10 = (float)get_weapon_speed(this,0,false);
+    fVar10 = get_weapon_speed(this,0,false);
     if (fVar10 < 0.1) {
       uVar4 = 0x3dcccccd;
     }
@@ -112,14 +112,14 @@ LAB_0109dab5:
       goto LAB_0109d9a6;
     }
     iVar2 = *param_1;
-    fVar10 = (float)get_weapon_speed(this,1,false);
+    fVar10 = get_weapon_speed(this,1,false);
     if (fVar10 < 0.1) goto LAB_0109dbd0;
 LAB_0109db3f:
     uVar4 = (uint)fVar10 & -(uint)(fVar10 < 10.0) | ~-(uint)(fVar10 < 10.0) & 0x41200000;
   }
   else {
     iVar2 = *param_1;
-    fVar10 = (float)get_weapon_speed(this,0,bVar1);
+    fVar10 = get_weapon_speed(this,0,bVar1);
     if (0.1 <= fVar10) goto LAB_0109db3f;
 LAB_0109dbd0:
     uVar4 = 0x3dcccccd;

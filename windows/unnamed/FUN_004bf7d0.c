@@ -1,6 +1,6 @@
 // FUN_004bf7d0  Windows 0x4bf7d0
 
-void __thiscall FUN_004bf7d0(int param_1,float param_2,int *param_3,int *param_4)
+void __thiscall FUN_004bf7d0(void *param_1,float param_2,int *param_3,int *param_4)
 
 {
   float fVar1;
@@ -53,9 +53,9 @@ void __thiscall FUN_004bf7d0(int param_1,float param_2,int *param_3,int *param_4
   if ((float)param_3 < 1.2) {
     param_2 = 0.0;
   }
-  FUN_004a38d0(&local_8,1);
+  FUN_004a38d0(param_1,&local_8,1);
   if (local_8 < 0) {
-    piVar6 = (int *)FUN_004a38d0(&local_8,0);
+    piVar6 = (int *)FUN_004a38d0(param_1,&local_8,0);
     local_4 = piVar6[1];
     local_8 = *piVar6;
   }
@@ -84,7 +84,7 @@ void __thiscall FUN_004bf7d0(int param_1,float param_2,int *param_3,int *param_4
   {
     local_8 = 2;
   }
-  param_2 = (float)FUN_0049e8c0(param_1 + 0x5e1c,&local_8);
+  param_2 = (float)FUN_0049e8c0((int)param_1 + 0x5e1c,&local_8);
   if ((param_2 != -NAN) && ((*piVar6 == 5 || (*piVar6 == 6)))) {
     param_3 = (int *)0x1;
     FUN_004abb90(&param_3,&param_2);

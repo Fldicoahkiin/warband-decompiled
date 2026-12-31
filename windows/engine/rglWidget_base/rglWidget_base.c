@@ -29,11 +29,11 @@ undefined4 * __fastcall FUN_004593b0(undefined4 *param_1)
   param_1[0x1a] = 0;
   param_1[0x1c] = DAT_008b84c8;
   param_1[0x1d] = DAT_008b84cc;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x3a);
   param_1[0x60] = 0;
   param_1[0x62] = DAT_008b84c8;
   param_1[99] = DAT_008b84cc;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x7e);
   *(undefined1 *)(param_1 + 100) = 1;
   uVar1 = (&DAT_008b84c8)[param_1[2] * 2];
   iVar2 = (&DAT_008b84cc)[param_1[2] * 2];

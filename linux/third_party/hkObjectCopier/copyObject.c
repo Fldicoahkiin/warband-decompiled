@@ -12,6 +12,8 @@ hkObjectCopier::copyObject
   char cVar1;
   int iVar2;
   undefined4 uVar3;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
   uint uVar4;
   int iVar5;
   hkLifoAllocator *phVar6;
@@ -41,8 +43,9 @@ hkObjectCopier::copyObject
   phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_b8 = *(void **)(phVar6 + 0x18);
   if ((*(int *)(phVar6 + 0x10) < 0x400) || (*(ulong *)(phVar6 + 0x20) < (long)local_b8 + 0x400U)) {
-    local_b8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,0x400);
+    hkLifoAllocator::allocateFromNewSlab(phVar6,0x400);
     phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
+    local_b8 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = (long)local_b8 + 0x400U;
@@ -55,8 +58,9 @@ hkObjectCopier::copyObject
   local_a0 = 0;
   local_9c = 0x80000000;
   if ((*(int *)(phVar6 + 0x10) < 0x80) || (*(ulong *)(phVar6 + 0x20) < (long)local_98 + 0x80U)) {
-    local_98 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar6,0x80);
     uVar4 = local_bc & 0x3fffffff;
+    local_98 = extraout_RAX_00;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = (long)local_98 + 0x80U;

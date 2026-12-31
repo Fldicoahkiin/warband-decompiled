@@ -1,6 +1,6 @@
 // FUN_00ebafc0  Linux 0xebafc0
 
-void FUN_00ebafc0(ulong *param_1,undefined1 *param_2,long param_3)
+void FUN_00ebafc0(undefined8 *param_1,undefined1 *param_2,long param_3)
 
 {
   undefined1 *__dest;
@@ -27,8 +27,8 @@ void FUN_00ebafc0(ulong *param_1,undefined1 *param_2,long param_3)
     if (__n == 0) goto LAB_00ebb01a;
   }
   else {
-    __dest = (undefined1 *)std::__cxx11::string::_M_create(param_1,(ulong)&local_28);
-    *param_1 = (ulong)__dest;
+    __dest = (undefined1 *)std::__cxx11::string::_M_create(param_1,&local_28,0);
+    *param_1 = __dest;
     param_1[2] = local_28;
   }
   memcpy(__dest,param_2,__n);

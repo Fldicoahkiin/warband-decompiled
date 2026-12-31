@@ -9,7 +9,7 @@ undefined4 * __fastcall FUN_0044f4d0(undefined4 *param_1)
   undefined4 *puVar4;
   int local_54;
   undefined4 local_34;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   *param_1 = rglBone::vftable;
   param_1[0x79] = 0;

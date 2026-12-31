@@ -5,14 +5,14 @@
    std::char_traits<char> >, std::input_iterator_tag) */
 
 void std::__cxx11::string::_M_construct<std::istreambuf_iterator<char,std::char_traits<char>>>
-               (ulong *param_1,long *param_2,uint param_3,long *param_4,uint param_5)
+               (long *param_1,long *param_2,uint param_3,long *param_4,uint param_5)
 
 {
   char cVar1;
   uint uVar2;
   ulong uVar3;
   undefined1 *puVar4;
-  ulong *__src;
+  long *__src;
   ulong uVar5;
   char cVar6;
   long in_FS_OFFSET;
@@ -127,20 +127,20 @@ LAB_00e5648b:
         if (uVar3 == local_48) {
 LAB_00e565a0:
           local_48 = uVar5;
-          puVar4 = (undefined1 *)std::__cxx11::string::_M_create(param_1,(ulong)&local_48);
-          __src = (ulong *)*param_1;
+          puVar4 = (undefined1 *)std::__cxx11::string::_M_create(param_1,&local_48,uVar3);
+          __src = (long *)*param_1;
           if (uVar3 == 1) {
             *puVar4 = (char)*__src;
-            __src = (ulong *)*param_1;
+            __src = (long *)*param_1;
           }
           else if (uVar3 != 0) {
             puVar4 = memcpy(puVar4,__src,uVar3);
-            __src = (ulong *)*param_1;
+            __src = (long *)*param_1;
           }
           if (__src != param_1 + 2) {
             ::operator_delete(__src);
           }
-          *param_1 = (ulong)puVar4;
+          *param_1 = (long)puVar4;
           param_1[2] = local_48;
           puVar4 = puVar4 + uVar3;
           if (param_2 == (long *)0x0) goto LAB_00e565ff;

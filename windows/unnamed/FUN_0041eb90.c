@@ -1,6 +1,6 @@
 // FUN_0041eb90  Windows 0x41eb90
 
-void FUN_0041eb90(float *param_1,byte *param_2)
+float * FUN_0041eb90(float *param_1,byte *param_2)
 
 {
   byte bVar1;
@@ -14,6 +14,6 @@ void FUN_0041eb90(float *param_1,byte *param_2)
   *param_1 = (float)bVar1 / 255.0;
   param_1[1] = (float)bVar2 / 255.0;
   param_1[2] = (float)bVar3 / 255.0;
-  return;
+  return param_1;
 }
 

@@ -44,7 +44,7 @@ void __thiscall Agent::compute_blow_damage(Agent *this,Blow *param_1)
   undefined8 local_158;
   undefined8 local_150;
   rglMatrix_frame local_148 [64];
-  rglMatrix_frame local_108 [16];
+  rglVec3 local_108 [16];
   rglVec3 local_f8 [16];
   float local_e8;
   float local_e4;
@@ -84,9 +84,9 @@ void __thiscall Agent::compute_blow_damage(Agent *this,Blow *param_1)
         local_160 = *(undefined8 *)(lVar3 + 0xb0);
         local_158 = *(undefined8 *)(lVar3 + 0xb8);
         local_150 = *(undefined8 *)(lVar3 + 0xc0);
-        rglMatrix_frame::transform_to_parent(local_148);
-        rglMatrix_frame::transform_to_parent(local_108);
-        rglVec3::normalize((rglVec3 *)local_108);
+        rglMatrix_frame::transform_to_parent(local_148,(rglMatrix_frame *)&local_188,local_1c8);
+        rglMatrix_frame::transform_to_parent(local_108,(rglMatrix_frame *)(this + 200),local_148);
+        rglVec3::normalize(local_108);
         rglVec3::normalize(local_f8);
         rglVec3::normalize((rglVec3 *)&local_e8);
         if (local_e4 * *(float *)(param_1 + 0x68) + local_e8 * *(float *)(param_1 + 100) +

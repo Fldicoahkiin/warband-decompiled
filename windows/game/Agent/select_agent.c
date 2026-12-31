@@ -22,7 +22,7 @@ uint __thiscall FUN_004bf040(int param_1,undefined4 param_2,undefined4 param_3)
   local_20 = 0.0;
   piVar5 = (int *)(DAT_008b829c + 4);
   local_1c = 0xffffffff;
-  uVar3 = FUN_0040f7b0();
+  uVar3 = FUN_0040f7b0(piVar5);
   if (*piVar5 <= (int)uVar3) {
     return 0xffffffff;
   }
@@ -41,7 +41,7 @@ uint __thiscall FUN_004bf040(int param_1,undefined4 param_2,undefined4 param_3)
         local_10 = *(float *)(iVar4 + 0x40) - *(float *)(param_1 + 0x40);
         local_c = *(float *)(iVar4 + 0x44) - *(float *)(param_1 + 0x44);
         local_8 = *(float *)(iVar4 + 0x48) - *(float *)(param_1 + 0x48);
-        FUN_0040f340();
+        FUN_0040f340(&local_10);
         iVar4 = *(int *)(param_1 + 0x868);
         local_18 = *(float *)(iVar4 + 0x70) * local_8 +
                    *(float *)(iVar4 + 0x68) * local_10 + *(float *)(iVar4 + 0x6c) * local_c;

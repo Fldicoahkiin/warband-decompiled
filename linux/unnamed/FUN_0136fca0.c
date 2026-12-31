@@ -12,6 +12,7 @@ int FUN_0136fca0(hkClassMember *param_1,long *param_2,long *param_3,hkRelocation
   int iVar7;
   ulong uVar8;
   undefined8 *puVar9;
+  char *extraout_RAX;
   char *pcVar10;
   undefined1 (*pauVar11) [16];
   uint uVar12;
@@ -69,7 +70,8 @@ int FUN_0136fca0(hkClassMember *param_1,long *param_2,long *param_3,hkRelocation
                 pcVar10 = *(char **)(phVar3 + 0x18);
                 if ((*(int *)(phVar3 + 0x10) < (int)uVar17) ||
                    (*(char **)(phVar3 + 0x20) < pcVar10 + (int)uVar17)) {
-                  pcVar10 = (char *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar17);
+                  hkLifoAllocator::allocateFromNewSlab(phVar3,uVar17);
+                  pcVar10 = extraout_RAX;
                 }
                 else {
                   *(char **)(phVar3 + 0x18) = pcVar10 + (int)uVar17;

@@ -14,6 +14,7 @@ void __fastcall FUN_005bcc10(double *param_1)
   int *piVar4;
   int iVar5;
   uint uVar6;
+  char unaff_DI;
   float10 extraout_ST0;
   undefined1 local_5;
   float local_4;
@@ -47,7 +48,7 @@ void __fastcall FUN_005bcc10(double *param_1)
     *(undefined4 *)(DAT_008b829c + 0x2c) = 0x35;
     cVar2 = SteamAPI_IsSteamRunning();
     if (cVar2 == '\0') {
-      FUN_00455da0("Steam not running!");
+      FUN_00455da0("Steam not running!",unaff_DI);
     }
     iVar3 = SteamGameServer();
     if (iVar3 != 0) {

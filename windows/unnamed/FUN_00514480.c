@@ -11,7 +11,7 @@ void FUN_00514480(undefined4 param_1,int param_2,int param_3)
   
   if ((_DAT_008b7ff8 & 1) == 0) {
     _DAT_008b7ff8 = _DAT_008b7ff8 | 1;
-    FUN_004146c0(&DAT_008b7fb8);
+    FUN_004146c0((undefined4 *)&DAT_008b7fb8);
   }
   iVar3 = 0;
   if (0 < param_3) {

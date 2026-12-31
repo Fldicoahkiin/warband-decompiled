@@ -200,11 +200,11 @@ LAB_100a03135:
   FUN_100ab16ee(local_330,"en");
   if (local_31c - local_330[0] < 4) goto LAB_100a037a5;
   puStack_130340 = (undefined *)0x100a033c5;
-  FUN_100ab1754(&local_d0,local_330);
+  FUN_100ab1754((undefined4 *)&local_d0,(long)local_330);
   if (local_bc == 0) {
 LAB_100a03657:
     puStack_130340 = (undefined *)0x100a0366a;
-    FUN_100ab1754(&tStack_130338,&local_d0);
+    FUN_100ab1754((undefined4 *)&tStack_130338,(long)&local_d0);
   }
   else {
     puStack_130340 = (undefined *)0x100a033e2;
@@ -494,7 +494,7 @@ LAB_100a037a5:
       }
     }
     puStack_130340 = (undefined *)0x100a03a5c;
-    FMOD::System::set3DSettings(1.0,1.0,1.0);
+    FMOD::System::set3DSettings(DAT_101846728,1.0,1.0,1.0);
   }
   if (DAT_10145c9bc == '\0') {
     DAT_10145c9bc = '\x01';
@@ -521,7 +521,7 @@ LAB_100a037a5:
   puStack_130340 = (undefined *)0x100a03b23;
   FUN_1008e4070(&DAT_103839750);
   puStack_130340 = (undefined *)0x100a03b39;
-  FUN_100ab1754(&local_d0,&DAT_103839490);
+  FUN_100ab1754((undefined4 *)&local_d0,0x103839490);
   puStack_130340 = (undefined *)0x100a03b4f;
   FUN_100ab16ee(&tStack_130338,"module.ini");
   puStack_130340 = (undefined *)0x100a03b5a;
@@ -646,7 +646,7 @@ LAB_100a03c46:
   if (DAT_1038398b8 < DAT_1038398c0) {
     *DAT_1038398b8 = 0xf;
     puStack_130340 = (undefined *)0x100a03e35;
-    FUN_100ab1754(puVar3 + 2,&tStack_130338.tv_nsec);
+    FUN_100ab1754(puVar3 + 2,(long)&tStack_130338.tv_nsec);
     puVar3[0x2c] = 0;
     *(undefined8 *)(puVar3 + 0x2a) = auStack_130298[1];
     *(undefined8 *)(puVar3 + 0x28) = auStack_130298[0];

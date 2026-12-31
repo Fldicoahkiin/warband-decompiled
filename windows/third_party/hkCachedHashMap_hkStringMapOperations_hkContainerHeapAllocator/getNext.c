@@ -1,21 +1,22 @@
 // hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::getNext(Dummy*) const  Windows 0x756020
 
-void __thiscall FUN_00756020(int *param_1,int param_2)
+int __thiscall FUN_00756020(void *this,int param_1)
 
 {
-  int *piVar1;
+  int iVar1;
+  int *piVar2;
   
-  param_2 = param_2 + 1;
-  if (param_2 <= param_1[2]) {
-    piVar1 = (int *)(*param_1 + param_2 * 4);
+  iVar1 = param_1 + 1;
+  if (iVar1 <= *(int *)((int)this + 8)) {
+    piVar2 = (int *)(*(int *)this + iVar1 * 4);
     do {
-      if (*piVar1 != -1) {
-        return;
+      if (*piVar2 != -1) {
+        return iVar1;
       }
-      param_2 = param_2 + 1;
-      piVar1 = piVar1 + 1;
-    } while (param_2 <= param_1[2]);
+      iVar1 = iVar1 + 1;
+      piVar2 = piVar2 + 1;
+    } while (iVar1 <= *(int *)((int)this + 8));
   }
-  return;
+  return iVar1;
 }
 

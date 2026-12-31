@@ -10,6 +10,7 @@ void hkpMeshWeldingUtility::computeWeldingInfo
 {
   hkLifoAllocator *phVar1;
   int iVar2;
+  void *extraout_RAX;
   undefined8 *puVar3;
   long lVar4;
   uint uVar5;
@@ -27,11 +28,13 @@ void hkpMeshWeldingUtility::computeWeldingInfo
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_48 = *(void **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)local_48 + 0x80U)) {
-    local_58 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
     lVar4 = (long)local_50;
     local_4c = -0x7fffffff;
-    local_48 = local_58;
+    local_58 = extraout_RAX;
+    local_48 = extraout_RAX;
     if (local_50 == 1) {
+      local_58 = extraout_RAX;
       hkArrayUtil::_reserveMore
                 ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,&local_58,0x50);
       lVar4 = (long)local_50;

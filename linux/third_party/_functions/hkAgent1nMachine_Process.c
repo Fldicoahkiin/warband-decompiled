@@ -64,7 +64,7 @@ void hkAgent1nMachine_Process
   undefined8 local_29a8;
   undefined1 local_2948 [16];
   undefined8 local_2938;
-  undefined1 local_28d8 [128];
+  long local_28d8 [16];
   long *local_2858;
   long *plStack_2850;
   undefined8 local_2848;
@@ -100,7 +100,7 @@ void hkAgent1nMachine_Process
   undefined4 local_2670;
   undefined8 local_2658;
   undefined4 local_2650;
-  undefined1 local_25b8 [704];
+  float local_25b8 [176];
   undefined1 *local_22f8;
   undefined1 *local_22f0;
   undefined1 local_22e8 [2048];
@@ -555,7 +555,7 @@ switchD_01224ae4_caseD_a:
   local_27c8._0_1_ = 0;
   local_29d0 = local_58;
   plStack_2850 = (long *)hkAgentMachine_processTransformedShapes
-                                   (plStack_2850,local_28d8,local_25b8,4,&local_27c8);
+                                   (plStack_2850,local_28d8,local_25b8,4,(undefined1 *)&local_27c8);
   hkTransformf::setMulInverseMul
             ((hkTransformf *)&local_2828,(hkTransformf *)local_2858[2],
              (hkTransformf *)plStack_2850[2]);

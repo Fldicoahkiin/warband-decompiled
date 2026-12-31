@@ -2,19 +2,26 @@
 
 /* rglMeta_mesh::get_current_deform_animation_progress() */
 
-void __thiscall rglMeta_mesh::get_current_deform_animation_progress(rglMeta_mesh *this)
+float __thiscall rglMeta_mesh::get_current_deform_animation_progress(rglMeta_mesh *this)
 
 {
   float fVar1;
+  float fVar2;
+  float fVar3;
   
   if (*(int *)(this + 0xc) < 1) {
-    return;
+    return 1.0;
   }
-  fVar1 = (float)DAT_040ff1b0 / 100000.0 - *(float *)(this + 0x10);
+  fVar1 = *(float *)(this + 8);
+  fVar2 = (float)DAT_040ff1b0 / 100000.0 - *(float *)(this + 0x10);
   if (*(int *)(this + 0xc) == 2) {
-    for (; *(float *)(this + 8) <= fVar1; fVar1 = fVar1 - *(float *)(this + 8)) {
+    for (; fVar1 <= fVar2; fVar2 = fVar2 - fVar1) {
     }
   }
-  return;
+  fVar3 = 1.0;
+  if (fVar2 / fVar1 <= 1.0) {
+    fVar3 = fVar2 / fVar1;
+  }
+  return fVar3;
 }
 

@@ -24,15 +24,16 @@ ulong hkConvexListAgent3::process
   uint uVar14;
   int iVar15;
   ulong uVar16;
-  uint *puVar17;
+  uint *extraout_RAX;
+  long lVar17;
   long lVar18;
-  long lVar19;
-  uint uVar20;
-  uint *puVar21;
-  uint uVar22;
-  hkpAgent3ProcessInput *phVar23;
-  uint uVar24;
-  hkTransformf *phVar25;
+  uint uVar19;
+  uint *puVar20;
+  uint uVar21;
+  hkpAgent3ProcessInput *phVar22;
+  uint uVar23;
+  hkTransformf *phVar24;
+  uint *puVar25;
   uint uVar26;
   undefined8 *in_FS_OFFSET;
   byte bVar27;
@@ -111,13 +112,13 @@ ulong hkConvexListAgent3::process
   if ((*(byte *)((long)param_3 + 0xb) & 0x20) != 0) goto LAB_0120327d;
   while( true ) {
     local_21d8 = (long)param_3 + 0x14;
-    lVar18 = *(long *)*in_FS_OFFSET;
-    puVar7 = *(undefined8 **)(lVar18 + 8);
-    if (*(undefined8 **)(lVar18 + 0x18) <= puVar7) break;
+    lVar17 = *(long *)*in_FS_OFFSET;
+    puVar7 = *(undefined8 **)(lVar17 + 8);
+    if (*(undefined8 **)(lVar17 + 0x18) <= puVar7) break;
     *puVar7 = "StStream";
     uVar10 = rdtsc();
     *(int *)(puVar7 + 1) = (int)uVar10;
-    *(undefined8 **)(lVar18 + 8) = puVar7 + 2;
+    *(undefined8 **)(lVar17 + 8) = puVar7 + 2;
     sVar4 = *(short *)((long)param_3 + 0xc);
     if (-1 < sVar4) goto LAB_01202f0b;
 LAB_01203164:
@@ -166,34 +167,34 @@ LAB_0120327d:
     local_2188 = *(undefined8 *)(param_1 + 0x20);
     local_2190 = 0x2ffff0001;
     local_2198 = (hkTransformf *)&PTR__hkpMapPointsToSubShapeContactMgr_019bf3f0;
-    phVar23 = param_1;
-    phVar25 = local_2168;
-    for (lVar18 = 0x12; lVar18 != 0; lVar18 = lVar18 + -1) {
-      *(undefined8 *)phVar25 = *(undefined8 *)phVar23;
-      phVar23 = phVar23 + (ulong)bVar27 * -0x10 + 8;
-      phVar25 = phVar25 + ((ulong)bVar27 * -2 + 1) * 8;
+    phVar22 = param_1;
+    phVar24 = local_2168;
+    for (lVar17 = 0x12; lVar17 != 0; lVar17 = lVar17 + -1) {
+      *(undefined8 *)phVar24 = *(undefined8 *)phVar22;
+      phVar22 = phVar22 + (ulong)bVar27 * -0x10 + 8;
+      phVar24 = phVar24 + ((ulong)bVar27 * -2 + 1) * 8;
     }
     local_2148 = &local_2198;
-    lVar18 = hkPredGskAgent3::process
+    lVar17 = hkPredGskAgent3::process
                        ((hkpAgent3ProcessInput *)local_2168,param_2,param_3,param_4,param_5);
     local_2148 = (hkTransformf **)local_2188;
     if ((char)local_2180 == '\0') {
       bVar13 = *(byte *)((long)param_3 + 0xb);
       if ((*(char *)((long)param_3 + 0xe) == '\0') || ((bVar13 & 0x40) != 0)) goto LAB_012030e6;
-      lVar19 = *(long *)param_1;
-      while (*(long *)(lVar19 + 0x18) != 0) {
-        lVar19 = *(long *)(lVar19 + 0x18);
+      lVar18 = *(long *)param_1;
+      while (*(long *)(lVar18 + 0x18) != 0) {
+        lVar18 = *(long *)(lVar18 + 0x18);
       }
-      uVar3 = *(undefined4 *)(lVar19 + 0x68);
+      uVar3 = *(undefined4 *)(lVar18 + 0x68);
       auVar30._4_4_ = uVar3;
       auVar30._0_4_ = uVar3;
       auVar30._8_4_ = uVar3;
       auVar30._12_4_ = uVar3;
-      lVar19 = *(long *)(param_1 + 8);
-      while (*(long *)(lVar19 + 0x18) != 0) {
-        lVar19 = *(long *)(lVar19 + 0x18);
+      lVar18 = *(long *)(param_1 + 8);
+      while (*(long *)(lVar18 + 0x18) != 0) {
+        lVar18 = *(long *)(lVar18 + 0x18);
       }
-      uVar3 = *(undefined4 *)(lVar19 + 0x68);
+      uVar3 = *(undefined4 *)(lVar18 + 0x68);
       auVar29._4_4_ = uVar3;
       auVar29._0_4_ = uVar3;
       auVar29._8_4_ = uVar3;
@@ -248,76 +249,77 @@ LAB_01202f12:
   uVar1 = uVar5 * 4 + 0x83;
   uVar26 = uVar1 & 0xffffff80;
   phVar8 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  puVar17 = *(uint **)(phVar8 + 0x18);
+  puVar25 = *(uint **)(phVar8 + 0x18);
   if ((*(int *)(phVar8 + 0x10) < (int)uVar26) ||
-     (uVar16 = (long)(int)uVar26 + (long)puVar17, *(ulong *)(phVar8 + 0x20) < uVar16)) {
-    puVar17 = (uint *)hkLifoAllocator::allocateFromNewSlab(phVar8,uVar26);
+     (uVar16 = (long)(int)uVar26 + (long)puVar25, *(ulong *)(phVar8 + 0x20) < uVar16)) {
+    hkLifoAllocator::allocateFromNewSlab(phVar8,uVar26);
+    puVar25 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar8 + 0x18) = uVar16;
   }
   if ((int)uVar5 < 1) goto LAB_01203076;
-  uVar22 = -(((uint)puVar17 & 0xf) >> 2) & 3;
-  if (uVar5 < uVar22) {
-    uVar22 = uVar5;
+  uVar21 = -(((uint)puVar25 & 0xf) >> 2) & 3;
+  if (uVar5 < uVar21) {
+    uVar21 = uVar5;
   }
   if (uVar5 < 5) {
-    uVar22 = uVar5;
+    uVar21 = uVar5;
   }
   uVar14 = 0;
-  puVar21 = puVar17;
-  if (uVar22 == 0) goto LAB_01202fe6;
+  puVar20 = puVar25;
+  if (uVar21 == 0) goto LAB_01202fe6;
   do {
-    *puVar21 = uVar14;
+    *puVar20 = uVar14;
     uVar14 = uVar14 + 1;
-    puVar21 = puVar21 + 1;
-  } while (uVar14 < uVar22);
-  if (uVar5 != uVar22) {
+    puVar20 = puVar20 + 1;
+  } while (uVar14 < uVar21);
+  if (uVar5 != uVar21) {
 LAB_01202fe6:
-    uVar24 = uVar5 - uVar22 >> 2;
-    if (uVar24 != 0) {
+    uVar23 = uVar5 - uVar21 >> 2;
+    if (uVar23 != 0) {
       uVar31 = uVar14 + 1;
       uVar33 = uVar14 + 3;
       uVar32 = uVar14 + 2;
-      puVar21 = puVar17 + uVar22;
-      uVar20 = 0;
+      puVar20 = puVar25 + uVar21;
+      uVar19 = 0;
       uVar28 = uVar14;
       do {
-        uVar20 = uVar20 + 1;
-        *puVar21 = uVar28;
-        puVar21[1] = uVar31;
-        puVar21[2] = uVar32;
-        puVar21[3] = uVar33;
-        puVar21 = puVar21 + 4;
+        uVar19 = uVar19 + 1;
+        *puVar20 = uVar28;
+        puVar20[1] = uVar31;
+        puVar20[2] = uVar32;
+        puVar20[3] = uVar33;
+        puVar20 = puVar20 + 4;
         uVar28 = uVar28 + 4;
         uVar31 = uVar31 + 4;
         uVar32 = uVar32 + 4;
         uVar33 = uVar33 + 4;
-      } while (uVar20 < uVar24);
-      uVar14 = uVar14 + uVar24 * 4;
-      if (uVar24 * 4 == uVar5 - uVar22) goto LAB_01203076;
+      } while (uVar19 < uVar23);
+      uVar14 = uVar14 + uVar23 * 4;
+      if (uVar23 * 4 == uVar5 - uVar21) goto LAB_01203076;
     }
-    puVar21 = puVar17 + (int)uVar14;
+    puVar20 = puVar25 + (int)uVar14;
     do {
-      *puVar21 = uVar14;
+      *puVar20 = uVar14;
       uVar14 = uVar14 + 1;
-      puVar21 = puVar21 + 1;
+      puVar20 = puVar20 + 1;
     } while ((int)uVar14 < (int)uVar5);
   }
 LAB_01203076:
-  puVar17[(int)uVar5] = 0xffffffff;
-  hkAgent1nMachine_Process(local_21d8,param_1,lVar6 + 0x20,puVar17,param_5);
+  puVar25[(int)uVar5] = 0xffffffff;
+  hkAgent1nMachine_Process(local_21d8,param_1,lVar6 + 0x20,puVar25,param_5);
   phVar8 = *(hkLifoAllocator **)*in_FS_OFFSET;
   if (((*(int *)(phVar8 + 0x10) < (int)uVar26) ||
-      (*(long *)(phVar8 + 0x18) != (long)(int)uVar26 + (long)puVar17)) ||
-     (puVar17 == *(uint **)(phVar8 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar8,puVar17,uVar1 & 0xffffff80);
+      (*(long *)(phVar8 + 0x18) != (long)(int)uVar26 + (long)puVar25)) ||
+     (puVar25 == *(uint **)(phVar8 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar8,puVar25,uVar1 & 0xffffff80);
   }
   else {
-    *(uint **)(phVar8 + 0x18) = puVar17;
+    *(uint **)(phVar8 + 0x18) = puVar25;
   }
   bVar13 = *(byte *)((long)param_3 + 0xb);
-  lVar18 = (long)param_3 + 0x24;
+  lVar17 = (long)param_3 + 0x24;
 LAB_012030e6:
   *(byte *)((long)param_3 + 0xb) = bVar13 | 0x40;
   lVar6 = *(long *)*in_FS_OFFSET;
@@ -328,6 +330,6 @@ LAB_012030e6:
     *(int *)(puVar7 + 1) = (int)uVar9;
     *(undefined8 **)(lVar6 + 8) = puVar7 + 2;
   }
-  return lVar18 + 0xfU & 0xfffffffffffffff0;
+  return lVar17 + 0xfU & 0xfffffffffffffff0;
 }
 

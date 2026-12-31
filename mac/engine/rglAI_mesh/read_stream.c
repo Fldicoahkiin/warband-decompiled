@@ -10,7 +10,7 @@ void FUN_10090d83a(long param_1,undefined4 param_2,int *param_3,int *param_4,int
   int iVar4;
   undefined4 local_34;
   
-  lVar2 = FUN_10090d288(param_1 + 0x88);
+  lVar2 = FUN_10090d288((long *)(param_1 + 0x88));
   *(undefined4 *)(lVar2 + 0x70) = param_2;
   iVar1 = *param_3;
   if (iVar1 < 0) {

@@ -51,7 +51,7 @@ LAB_10099c420:
       iVar6 = FUN_1009098b0(DAT_1018450c0,param_1 + 0x18,local_4d0,1);
       if (((float)*(int *)(&DAT_100b4f110 + (long)iVar6 * 4) < fVar3) || (*piVar8 == 0))
       goto LAB_10099c418;
-      iVar6 = FUN_10099c484(lVar4 + lVar7,uVar1 & 0xffffffff);
+      iVar6 = FUN_10099c484(lVar4 + lVar7,(int)uVar1);
       plVar9 = *(long **)(param_1 + 0x830 + uVar10 * 8);
       if (*piVar2 < iVar6) goto LAB_10099c420;
       (**(code **)(*plVar9 + 0x1c0))();

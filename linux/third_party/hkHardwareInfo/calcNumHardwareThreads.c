@@ -2,10 +2,12 @@
 
 /* hkHardwareInfo::calcNumHardwareThreads() */
 
-void hkHardwareInfo::calcNumHardwareThreads(void)
+undefined4 hkHardwareInfo::calcNumHardwareThreads(void)
 
 {
-  sysconf(0x54);
-  return;
+  long lVar1;
+  
+  lVar1 = sysconf(0x54);
+  return (int)lVar1;
 }
 

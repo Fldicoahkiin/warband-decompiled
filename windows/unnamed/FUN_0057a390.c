@@ -31,7 +31,7 @@ void __thiscall FUN_0057a390(int *param_1,int *param_2)
   piVar1 = param_1 + 0x15;
   (**(code **)(*param_2 + 0x4c))(piVar1);
   if (10 < *piVar1) {
-    FUN_00455da0("Too many item overrides: %d (max: %d)",*piVar1,10);
+    FUN_00455da0("Too many item overrides: %d (max: %d)",(char)*piVar1);
   }
   iVar2 = 0;
   if (0 < *piVar1) {

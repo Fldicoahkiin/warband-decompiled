@@ -13,6 +13,7 @@ void __thiscall hkpWorld::removeEntityBatch(hkpWorld *this,hkpEntity **param_1,i
   undefined8 uVar6;
   undefined4 uVar7;
   hkpEntity **pphVar8;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
   int iVar9;
   hkpEntity *phVar10;
   uint uVar11;
@@ -79,8 +80,8 @@ void __thiscall hkpWorld::removeEntityBatch(hkpWorld *this,hkpEntity **param_1,i
         local_48 = *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18);
         if ((*(int *)(phVar5 + 0x10) < (int)uVar11) ||
            (*(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x20) < local_48 + (int)uVar11)) {
-          local_48 = (hkpTypedBroadPhaseHandlePair *)
-                     hkLifoAllocator::allocateFromNewSlab(phVar5,uVar11);
+          hkLifoAllocator::allocateFromNewSlab(phVar5,uVar11);
+          local_48 = extraout_RAX;
         }
         else {
           *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18) = local_48 + (int)uVar11;

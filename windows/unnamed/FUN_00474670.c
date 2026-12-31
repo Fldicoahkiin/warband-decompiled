@@ -1,6 +1,6 @@
 // FUN_00474670  Windows 0x474670
 
-void __fastcall FUN_00474670(int param_1)
+int __fastcall FUN_00474670(int param_1)
 
 {
   *(undefined4 *)(param_1 + 0x18) = 2;
@@ -15,6 +15,6 @@ void __fastcall FUN_00474670(int param_1)
   *(undefined4 *)(param_1 + 0x48) = 2;
   *(undefined4 *)(param_1 + 0x50) = DAT_008b84d8;
   *(undefined4 *)(param_1 + 0x54) = DAT_008b84dc;
-  return;
+  return param_1;
 }
 

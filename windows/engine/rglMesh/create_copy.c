@@ -32,7 +32,7 @@ int __fastcall FUN_0041c2b0(int param_1)
   *(undefined4 *)(iVar1 + 0x148) = *(undefined4 *)(param_1 + 0x148);
   *(undefined1 *)(iVar1 + 0x1e8) = 0;
   *(undefined1 *)(iVar1 + 0x1e9) = 0;
-  FUN_00452fb0(param_1 + 4);
+  FUN_00452fb0((void *)(iVar1 + 4),(undefined4 *)(param_1 + 4));
   *(undefined4 *)(iVar1 + 0x33c) = *(undefined4 *)(param_1 + 0x33c);
   puVar3 = (undefined4 *)(param_1 + 0x340);
   puVar4 = (undefined4 *)(iVar1 + 0x340);

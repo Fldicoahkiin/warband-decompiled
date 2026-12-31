@@ -23,7 +23,7 @@ uint FUN_005a5860(void)
   }
   local_24 = 1e+10;
   local_1c = 0xffffffff;
-  local_20 = FUN_0040f7b0();
+  local_20 = FUN_0040f7b0((int *)(DAT_008b829c + 4));
   if ((int)local_20 < iVar5) {
     do {
       uVar3 = local_20;

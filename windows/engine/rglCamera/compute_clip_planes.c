@@ -1,6 +1,6 @@
 // rglCamera::compute_clip_planes()  Windows 0x417b70
 
-void __fastcall FUN_00417b70(char *param_1)
+float __fastcall FUN_00417b70(char *param_1)
 
 {
   undefined4 local_34;
@@ -126,10 +126,10 @@ void __fastcall FUN_00417b70(char *param_1)
          *(float *)(param_1 + 0xd0) * *(float *)(param_1 + 0x118) +
          *(float *)(param_1 + 0xf0) * *(float *)(param_1 + 0x108);
     *(undefined4 *)(param_1 + 0x84) = local_34;
-    FUN_0040f340();
-    FUN_0040f340();
-    FUN_0040f340();
-    FUN_0040f340();
+    FUN_0040f340((float *)(param_1 + 0x18));
+    FUN_0040f340((float *)(param_1 + 0x38));
+    FUN_0040f340((float *)(param_1 + 0x58));
+    FUN_0040f340((float *)(param_1 + 0x78));
     *(float *)(param_1 + 0x88) =
          *(float *)(param_1 + 0xf8) - *(float *)(param_1 + 0x11c) * *(float *)(param_1 + 0xe8);
     *(float *)(param_1 + 0x8c) =
@@ -153,6 +153,6 @@ void __fastcall FUN_00417b70(char *param_1)
   *(float *)(param_1 + 0xbc) = -*(float *)(param_1 + 0xec);
   *(float *)(param_1 + 0xc0) = -*(float *)(param_1 + 0xf0);
   *(undefined4 *)(param_1 + 0xc4) = local_34;
-  return;
+  return -*(float *)(param_1 + 0xf0);
 }
 

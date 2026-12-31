@@ -22,7 +22,7 @@ rglResource_manager::get_texture(rglResource_manager *this,rglString *param_1,bo
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(local_c8,".dds");
                     /* try { // try from 00e35a49 to 00e35a4d has its CatchHandler @ 00e35d4c */
-  rglString::operator+(arStack_3e8,param_1);
+  rglString::operator+(arStack_3e8,param_1,local_c8);
   rglString::~rglString(local_c8);
   plVar3 = *(long **)(this + 0x478);
   do {
@@ -49,7 +49,7 @@ LAB_00e35af0:
     if (*(long **)(this + 0x480) == plVar3) {
       rglString::rglString(local_348,".jpg");
                     /* try { // try from 00e35b4b to 00e35b4f has its CatchHandler @ 00e35d47 */
-      rglString::operator+(local_2a8,param_1);
+      rglString::operator+(local_2a8,param_1,local_348);
                     /* try { // try from 00e35b5b to 00e35b5f has its CatchHandler @ 00e35d28 */
       rglString::operator=(arStack_3e8,local_2a8);
       rglString::~rglString(local_2a8);
@@ -72,7 +72,7 @@ LAB_00e35b88:
     if (*(long **)(this + 0x480) == plVar3) {
       rglString::rglString(local_208,".tga");
                     /* try { // try from 00e35beb to 00e35bef has its CatchHandler @ 00e35d23 */
-      rglString::operator+(local_168,param_1);
+      rglString::operator+(local_168,param_1,local_208);
                     /* try { // try from 00e35bfb to 00e35bff has its CatchHandler @ 00e35cdd */
       rglString::operator=(arStack_3e8,local_168);
       rglString::~rglString(local_168);

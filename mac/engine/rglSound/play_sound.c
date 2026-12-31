@@ -14,14 +14,14 @@ void FUN_100a07f18(int *param_1,long *param_2)
   bool bVar9;
   float fVar10;
   float fVar11;
+  int local_54;
   float local_50;
   float local_4c;
   float local_48;
   float local_44;
-  int *local_40;
+  undefined *local_40;
   undefined1 local_38;
-  int local_30;
-  undefined4 uStack_2c;
+  undefined8 local_30;
   
   if (DAT_101465228 == 0) {
     uVar2 = param_1[1];
@@ -50,12 +50,12 @@ void FUN_100a07f18(int *param_1,long *param_2)
         iVar6 = iVar3;
       }
     }
-    FMOD::System::getChannelsPlaying(DAT_101846728);
+    FMOD::System::getChannelsPlaying(DAT_101846728,(int *)&local_40);
     if ((iVar6 < 0xd2) || ((int)local_40 < 100)) {
       *(int *)((long)param_2 + 0x24) = iVar6;
       if ((long)*param_1 < 0) {
         if (0 < param_1[9]) {
-          local_40 = (int *)&DAT_1018456f0;
+          local_40 = &DAT_1018456f0;
           local_38 = 1;
           FUN_100a64712(&DAT_1018456f0,1);
           uVar7 = 0;
@@ -74,13 +74,15 @@ void FUN_100a07f18(int *param_1,long *param_2)
                   piVar8 = *(int **)(param_1 + 6);
                 }
                 FMOD::System::createStream
-                          ((char *)DAT_101846728,(uint)piVar8,(FMOD_CREATESOUNDEXINFO *)0x10080,
-                           (Sound **)0x0);
-                (&DAT_101846748)[uVar7] = (float *)CONCAT44(uStack_2c,local_30);
+                          (DAT_101846728,(char *)piVar8,0x10080,(FMOD_CREATESOUNDEXINFO *)0x0,
+                           (Sound **)&local_30);
+                (&DAT_101846748)[uVar7] = (void *)CONCAT44(local_30._4_4_,(int)local_30);
                 FMOD::Sound::getDefaults
-                          ((float *)CONCAT44(uStack_2c,local_30),&local_50,&local_4c,
-                           (int *)&local_48);
-                FMOD::Sound::setDefaults(local_50,local_4c,local_48,local_30);
+                          ((void *)CONCAT44(local_30._4_4_,(int)local_30),&local_50,&local_4c,
+                           &local_48,&local_54);
+                FMOD::Sound::setDefaults
+                          ((void *)CONCAT44(local_30._4_4_,(int)local_30),local_50,local_4c,local_48
+                           ,0xff);
                 if ((undefined4 *)*param_2 != (undefined4 *)0x0) {
                   *(undefined4 *)*param_2 = 0xffffffff;
                 }
@@ -98,16 +100,16 @@ void FUN_100a07f18(int *param_1,long *param_2)
         FMOD::System::playSound
                   (DAT_101846728,0xffffffff,*(undefined8 *)(DAT_101846730 + (long)*param_1 * 8),1,
                    &local_40);
-        local_30 = 0xffffffff;
-        if (local_40 == (int *)0x0) {
+        local_30._0_4_ = -1;
+        if (local_40 == (undefined *)0x0) {
           if ((undefined4 *)*param_2 != (undefined4 *)0x0) {
             *(undefined4 *)*param_2 = 0xffffffff;
           }
         }
         else {
-          FMOD::Channel::getIndex(local_40);
-          if ((undefined4 *)*param_2 != (undefined4 *)0x0) {
-            *(undefined4 *)*param_2 = local_30;
+          FMOD::Channel::getIndex(local_40,(int *)&local_30);
+          if ((int *)*param_2 != (int *)0x0) {
+            *(int *)*param_2 = (int)local_30;
           }
           FUN_100aad51c(local_40,param_2);
         }

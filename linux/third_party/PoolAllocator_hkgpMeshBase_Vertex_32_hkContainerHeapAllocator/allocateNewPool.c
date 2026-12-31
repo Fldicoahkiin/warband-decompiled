@@ -3,7 +3,7 @@
 /* hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex, 32,
    hkContainerHeapAllocator>::allocateNewPool() */
 
-void __thiscall
+long __thiscall
 hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>::
 allocateNewPool(PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> *this)
 
@@ -34,6 +34,6 @@ allocateNewPool(PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> 
       *(long *)(*(long *)(lVar1 + 0xe10) + 0xe08) = lVar1;
     }
   }
-  return;
+  return lVar1;
 }
 

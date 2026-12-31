@@ -36,18 +36,18 @@ void __fastcall FUN_005965c0(int param_1)
   if (*(undefined4 **)(param_1 + 0x16c) != (undefined4 *)0x0) {
     **(undefined4 **)(param_1 + 0x16c) = 0;
   }
-  if ((*(int *)(param_1 + 0x170) != 0) && (*(int *)(param_1 + 0x148) != 0)) {
-    FUN_00452fb0(*(int *)(param_1 + 0x148) + 0x1f8);
+  if ((*(void **)(param_1 + 0x170) != (void *)0x0) && (*(int *)(param_1 + 0x148) != 0)) {
+    FUN_00452fb0(*(void **)(param_1 + 0x170),(undefined4 *)(*(int *)(param_1 + 0x148) + 0x1f8));
   }
   if ((*(int *)(param_1 + 0x17c) != 0) && (*(int **)(param_1 + 0x150) != (int *)0x0)) {
     uVar4 = (**(code **)(**(int **)(param_1 + 0x150) + 0x44))();
     **(undefined4 **)(param_1 + 0x17c) = uVar4;
   }
-  if ((*(int *)(param_1 + 0x174) != 0) && (*(int *)(param_1 + 0x15c) != 0)) {
-    FUN_00452fb0(*(int *)(param_1 + 0x15c) + 0x1f8);
+  if ((*(void **)(param_1 + 0x174) != (void *)0x0) && (*(int *)(param_1 + 0x15c) != 0)) {
+    FUN_00452fb0(*(void **)(param_1 + 0x174),(undefined4 *)(*(int *)(param_1 + 0x15c) + 0x1f8));
   }
-  if ((*(int *)(param_1 + 0x178) != 0) && (*(int *)(param_1 + 0x160) != 0)) {
-    FUN_00452fb0(*(int *)(param_1 + 0x160) + 0x1f8);
+  if ((*(void **)(param_1 + 0x178) != (void *)0x0) && (*(int *)(param_1 + 0x160) != 0)) {
+    FUN_00452fb0(*(void **)(param_1 + 0x178),(undefined4 *)(*(int *)(param_1 + 0x160) + 0x1f8));
   }
 LAB_005966d9:
   iVar1 = *(int *)(param_1 + 0x2a0);

@@ -63,8 +63,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[2] = 99;
     *puVar2 = Inventory_window::vftable;
     puVar2[1] = 0;
@@ -83,8 +83,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Quests_window::vftable;
@@ -117,8 +117,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Options_window::vftable;
@@ -130,8 +130,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Graphics_options_window::vftable;
@@ -143,8 +143,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Controls_window::vftable;
@@ -163,8 +163,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Terrain_gen_window::vftable;
@@ -184,8 +184,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Stats_window::vftable;
@@ -197,8 +197,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Game_log_window::vftable;
@@ -273,8 +273,8 @@ void FUN_005aa140(void)
   }
   else {
     *puVar2 = Game_window::vftable;
-    FUN_00452e40();
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 7);
+    FUN_00452e40(puVar2 + 0x2b);
     puVar2[1] = 0;
     puVar2[2] = 99;
     *puVar2 = Face_gen_window::vftable;

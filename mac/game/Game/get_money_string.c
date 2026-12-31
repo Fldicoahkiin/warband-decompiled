@@ -1,6 +1,6 @@
 // Game::get_money_string(int)  macOS 0x1009c730c
 
-undefined8 FUN_1009c730c(undefined8 param_1,undefined8 param_2,undefined4 param_3)
+undefined4 * FUN_1009c730c(undefined4 *param_1,undefined8 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -28,7 +28,7 @@ undefined8 FUN_1009c730c(undefined8 param_1,undefined8 param_2,undefined4 param_
     }
     FUN_100ab186c(&DAT_10145d688,local_228);
   }
-  FUN_100ab1754(param_1,&DAT_10145d688);
+  FUN_100ab1754(param_1,0x10145d688);
   if (*(long *)PTR____stack_chk_guard_100c10798 != local_28) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();

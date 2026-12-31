@@ -1,6 +1,6 @@
 // FUN_004fcaa0  Windows 0x4fcaa0
 
-void __fastcall FUN_004fcaa0(undefined4 *param_1)
+undefined4 * __fastcall FUN_004fcaa0(undefined4 *param_1)
 
 {
   undefined4 local_4;
@@ -36,6 +36,6 @@ void __fastcall FUN_004fcaa0(undefined4 *param_1)
   param_1[0x14] = local_4;
   param_1[0x1b] = 0;
   param_1[0x1e] = 0xffffffff;
-  return;
+  return param_1;
 }
 

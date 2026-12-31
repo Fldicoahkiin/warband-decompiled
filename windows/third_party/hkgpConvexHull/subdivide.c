@@ -15,7 +15,7 @@ void FUN_00764ca0(int param_1,int *param_2,undefined4 param_3)
   int local_30;
   undefined4 *puStack_28;
   undefined4 *puStack_24;
-  undefined1 auStack_20 [28];
+  float afStack_20 [7];
   
   param_2[1] = 0;
   uVar3 = FUN_007632c0();
@@ -36,7 +36,7 @@ void FUN_00764ca0(int param_1,int *param_2,undefined4 param_3)
           ppuVar8 = &puStack_24;
           ppuVar7 = &puStack_28;
           uVar3 = param_3;
-          uVar4 = FUN_00761ce0(auStack_20);
+          uVar4 = FUN_00761ce0(puVar6,afStack_20);
           iVar5 = FUN_00764c70(uVar4,ppuVar7,ppuVar8,uVar3);
           puVar2 = puStack_28;
           if (iVar5 == 3) {

@@ -33,7 +33,7 @@ void FUN_1008a7e80(long *param_1,undefined8 *param_2,long *param_3,long param_4)
     *(int *)(puVar2 + 1) = (int)uVar3;
     *(undefined8 **)((long)pvVar5 + 8) = puVar2 + 3;
   }
-  FUN_100804800(&local_468,param_2[2],param_1[2]);
+  FUN_100804800((float *)&local_468,(float *)param_2[2],(float *)param_1[2]);
   (**(code **)(*(long *)*param_1 + 0x30))((int)param_3[2],(long *)*param_1,&local_468,local_258);
   plVar6 = (long *)*param_2;
   local_468 = local_458;

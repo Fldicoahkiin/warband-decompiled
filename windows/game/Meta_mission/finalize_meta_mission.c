@@ -10,8 +10,8 @@ void __fastcall FUN_00592a40(int param_1)
   int iVar5;
   undefined4 uVar6;
   int local_a0;
-  int local_9c [3];
-  undefined1 auStack_90 [144];
+  int local_9c [5];
+  undefined1 auStack_88 [136];
   
   if (*(char *)(param_1 + 0x40) == '\0') {
     return;
@@ -61,7 +61,7 @@ LAB_00592b54:
   }
   uVar3 = *(uint *)(iVar5 + 0x6cc);
   if (*(uint *)(iVar5 + 0x140c4) <= uVar3) {
-    FUN_00455da0("Hash vector failed at index %d",uVar3);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar3);
   }
   uVar3 = FUN_004a1f70(uVar3);
   *(undefined4 *)
@@ -70,7 +70,7 @@ LAB_00592b54:
   iVar2 = DAT_008b82a0;
   uVar3 = *(uint *)(DAT_008b82a0 + 0x6cc);
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar3) {
-    FUN_00455da0("Hash vector failed at index %d",uVar3);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar3);
   }
   uVar3 = FUN_004a1f70(uVar3);
   *(undefined4 *)
@@ -80,14 +80,14 @@ LAB_00592b54:
   if (*(int *)(param_1 + 0x168) < iVar2) {
     FUN_00452e60("ui_some_soldiers_are_ready_to_upgrade");
     uVar6 = 0xffbbffbb;
-    uVar4 = FUN_0045b0b0(auStack_90);
+    uVar4 = FUN_0045b0b0(auStack_88);
     FUN_004591a0(uVar4,uVar6);
     FUN_00452ed0();
   }
   iVar2 = DAT_008b82a0;
   uVar3 = *(uint *)(DAT_008b82a0 + 0x6cc);
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar3) {
-    FUN_00455da0("Hash vector failed at index %d",uVar3);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar3);
   }
   uVar3 = FUN_004a1f70(uVar3);
   *(undefined1 *)

@@ -24,12 +24,21 @@ hkpTreeBroadPhase32::castRay
   uint uVar13;
   int iVar14;
   undefined4 uVar15;
+  void *extraout_RAX;
+  float *extraout_RAX_00;
+  void *extraout_RAX_01;
   ulong uVar16;
-  undefined8 *puVar17;
-  void *pvVar18;
-  undefined4 uVar19;
-  undefined8 *puVar20;
-  float *pfVar21;
+  undefined8 *extraout_RAX_02;
+  void *extraout_RAX_03;
+  void *pvVar17;
+  void *extraout_RAX_04;
+  void *extraout_RAX_05;
+  void *extraout_RAX_06;
+  void *extraout_RAX_07;
+  undefined4 uVar18;
+  undefined8 *puVar19;
+  float *pfVar20;
+  undefined8 *puVar21;
   undefined8 *puVar22;
   uint uVar23;
   long lVar24;
@@ -100,17 +109,17 @@ hkpTreeBroadPhase32::castRay
     iStack_210 = 0x3f800000;
     fStack_20c = (float)0x3f800000;
     local_228 = *(void **)(this + 0x120);
-    pfVar21 = *(float **)(param_1 + 0x18);
+    pfVar20 = *(float **)(param_1 + 0x18);
     local_1b8 = 0xffffffff;
-    fStack_1d0 = pfVar21[2] - *(float *)(param_1 + 8);
+    fStack_1d0 = pfVar20[2] - *(float *)(param_1 + 8);
     local_248 = (void *)0x0;
     local_240 = 0;
     local_23c = 0x80000000;
     local_230 = 0x40;
-    local_1d8 = (float)(~-(uint)(*pfVar21 - *(float *)param_1 == 0.0) &
-                       (uint)(*pfVar21 - *(float *)param_1));
-    fStack_1d4 = (float)(~-(uint)(pfVar21[1] - *(float *)(param_1 + 4) == 0.0) &
-                        (uint)(pfVar21[1] - *(float *)(param_1 + 4)));
+    local_1d8 = (float)(~-(uint)(*pfVar20 - *(float *)param_1 == 0.0) &
+                       (uint)(*pfVar20 - *(float *)param_1));
+    fStack_1d4 = (float)(~-(uint)(pfVar20[1] - *(float *)(param_1 + 4) == 0.0) &
+                        (uint)(pfVar20[1] - *(float *)(param_1 + 4)));
     fStack_1d0 = (float)(~-(uint)(fStack_1d0 == 0.0) & (uint)fStack_1d0);
     auVar37._4_4_ = fStack_1d4;
     auVar37._0_4_ = local_1d8;
@@ -149,12 +158,13 @@ hkpTreeBroadPhase32::castRay
     local_1f8 = &local_228;
     if ((*(int *)(phVar26 + 0x10) < 0x100) ||
        (*(ulong *)(phVar26 + 0x20) < (long)local_238 + 0x100U)) {
-      local_238 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      local_238 = extraout_RAX_04;
     }
     else {
       *(ulong *)(phVar26 + 0x18) = (long)local_238 + 0x100U;
     }
-    uVar19 = (undefined4)uVar16;
+    uVar18 = (undefined4)uVar16;
     local_23c = -0x7fffffc0;
     local_248 = local_238;
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
@@ -181,22 +191,22 @@ hkpTreeBroadPhase32::castRay
       lVar24 = hkContainerHeapAllocator::s_alloc;
       (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
                 (&hkContainerHeapAllocator::s_alloc,local_248,local_23c * 4);
-      uVar19 = (undefined4)lVar24;
+      uVar18 = (undefined4)lVar24;
     }
     local_1e8 = *(float **)param_1;
     pvStack_1e0 = *(void **)(param_1 + 8);
     local_228 = *(void **)(this + 0x120);
-    pfVar21 = *(float **)(param_1 + 0x18);
+    pfVar20 = *(float **)(param_1 + 0x18);
     local_1b8 = 0xffffffff;
-    fStack_1d0 = pfVar21[2] - *(float *)(param_1 + 8);
+    fStack_1d0 = pfVar20[2] - *(float *)(param_1 + 8);
     local_248 = (void *)0x0;
     local_240 = 0;
     local_23c = 0x80000000;
     local_230 = 0x40;
-    local_1d8 = (float)(~-(uint)(*pfVar21 - *(float *)param_1 == 0.0) &
-                       (uint)(*pfVar21 - *(float *)param_1));
-    fStack_1d4 = (float)(~-(uint)(pfVar21[1] - *(float *)(param_1 + 4) == 0.0) &
-                        (uint)(pfVar21[1] - *(float *)(param_1 + 4)));
+    local_1d8 = (float)(~-(uint)(*pfVar20 - *(float *)param_1 == 0.0) &
+                       (uint)(*pfVar20 - *(float *)param_1));
+    fStack_1d4 = (float)(~-(uint)(pfVar20[1] - *(float *)(param_1 + 4) == 0.0) &
+                        (uint)(pfVar20[1] - *(float *)(param_1 + 4)));
     fStack_1d0 = (float)(~-(uint)(fStack_1d0 == 0.0) & (uint)fStack_1d0);
     fStack_1cc = (float)(~-(uint)(fStack_20c == 0.0) & (uint)fStack_20c);
     auVar3._4_4_ = fStack_1d4;
@@ -208,7 +218,7 @@ hkpTreeBroadPhase32::castRay
     auVar34._0_4_ = -(uint)(0.0 <= local_1d8);
     auVar34._8_4_ = -(uint)(0.0 <= fStack_1d0);
     auVar34._12_4_ = -(uint)(0.0 <= fStack_1cc);
-    uVar23 = movmskps(uVar19,auVar34);
+    uVar23 = movmskps(uVar18,auVar34);
     uVar16 = ((ulong)(uVar23 & 7) | 0x3f000000) << 0x20;
     auVar43._0_8_ =
          CONCAT44(~-(uint)(fStack_1d4 == 0.0) &
@@ -231,20 +241,21 @@ hkpTreeBroadPhase32::castRay
     local_2a8._0_8_ = SUB168(auVar39 | auVar7,0);
     local_1c8 = local_2a8._0_8_;
     phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar18 = *(void **)(phVar26 + 0x18);
-    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar18 + 0x100U))
+    pvVar17 = *(void **)(phVar26 + 0x18);
+    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar17 + 0x100U))
     {
       local_1f8 = &local_228;
-      pvVar18 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      pvVar17 = extraout_RAX_05;
     }
     else {
-      *(ulong *)(phVar26 + 0x18) = (long)pvVar18 + 0x100U;
+      *(ulong *)(phVar26 + 0x18) = (long)pvVar17 + 0x100U;
       local_1f8 = &local_228;
     }
-    uVar19 = (undefined4)uVar16;
+    uVar18 = (undefined4)uVar16;
     local_23c = -0x7fffffc0;
-    local_248 = pvVar18;
-    local_238 = pvVar18;
+    local_248 = pvVar17;
+    local_238 = pvVar17;
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
     unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned_int>,hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::RayCastWrapper<hkpTreeBroadPhaseInternals::RayCastQuery>>
               ((hkpTreeBroadPhaseSpatialTree32 *)(this + 0x80),(Dynamic *)&local_248,
@@ -269,22 +280,22 @@ hkpTreeBroadPhase32::castRay
       lVar24 = hkContainerHeapAllocator::s_alloc;
       (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
                 (&hkContainerHeapAllocator::s_alloc,local_248,local_23c * 4);
-      uVar19 = (undefined4)lVar24;
+      uVar18 = (undefined4)lVar24;
     }
     local_1e8 = *(float **)param_1;
     pvStack_1e0 = *(void **)(param_1 + 8);
     local_228 = *(void **)(this + 0x120);
-    pfVar21 = *(float **)(param_1 + 0x18);
+    pfVar20 = *(float **)(param_1 + 0x18);
     local_1b8 = 0xffffffff;
-    fStack_1d0 = pfVar21[2] - *(float *)(param_1 + 8);
+    fStack_1d0 = pfVar20[2] - *(float *)(param_1 + 8);
     local_248 = (void *)0x0;
     local_240 = 0;
     local_23c = 0x80000000;
     local_230 = 0x40;
-    local_1d8 = (float)(~-(uint)(*pfVar21 - *(float *)param_1 == 0.0) &
-                       (uint)(*pfVar21 - *(float *)param_1));
-    fStack_1d4 = (float)(~-(uint)(pfVar21[1] - *(float *)(param_1 + 4) == 0.0) &
-                        (uint)(pfVar21[1] - *(float *)(param_1 + 4)));
+    local_1d8 = (float)(~-(uint)(*pfVar20 - *(float *)param_1 == 0.0) &
+                       (uint)(*pfVar20 - *(float *)param_1));
+    fStack_1d4 = (float)(~-(uint)(pfVar20[1] - *(float *)(param_1 + 4) == 0.0) &
+                        (uint)(pfVar20[1] - *(float *)(param_1 + 4)));
     fStack_1d0 = (float)(~-(uint)(fStack_1d0 == 0.0) & (uint)fStack_1d0);
     fStack_1cc = (float)(~-(uint)(fStack_20c == 0.0) & (uint)fStack_20c);
     auVar4._4_4_ = fStack_1d4;
@@ -296,7 +307,7 @@ hkpTreeBroadPhase32::castRay
     auVar35._0_4_ = -(uint)(0.0 <= local_1d8);
     auVar35._8_4_ = -(uint)(0.0 <= fStack_1d0);
     auVar35._12_4_ = -(uint)(0.0 <= fStack_1cc);
-    uVar23 = movmskps(uVar19,auVar35);
+    uVar23 = movmskps(uVar18,auVar35);
     uVar16 = (ulong)(uVar23 & 7 | 0x3f000000) << 0x20;
     auVar44._0_8_ =
          CONCAT44(~-(uint)(fStack_1d4 == 0.0) &
@@ -319,20 +330,21 @@ hkpTreeBroadPhase32::castRay
     local_2a8._0_8_ = SUB168(auVar40 | auVar8,0);
     local_1c8 = local_2a8._0_8_;
     phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar18 = *(void **)(phVar26 + 0x18);
-    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar18 + 0x100U))
+    pvVar17 = *(void **)(phVar26 + 0x18);
+    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar17 + 0x100U))
     {
       local_1f8 = &local_228;
-      pvVar18 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      pvVar17 = extraout_RAX_06;
     }
     else {
-      *(ulong *)(phVar26 + 0x18) = (long)pvVar18 + 0x100U;
+      *(ulong *)(phVar26 + 0x18) = (long)pvVar17 + 0x100U;
       local_1f8 = &local_228;
     }
-    uVar19 = (undefined4)uVar16;
+    uVar18 = (undefined4)uVar16;
     local_23c = -0x7fffffc0;
-    local_248 = pvVar18;
-    local_238 = pvVar18;
+    local_248 = pvVar17;
+    local_238 = pvVar17;
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
     unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned_int>,hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::RayCastWrapper<hkpTreeBroadPhaseInternals::RayCastQuery>>
               ((hkpTreeBroadPhaseSpatialTree32 *)(this + 0xa8),(Dynamic *)&local_248,
@@ -357,22 +369,22 @@ hkpTreeBroadPhase32::castRay
       lVar24 = hkContainerHeapAllocator::s_alloc;
       (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
                 (&hkContainerHeapAllocator::s_alloc,local_248,local_23c * 4);
-      uVar19 = (undefined4)lVar24;
+      uVar18 = (undefined4)lVar24;
     }
     local_1e8 = *(float **)param_1;
     pvStack_1e0 = *(void **)(param_1 + 8);
     local_228 = *(void **)(this + 0x130);
-    pfVar21 = *(float **)(param_1 + 0x18);
+    pfVar20 = *(float **)(param_1 + 0x18);
     local_1b8 = 0xffffffff;
-    fStack_1d0 = pfVar21[2] - *(float *)(param_1 + 8);
+    fStack_1d0 = pfVar20[2] - *(float *)(param_1 + 8);
     local_248 = (void *)0x0;
     local_240 = 0;
     local_23c = 0x80000000;
     local_230 = 0x40;
-    local_1d8 = (float)(~-(uint)(*pfVar21 - *(float *)param_1 == 0.0) &
-                       (uint)(*pfVar21 - *(float *)param_1));
-    fStack_1d4 = (float)(~-(uint)(pfVar21[1] - *(float *)(param_1 + 4) == 0.0) &
-                        (uint)(pfVar21[1] - *(float *)(param_1 + 4)));
+    local_1d8 = (float)(~-(uint)(*pfVar20 - *(float *)param_1 == 0.0) &
+                       (uint)(*pfVar20 - *(float *)param_1));
+    fStack_1d4 = (float)(~-(uint)(pfVar20[1] - *(float *)(param_1 + 4) == 0.0) &
+                        (uint)(pfVar20[1] - *(float *)(param_1 + 4)));
     fStack_1d0 = (float)(~-(uint)(fStack_1d0 == 0.0) & (uint)fStack_1d0);
     fStack_1cc = (float)(~-(uint)(fStack_20c == 0.0) & (uint)fStack_20c);
     auVar5._4_4_ = fStack_1d4;
@@ -384,7 +396,7 @@ hkpTreeBroadPhase32::castRay
     auVar36._0_4_ = -(uint)(0.0 <= local_1d8);
     auVar36._8_4_ = -(uint)(0.0 <= fStack_1d0);
     auVar36._12_4_ = -(uint)(0.0 <= fStack_1cc);
-    uVar23 = movmskps(uVar19,auVar36);
+    uVar23 = movmskps(uVar18,auVar36);
     local_2a8._4_4_ =
          ~-(uint)(fStack_1d4 == 0.0) & (uint)((2.0 - fStack_1d4 * auVar37._4_4_) * auVar37._4_4_) |
          -(uint)(fStack_1d4 == 0.0) & ((uint)fStack_1d4 & 0x80000000 ^ 0x7f7fffee);
@@ -400,19 +412,20 @@ hkpTreeBroadPhase32::castRay
     uStack_1c0 = local_2a8._8_8_ & 0xffffffff | ((ulong)(uVar23 & 7) | 0x3f000000) << 0x20;
     local_1c8 = local_2a8._0_8_;
     phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
-    pvVar18 = *(void **)(phVar26 + 0x18);
-    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar18 + 0x100U))
+    pvVar17 = *(void **)(phVar26 + 0x18);
+    if ((*(int *)(phVar26 + 0x10) < 0x100) || (*(ulong *)(phVar26 + 0x20) < (long)pvVar17 + 0x100U))
     {
       local_1f8 = &local_228;
-      pvVar18 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+      pvVar17 = extraout_RAX_07;
     }
     else {
-      *(ulong *)(phVar26 + 0x18) = (long)pvVar18 + 0x100U;
+      *(ulong *)(phVar26 + 0x18) = (long)pvVar17 + 0x100U;
       local_1f8 = &local_228;
     }
     local_23c = -0x7fffffc0;
-    local_248 = pvVar18;
-    local_238 = pvVar18;
+    local_248 = pvVar17;
+    local_238 = pvVar17;
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
     unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned_int>,hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::RayCastWrapper<hkpTreeBroadPhaseInternals::RayCastQuery>>
               ((hkpTreeBroadPhaseSpatialTree32 *)(this + 0xd0),(Dynamic *)&local_248,
@@ -447,10 +460,11 @@ hkpTreeBroadPhase32::castRay
     if ((iVar12 < (int)uVar23) ||
        (local_1e8 = (float *)((long)(int)uVar23 + (long)local_1f0),
        *(float **)(phVar26 + 0x20) < local_1e8)) {
-      local_1f0 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
       phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
       local_1e8 = *(float **)(phVar26 + 0x18);
       iVar12 = *(int *)(phVar26 + 0x10);
+      local_1f0 = extraout_RAX;
     }
     else {
       *(float **)(phVar26 + 0x18) = local_1e8;
@@ -459,9 +473,10 @@ hkpTreeBroadPhase32::castRay
     if ((iVar12 < (int)uVar23) ||
        (pvStack_1e0 = (void *)((long)(int)uVar23 + (long)local_1e8),
        *(void **)(phVar26 + 0x20) < pvStack_1e0)) {
-      local_1e8 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
       phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
       pvStack_1e0 = *(void **)(phVar26 + 0x18);
+      local_1e8 = extraout_RAX_00;
     }
     else {
       *(void **)(phVar26 + 0x18) = pvStack_1e0;
@@ -469,7 +484,8 @@ hkpTreeBroadPhase32::castRay
     uVar23 = *(int *)(param_1 + 0x10) * 0x10 + 0x7fU & 0xffffff80;
     if ((*(int *)(phVar26 + 0x10) < (int)uVar23) ||
        (*(ulong *)(phVar26 + 0x20) < (ulong)((long)(int)uVar23 + (long)pvStack_1e0))) {
-      pvStack_1e0 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+      hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+      pvStack_1e0 = extraout_RAX_01;
     }
     else {
       *(long *)(phVar26 + 0x18) = (long)(int)uVar23 + (long)pvStack_1e0;
@@ -484,11 +500,11 @@ hkpTreeBroadPhase32::castRay
       while( true ) {
         iVar12 = iVar12 * iVar25;
         iVar25 = iVar25 + 1;
-        puVar17 = (undefined8 *)(*(long *)(param_1 + 0x18) + (long)iVar12);
-        uVar11 = puVar17[1];
-        puVar20 = (undefined8 *)((long)local_1e8 + lVar24 * 2);
-        *puVar20 = *puVar17;
-        puVar20[1] = uVar11;
+        puVar22 = (undefined8 *)(*(long *)(param_1 + 0x18) + (long)iVar12);
+        uVar11 = puVar22[1];
+        puVar19 = (undefined8 *)((long)local_1e8 + lVar24 * 2);
+        *puVar19 = *puVar22;
+        puVar19[1] = uVar11;
         *(hkpBroadPhaseCastCollector **)((long)local_1f0 + lVar24) = param_2;
         param_2 = param_2 + param_3;
         *(undefined1 (*) [16])((long)pvStack_1e0 + lVar24 * 2) = auVar37;
@@ -503,26 +519,27 @@ hkpTreeBroadPhase32::castRay
     phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
     iVar25 = *(int *)(phVar26 + 0x10);
     while( true ) {
-      pfVar21 = local_1e8;
+      pfVar20 = local_1e8;
       local_1f8 = *(void ***)(this + ((ulong)(local_274 == 4) + 0x12) * 0x10);
       uVar23 = iVar12 * 0x30 + 0x7fU & 0xffffff80;
-      puVar17 = *(undefined8 **)(phVar26 + 0x18);
+      puVar22 = *(undefined8 **)(phVar26 + 0x18);
       if ((iVar25 < (int)uVar23) ||
-         (uVar16 = (long)(int)uVar23 + (long)puVar17, *(ulong *)(phVar26 + 0x20) < uVar16)) {
-        puVar17 = (undefined8 *)hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+         (uVar16 = (long)(int)uVar23 + (long)puVar22, *(ulong *)(phVar26 + 0x20) < uVar16)) {
+        hkLifoAllocator::allocateFromNewSlab(phVar26,uVar23);
+        puVar22 = extraout_RAX_02;
       }
       else {
         *(ulong *)(phVar26 + 0x18) = uVar16;
       }
       if (0 < iVar12) {
         uVar16 = (ulong)(iVar12 - 1) * 0x10;
-        pfVar1 = pfVar21 + (ulong)(iVar12 - 1) * 4 + 4;
-        puVar20 = puVar17;
+        pfVar1 = pfVar20 + (ulong)(iVar12 - 1) * 4 + 4;
+        puVar19 = puVar22;
         do {
-          fVar28 = *pfVar21;
-          pfVar9 = pfVar21 + 1;
-          pfVar10 = pfVar21 + 2;
-          pfVar21 = pfVar21 + 4;
+          fVar28 = *pfVar20;
+          pfVar9 = pfVar20 + 1;
+          pfVar10 = pfVar20 + 2;
+          pfVar20 = pfVar20 + 4;
           fVar28 = (float)(~-(uint)(fVar28 - *(float *)param_1 == 0.0) &
                           (uint)(fVar28 - *(float *)param_1));
           fVar29 = (float)(~-(uint)(*pfVar9 - *(float *)(param_1 + 4) == 0.0) &
@@ -534,10 +551,10 @@ hkpTreeBroadPhase32::castRay
           auVar2._8_4_ = fVar30;
           auVar2._12_4_ = 0x3f800000;
           auVar37 = rcpps(in_XMM2,auVar2);
-          *(float *)(puVar20 + 2) = fVar28;
-          *(float *)((long)puVar20 + 0x14) = fVar29;
-          *(float *)(puVar20 + 3) = fVar30;
-          *(undefined4 *)((long)puVar20 + 0x1c) = 0x3f800000;
+          *(float *)(puVar19 + 2) = fVar28;
+          *(float *)((long)puVar19 + 0x14) = fVar29;
+          *(float *)(puVar19 + 3) = fVar30;
+          *(undefined4 *)((long)puVar19 + 0x1c) = 0x3f800000;
           auVar31._12_4_ = ((float)0x40000000 - auVar37._12_4_ * 1.0) * auVar37._12_4_;
           auVar41._0_4_ = -(uint)(fVar28 == 0.0) & ((uint)fVar28 & 0x80000000 ^ 0x7f7fffee);
           auVar41._4_4_ = -(uint)(fVar29 == 0.0) & ((uint)fVar29 & 0x80000000 ^ 0x7f7fffee);
@@ -563,12 +580,12 @@ hkpTreeBroadPhase32::castRay
           uVar16 = ((ulong)(uVar13 & 7) | 0x3f000000) << 0x20;
           local_2a8._0_8_ = SUB168(auVar31 | auVar41,0);
           local_2a8._8_8_ = local_2a8._8_8_ & 0xffffffff | uVar16;
-          *(undefined1 (*) [16])(puVar20 + 4) = local_2a8;
+          *(undefined1 (*) [16])(puVar19 + 4) = local_2a8;
           uVar11 = *(undefined8 *)(param_1 + 8);
-          *puVar20 = *(undefined8 *)param_1;
-          puVar20[1] = uVar11;
-          puVar20 = puVar20 + 6;
-        } while (pfVar21 != pfVar1);
+          *puVar19 = *(undefined8 *)param_1;
+          puVar19[1] = uVar11;
+          puVar19 = puVar19 + 6;
+        } while (pfVar20 != pfVar1);
         local_1a8[0] = &local_1f8;
         iVar25 = 0;
         local_58 = 0;
@@ -579,21 +596,21 @@ hkpTreeBroadPhase32::castRay
           }
           if (0 < iVar27) {
             iVar14 = 0;
-            puVar20 = puVar17 + (long)iVar25 * 6;
+            puVar19 = puVar22 + (long)iVar25 * 6;
             do {
               lVar24 = (long)iVar14;
-              puVar22 = puVar20 + 6;
+              puVar21 = puVar19 + 6;
               iVar14 = iVar14 + 1;
-              uVar11 = puVar20[1];
-              local_198[lVar24 * 6] = *puVar20;
+              uVar11 = puVar19[1];
+              local_198[lVar24 * 6] = *puVar19;
               local_198[lVar24 * 6 + 1] = uVar11;
-              uVar11 = puVar22[-3];
-              local_198[lVar24 * 6 + 2] = puVar22[-4];
+              uVar11 = puVar21[-3];
+              local_198[lVar24 * 6 + 2] = puVar21[-4];
               local_198[lVar24 * 6 + 3] = uVar11;
-              uVar11 = puVar22[-1];
-              local_198[lVar24 * 6 + 4] = puVar22[-2];
+              uVar11 = puVar21[-1];
+              local_198[lVar24 * 6 + 4] = puVar21[-2];
               local_198[lVar24 * 6 + 5] = uVar11;
-              puVar20 = puVar22;
+              puVar19 = puVar21;
             } while (iVar14 != iVar27);
           }
           local_228 = (void *)0x0;
@@ -602,19 +619,20 @@ hkpTreeBroadPhase32::castRay
           local_21c = 0x80000000;
           iStack_210 = 0x40;
           phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
-          pvVar18 = *(void **)(phVar26 + 0x18);
+          pvVar17 = *(void **)(phVar26 + 0x18);
           local_54 = iVar25;
           local_4f = local_50;
           if ((*(int *)(phVar26 + 0x10) < 0x100) ||
-             (*(ulong *)(phVar26 + 0x20) < (long)pvVar18 + 0x100U)) {
-            pvVar18 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+             (*(ulong *)(phVar26 + 0x20) < (long)pvVar17 + 0x100U)) {
+            hkLifoAllocator::allocateFromNewSlab(phVar26,0x100);
+            pvVar17 = extraout_RAX_03;
           }
           else {
-            *(ulong *)(phVar26 + 0x18) = (long)pvVar18 + 0x100U;
+            *(ulong *)(phVar26 + 0x18) = (long)pvVar17 + 0x100U;
           }
           local_21c = -0x7fffffc0;
-          local_228 = pvVar18;
-          local_218 = pvVar18;
+          local_228 = pvVar17;
+          local_218 = pvVar17;
           hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
           unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned_int>,hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::RayCastBatchWrapper<hkpTreeBroadPhaseInternals::RayCastFanQuery>>
                     ((hkpTreeBroadPhaseSpatialTree32 *)(this + local_270 + 0x30),
@@ -645,14 +663,14 @@ hkpTreeBroadPhase32::castRay
       phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
       iVar25 = *(int *)(phVar26 + 0x10);
       if (((iVar25 < (int)uVar23) ||
-          (*(long *)(phVar26 + 0x18) != (long)(int)uVar23 + (long)puVar17)) ||
-         (puVar17 == *(undefined8 **)(phVar26 + 0x28))) {
-        hkLifoAllocator::slowBlockFree(phVar26,puVar17,uVar23);
+          (*(long *)(phVar26 + 0x18) != (long)(int)uVar23 + (long)puVar22)) ||
+         (puVar22 == *(undefined8 **)(phVar26 + 0x28))) {
+        hkLifoAllocator::slowBlockFree(phVar26,puVar22,uVar23);
         phVar26 = *(hkLifoAllocator **)*in_FS_OFFSET;
         iVar25 = *(int *)(phVar26 + 0x10);
       }
       else {
-        *(undefined8 **)(phVar26 + 0x18) = puVar17;
+        *(undefined8 **)(phVar26 + 0x18) = puVar22;
       }
       local_274 = local_274 + 1;
       local_270 = local_270 + 0x28;

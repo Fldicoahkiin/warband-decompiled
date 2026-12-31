@@ -10,10 +10,10 @@ void __fastcall FUN_00619ef0(int param_1)
   undefined4 uVar3;
   undefined1 auStack_19a [2];
   undefined1 local_198 [8];
-  undefined1 local_190 [144];
+  undefined4 local_190 [36];
   char local_100 [256];
   
-  FUN_00452e40();
+  FUN_00452e40(local_190);
   cVar2 = FUN_00619a50((undefined4 *)(param_1 + 0x150),param_1 + 0x154,local_190);
   __snprintf(local_100,0x100,"%d",*(undefined4 *)(param_1 + 0x150));
   (**(code **)(**(int **)(param_1 + 0x140) + 200))(local_198,local_190);

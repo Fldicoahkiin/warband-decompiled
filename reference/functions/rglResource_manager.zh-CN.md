@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglResource_manager.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 75 个函数，其中 28 个在 macOS 版、49 个在 Windows 版中找到对应。
+共 75 个函数，其中 28 个在 macOS 版、48 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -18,7 +18,7 @@
 | `delete_image_textures_for_newconfig(bool, bool)` | [`0xe37570`](../../linux/engine/rglResource_manager/delete_image_textures_for_newconfig.c) 86 |  | [`0x43d970`](../../windows/engine/rglResource_manager/delete_image_textures_for_newconfig.c) 114 |
 | `delete_render_target_material(rglMaterial*)` | [`0xe39860`](../../linux/engine/rglResource_manager/delete_render_target_material.c) 869 |  |  |
 | `delete_render_target_texture(rglTexture*)` | [`0xe39410`](../../linux/engine/rglResource_manager/delete_render_target_texture.c) 883 |  | [`0x43e1c0`](../../windows/engine/rglResource_manager/delete_render_target_texture.c) 301 |
-| `delete_resources()` | [`0xe37630`](../../linux/engine/rglResource_manager/delete_resources.c) 168 |  | [`0x40bc90`](../../windows/engine/rglResource_manager/delete_resources.c) 85 ? |
+| `delete_resources()` | [`0xe37630`](../../linux/engine/rglResource_manager/delete_resources.c) 168 |  |  |
 | `delete_shaders()` | [`0xe376e0`](../../linux/engine/rglResource_manager/delete_shaders.c) 2 |  |  |
 | `delete_special_chunks(std::vector<rglResource*, std::allocator<rglResource*>>&, rglResource_type)` | [`0xe38740`](../../linux/engine/rglResource_manager/delete_special_chunks.c) 338 |  |  |
 | `export_recent_resources_to_stream(rglIO_Stream&)` | [`0xe36600`](../../linux/engine/rglResource_manager/export_recent_resources_to_stream.c) 3,360 | [`0x100a55960`](../../mac/engine/rglResource_manager/export_recent_resources_to_stream.c) 6,168 | [`0x43d370`](../../windows/engine/rglResource_manager/export_recent_resources_to_stream.c) 1,175 |

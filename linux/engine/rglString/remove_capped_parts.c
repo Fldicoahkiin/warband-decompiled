@@ -2,16 +2,14 @@
 
 /* rglString::remove_capped_parts() const */
 
-rglString * rglString::remove_capped_parts(void)
+void * rglString::remove_capped_parts(void *result,rglString *this)
 
 {
   int iVar1;
   char *pcVar2;
   int iVar3;
   int iVar4;
-  long in_RSI;
   long lVar5;
-  rglString *in_RDI;
   long lVar6;
   int iVar7;
   long in_FS_OFFSET;
@@ -23,16 +21,16 @@ rglString * rglString::remove_capped_parts(void)
   long local_40;
   
   iVar4 = 0;
-  *(undefined4 *)(in_RDI + 0x14) = 0;
-  in_RDI[0x18] = (rglString)0x0;
-  iVar1 = *(int *)(in_RSI + 0x14);
+  *(undefined4 *)((long)result + 0x14) = 0;
+  *(undefined1 *)((long)result + 0x18) = 0;
+  iVar1 = *(int *)(this + 0x14);
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  *(rglString **)(in_RDI + 8) = in_RDI + 0x18;
-  *(undefined4 *)(in_RDI + 0x10) = 0x80;
-  *(undefined4 *)in_RDI = 0;
+  *(long *)((long)result + 8) = (long)result + 0x18;
+  *(undefined4 *)((long)result + 0x10) = 0x80;
+  *(undefined4 *)result = 0;
   while( true ) {
     if (iVar1 <= iVar4) goto LAB_00ded0bf;
-    lVar5 = *(long *)(in_RSI + 8);
+    lVar5 = *(long *)(this + 8);
     lVar6 = (long)iVar4;
     pcVar2 = (char *)(lVar5 + lVar6);
     iVar3 = iVar4;
@@ -59,16 +57,16 @@ rglString * rglString::remove_capped_parts(void)
       while( true ) {
         iVar4 = iVar4 + 1;
         append((rglString *)local_d8,*(char *)(lVar5 + lVar6));
-        if ((iVar4 == iVar3) || (lVar6 = lVar6 + 1, *(int *)(in_RSI + 0x14) <= iVar4)) break;
-        lVar5 = *(long *)(in_RSI + 8);
+        if ((iVar4 == iVar3) || (lVar6 = lVar6 + 1, *(int *)(this + 0x14) <= iVar4)) break;
+        lVar5 = *(long *)(this + 8);
       }
     }
-    append(in_RDI,(rglString *)local_d8);
+    append(result,(rglString *)local_d8);
     if (local_d0 != local_c0) {
       free(local_d0);
     }
     iVar4 = iVar7 + 1;
-    iVar1 = *(int *)(in_RSI + 0x14);
+    iVar1 = *(int *)(this + 0x14);
   }
 LAB_00ded044:
   local_c8 = 0x80;
@@ -80,10 +78,10 @@ LAB_00ded044:
     iVar4 = iVar4 + 1;
     lVar6 = lVar6 + 1;
     append((rglString *)local_d8,*pcVar2);
-    if (*(int *)(in_RSI + 0x14) <= iVar4) break;
-    lVar5 = *(long *)(in_RSI + 8);
+    if (*(int *)(this + 0x14) <= iVar4) break;
+    lVar5 = *(long *)(this + 8);
   }
-  append(in_RDI,(rglString *)local_d8);
+  append(result,(rglString *)local_d8);
   if (local_d0 != local_c0) {
     free(local_d0);
   }
@@ -92,6 +90,6 @@ LAB_00ded0bf:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return in_RDI;
+  return result;
 }
 

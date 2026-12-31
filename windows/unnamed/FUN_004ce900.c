@@ -5,28 +5,30 @@ FUN_004ce900(int param_1,int *param_2,undefined4 param_3,int param_4,int param_5
             uint *param_7)
 
 {
-  uint *puVar1;
-  char cVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
+  int *piVar1;
+  uint *puVar2;
+  char cVar3;
+  int iVar4;
+  uint uVar5;
   int iVar6;
   int iVar7;
+  int iVar8;
   
-  puVar1 = param_7;
+  puVar2 = param_7;
+  piVar1 = (int *)(param_1 + 0xc75c);
   if ((int)*param_7 < 0) {
-    uVar4 = FUN_004c3a80();
-    (**(code **)(*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar4 >> 4) * 4) +
-                         (uVar4 & 0xf) * 0x298) + 4))();
+    uVar5 = FUN_004c3a80(piVar1);
+    (**(code **)(*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar5 >> 4) * 4) +
+                         (uVar5 & 0xf) * 0x298) + 4))();
   }
   else {
     FUN_004c5140(*param_7);
-    uVar4 = *puVar1;
+    uVar5 = *puVar2;
   }
-  param_7 = (uint *)uVar4;
-  FUN_004c3170((uVar4 & 0xf) * 0x298 + *(int *)(*(int *)(param_1 + 0xc778) + (uVar4 >> 4) * 4),
+  param_7 = (uint *)uVar5;
+  FUN_004c3170((uVar5 & 0xf) * 0x298 + *(int *)(*(int *)(param_1 + 0xc778) + (uVar5 >> 4) * 4),
                param_2,param_3,param_4,param_5);
-  if (((*param_2 == 9) || (*param_2 == 10)) || (cVar2 = FUN_004dcb40(param_2), cVar2 != '\0')) {
+  if (((*param_2 == 9) || (*param_2 == 10)) || (cVar3 = FUN_004dcb40(param_2), cVar3 != '\0')) {
     *(undefined4 *)
      (*(int *)(*(int *)(param_1 + 0xc778) + ((uint)param_7 >> 4) * 4) + 0x10 +
      ((uint)param_7 & 0xf) * 0x298) = 2;
@@ -34,44 +36,44 @@ FUN_004ce900(int param_1,int *param_2,undefined4 param_3,int param_4,int param_5
   if (*param_2 == 1) {
     param_5 = 0;
     param_4 = 0;
-    iVar3 = -1;
-    iVar6 = 0;
-    while (iVar7 = iVar6, iVar3 < iVar6) {
-      iVar3 = *(int *)(param_1 + 0xc75c);
-      uVar4 = 0;
-      if (0 < iVar3) {
+    iVar4 = -1;
+    iVar7 = 0;
+    while (iVar8 = iVar7, iVar4 < iVar7) {
+      iVar4 = *piVar1;
+      uVar5 = 0;
+      if (0 < iVar4) {
         do {
-          if (*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar4 >> 4) * 4) + 4 +
-                      (uVar4 & 0xf) * 0x298) != 0) break;
-          uVar4 = uVar4 + 1;
-        } while ((int)uVar4 < iVar3);
+          if (*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar5 >> 4) * 4) + 4 +
+                      (uVar5 & 0xf) * 0x298) != 0) break;
+          uVar5 = uVar5 + 1;
+        } while ((int)uVar5 < iVar4);
       }
-      if ((int)uVar4 < iVar3) {
-        iVar3 = *(int *)(param_1 + 0xc75c);
+      if ((int)uVar5 < iVar4) {
+        iVar4 = *piVar1;
         do {
-          iVar5 = *(int *)(*(int *)(param_1 + 0xc778) + (uVar4 >> 4) * 4) + (uVar4 & 0xf) * 0x298;
-          if ((*(int *)(iVar5 + 0x1ac) == 1) && (*(int *)(iVar5 + 0x244) == iVar7)) {
-            iVar7 = iVar7 + 1;
-            param_5 = iVar7;
+          iVar6 = *(int *)(*(int *)(param_1 + 0xc778) + (uVar5 >> 4) * 4) + (uVar5 & 0xf) * 0x298;
+          if ((*(int *)(iVar6 + 0x1ac) == 1) && (*(int *)(iVar6 + 0x244) == iVar8)) {
+            iVar8 = iVar8 + 1;
+            param_5 = iVar8;
           }
-          uVar4 = uVar4 + 1;
-          if (iVar3 <= (int)uVar4) break;
+          uVar5 = uVar5 + 1;
+          if (iVar4 <= (int)uVar5) break;
           do {
-            if (*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar4 >> 4) * 4) + 4 +
-                        (uVar4 & 0xf) * 0x298) != 0) break;
-            uVar4 = uVar4 + 1;
-          } while ((int)uVar4 < iVar3);
-          iVar7 = param_5;
-        } while ((int)uVar4 < iVar3);
+            if (*(int *)(*(int *)(*(int *)(param_1 + 0xc778) + (uVar5 >> 4) * 4) + 4 +
+                        (uVar5 & 0xf) * 0x298) != 0) break;
+            uVar5 = uVar5 + 1;
+          } while ((int)uVar5 < iVar4);
+          iVar8 = param_5;
+        } while ((int)uVar5 < iVar4);
       }
       param_4 = param_4 + 1;
       if (0x7f < param_4) break;
-      iVar3 = iVar6;
-      iVar6 = iVar7;
+      iVar4 = iVar7;
+      iVar7 = iVar8;
     }
-    if (iVar7 < 0x80) {
+    if (iVar8 < 0x80) {
       *(int *)(*(int *)(*(int *)(param_1 + 0xc778) + ((uint)param_7 >> 4) * 4) + 0x244 +
-              ((uint)param_7 & 0xf) * 0x298) = iVar7;
+              ((uint)param_7 & 0xf) * 0x298) = iVar8;
     }
   }
   FUN_004f4310(&param_7,1,param_6);

@@ -1,6 +1,6 @@
 // FUN_00753550  Windows 0x753550
 
-void __fastcall FUN_00753550(undefined4 *param_1)
+undefined4 * __fastcall FUN_00753550(undefined4 *param_1)
 
 {
   *(undefined2 *)((int)param_1 + 6) = 1;
@@ -13,6 +13,6 @@ void __fastcall FUN_00753550(undefined4 *param_1)
   param_1[7] = hkpRejectChassisListener::vftable;
   *(undefined1 *)(param_1 + 2) = 0;
   *(undefined1 *)((int)param_1 + 9) = 1;
-  return;
+  return param_1;
 }
 

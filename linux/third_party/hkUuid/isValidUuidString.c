@@ -6,9 +6,10 @@ bool hkUuid::isValidUuidString(char *param_1)
 
 {
   int iVar1;
+  undefined8 uVar2;
   
-  iVar1 = hkString::strLen(param_1);
-  if ((((iVar1 == 0x24) && (iVar1 = isxdigit((int)*param_1), iVar1 != 0)) &&
+  uVar2 = hkString::strLen(param_1);
+  if (((((int)uVar2 == 0x24) && (iVar1 = isxdigit((int)*param_1), iVar1 != 0)) &&
       (iVar1 = isxdigit((int)param_1[1]), iVar1 != 0)) &&
      (((((iVar1 = isxdigit((int)param_1[2]), iVar1 != 0 &&
          (iVar1 = isxdigit((int)param_1[3]), iVar1 != 0)) &&

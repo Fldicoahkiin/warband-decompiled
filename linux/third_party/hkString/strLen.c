@@ -2,10 +2,12 @@
 
 /* hkString::strLen(char const*) */
 
-void hkString::strLen(char *param_1)
+size_t hkString::strLen(char *param_1)
 
 {
-  strlen(param_1);
-  return;
+  size_t sVar1;
+  
+  sVar1 = strlen(param_1);
+  return sVar1;
 }
 

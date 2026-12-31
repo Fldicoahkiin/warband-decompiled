@@ -98,7 +98,7 @@ void FUN_0077c350(undefined4 *param_1,undefined4 *param_2)
     local_34 = (int)ROUND(local_64) & 0xff000000;
   }
   else {
-    FUN_006ba800(&local_50,param_1 + 8);
+    FUN_006ba800((int)&local_50,(int)(param_1 + 8));
   }
   iVar3 = local_50 * 2;
   iVar4 = local_4c * 2;

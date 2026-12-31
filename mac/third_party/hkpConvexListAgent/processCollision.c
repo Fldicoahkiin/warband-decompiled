@@ -46,8 +46,8 @@ void FUN_1008b8690(long param_1,undefined8 *param_2,long *param_3,long param_4,u
   float fVar41;
   float fVar42;
   undefined1 local_2208 [16];
-  undefined1 local_21f8 [72];
-  undefined1 *local_21b0;
+  float local_21f8 [18];
+  float *local_21b0;
   undefined8 local_21a8;
   undefined8 local_21a0;
   long local_2198;
@@ -58,7 +58,7 @@ void FUN_1008b8690(long param_1,undefined8 *param_2,long *param_3,long param_4,u
   undefined8 local_168;
   long local_160;
   undefined8 local_158;
-  undefined1 local_148 [80];
+  float local_148 [20];
   float local_f8;
   float fStack_f4;
   float fStack_f0;
@@ -222,7 +222,7 @@ LAB_1008b8af1:
     *(short *)(param_1 + 0x92) = sVar14 + -1;
     if (-1 < sVar14) goto LAB_1008b8cd3;
     *(undefined2 *)(param_1 + 0x92) = 0x19;
-    FUN_100804800(local_21f8,param_2[2],param_3[2]);
+    FUN_100804800(local_21f8,(float *)param_2[2],(float *)param_3[2]);
     local_21a0 = *param_2;
     local_2198 = *param_3;
     local_21a8 = param_2[2];
@@ -273,7 +273,7 @@ LAB_1008b8cd3:
   fStack_f4 = fVar39;
   fStack_f0 = fVar40;
   fStack_ec = fVar41;
-  FUN_100804800(local_148,param_2[2],param_3[2]);
+  FUN_100804800(local_148,(float *)param_2[2],(float *)param_3[2]);
   iVar20 = *(int *)(lVar16 + 0x60);
   pvVar21 = _pthread_getspecific(DAT_103b88b88);
   uVar33 = iVar20 * 4 + 0x83U & 0xffffff80;

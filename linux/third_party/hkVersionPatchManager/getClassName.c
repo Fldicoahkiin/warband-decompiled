@@ -2,10 +2,12 @@
 
 /* hkVersionPatchManager::getClassName(unsigned long) const */
 
-void __thiscall hkVersionPatchManager::getClassName(hkVersionPatchManager *this,ulong param_1)
+undefined8 __thiscall hkVersionPatchManager::getClassName(hkVersionPatchManager *this,ulong param_1)
 
 {
-  UidFromClassVersion::getName(*(UidFromClassVersion **)(this + 0x10),param_1);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = UidFromClassVersion::getName(*(UidFromClassVersion **)(this + 0x10),param_1);
+  return uVar1;
 }
 

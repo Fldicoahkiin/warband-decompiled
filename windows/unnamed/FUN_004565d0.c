@@ -10,17 +10,16 @@ void __thiscall FUN_004565d0(int param_1,uint param_2)
   int iVar3;
   int iVar4;
   uint uVar5;
+  uint extraout_EDX;
   uint uVar6;
   undefined4 *puVar7;
   undefined4 *puVar8;
-  undefined8 uVar9;
   
   uVar2 = *(uint *)(param_1 + 0x14);
   uVar6 = param_2;
   if (0x5555555 - uVar2 < param_2) {
-    uVar9 = FUN_00456350();
-    uVar6 = (uint)((ulonglong)uVar9 >> 0x20);
-    uVar2 = (uint)uVar9;
+    uVar2 = FUN_00456350();
+    uVar6 = extraout_EDX;
   }
   uVar5 = uVar2 >> 1;
   if (uVar5 < 8) {
@@ -31,7 +30,7 @@ void __thiscall FUN_004565d0(int param_1,uint param_2)
     param_2 = uVar5;
   }
   uVar5 = *(uint *)(param_1 + 0x18);
-  _Dst = (undefined4 *)FUN_00445340(uVar2 + uVar6,0);
+  _Dst = (undefined4 *)FUN_00445340((char *)(uVar2 + uVar6));
   iVar4 = uVar5 * 4;
   pvVar1 = (void *)(*(int *)(param_1 + 0x10) + iVar4);
   iVar3 = (*(int *)(param_1 + 0x14) * 4 - (int)pvVar1) + *(int *)(param_1 + 0x10) >> 2;

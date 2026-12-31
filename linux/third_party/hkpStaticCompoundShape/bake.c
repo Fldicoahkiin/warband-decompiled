@@ -134,7 +134,7 @@ void __thiscall hkpStaticCompoundShape::bake(hkpStaticCompoundShape *this)
         local_168._8_4_ = uVar33 ^ 0x80000000;
         local_168._12_4_ = 0;
         local_158 = auVar36;
-        cVar8 = hkAabb::isValid();
+        cVar8 = hkAabb::isValid(local_168);
         if (cVar8 == '\0') break;
         uVar33 = local_178._0_4_;
         if (local_178._0_4_ == 0) {

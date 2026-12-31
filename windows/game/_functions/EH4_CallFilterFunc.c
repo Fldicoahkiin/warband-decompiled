@@ -6,10 +6,12 @@
    Library: Visual Studio 2008 Release
    __fastcall _EH4_CallFilterFunc,8 */
 
-void __fastcall _EH4_CallFilterFunc(code *param_1)
+undefined4 __fastcall _EH4_CallFilterFunc(undefined *param_1)
 
 {
-  (*param_1)();
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = (*(code *)param_1)();
+  return uVar1;
 }
 

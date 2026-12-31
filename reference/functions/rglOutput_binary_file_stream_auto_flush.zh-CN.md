@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglOutput_binary_file_stream_auto_flush.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 20 个函数，其中 2 个在 macOS 版、4 个在 Windows 版中找到对应。
+共 20 个函数，其中 2 个在 macOS 版、3 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -13,7 +13,7 @@
 | `operator<<(char const*)` | [`0xecf770`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__char_const.c) 217 | [`0x10093dd8c`](../../mac/engine/rglOutput_binary_file_stream_auto_flush/operator__char_const.c) 179 |  |
 | `operator<<(float const&)` | [`0xecf470`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__float_const.c) 85 |  |  |
 | `operator<<(int const&)` | [`0xecf6d0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__int_const.c) 85 |  |  |
-| `operator<<(long long const&)` | [`0xecf5c0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 170 |  | [`0x541d50`](../../windows/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 58 ? |
+| `operator<<(long long const&)` | [`0xecf5c0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 170 |  |  |
 | `operator<<(rglIO_Stream const&)` | [`0xece4e0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglIO_Stream_const.c) 4 |  |  |
 | `operator<<(rglStream_manip const&)` | [`0xece4d0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglStream_manip_const.c) 4 |  |  |
 | `operator<<(rglString const&)` | [`0xed00e0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 256 | [`0x10093dcc8`](../../mac/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 196 | [`0x541c80`](../../windows/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 206 |

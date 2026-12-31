@@ -1,6 +1,6 @@
 // Agent::update_haptic_mode()  Windows 0x4aeee0
 
-void __fastcall FUN_004aeee0(int param_1)
+void __fastcall FUN_004aeee0(void *param_1)
 
 {
   int iVar1;
@@ -11,7 +11,7 @@ void __fastcall FUN_004aeee0(int param_1)
   int *piVar6;
   int local_54;
   int local_50;
-  int local_4c;
+  void *local_4c;
   int local_48;
   int local_44;
   float local_40;
@@ -26,14 +26,14 @@ void __fastcall FUN_004aeee0(int param_1)
   local_48 = 0;
   local_4c = param_1;
   do {
-    iVar1 = *(int *)(param_1 + 0x838 + local_48 * 4);
-    if (*(int *)(param_1 + 0x830 + local_48 * 4) != iVar1) {
-      FUN_004a38d0(&local_40,local_48);
+    iVar1 = *(int *)((int)param_1 + local_48 * 4 + 0x838);
+    if (*(int *)((int)param_1 + local_48 * 4 + 0x830) != iVar1) {
+      FUN_004a38d0(param_1,(int *)&local_40,local_48);
       if ((int)local_40 < 0) {
         if (local_48 == 0) {
-          if ((-1 < iVar1) && (*(int *)(param_1 + 0x830) < 0)) {
+          if ((-1 < iVar1) && (*(int *)((int)param_1 + 0x830) < 0)) {
             local_54 = 0x90;
-            iVar1 = *(int *)(param_1 + 0x7d4 + iVar1 * 8);
+            iVar1 = *(int *)((int)param_1 + iVar1 * 8 + 0x7d4);
             if (-1 < iVar1) {
               iVar1 = iVar1 * 0xc38 + DAT_008b8554;
               if (*(char *)(iVar1 + 0xbd0) == '\n') {
@@ -111,10 +111,10 @@ LAB_004af439:
             }
           }
         }
-        else if (((-1 < iVar1) && (*(int *)(param_1 + 0x830 + local_48 * 4) < 0)) &&
-                (*(int *)(param_1 + 0x840) == 0)) {
+        else if (((-1 < iVar1) && (*(int *)((int)param_1 + local_48 * 4 + 0x830) < 0)) &&
+                (*(int *)((int)param_1 + 0x840) == 0)) {
           local_50 = 0xaa;
-          iVar1 = *(int *)(param_1 + 0x7d4 + iVar1 * 8);
+          iVar1 = *(int *)((int)param_1 + iVar1 * 8 + 0x7d4);
           if (-1 < iVar1) {
             iVar1 = iVar1 * 0xc38 + DAT_008b8554;
             uVar2 = *(uint *)(iVar1 + 0xbd0) & 0xff;
@@ -220,11 +220,11 @@ LAB_004af148:
         }
       }
     }
-    *(undefined4 *)(param_1 + 0x838 + local_48 * 4) =
-         *(undefined4 *)(param_1 + 0x830 + local_48 * 4);
+    *(undefined4 *)((int)param_1 + local_48 * 4 + 0x838) =
+         *(undefined4 *)((int)param_1 + local_48 * 4 + 0x830);
     local_48 = local_48 + 1;
   } while (local_48 < 2);
-  iVar1 = *(int *)(param_1 + 0x6e4);
+  iVar1 = *(int *)((int)param_1 + 0x6e4);
   if (iVar1 < 200) {
     if ((iVar1 == 199) || ((0xb7 < iVar1 && ((iVar1 < 0xba || (iVar1 == 0xc4)))))) {
 LAB_004af4b6:
@@ -253,10 +253,10 @@ LAB_004af50b:
                                          (&DAT_008b84c8)[*(int *)(DAT_008b829c + 0xbce0) * 2] -
                                          *(uint *)(DAT_008b829c + 0xbce8)) / (float10)100000.0);
     if (1.0 < local_40) {
-      local_40 = *(float *)(param_1 + 0x50) + *(float *)(param_1 + 0x40);
-      fStack_3c = *(float *)(param_1 + 0x54) + *(float *)(param_1 + 0x44);
-      local_38 = *(float *)(param_1 + 0x58) + *(float *)(param_1 + 0x48);
-      FUN_004a1cb0(&local_40,0x3f800000);
+      local_40 = *(float *)((int)param_1 + 0x50) + *(float *)((int)param_1 + 0x40);
+      fStack_3c = *(float *)((int)param_1 + 0x54) + *(float *)((int)param_1 + 0x44);
+      local_38 = *(float *)((int)param_1 + 0x58) + *(float *)((int)param_1 + 0x48);
+      FUN_004a1cb0(local_2c,&local_40,0x3f800000);
       local_40 = 0.0;
       FUN_004e0f00(local_44,local_2c,&local_40);
     }
@@ -270,44 +270,44 @@ LAB_004af50b:
                                          (&DAT_008b84c8)[*(int *)(DAT_008b829c + 0xbce0) * 2] -
                                          *(uint *)(DAT_008b829c + 0xbce8)) / (float10)100000.0);
     if (1.0 < local_40) {
-      local_40 = *(float *)(param_1 + 0x50) + *(float *)(param_1 + 0x40);
-      fStack_3c = *(float *)(param_1 + 0x54) + *(float *)(param_1 + 0x44);
-      local_38 = *(float *)(param_1 + 0x58) + *(float *)(param_1 + 0x48);
-      FUN_004a1cb0(&local_40,0x3f800000);
+      local_40 = *(float *)((int)param_1 + 0x50) + *(float *)((int)param_1 + 0x40);
+      fStack_3c = *(float *)((int)param_1 + 0x54) + *(float *)((int)param_1 + 0x44);
+      local_38 = *(float *)((int)param_1 + 0x58) + *(float *)((int)param_1 + 0x48);
+      FUN_004a1cb0(local_2c,&local_40,0x3f800000);
       local_40 = 0.0;
       FUN_004e0f00(iVar5,local_2c,&local_40);
     }
   }
   iVar5 = 0;
-  *(undefined4 *)(param_1 + 0x71c) = 0;
+  *(undefined4 *)((int)param_1 + 0x71c) = 0;
   do {
-    FUN_004a38d0(&local_40,iVar5);
+    FUN_004a38d0(local_4c,(int *)&local_40,iVar5);
     if (-1 < (int)local_40) {
       iVar1 = (int)local_40 * 0xc38 + DAT_008b8554;
       uVar2 = *(uint *)(iVar1 + 0xbd0) & 0xff;
       if (uVar2 == 8) {
-        *(undefined4 *)(local_4c + 0x71c) = 0x10;
+        *(undefined4 *)((int)local_4c + 0x71c) = 0x10;
       }
       else if ((uVar2 == 9) || (uVar2 == 10)) {
-        *(undefined4 *)(local_4c + 0x71c) = 0x20;
+        *(undefined4 *)((int)local_4c + 0x71c) = 0x20;
       }
       else if ((uVar2 == 3) && ((*(uint *)(iVar1 + 0xbd0) & 0x200000) != 0)) {
-        *(undefined4 *)(local_4c + 0x71c) = 4;
+        *(undefined4 *)((int)local_4c + 0x71c) = 4;
       }
       else if (uVar2 == 7) {
-        *(uint *)(local_4c + 0x71c) = *(uint *)(local_4c + 0x71c) | 0x1000;
+        *(uint *)((int)local_4c + 0x71c) = *(uint *)((int)local_4c + 0x71c) | 0x1000;
       }
       else if (uVar2 == 4) {
-        *(uint *)(local_4c + 0x71c) = *(uint *)(local_4c + 0x71c) | 8;
+        *(uint *)((int)local_4c + 0x71c) = *(uint *)((int)local_4c + 0x71c) | 8;
       }
       else if ((uVar2 == 2) || (uVar2 == 3)) {
-        *(uint *)(local_4c + 0x71c) = *(uint *)(local_4c + 0x71c) | 2;
+        *(uint *)((int)local_4c + 0x71c) = *(uint *)((int)local_4c + 0x71c) | 2;
       }
     }
     iVar5 = iVar5 + 1;
   } while (iVar5 < 2);
-  *(undefined4 *)(local_4c + 0x5dfc) = 0;
-  *(undefined4 *)(local_4c + 0x5e00) = 0;
+  *(undefined4 *)((int)local_4c + 0x5dfc) = 0;
+  *(undefined4 *)((int)local_4c + 0x5e00) = 0;
   return;
 }
 

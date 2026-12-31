@@ -25,7 +25,7 @@ void FUN_100aa7988(long param_1)
   lVar3 = DAT_1018450c8;
   local_28 = *(long *)PTR____stack_chk_guard_100c10798;
   if (*(long *)(param_1 + 0xa38) != 0) {
-    uVar2 = FUN_100a3a5a4(DAT_1018450c8 + 0xd950);
+    uVar2 = FUN_100a3a5a4((int *)(DAT_1018450c8 + 0xd950));
     lVar3 = *(long *)(*(long *)(lVar3 + 0xd970) + (ulong)(uVar2 >> 4) * 8);
     lVar4 = (ulong)(uVar2 & 0xf) * 0x38;
     (**(code **)(*(long *)(lVar3 + lVar4) + 0x10))(lVar3 + lVar4);

@@ -1,6 +1,6 @@
 // FUN_004a5330  Windows 0x4a5330
 
-void __thiscall FUN_004a5330(int param_1,uint *param_2,float *param_3)
+uint * __thiscall FUN_004a5330(void *this,uint *param_1,float *param_2)
 
 {
   uint uVar1;
@@ -10,7 +10,7 @@ void __thiscall FUN_004a5330(int param_1,uint *param_2,float *param_3)
   float10 extraout_ST1_00;
   float10 fVar4;
   
-  if (param_3[1] / *(float *)(param_1 + 0x10) <= 0.0) {
+  if (param_2[1] / *(float *)((int)this + 0x10) <= 0.0) {
     uVar2 = FUN_00624870();
     fVar4 = extraout_ST1_00;
   }
@@ -18,18 +18,18 @@ void __thiscall FUN_004a5330(int param_1,uint *param_2,float *param_3)
     uVar2 = FUN_00624870();
     fVar4 = extraout_ST1;
   }
-  uVar2 = *(uint *)(param_1 + 0x24) & uVar2;
-  if (fVar4 < (float10)(*param_3 / *(float *)(param_1 + 0x10))) {
+  uVar2 = *(uint *)((int)this + 0x24) & uVar2;
+  if (fVar4 < (float10)(*param_2 / *(float *)((int)this + 0x10))) {
     uVar3 = FUN_00624870();
-    uVar1 = *(uint *)(param_1 + 0x20);
-    param_2[1] = uVar2;
-    *param_2 = uVar1 & uVar3;
-    return;
+    uVar1 = *(uint *)((int)this + 0x20);
+    param_1[1] = uVar2;
+    *param_1 = uVar1 & uVar3;
+    return param_1;
   }
   uVar3 = FUN_00624870();
-  uVar1 = *(uint *)(param_1 + 0x20);
-  param_2[1] = uVar2;
-  *param_2 = uVar1 & uVar3;
-  return;
+  uVar1 = *(uint *)((int)this + 0x20);
+  param_1[1] = uVar2;
+  *param_1 = uVar1 & uVar3;
+  return param_1;
 }
 

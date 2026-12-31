@@ -1,6 +1,6 @@
 // FUN_10002dc10  macOS 0x10002dc10
 
-void FUN_10002dc10(undefined8 param_1,long param_2,float *param_3)
+long FUN_10002dc10(undefined8 param_1,long param_2,float *param_3)
 
 {
   float fVar1;
@@ -145,6 +145,6 @@ void FUN_10002dc10(undefined8 param_1,long param_2,float *param_3)
       iVar4 = iVar4 + 1;
     } while (iVar4 < *(char *)(*(long *)(param_2 + 0x38) + 0x20));
   }
-  return;
+  return lVar3;
 }
 

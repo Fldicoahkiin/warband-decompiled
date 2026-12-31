@@ -87,7 +87,7 @@ void __thiscall FUN_0042a310(int param_1,undefined4 *param_2)
         local_14 = pfVar4[3];
         local_48 = 0.0;
         local_44 = 0.0;
-        FUN_0042a180(&local_20,&local_44,&local_48);
+        FUN_0042a180(&local_20,&local_44,(int *)&local_48);
         local_40 = *(float *)((int)local_48 + 0xc4);
         local_3c = *(float *)((int)local_48 + 200);
         fVar1 = *(float *)((int)local_48 + 0xcc);

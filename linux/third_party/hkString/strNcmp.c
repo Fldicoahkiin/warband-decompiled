@@ -2,10 +2,12 @@
 
 /* hkString::strNcmp(char const*, char const*, int) */
 
-void hkString::strNcmp(char *param_1,char *param_2,int param_3)
+int hkString::strNcmp(char *param_1,char *param_2,int param_3)
 
 {
-  strncmp(param_1,param_2,(ulong)(uint)param_3);
-  return;
+  int iVar1;
+  
+  iVar1 = strncmp(param_1,param_2,(ulong)(uint)param_3);
+  return iVar1;
 }
 

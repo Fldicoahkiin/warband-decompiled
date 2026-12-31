@@ -2,7 +2,7 @@
 
 /* Agent::get_bone_rotation_to_pose(int const&, Anim_rec const&, float const&) */
 
-void Agent::get_bone_rotation_to_pose(int *param_1,Anim_rec *param_2,float *param_3)
+float Agent::get_bone_rotation_to_pose(int *param_1,Anim_rec *param_2,float *param_3)
 
 {
   float fVar1;
@@ -16,6 +16,7 @@ void Agent::get_bone_rotation_to_pose(int *param_1,Anim_rec *param_2,float *para
   float fVar9;
   rglSkeleton *this;
   long lVar10;
+  float *in_RCX;
   rglSkeleton *prVar11;
   long lVar12;
   long in_FS_OFFSET;
@@ -29,7 +30,7 @@ void Agent::get_bone_rotation_to_pose(int *param_1,Anim_rec *param_2,float *para
   float fVar20;
   float local_70;
   float local_6c;
-  rglAnim_spec local_68 [16];
+  undefined1 local_68 [16];
   float local_58;
   float local_54;
   float local_50;
@@ -40,7 +41,8 @@ void Agent::get_bone_rotation_to_pose(int *param_1,Anim_rec *param_2,float *para
   
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   rglSkeleton::get_object_bone_frame_in_anim
-            (local_68,*(int **)(*(long *)(param_1 + 0x28e) + 0x338),param_3 + 6);
+            (local_68,*(rglSkeleton **)(*(long *)(param_1 + 0x28e) + 0x338),
+             (rglAnim_spec *)(param_3 + 6),(int *)param_2,in_RCX);
   this = *(rglSkeleton **)(*(long *)(param_1 + 0x28e) + 0x338);
   prVar11 = this;
   if (this[0x8c] == (rglSkeleton)0x0) {
@@ -126,8 +128,8 @@ LAB_01094f45:
   }
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar13);
+    __stack_chk_fail();
   }
-  return;
+  return fVar13;
 }
 

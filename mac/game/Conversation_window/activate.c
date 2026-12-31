@@ -81,7 +81,7 @@ void FUN_100991d54(long param_1)
   }
   pcVar3 = *(code **)(*plVar7 + 0x120);
   FUN_100ab16ee(&local_d0,"conversation_window");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   (*pcVar3)(plVar7,0,uVar9);
   if (local_c8 != local_b8) {
@@ -215,7 +215,7 @@ void FUN_100991d54(long param_1)
   local_d0 = 0x3e570a3d3e800000;
   (**(code **)(*(long *)*puVar10 + 0xf0))();
   FUN_100ab16ee(&local_d0,"message_window");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   if (local_c8 != local_b8) {
     _free(local_c8);
@@ -239,7 +239,7 @@ void FUN_100991d54(long param_1)
   plVar12 = *(long **)(param_1 + 0x2348);
   pcVar3 = *(code **)(*plVar12 + 0x120);
   FUN_100ab16ee(&local_d0,"talk_relation_bar");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   (*pcVar3)(plVar12,0,uVar9);
   if (local_c8 != local_b8) {
@@ -264,7 +264,7 @@ void FUN_100991d54(long param_1)
   plVar12 = *(long **)(param_1 + 0x2340);
   pcVar3 = *(code **)(*plVar12 + 0x130);
   FUN_100ab16ee(&local_d0,"talk_reln_pointer");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   (*pcVar3)(plVar12,0,uVar9);
   if (local_c8 != local_b8) {
@@ -373,8 +373,8 @@ void FUN_100991d54(long param_1)
     uVar16 = uVar16 + 1;
   } while (uVar16 < 0x3ff);
   _DAT_10384a09c = 0x101;
-  FUN_100ab1754(&local_d0,*(long *)(DAT_1018450c0 + 0x141a8) + 0x138 + (long)DAT_1037e04e4 * 0x1070)
-  ;
+  FUN_100ab1754((undefined4 *)&local_d0,
+                *(long *)(DAT_1018450c0 + 0x141a8) + 0x138 + (long)DAT_1037e04e4 * 0x1070);
   FUN_100ab16ee(&local_168,"0");
   cVar6 = FUN_100ab18fe(&local_d0,&local_168);
   if (local_160 != local_150) {

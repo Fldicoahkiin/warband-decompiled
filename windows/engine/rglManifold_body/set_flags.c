@@ -17,7 +17,7 @@ void __thiscall FUN_00415210(int param_1,uint *param_2,char *param_3)
     } while (iVar1 != 0);
   }
   if ((((*param_3 == '\0') || (DAT_00a6f3a8 == 0)) || ((*param_2 & 0x1b78112) == 0)) ||
-     (iVar1 = FUN_004276a0(param_1), iVar1 == 0)) {
+     (iVar1 = FUN_004276a0(&DAT_00a6f388,param_1), iVar1 == 0)) {
     return;
   }
   FUN_004268b0();

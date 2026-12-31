@@ -100,7 +100,8 @@ void FUN_0047f5f0(int param_1,double *param_2)
     }
     pfVar2 = &local_618;
   }
-  FUN_0046dc90(pfVar2,&DAT_0080dadc,&DAT_0080dae0,&DAT_0080dae4);
+  FUN_0046dc90(local_604 + 1,pfVar2,(int *)&DAT_0080dadc,(float *)&DAT_0080dae0,
+               (float *)&DAT_0080dae4);
   if ((*(int *)(local_604[0] + 0x2c) == 0) || (iVar3 = SteamGameServer(), iVar3 == 0)) {
     local_604[0] = local_14 + 0x40;
     local_614 = 0.0;

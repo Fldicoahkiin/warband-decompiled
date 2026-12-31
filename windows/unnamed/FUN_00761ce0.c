@@ -1,6 +1,6 @@
 // FUN_00761ce0  Windows 0x761ce0
 
-void __thiscall FUN_00761ce0(int param_1,float *param_2)
+undefined4 __thiscall FUN_00761ce0(void *this,float *param_1)
 
 {
   float fVar1;
@@ -14,7 +14,7 @@ void __thiscall FUN_00761ce0(int param_1,float *param_2)
   float local_250 [16];
   undefined1 local_210 [524];
   
-  iVar3 = *(int *)(param_1 + 8);
+  iVar3 = *(int *)((int)this + 8);
   if (*(char *)(iVar3 + 0x194) == '\0') {
     FUN_00651c90(local_210,0x200);
     uVar4 = *(undefined4 *)(iVar3 + 400);
@@ -27,8 +27,8 @@ void __thiscall FUN_00761ce0(int param_1,float *param_2)
                        0x140);
     if (iVar3 != 0) {
       pcVar2 = (code *)swi(3);
-      (*pcVar2)();
-      return;
+      uVar4 = (*pcVar2)();
+      return uVar4;
     }
     FUN_00651520();
   }
@@ -45,13 +45,13 @@ void __thiscall FUN_00761ce0(int param_1,float *param_2)
   }
   iVar3 = 2;
 LAB_00761e10:
-  *param_2 = local_250[iVar3 * 4];
-  param_2[1] = local_250[iVar3 * 4 + 1];
+  *param_1 = local_250[iVar3 * 4];
+  param_1[1] = local_250[iVar3 * 4 + 1];
   fVar1 = local_250[iVar3 * 4 + 3];
-  param_2[2] = local_250[iVar3 * 4 + 2];
-  param_2[3] = fVar1;
-  param_2[3] = -(param_2[2] * local_250[0xe] +
-                *param_2 * local_250[0xc] + param_2[1] * local_250[0xd]);
-  return;
+  param_1[2] = local_250[iVar3 * 4 + 2];
+  param_1[3] = fVar1;
+  param_1[3] = -(param_1[2] * local_250[0xe] +
+                *param_1 * local_250[0xc] + param_1[1] * local_250[0xd]);
+  return param_1;
 }
 

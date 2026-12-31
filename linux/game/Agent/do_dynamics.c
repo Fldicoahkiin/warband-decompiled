@@ -315,7 +315,7 @@ LAB_010c83a2:
   uStack_200a0 = (ulong)uStack_200a0._4_4_ << 0x20;
   uStack_200c0 = 0;
   ppuStack_200e8 = &PTR__rglCapsule_01419a20;
-  get_quick_body_obj_space((rglCapsule *)this);
+  get_quick_body_obj_space(this,(rglCapsule *)&ppuStack_200e8);
   fVar42 = *(float *)(this + 0x4c) + fStack_202a0;
   fVar41 = *(float *)(this + 0x48) + fStack_202a4;
   uStack_201f0 = CONCAT44(uStack_201f0._4_4_,fVar42);

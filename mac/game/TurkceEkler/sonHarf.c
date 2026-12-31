@@ -1,6 +1,6 @@
 // TurkceEkler::sonHarf(rglString const&)  macOS 0x100a0415c
 
-void FUN_100a0415c(undefined8 param_1,long param_2)
+void FUN_100a0415c(undefined4 *param_1,long param_2)
 
 {
   int iVar1;
@@ -59,7 +59,7 @@ LAB_100a042a2:
     else {
       puVar3 = &DAT_103839d68;
     }
-    FUN_100ab1754(param_1,puVar3);
+    FUN_100ab1754(param_1,(long)puVar3);
     if (local_c0 != local_b0) {
       _free(local_c0);
     }

@@ -19,7 +19,7 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
   float local_1c4;
   float local_1c0;
   float local_1bc;
-  float local_1b8;
+  void *local_1b8;
   float local_1b4;
   float local_1b0;
   float local_1ac;
@@ -32,7 +32,8 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
   float local_188;
   float local_184;
   float local_180;
-  undefined1 local_178 [32];
+  float local_178 [4];
+  float local_168 [4];
   float local_158;
   float local_154;
   float local_150;
@@ -61,8 +62,8 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
   local_1c0 = (float)*(int *)(param_1 + 0x854 + iVar1 * 4);
   if (((*(int *)(param_1 + 0x28) == 0) && (FUN_004a2c80(), -1 < local_190)) &&
      (*(char *)(param_2 + 0x5c) != '\0')) {
-    local_1b8 = (float)(local_190 * 0xc38 + DAT_008b8554);
-    FUN_004a03c0(local_178,&local_1c4,&local_1b4);
+    local_1b8 = (void *)(local_190 * 0xc38 + DAT_008b8554);
+    FUN_004a03c0(local_1b8,local_178,&local_1c4,&local_1b4);
     puVar2 = (undefined4 *)FUN_004accb0();
     puVar7 = local_40;
     for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
@@ -72,9 +73,9 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
     }
     FUN_00417920(local_138,local_178);
     FUN_00417920(local_178,local_138);
-    FUN_0040f340();
-    FUN_0040f340();
-    FUN_0040f340();
+    FUN_0040f340(local_178);
+    FUN_0040f340(local_168);
+    FUN_0040f340(&local_158);
     if (*(float *)(param_2 + 0x68) * local_150 +
         *(float *)(param_2 + 0x60) * local_158 + *(float *)(param_2 + 100) * local_154 < -0.5) {
       local_1b0 = *(float *)(param_2 + 0x60) * 4.0;
@@ -131,9 +132,10 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
   }
   uVar5 = DAT_0085f3a0 * 0x343fd + 0x269ec3;
   uVar6 = uVar5 * 0x343fd + 0x269ec3;
-  local_1b8 = local_1c0 * (((float)((uVar5 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0) * 0.55 + 0.45);
+  local_1b8 = (void *)(local_1c0 *
+                      (((float)((uVar5 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0) * 0.55 + 0.45));
   local_1c4 = (((float)((uVar6 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0) * 0.1 + 0.9) * local_1bc;
-  local_1c0 = local_1c4 - local_1b8;
+  local_1c0 = local_1c4 - (float)local_1b8;
   if (local_1c0 < 0.0) {
     local_1c0 = 0.0;
   }
@@ -146,19 +148,19 @@ void __thiscall FUN_004b3050(int param_1,int param_2)
   if (local_1b4 < 0.0001) {
     local_1c0 = 0.0;
   }
-  local_1b8 = local_1c0 + local_1b8;
-  fVar8 = (float10)FUN_00626f90((double)local_1b8);
+  local_1b8 = (void *)(local_1c0 + (float)local_1b8);
+  fVar8 = (float10)FUN_00626f90((double)(float)local_1b8);
   local_1bc = (float)fVar8;
   iVar4 = FUN_00624870();
-  fVar9 = (float10)local_1b8 - extraout_ST0;
+  fVar9 = (float10)(float)local_1b8 - extraout_ST0;
   fVar8 = (float10)0.5;
   if ((NAN(fVar9) || NAN(fVar8)) || fVar9 < fVar8 == (fVar9 == fVar8)) {
-    local_1b8 = (float)(iVar4 + 1);
+    local_1b8 = (void *)(iVar4 + 1);
   }
   else {
-    local_1b8 = (float)iVar4;
+    local_1b8 = (void *)iVar4;
   }
-  *(float *)(param_2 + 0x48) = local_1b8;
+  *(void **)(param_2 + 0x48) = local_1b8;
   local_1c4 = local_1c4 - (float)(int)local_1b8;
   *(float *)(param_2 + 0x44) = local_1c4;
   if ((*(int *)(param_1 + 0x28) != 1) || (*(int *)(param_2 + 0x38) != 7)) {

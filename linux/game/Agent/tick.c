@@ -221,7 +221,7 @@ LAB_010ccf4d:
         else {
           *(undefined4 *)(this + 0x8bfc) = 0;
         }
-        get_ai_input(local_27c[0],(Control_rec *)this);
+        get_ai_input(this,local_27c[0],(Control_rec *)(this + 0x9474));
         uVar19 = *(uint *)(this + 0x120);
       }
       if (((-1 < (int)uVar19) && ((int)uVar19 < *(int *)(cur_mission + 0xc))) &&
@@ -240,7 +240,7 @@ LAB_010ccf4d:
         {
           FUN_0109be40(this);
         }
-        handle_blows(local_27c[0]);
+        handle_blows(this,local_27c[0]);
         if (-1 < *(int *)(this + 0x120)) {
           handle_couched_lance_readiness(this,local_27c);
         }
@@ -390,7 +390,7 @@ LAB_010cbe44:
            ((0.5 <= *(float *)(this + 0x814) && (*(float *)(this + 0x814) < 0.7)))))))) {
         handle_kick_land(this);
       }
-      fVar22 = (float)handle_turning(this,&local_268);
+      fVar22 = handle_turning(this,&local_268);
       fVar24 = 0.0;
       if (local_27c[0] * 20.0 <= 1.0) {
         fVar24 = 1.0 - local_27c[0] * 20.0;

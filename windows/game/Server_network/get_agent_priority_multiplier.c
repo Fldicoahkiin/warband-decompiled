@@ -4,75 +4,75 @@ float10 FUN_0048bfb0(uint *param_1,int *param_2)
 
 {
   float *pfVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  uint uVar5;
-  uint uVar6;
-  float fVar7;
-  bool bVar8;
-  int iVar9;
-  float10 fVar10;
+  uint uVar2;
+  uint uVar3;
+  bool bVar4;
+  int iVar5;
+  float fVar6;
   float local_30;
   float local_2c;
   float local_28;
+  float local_20;
+  float local_1c;
+  float local_18;
   float local_10;
   float local_c;
   float local_8;
+  undefined4 local_4;
   
-  uVar5 = *param_1;
-  if ((((int)uVar5 < 0) || (*(int *)(DAT_008b829c + 8) <= (int)uVar5)) ||
-     (*(int *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar5 >> 4) * 4) + 4 +
-              (uVar5 & 0xf) * 0x6200) == 0)) {
+  uVar2 = *param_1;
+  if ((((int)uVar2 < 0) || (*(int *)(DAT_008b829c + 8) <= (int)uVar2)) ||
+     (*(int *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar2 >> 4) * 4) + 4 +
+              (uVar2 & 0xf) * 0x6200) == 0)) {
     return (float10)10.0;
   }
-  if (*(uint *)(DAT_008b829c + 0x94) == uVar5) {
+  if (*(uint *)(DAT_008b829c + 0x94) == uVar2) {
     return (float10)10000.0;
   }
-  iVar9 = *param_2 * 0x10210;
-  uVar6 = (&DAT_00de9004)[*param_2 * 0x4084];
-  if ((((int)uVar6 < 0) || (*(int *)(DAT_008b829c + 8) <= (int)uVar6)) ||
-     (*(int *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar6 >> 4) * 4) + 4 +
-              (uVar6 & 0xf) * 0x6200) == 0)) {
-    bVar8 = false;
+  iVar5 = *param_2 * 0x10210;
+  uVar3 = (&DAT_00de9004)[*param_2 * 0x4084];
+  if ((((int)uVar3 < 0) || (*(int *)(DAT_008b829c + 8) <= (int)uVar3)) ||
+     (*(int *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar3 >> 4) * 4) + 4 +
+              (uVar3 & 0xf) * 0x6200) == 0)) {
+    bVar4 = false;
   }
   else {
-    bVar8 = true;
+    bVar4 = true;
   }
-  if (!bVar8) {
-    local_30 = *(float *)(&DAT_00de9120 + iVar9);
-    local_2c = *(float *)(&DAT_00de9124 + iVar9);
-    local_28 = *(float *)(&DAT_00de9128 + iVar9);
+  if (!bVar4) {
+    local_30 = *(float *)(&DAT_00de9120 + iVar5);
+    local_2c = *(float *)(&DAT_00de9124 + iVar5);
+    local_28 = *(float *)(&DAT_00de9128 + iVar5);
   }
   else {
-    pfVar1 = (float *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar6 >> 4) * 4) + 0x40 +
-                      (uVar6 & 0xf) * 0x6200);
+    pfVar1 = (float *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar3 >> 4) * 4) + 0x40 +
+                      (uVar3 & 0xf) * 0x6200);
     local_30 = *pfVar1;
     local_2c = pfVar1[1];
     local_28 = pfVar1[2];
-    iVar9 = (uVar6 & 0xf) * 0x6200 + *(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar6 >> 4) * 4);
-    local_10 = *(float *)(iVar9 + 0x61b8);
-    local_c = *(float *)(iVar9 + 0x61bc);
-    local_8 = *(float *)(iVar9 + 0x61c0);
+    iVar5 = (uVar3 & 0xf) * 0x6200 + *(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar3 >> 4) * 4);
+    local_10 = *(float *)(iVar5 + 0x61b8);
+    local_c = *(float *)(iVar5 + 0x61bc);
+    local_8 = *(float *)(iVar5 + 0x61c0);
+    local_4 = *(undefined4 *)(iVar5 + 0x61c4);
   }
-  pfVar1 = (float *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar5 >> 4) * 4) + 0x40 +
-                    (uVar5 & 0xf) * 0x6200);
-  fVar2 = *pfVar1;
-  fVar3 = pfVar1[1];
-  fVar4 = pfVar1[2];
-  fVar10 = (float10)FUN_0040f340();
-  if ((float)fVar10 < 10.0) {
+  pfVar1 = (float *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar2 >> 4) * 4) + 0x40 +
+                    (uVar2 & 0xf) * 0x6200);
+  local_20 = *pfVar1 - local_30;
+  local_1c = pfVar1[1] - local_2c;
+  local_18 = pfVar1[2] - local_28;
+  fVar6 = FUN_0040f340(&local_20);
+  if (fVar6 < 10.0) {
     return (float10)1000.0;
   }
-  fVar7 = 70.0 / ((float)fVar10 + 10.0);
-  param_1 = (uint *)(fVar7 * fVar7);
-  if (bVar8) {
-    fVar2 = (fVar4 - local_28) * local_8 +
-            (fVar2 - local_30) * local_10 + local_c * (fVar3 - local_2c);
-    if (0.5 < fVar2) {
-      return (float10)((fVar2 * 3.0 + 1.0) * (float)param_1);
+  fVar6 = 70.0 / (fVar6 + 10.0);
+  param_1 = (uint *)(fVar6 * fVar6);
+  if (bVar4) {
+    fVar6 = local_18 * local_8 + local_20 * local_10 + local_c * local_1c;
+    if (0.5 < fVar6) {
+      return (float10)((fVar6 * 3.0 + 1.0) * (float)param_1);
     }
-    if (fVar2 < 0.0) {
+    if (fVar6 < 0.0) {
       param_1 = (uint *)((float)param_1 * 0.2);
     }
   }

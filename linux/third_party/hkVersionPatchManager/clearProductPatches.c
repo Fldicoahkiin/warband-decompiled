@@ -9,7 +9,7 @@ hkVersionPatchManager::clearProductPatches(hkVersionPatchManager *this,char *par
   char *pcVar1;
   UidFromClassVersion *this_00;
   int iVar2;
-  int iVar3;
+  undefined8 uVar3;
   undefined8 *puVar4;
   int iVar5;
   long lVar6;
@@ -18,20 +18,20 @@ hkVersionPatchManager::clearProductPatches(hkVersionPatchManager *this,char *par
   byte bVar8;
   
   bVar8 = 0;
-  iVar2 = hkString::strLen(param_1);
+  uVar3 = hkString::strLen(param_1);
   iVar5 = *(int *)(this + 0x20) + -1;
   lVar6 = (long)iVar5 << 3;
   if (-1 < iVar5) {
     do {
       pcVar1 = *(char **)(*(long *)(*(long *)(this + 0x18) + lVar6) + 8);
       if (pcVar1 != (char *)0x0) {
-        iVar3 = hkString::strNcmp(param_1,pcVar1,iVar2);
-        if (iVar3 == 0) {
-          iVar3 = *(int *)(this + 0x20) + -1;
-          *(int *)(this + 0x20) = iVar3;
-          if (iVar5 != iVar3) {
+        iVar2 = hkString::strNcmp(param_1,pcVar1,(int)uVar3);
+        if (iVar2 == 0) {
+          iVar2 = *(int *)(this + 0x20) + -1;
+          *(int *)(this + 0x20) = iVar2;
+          if (iVar5 != iVar2) {
             *(undefined8 *)(*(long *)(this + 0x18) + lVar6) =
-                 *(undefined8 *)(*(long *)(this + 0x18) + (long)iVar3 * 8);
+                 *(undefined8 *)(*(long *)(this + 0x18) + (long)iVar2 * 8);
           }
         }
       }

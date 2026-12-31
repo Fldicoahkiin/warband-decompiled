@@ -9,7 +9,6 @@ void __thiscall FUN_00515050(int param_1,int param_2)
   float fVar4;
   float *pfVar5;
   int iVar6;
-  float10 fVar7;
   float local_254;
   float local_250;
   float local_24c;
@@ -179,8 +178,7 @@ void __thiscall FUN_00515050(int param_1,int param_2)
       local_198 = *(float *)(iVar1 + 4) - *(float *)(iVar6 + 4);
       local_194 = *(float *)(iVar1 + 8) - *(float *)(iVar6 + 8);
       local_190 = *(float *)(iVar1 + 0xc) - *(float *)(iVar6 + 0xc);
-      fVar7 = (float10)FUN_0040f340();
-      local_254 = (float)fVar7;
+      local_254 = FUN_0040f340(&local_198);
       local_1a8 = *(float *)(iVar6 + 4);
       local_1a4 = *(float *)(iVar6 + 8);
       local_1a0 = *(float *)(iVar6 + 0xc);
@@ -202,7 +200,7 @@ void __thiscall FUN_00515050(int param_1,int param_2)
       local_9c = local_1a8;
       local_98 = local_1a4;
       local_94 = local_1a0;
-      FUN_0040f340();
+      FUN_0040f340(&local_1d8);
       local_244 = local_1c0 * local_1d4 - local_1c4 * local_1d0;
       local_240 = local_1c8 * local_1d0 - local_1c0 * local_1d8;
       local_23c = local_1c4 * local_1d8 - local_1d4 * local_1c8;

@@ -96,7 +96,7 @@ void FUN_1009f3514(long param_1)
     local_d0 = 0x3d4ccccd3f800000;
     (**(code **)(*(long *)*puVar1 + 0xf0))();
     FUN_100ab16ee(&local_d0,"map_bar");
-    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
     uVar8 = FUN_1008d7db0(uVar8);
     if (local_c8 != local_b8) {
       _free(local_c8);

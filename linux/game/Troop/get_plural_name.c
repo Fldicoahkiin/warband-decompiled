@@ -15,7 +15,7 @@ Troop * __thiscall Troop::get_plural_name(Troop *this)
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(arStack_158,"_pl");
                     /* try { // try from 01056e4e to 01056e52 has its CatchHandler @ 01056eb2 */
-  rglString::operator+(local_b8,(rglString *)(this + 0x1d0));
+  rglString::operator+(local_b8,(rglString *)(this + 0x1d0),arStack_158);
                     /* try { // try from 01056e60 to 01056e64 has its CatchHandler @ 01056ead */
   pTVar1 = (Troop *)Language_Manager::get_data_text((Language_Manager *)&language_manager,local_b8);
   rglString::~rglString(local_b8);

@@ -5,7 +5,7 @@
 void FUN_100926709(undefined8 param_1)
 
 {
-  undefined1 local_158 [8];
+  undefined4 local_158 [2];
   undefined1 *local_150;
   undefined1 local_140 [128];
   undefined1 local_c0 [8];
@@ -15,7 +15,7 @@ void FUN_100926709(undefined8 param_1)
   
   local_28 = *(long *)PTR____stack_chk_guard_100c10798;
   if (DAT_1038396f0 == '\x01') {
-    FUN_100ab1754(local_158,&DAT_103839528);
+    FUN_100ab1754(local_158,0x103839528);
     FUN_1008effd4(local_c0,local_158);
     FUN_100ab1816(param_1,local_c0);
     if (local_b8 != local_a8) {

@@ -4,7 +4,7 @@ undefined4 * __fastcall FUN_004404c0(undefined4 *param_1)
 
 {
   *param_1 = rglResource::vftable;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 1);
   param_1[0x25] = 0;
   param_1[0x27] = 0;
   param_1[0x26] = 0xffffffff;

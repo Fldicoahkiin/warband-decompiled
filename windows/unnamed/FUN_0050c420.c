@@ -1,11 +1,11 @@
 // FUN_0050c420  Windows 0x50c420
 
-void __thiscall FUN_0050c420(int param_1,undefined *param_2)
+void __thiscall FUN_0050c420(int param_1,char *param_2)
 
 {
   int iVar1;
   int iVar2;
-  undefined *puVar3;
+  char *pcVar3;
   int iVar4;
   void *local_10;
   code *pcStack_c;
@@ -19,12 +19,12 @@ void __thiscall FUN_0050c420(int param_1,undefined *param_2)
     ExceptionList = &local_10;
     FUN_004144f0();
   }
-  puVar3 = (undefined *)0x0;
+  pcVar3 = (char *)0x0;
   if (*(int *)(param_1 + 4) != 0) {
-    puVar3 = (undefined *)((*(int *)(param_1 + 0xc) - *(int *)(param_1 + 4)) / 0x88);
+    pcVar3 = (char *)((*(int *)(param_1 + 0xc) - *(int *)(param_1 + 4)) / 0x88);
   }
-  if (puVar3 < param_2) {
-    iVar4 = FUN_004452e0(param_2,0);
+  if (pcVar3 < param_2) {
+    iVar4 = FUN_004452e0(param_2);
     local_8 = 0;
     FUN_0050bac0(*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8),iVar4);
     local_8 = 0xffffffff;

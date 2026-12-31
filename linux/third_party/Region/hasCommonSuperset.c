@@ -10,6 +10,7 @@ undefined8 hkgpMesh::Location::Region::hasCommonSuperset(Region **param_1,int pa
   Region *pRVar2;
   ulong uVar3;
   uint uVar4;
+  long *extraout_RAX;
   long *plVar5;
   ulong uVar6;
   undefined8 uVar7;
@@ -31,7 +32,8 @@ undefined8 hkgpMesh::Location::Region::hasCommonSuperset(Region **param_1,int pa
   this = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_48 = *(long **)(this + 0x18);
   if ((*(int *)(this + 0x10) < 0x200) || (*(long **)(this + 0x20) < local_48 + 0x40)) {
-    local_48 = (long *)hkLifoAllocator::allocateFromNewSlab(this,0x200);
+    hkLifoAllocator::allocateFromNewSlab(this,0x200);
+    local_48 = extraout_RAX;
   }
   else {
     *(long **)(this + 0x18) = local_48 + 0x40;

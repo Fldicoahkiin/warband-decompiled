@@ -2,8 +2,8 @@
 
 /* hkpWorldCallbackUtil::fireConstraintRepaired(hkpWorld*, hkpConstraintRepairedEvent const&) */
 
-void hkpWorldCallbackUtil::fireConstraintRepaired
-               (hkpWorld *param_1,hkpConstraintRepairedEvent *param_2)
+float hkpWorldCallbackUtil::fireConstraintRepaired
+                (hkpWorld *param_1,hkpConstraintRepairedEvent *param_2)
 
 {
   long *plVar1;
@@ -18,6 +18,7 @@ void hkpWorldCallbackUtil::fireConstraintRepaired
   long lVar9;
   int iVar10;
   undefined8 *in_FS_OFFSET;
+  float in_XMM0_Da;
   
   uVar4 = *(int *)(param_1 + 0x1d0) - 1;
   if (-1 < (int)uVar4) {
@@ -36,7 +37,7 @@ void hkpWorldCallbackUtil::fireConstraintRepaired
           *(int *)(puVar2 + 1) = (int)uVar3;
           *(undefined8 **)(lVar5 + 8) = puVar2 + 2;
         }
-        (**(code **)(*plVar1 + 0x38))(plVar1,param_2,uVar8);
+        in_XMM0_Da = (float)(**(code **)(*plVar1 + 0x38))(plVar1,param_2,uVar8);
         puVar2 = *(undefined8 **)(lVar5 + 8);
         uVar8 = extraout_RDX;
         if (puVar2 < *(undefined8 **)(lVar5 + 0x18)) {
@@ -72,6 +73,6 @@ void hkpWorldCallbackUtil::fireConstraintRepaired
       } while (iVar7 != -1);
     }
   }
-  return;
+  return in_XMM0_Da;
 }
 

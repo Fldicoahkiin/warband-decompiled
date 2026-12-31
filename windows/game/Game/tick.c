@@ -11,22 +11,25 @@ void __thiscall FUN_005dec80(int param_1,float param_2)
   char cVar4;
   uint uVar5;
   int iVar6;
-  int iVar7;
-  undefined4 uVar8;
-  bool bVar9;
+  uint uVar7;
+  int iVar8;
+  undefined4 uVar9;
+  bool bVar10;
   float10 extraout_ST0;
-  float10 fVar10;
+  float10 fVar11;
   float10 extraout_ST0_00;
   float10 extraout_ST0_01;
   float10 extraout_ST0_02;
   float10 extraout_ST0_03;
-  float *pfVar11;
+  float *pfVar12;
   float local_9c;
   float local_98;
   float local_94;
-  undefined1 local_90 [144];
+  int local_90;
+  uint uStack_8c;
+  undefined4 auStack_88 [34];
   
-  uVar8 = 1;
+  uVar9 = 1;
   if (*(char *)(param_1 + 0x6e8) != '\0') {
     *(undefined4 *)(param_1 + 0x16250) = 0;
     return;
@@ -38,7 +41,7 @@ void __thiscall FUN_005dec80(int param_1,float param_2)
     else {
       local_94 = (float)*(int *)(param_1 + 0x1435c);
     }
-    uVar8 = 0x10001;
+    uVar9 = 0x10001;
     fVar2 = _DAT_00a6f18c * param_2 * local_94;
     *(float *)(param_1 + 0x16250) = fVar2;
     *(float *)(param_1 + 0x14350) = *(float *)(param_1 + 0x14350) - fVar2;
@@ -55,11 +58,11 @@ void __thiscall FUN_005dec80(int param_1,float param_2)
   }
   else {
     iVar6 = FUN_004a6120(*(undefined4 *)(param_1 + 0x6cc));
-    iVar7 = FUN_004a6120(*(undefined4 *)(param_1 + 0x6cc));
-    local_9c = *(float *)(iVar6 + 0x130) - *(float *)(iVar7 + 800);
-    local_98 = *(float *)(iVar6 + 0x134) - *(float *)(iVar7 + 0x324);
-    fVar10 = (float10)FUN_004320d0();
-    if (fVar10 == (float10)0.0) {
+    iVar8 = FUN_004a6120(*(undefined4 *)(param_1 + 0x6cc));
+    local_9c = *(float *)(iVar6 + 0x130) - *(float *)(iVar8 + 800);
+    local_98 = *(float *)(iVar6 + 0x134) - *(float *)(iVar8 + 0x324);
+    fVar11 = (float10)FUN_004320d0();
+    if (fVar11 == (float10)0.0) {
       iVar6 = FUN_004a6120(*(undefined4 *)(param_1 + 0x6cc));
       if (*(int *)(iVar6 + 0x2d0) == 10) {
         iVar6 = FUN_004a6120(*(undefined4 *)(param_1 + 0x6cc));
@@ -94,75 +97,75 @@ LAB_005dee41:
   DAT_008b84d0 = (undefined4)lVar3;
   DAT_008b84d4 = (undefined4)((ulonglong)lVar3 >> 0x20);
   *(undefined4 *)(param_1 + 0x14378) = 0;
-  FUN_0051c2e0(uVar8);
-  FUN_00488620(uVar8);
+  FUN_0051c2e0(uVar9);
+  FUN_00488620(uVar9);
   if ((DAT_00a6f254 == 0) &&
      (*(int *)(*(int *)(param_1 + 0x6e0) * 0xfc8 + 0xfb0 + *(int *)(param_1 + 0x140f0)) == -1)) {
-    fVar10 = (float10)FUN_00448e90();
-    if ((float10)1.0 < fVar10) {
+    fVar11 = (float10)FUN_00448e90();
+    if ((float10)1.0 < fVar11) {
       FUN_00448e50(0xc0000000);
       local_9c = -NAN;
       FUN_00452e60("ui_party_has_nothing_to_eat");
-      pfVar11 = &local_9c;
-      uVar8 = FUN_0045b0b0(local_90);
-      FUN_0056f640(uVar8,pfVar11);
+      pfVar12 = &local_9c;
+      uVar9 = FUN_0045b0b0(&local_90);
+      FUN_0056f640(uVar9,pfVar12);
       FUN_00452ed0();
     }
   }
   uVar5 = *(uint *)(param_1 + 0x6cc);
   if (*(uint *)(param_1 + 0x140c4) <= uVar5) {
-    FUN_00455da0("Hash vector failed at index %d",uVar5);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar5);
   }
   uVar5 = FUN_004a1f70(uVar5);
   *(undefined1 *)
    (*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar5 >> 4) * 4) + 0x260 + (uVar5 & 0xf) * 0x5d28)
        = 1;
-  local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)
-                     ) - (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
-                               *(uint *)(param_1 + 0x14398)));
-  local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
+  local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)) -
+             (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
+                   *(uint *)(param_1 + 0x14398));
+  local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
                                                 *(uint *)(param_1 + 0x14398)) / (float10)100000.0);
   iVar6 = FUN_00624870();
-  fVar10 = extraout_ST0_00;
+  fVar11 = extraout_ST0_00;
   if (*(int *)(param_1 + 0x143a0) < iVar6) {
     FUN_00591d10();
-    fVar10 = (float10)100000.0;
+    fVar11 = (float10)100000.0;
     *(int *)(param_1 + 0x143a0) = iVar6;
   }
-  local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)
-                     ) - (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
-                               *(uint *)(param_1 + 0x14398)));
-  local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
-                                                *(uint *)(param_1 + 0x14398)) / fVar10);
+  local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)) -
+             (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
+                   *(uint *)(param_1 + 0x14398));
+  local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
+                                                *(uint *)(param_1 + 0x14398)) / fVar11);
   iVar6 = FUN_00624870();
-  fVar10 = extraout_ST0_01;
+  fVar11 = extraout_ST0_01;
   if (*(int *)(param_1 + 0x143a4) < iVar6) {
     FUN_005920b0();
-    fVar10 = (float10)100000.0;
+    fVar11 = (float10)100000.0;
     *(int *)(param_1 + 0x143a4) = iVar6;
   }
-  local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)
-                     ) - (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
-                               *(uint *)(param_1 + 0x14398)));
-  local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
-                                                *(uint *)(param_1 + 0x14398)) / fVar10);
+  local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)) -
+             (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
+                   *(uint *)(param_1 + 0x14398));
+  local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
+                                                *(uint *)(param_1 + 0x14398)) / fVar11);
   iVar6 = FUN_00624870();
   if (*(int *)(param_1 + 0x143a8) < iVar6) {
     *(int *)(param_1 + 0x143a8) = iVar6;
   }
-  local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)
-                     ) - (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
-                               *(uint *)(param_1 + 0x14398)));
-  local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
+  local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)) -
+             (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
+                   *(uint *)(param_1 + 0x14398));
+  local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
                                                 *(uint *)(param_1 + 0x14398)) / extraout_ST0_02);
   iVar6 = FUN_00624870();
   if (*(int *)(param_1 + 0x143ac) < iVar6) {
     *(int *)(param_1 + 0x143ac) = iVar6;
   }
-  local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)
-                     ) - (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
-                               *(uint *)(param_1 + 0x14398)));
-  local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
+  local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14390) * 2] - *(int *)(param_1 + 0x1439c)) -
+             (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] <
+                   *(uint *)(param_1 + 0x14398));
+  local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14390) * 2] -
                                                 *(uint *)(param_1 + 0x14398)) / extraout_ST0_03);
   iVar6 = FUN_00624870();
   if (*(int *)(param_1 + 0x143b0) < iVar6) {
@@ -170,43 +173,43 @@ LAB_005dee41:
   }
   iVar6 = (-(uint)(*(char *)(param_1 + 0x6e9) != '\0') & 0x5a) + 10;
   if (*(float *)(param_1 + 0x16250) <= 1e-08) {
-    bVar9 = DAT_02dabd0b == '\0';
+    bVar10 = DAT_02dabd0b == '\0';
   }
   else {
     FUN_00598040(*(undefined4 *)(param_1 + 0x16250));
     DAT_02dabd0c = DAT_02dabd0c + 1;
-    bVar9 = DAT_02dabd0c == iVar6;
+    bVar10 = DAT_02dabd0c == iVar6;
     DAT_02dabd0b = '\0';
     if (iVar6 < DAT_02dabd0c) {
       DAT_02dabd0c = 0;
       goto LAB_005df1fc;
     }
   }
-  if (bVar9) {
+  if (bVar10) {
     FUN_005d3c80();
     DAT_02dabd0b = '\x01';
   }
 LAB_005df1fc:
   FUN_00591770(*(undefined4 *)(param_1 + 0x16250));
-  local_9c = -NAN;
-  local_94 = (float)FUN_004e05b0();
-  if ((uint)local_94 < (uint)*(float *)(param_1 + 0x140c4)) {
+  local_94 = -NAN;
+  uStack_8c = FUN_004e05b0();
+  if (uStack_8c < *(uint *)(param_1 + 0x140c4)) {
     do {
-      fVar2 = local_94;
-      if ((uint)*(float *)(param_1 + 0x140c4) <= (uint)local_94) {
-        FUN_00455da0("Hash vector failed at index %d",local_94);
+      uVar5 = uStack_8c;
+      if (*(uint *)(param_1 + 0x140c4) <= uStack_8c) {
+        FUN_00455da0("Hash vector failed at index %d",(char)uStack_8c);
       }
-      uVar5 = FUN_004a1f70(fVar2);
-      iVar6 = (uVar5 & 0xf) * 0x5d28 + *(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar5 >> 4) * 4)
+      uVar7 = FUN_004a1f70(uVar5);
+      iVar6 = (uVar7 & 0xf) * 0x5d28 + *(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar7 >> 4) * 4)
       ;
       FUN_00561c40(*(undefined4 *)(param_1 + 0x16250));
       if ((*(int *)(iVar6 + 0x2d0) == 8) && ((*(uint *)(iVar6 + 0x238) & 0x20000) != 0)) {
-        local_9c = fVar2;
+        local_94 = (float)uVar5;
       }
-      FUN_004e0530(&local_94);
-    } while ((uint)local_94 < (uint)*(float *)(param_1 + 0x140c4));
-    if (-1 < (int)local_9c) {
-      FUN_0054bec0(local_9c);
+      FUN_004e0530(&uStack_8c);
+    } while (uStack_8c < *(uint *)(param_1 + 0x140c4));
+    if (-1 < (int)local_94) {
+      FUN_0054bec0(local_94);
     }
   }
   uVar5 = 0;
@@ -239,28 +242,27 @@ LAB_005df1fc:
   FUN_00589cc0();
   lVar3 = _DAT_008b84f8;
   if (*(char *)(param_1 + 0x14220) != '\0') {
-    local_98 = (float)(((&DAT_008b84cc)[*(int *)(param_1 + 0x14200) * 2] -
-                       *(int *)(param_1 + 0x1420c)) -
-                      (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14200) * 2] <
-                            *(uint *)(param_1 + 0x14208)));
-    local_9c = (float)((float10)CONCAT44(local_98,(&DAT_008b84c8)[*(int *)(param_1 + 0x14200) * 2] -
+    local_90 = ((&DAT_008b84cc)[*(int *)(param_1 + 0x14200) * 2] - *(int *)(param_1 + 0x1420c)) -
+               (uint)((uint)(&DAT_008b84c8)[*(int *)(param_1 + 0x14200) * 2] <
+                     *(uint *)(param_1 + 0x14208));
+    local_94 = (float)((float10)CONCAT44(local_90,(&DAT_008b84c8)[*(int *)(param_1 + 0x14200) * 2] -
                                                   *(uint *)(param_1 + 0x14208)) / (float10)100000.0)
     ;
-    if (0.0 <= local_9c) {
+    if (0.0 <= local_94) {
       uVar5 = *(uint *)(param_1 + 0x6cc);
       *(undefined1 *)(param_1 + 0x14220) = 0;
       if (*(uint *)(param_1 + 0x140c4) <= uVar5) {
-        FUN_00455da0("Hash vector failed at index %d",uVar5);
+        FUN_00455da0("Hash vector failed at index %d",(char)uVar5);
       }
       uVar5 = FUN_004a1f70(uVar5);
-      iVar7 = (uVar5 & 0xf) * 0x5d28;
+      iVar8 = (uVar5 & 0xf) * 0x5d28;
       iVar6 = *(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar5 >> 4) * 4);
-      puVar1 = (uint *)(iVar6 + 0x238 + iVar7);
+      puVar1 = (uint *)(iVar6 + 0x238 + iVar8);
       *puVar1 = *puVar1 & 0xfffffeff;
-      *(undefined4 *)(iVar6 + iVar7 + 0x23c) = *(undefined4 *)(iVar6 + 0x23c + iVar7);
+      *(undefined4 *)(iVar6 + iVar8 + 0x23c) = *(undefined4 *)(iVar6 + 0x23c + iVar8);
       FUN_00452e60(&DAT_007c0dd8);
-      FUN_00452fb0(local_90);
-      FUN_00452fb0(param_1 + 0x14170);
+      FUN_00452fb0((void *)(param_1 + 0x142b8),auStack_88);
+      FUN_00452fb0((void *)(param_1 + 0x14228),(undefined4 *)(param_1 + 0x14170));
       *(undefined1 *)(param_1 + 0x14348) = 1;
       FUN_00452ed0();
       lVar3 = _DAT_008b84f8;

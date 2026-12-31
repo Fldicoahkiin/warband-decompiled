@@ -115,7 +115,8 @@ void __thiscall Terrain_gen_window::activate(Terrain_gen_window *this)
   rglString::~rglString((rglString *)&local_128);
   rglString::rglString((rglString *)&local_1c8,"_board");
                     /* try { // try from 00f79655 to 00f79659 has its CatchHandler @ 00f7ab30 */
-  rglString::operator+((rglString *)&local_128,(rglString *)(*(long *)(this + 400) + 0x318));
+  rglString::operator+
+            (&local_128,(rglString *)(*(long *)(this + 400) + 0x318),(rglString *)&local_1c8);
                     /* try { // try from 00f7965f to 00f79663 has its CatchHandler @ 00f7aae4 */
   this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00f79672 to 00f79676 has its CatchHandler @ 00f7aadf */

@@ -50,7 +50,7 @@ void FUN_1007af1d0(long *param_1,ulong param_2,undefined4 param_3,undefined4 par
     local_50 = param_1;
     if (bVar2 == 5) {
       param_2 = param_2 & 0xffffffff;
-      FUN_1008cc3d0(param_1 + 4);
+      FUN_1008cc3d0((long)(param_1 + 4));
       FUN_1007c36a0(local_50);
     }
     uVar13 = (uint)param_2 & 0xfffffffe;

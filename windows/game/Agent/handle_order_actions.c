@@ -32,6 +32,7 @@ void __fastcall FUN_004c3af0(int param_1)
   undefined4 local_1144;
   undefined4 local_1140;
   undefined4 local_10bc;
+  undefined1 local_10b8 [4276];
   undefined4 uStack_4;
   
   uStack_4 = 0x4c3afa;
@@ -117,7 +118,7 @@ void __fastcall FUN_004c3af0(int param_1)
           param_1 = local_1174;
         }
         if ((int)local_1178 < 0) {
-          uVar4 = FUN_00474670();
+          uVar4 = FUN_00474670((int)local_10b8);
           FUN_00477210(uVar4);
           FUN_0046cd40();
           local_1178 = (*(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8)) / 0x10b8 - 1;
@@ -125,7 +126,7 @@ void __fastcall FUN_004c3af0(int param_1)
 LAB_004c3da4:
         FUN_004a21d0(&local_1178,param_1 + 8);
         piVar8 = (int *)(DAT_008b829c + 4);
-        local_1170 = FUN_0040f7b0();
+        local_1170 = FUN_0040f7b0(piVar8);
         if ((int)local_1170 < *piVar8) {
           do {
             local_1160 = local_1178 * 0x10b8;

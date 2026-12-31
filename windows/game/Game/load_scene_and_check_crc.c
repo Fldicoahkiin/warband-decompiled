@@ -45,8 +45,8 @@ int __thiscall FUN_00475e90(int param_1,int *param_2,undefined4 param_3,int *par
         *(undefined1 *)(param_1 + 0x1414c) = 1;
       }
       local_540.dwFileAttributes = (DWORD)rglIO_Stream::vftable;
-      FUN_00452e40();
-      FUN_00452e40();
+      FUN_00452e40(&local_540.ftCreationTime.dwLowDateTime);
+      FUN_00452e40((undefined4 *)(local_540.cFileName + 0x78));
       local_540.cFileName[0x6c] = '\0';
       local_540.cFileName[0x70] = '\0';
       local_540.cFileName[0x71] = '\0';
@@ -74,7 +74,7 @@ int __thiscall FUN_00475e90(int param_1,int *param_2,undefined4 param_3,int *par
           if ((*param_4 == 0 && param_4[1] == 0) && (*param_5 == 0 && param_5[1] == 0)) {
 LAB_00476132:
             iVar1 = *(int *)(param_1 + 0x14148);
-            FUN_0043abc0();
+            FUN_0043abc0(&local_540.dwFileAttributes);
             return iVar1 + -1;
           }
           uVar5 = FUN_0046cc60();
@@ -83,7 +83,7 @@ LAB_00476132:
             if (((int)uVar5 == *param_5) && ((int)((ulonglong)uVar5 >> 0x20) == param_5[1]))
             goto LAB_00476132;
           }
-          FUN_0043abc0();
+          FUN_0043abc0(&local_540.dwFileAttributes);
           return -1;
         }
       }

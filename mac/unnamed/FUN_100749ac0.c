@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_100749ac0(long param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void FUN_100749ac0(long param_1,float *param_2,float *param_3,undefined8 param_4)
 
 {
   undefined *puVar1;
@@ -16,7 +16,7 @@ void FUN_100749ac0(long param_1,undefined8 param_2,undefined8 param_3,undefined8
   undefined8 uStack_90;
   undefined8 local_88;
   undefined8 uStack_80;
-  long local_78;
+  hkpBvCompressedMeshShapeTree *local_78;
   undefined8 local_70;
   undefined8 local_68;
   undefined8 local_60;
@@ -31,7 +31,7 @@ void FUN_100749ac0(long param_1,undefined8 param_2,undefined8 param_3,undefined8
   
   puVar1 = PTR____stack_chk_guard_100c10798;
   local_10 = *(long *)PTR____stack_chk_guard_100c10798;
-  local_78 = param_1 + 0x60;
+  local_78 = (hkpBvCompressedMeshShapeTree *)(param_1 + 0x60);
   local_88 = 0;
   uStack_80 = 0;
   local_98 = 0;
@@ -55,7 +55,7 @@ void FUN_100749ac0(long param_1,undefined8 param_2,undefined8 param_3,undefined8
                         (*(float *)(param_1 + 0x88) - *(float *)(param_1 + 0x78)) *
                         fRam00000001012bd258);
   local_28 = param_4;
-  FUN_10074b480(0x3f800000,local_78,param_2,param_3,&local_b8);
+  FUN_10074b480(1.0,local_78,param_2,param_3,&local_b8);
   if (*(long *)puVar1 != local_10) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();

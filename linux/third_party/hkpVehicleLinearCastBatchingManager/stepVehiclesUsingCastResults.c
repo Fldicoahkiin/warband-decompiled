@@ -14,6 +14,7 @@ hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults
   hkLifoAllocator *phVar3;
   long lVar4;
   int iVar5;
+  CollisionDetectionWheelOutput *extraout_RAX;
   long lVar6;
   ulong uVar7;
   uint uVar8;
@@ -41,7 +42,8 @@ hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults
   local_48 = *(CollisionDetectionWheelOutput **)(phVar3 + 0x18);
   if ((*(int *)(phVar3 + 0x10) < 0x600) ||
      (*(CollisionDetectionWheelOutput **)(phVar3 + 0x20) < local_48 + 0x600)) {
-    local_48 = (CollisionDetectionWheelOutput *)hkLifoAllocator::allocateFromNewSlab(phVar3,0x600);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,0x600);
+    local_48 = extraout_RAX;
   }
   else {
     *(CollisionDetectionWheelOutput **)(phVar3 + 0x18) = local_48 + 0x600;

@@ -4,8 +4,8 @@ undefined4 * __fastcall FUN_0043b8e0(undefined4 *param_1)
 
 {
   *param_1 = rglIO_Stream::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 1);
+  FUN_00452e40(param_1 + 0x29);
   *(undefined1 *)(param_1 + 0x26) = 0;
   param_1[0x27] = 0;
   param_1[0x4d] = 0;

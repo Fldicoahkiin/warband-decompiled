@@ -1,6 +1,6 @@
 // FUN_0053fe40  Windows 0x53fe40
 
-void __fastcall FUN_0053fe40(int param_1)
+int * __fastcall FUN_0053fe40(int param_1)
 
 {
   int iVar1;
@@ -25,6 +25,6 @@ void __fastcall FUN_0053fe40(int param_1)
     *(undefined4 *)(iVar1 + 4) = 0;
     *(undefined4 *)(iVar1 + 8) = 99;
   } while (iVar3 != 0);
-  return;
+  return piVar2;
 }
 

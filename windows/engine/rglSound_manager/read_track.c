@@ -15,7 +15,7 @@ void __thiscall FUN_00451fb0(int param_1,undefined4 param_2,undefined4 param_3)
     iVar3 = 0;
   }
   else {
-    FUN_00452e40();
+    FUN_00452e40((undefined4 *)(iVar3 + 0x10));
   }
   iVar1 = *(int *)(param_1 + 0x1c);
   if (iVar1 == 0) {

@@ -1,6 +1,6 @@
 // hkcdWingedEdge::findTriangleNearestOrigin(hkcdWingedEdge::Triangle*)  macOS 0x10000e250
 
-void FUN_10000e250(long param_1,float *param_2)
+float * FUN_10000e250(long param_1,float *param_2)
 
 {
   float *pfVar1;
@@ -69,7 +69,7 @@ void FUN_10000e250(long param_1,float *param_2)
     pfVar3 = pfVar8;
 LAB_10000e3d7:
     if ((iVar2 == 3) || (pfVar8 = pfVar3, !bVar9)) {
-      return;
+      return pfVar3;
     }
   } while( true );
 }

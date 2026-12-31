@@ -21,7 +21,7 @@ undefined4 * __thiscall FUN_00748610(undefined4 *param_1,int param_2)
       *(undefined4 *)((int)pvVar1 + 0x48) = *puVar2;
     }
     if (puVar2 != (undefined4 *)0x0) {
-      uVar3 = FUN_00748570();
+      uVar3 = FUN_00748570(puVar2);
       param_1[0x14] = uVar3;
       FUN_00746350(param_1[0xc]);
       return param_1;

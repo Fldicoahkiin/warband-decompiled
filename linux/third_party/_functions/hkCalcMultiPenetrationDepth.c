@@ -42,6 +42,7 @@ hkCalcMultiPenetrationDepth
   uint uVar31;
   int iVar32;
   int iVar33;
+  hkpConvexPenetrationUtil *extraout_RAX;
   undefined8 uVar34;
   hkpConvexPenetrationUtil *phVar35;
   long lVar36;
@@ -66,7 +67,8 @@ hkCalcMultiPenetrationDepth
   local_e0 = *(hkpConvexPenetrationUtil **)(phVar4 + 0x18);
   if ((*(int *)(phVar4 + 0x10) < (int)uVar31) ||
      (*(hkpConvexPenetrationUtil **)(phVar4 + 0x20) < local_e0 + (int)uVar31)) {
-    local_e0 = (hkpConvexPenetrationUtil *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar31);
+    hkLifoAllocator::allocateFromNewSlab(phVar4,uVar31);
+    local_e0 = extraout_RAX;
   }
   else {
     *(hkpConvexPenetrationUtil **)(phVar4 + 0x18) = local_e0 + (int)uVar31;

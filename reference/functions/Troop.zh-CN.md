@@ -10,7 +10,7 @@
 |---|---:|---:|---:|
 | `can_equip(Item const&) const` | [`0xedf7a0`](../../linux/game/Troop/can_equip.c) 313 |  | [`0x48b560`](../../windows/game/Troop/can_equip.c) 99 ? |
 | `can_put_item_into_equipment_slot(Item const&, int const&) const` | [`0xedf8f0`](../../linux/game/Troop/can_put_item_into_equipment_slot.c) 482 | [`0x100946cae`](../../mac/game/Troop/can_put_item_into_equipment_slot.c) 274 | [`0x4fd440`](../../windows/game/Troop/can_put_item_into_equipment_slot.c) 259 |
-| `equip_slot(int, int, unsigned long long, unsigned long long, int, int, int, bool)` | [`0xedfb10`](../../linux/game/Troop/equip_slot.c) 2,266 | [`0x100947e86`](../../mac/game/Troop/equip_slot.c) 590 | [`0x4fd5f0`](../../windows/game/Troop/equip_slot.c) 510 |
+| `equip_slot(int, int, unsigned long long, unsigned long long, int, int, int, bool)` | [`0xedfb10`](../../linux/game/Troop/equip_slot.c) 2,266 | [`0x100947e86`](../../mac/game/Troop/equip_slot.c) 590 | [`0x4fd5f0`](../../windows/game/Troop/equip_slot.c) 510 ? |
 | `equip_slots(int, int, bool, bool)` | [`0xee0470`](../../linux/game/Troop/equip_slots.c) 1,938 | [`0x100946dd8`](../../mac/game/Troop/equip_slots.c) 1,931 | [`0x502c50`](../../windows/game/Troop/equip_slots.c) 1,548 |
 | `get_plural_name() const` | [`0x1056e10`](../../linux/game/Troop/get_plural_name.c) 157 | [`0x100ae7d7a`](../../mac/game/Troop/get_plural_name.c) 239 | [`0x5427e0`](../../windows/game/Troop/get_plural_name.c) 103 |
 | `improve_weapon_proficiency(int, float)` | [`0xedf450`](../../linux/game/Troop/improve_weapon_proficiency.c) 514 | [`0x10099c4d6`](../../mac/game/Troop/improve_weapon_proficiency.c) 538 | [`0x4a5ca0`](../../windows/game/Troop/improve_weapon_proficiency.c) 247 |

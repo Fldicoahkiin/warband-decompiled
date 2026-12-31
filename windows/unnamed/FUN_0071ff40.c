@@ -1,6 +1,6 @@
 // FUN_0071ff40  Windows 0x71ff40
 
-void FUN_0071ff40(ushort *param_1,ushort *param_2,ushort param_3)
+ushort * FUN_0071ff40(ushort *param_1,ushort *param_2,ushort param_3)
 
 {
   ushort uVar1;
@@ -24,6 +24,6 @@ void FUN_0071ff40(ushort *param_1,ushort *param_2,ushort param_3)
     param_1 = param_1 + 2;
     uVar1 = *param_1;
   }
-  return;
+  return param_1;
 }
 

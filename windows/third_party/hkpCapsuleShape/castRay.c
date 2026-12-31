@@ -187,7 +187,7 @@ undefined1 * __thiscall FUN_0066b920(int param_1,undefined1 *param_2,float *para
           bVar2 = 0.0 < local_b8;
           local_20 = 0;
           local_1c = 0;
-          iVar7 = ((uint)bVar2 + 2) * 0x10;
+          iVar7 = (bVar2 + 2) * 0x10;
           local_40 = *param_3 - *(float *)(iVar7 + local_74);
           pfVar8 = (float *)(iVar7 + local_74);
           local_3c = param_3[1] - pfVar8[1];
@@ -197,8 +197,7 @@ undefined1 * __thiscall FUN_0066b920(int param_1,undefined1 *param_2,float *para
           local_2c = param_3[5] - pfVar8[1];
           local_28 = param_3[6] - pfVar8[2];
           local_24 = param_3[7] - pfVar8[3];
-          pcVar9 = (char *)FUN_0066c0e0(&local_41,*(undefined4 *)(local_74 + 0x10),&local_40,param_4
-                                       );
+          pcVar9 = (char *)FUN_0066c0e0(&local_41,*(float *)(local_74 + 0x10),&local_40,param_4);
           DVar5 = DAT_02dad244;
           if (*pcVar9 == '\0') {
             *param_2 = 0;

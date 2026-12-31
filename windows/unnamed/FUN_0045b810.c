@@ -20,7 +20,7 @@ void __thiscall FUN_0045b810(int param_1,undefined4 param_2,undefined4 *param_3)
   undefined4 local_50;
   float local_4c;
   undefined4 local_48;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   local_84 = param_1;
   puVar1 = (undefined4 *)FUN_004146c0(local_40);

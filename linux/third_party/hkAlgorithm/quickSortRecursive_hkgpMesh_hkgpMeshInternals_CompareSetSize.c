@@ -3,8 +3,8 @@
 /* void hkAlgorithm::quickSortRecursive<hkgpMesh*, hkgpMeshInternals::CompareSetSize>(hkgpMesh**,
    int, int, hkgpMeshInternals::CompareSetSize) */
 
-void hkAlgorithm::quickSortRecursive<hkgpMesh*,hkgpMeshInternals::CompareSetSize>
-               (long param_1,int param_2,int param_3)
+int hkAlgorithm::quickSortRecursive<hkgpMesh*,hkgpMeshInternals::CompareSetSize>
+              (long param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -103,7 +103,7 @@ LAB_013edc41:
 LAB_013edbf7:
   param_2 = iVar9;
   if (param_3 <= iVar9) {
-    return;
+    return iVar9;
   }
   goto LAB_013edb7a;
 LAB_013edc19:

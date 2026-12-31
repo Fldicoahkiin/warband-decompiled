@@ -3,7 +3,7 @@
 /* hkpSphereShape::castRayBundle(hkpShapeRayBundleCastInput const&, hkpShapeRayBundleCastOutput&,
    hkVector4fComparison const&) const */
 
-void __thiscall
+float __thiscall
 hkpSphereShape::castRayBundle
           (hkpSphereShape *this,hkpShapeRayBundleCastInput *param_1,
           hkpShapeRayBundleCastOutput *param_2,hkVector4fComparison *param_3)
@@ -222,7 +222,8 @@ hkpSphereShape::castRayBundle
   auVar6._8_4_ = fVar47;
   auVar6._12_4_ = fVar47;
   auVar38 = rcpps(auVar50,auVar6);
-  auVar39._0_4_ = *(uint *)param_3 & -(uint)(0.0 < auVar49._0_4_) & uVar32 & -(uint)(0.0 <= fVar36);
+  auVar39._0_4_ =
+       (float)(*(uint *)param_3 & -(uint)(0.0 < auVar49._0_4_) & uVar32 & -(uint)(0.0 <= fVar36));
   auVar39._4_4_ =
        *(uint *)(param_3 + 4) & -(uint)(0.0 < auVar49._4_4_) & uVar33 & -(uint)(0.0 <= fVar40);
   auVar39._8_4_ =
@@ -282,6 +283,6 @@ hkpSphereShape::castRayBundle
     *(int *)(puVar2 + 1) = (int)uVar3;
     *(undefined8 **)(lVar1 + 8) = puVar2 + 2;
   }
-  return;
+  return auVar39._0_4_;
 }
 

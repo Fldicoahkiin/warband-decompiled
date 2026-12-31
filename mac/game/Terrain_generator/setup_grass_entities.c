@@ -89,7 +89,7 @@ void FUN_100978048(long param_1)
           lVar12 = 0;
           puVar15 = puVar14;
           do {
-            uVar3 = FUN_100a45afc(*(undefined8 *)(param_1 + 0xf921a8),9);
+            uVar3 = FUN_100a45afc(*(long *)(param_1 + 0xf921a8),9);
             *puVar15 = uVar3;
             pvVar4 = operator_new(0x3d0);
             FUN_1008d6e5c(pvVar4);

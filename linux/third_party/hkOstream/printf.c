@@ -8,7 +8,7 @@ void hkOstream::printf(char *param_1,...)
   long *plVar1;
   code *pcVar2;
   char in_AL;
-  undefined4 uVar3;
+  ulong uVar3;
   undefined8 in_RCX;
   undefined8 in_RDX;
   char *in_RSI;
@@ -67,7 +67,7 @@ void hkOstream::printf(char *param_1,...)
   plVar1 = *(long **)(param_1 + 0x10);
   pcVar2 = *(code **)(*plVar1 + 0x30);
   uVar3 = hkString::strLen(local_27f8);
-  (*pcVar2)(plVar1,local_27f8,uVar3);
+  (*pcVar2)(plVar1,local_27f8,uVar3 & 0xffffffff);
   if (local_d0 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();

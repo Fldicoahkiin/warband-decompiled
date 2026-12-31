@@ -1,19 +1,19 @@
 // FUN_0053f720  Windows 0x53f720
 
-void __thiscall FUN_0053f720(int param_1,int param_2)
+int __thiscall FUN_0053f720(void *this,int param_1)
 
 {
   int iVar1;
   
   iVar1 = 0;
-  if (0 < param_2) {
+  if (0 < param_1) {
     do {
-      if (*(int *)(param_1 + iVar1 * 8) == -1) {
-        return;
+      if (*(int *)((int)this + iVar1 * 8) == -1) {
+        return iVar1;
       }
       iVar1 = iVar1 + 1;
-    } while (iVar1 < param_2);
+    } while (iVar1 < param_1);
   }
-  return;
+  return iVar1;
 }
 

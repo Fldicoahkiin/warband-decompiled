@@ -2,17 +2,15 @@
 
 /* hkTypeManager::Type::isEqual(hkTypeManager::Type const*) const */
 
-undefined8 hkTypeManager::Type::isEqual(Type *param_1)
+undefined8 hkTypeManager::Type::isEqual(void *result,Type *this,Type *param_3)
 
 {
   undefined8 uVar1;
-  Type *in_RDX;
-  Type *in_RSI;
   
-  if (in_RSI == param_1) {
+  if (this == result) {
     return 1;
   }
-  uVar1 = _isEqual(param_1,in_RSI,in_RDX);
+  uVar1 = _isEqual(result,this,param_3);
   return uVar1;
 }
 

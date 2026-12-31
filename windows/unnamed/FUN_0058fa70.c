@@ -1,6 +1,6 @@
 // FUN_0058fa70  Windows 0x58fa70
 
-void FUN_0058fa70(void)
+undefined4 * FUN_0058fa70(void)
 
 {
   undefined4 *puVar1;
@@ -25,6 +25,6 @@ void FUN_0058fa70(void)
   *(undefined1 *)(puVar1 + 0xb) = 1;
   *(undefined1 *)((int)puVar1 + 0x2d) = 0;
   ExceptionList = local_10;
-  return;
+  return puVar1;
 }
 

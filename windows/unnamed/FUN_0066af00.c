@@ -19,9 +19,11 @@ int __fastcall FUN_0066af00(int param_1)
     do {
       iVar2 = *(int *)(param_1 + 8);
       piVar1 = (int *)(iVar4 + *(int *)(param_1 + 0x14));
-      pcVar3 = (char *)FUN_00683e60((int)&uStack_4 + 3,*piVar1 * 0x10 + iVar2,
-                                    *(int *)(iVar4 + 4 + *(int *)(param_1 + 0x14)) * 0x10 + iVar2,
-                                    piVar1[2] * 0x10 + iVar2,_DAT_00867490);
+      pcVar3 = (char *)FUN_00683e60((undefined1 *)((int)&uStack_4 + 3),
+                                    (float *)(*piVar1 * 0x10 + iVar2),
+                                    (float *)(*(int *)(iVar4 + 4 + *(int *)(param_1 + 0x14)) * 0x10
+                                             + iVar2),(float *)(piVar1[2] * 0x10 + iVar2),
+                                    _DAT_00867490);
       if (*pcVar3 == '\0') {
         return iVar5;
       }

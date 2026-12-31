@@ -34,7 +34,7 @@ void __thiscall Credits_window::create_window(Credits_window *this)
     *(int *)(this + 0x170) = iVar4;
     rglString::rglString(local_c8,"_presentation");
                     /* try { // try from 00fa3de1 to 00fa3de5 has its CatchHandler @ 00fa4051 */
-    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99));
+    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99),local_c8);
                     /* try { // try from 00fa3deb to 00fa3def has its CatchHandler @ 00fa4053 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa3df9 to 00fa3dfd has its CatchHandler @ 00fa4047 */

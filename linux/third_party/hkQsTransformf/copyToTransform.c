@@ -2,10 +2,9 @@
 
 /* hkQsTransformf::copyToTransform(hkTransformf&) const */
 
-void hkQsTransformf::copyToTransform(hkTransformf *param_1)
+void __thiscall hkQsTransformf::copyToTransform(hkQsTransformf *this,hkTransformf *param_1)
 
 {
-  float *in_RSI;
   hkRotationf ahStack_e8 [48];
   float fStack_b8;
   float fStack_b4;
@@ -34,11 +33,11 @@ void hkQsTransformf::copyToTransform(hkTransformf *param_1)
   undefined8 uStack_28;
   undefined8 uStack_20;
   
-  hkRotationf::set(ahStack_e8,(hkQuaternionf *)(param_1 + 0x10));
-  fStack_98 = *(float *)(param_1 + 0x20);
-  fStack_94 = *(float *)(param_1 + 0x24);
-  fStack_90 = *(float *)(param_1 + 0x28);
-  fStack_8c = *(float *)(param_1 + 0x2c);
+  hkRotationf::set(ahStack_e8,(hkQuaternionf *)(this + 0x10));
+  fStack_98 = *(float *)(this + 0x20);
+  fStack_94 = *(float *)(this + 0x24);
+  fStack_90 = *(float *)(this + 0x28);
+  fStack_8c = *(float *)(this + 0x2c);
   fStack_b8 = fStack_98 * (float)0x3f800000;
   fStack_b4 = fStack_94 * (float)0;
   fStack_b0 = fStack_90 * (float)0;
@@ -58,9 +57,9 @@ void hkQsTransformf::copyToTransform(hkTransformf *param_1)
   uStack_40 = uStack_70;
   uStack_38 = uStack_68;
   uStack_30 = uStack_60;
-  uStack_28 = *(undefined8 *)param_1;
-  uStack_20 = *(undefined8 *)(param_1 + 8);
-  hkTransformf::get4x4ColumnMajor((hkTransformf *)&uStack_58,in_RSI);
+  uStack_28 = *(undefined8 *)this;
+  uStack_20 = *(undefined8 *)(this + 8);
+  hkTransformf::get4x4ColumnMajor((hkTransformf *)&uStack_58,(float *)param_1);
   return;
 }
 

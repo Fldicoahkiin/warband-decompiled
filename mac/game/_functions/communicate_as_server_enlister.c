@@ -323,7 +323,7 @@ LAB_1008e4bd8:
               if (bVar3) {
                 DAT_10145c290 = 0;
               }
-              FUN_100ab1754(local_298,local_d0);
+              FUN_100ab1754(local_298,(long)local_d0);
               pcVar18 = DAT_103839530;
               if (DAT_10383953c != 0) {
                 iVar9 = _strcmp(DAT_103839530,"Napoleonic Wars");

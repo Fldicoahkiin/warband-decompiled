@@ -136,7 +136,7 @@ void FUN_005c0f80(void)
   pcStack_30 = (char *)0x5c121a;
   FUN_00599640();
   pcStack_30 = (char *)0x5c1224;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   pcStack_30 = (char *)0x5c122e;
   FUN_005be830();
   pcStack_30 = (char *)0x5c1238;

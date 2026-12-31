@@ -19,12 +19,13 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   undefined4 uVar11;
   int iVar12;
   undefined4 *puVar13;
-  int *piVar14;
-  int iVar15;
-  code *pcVar16;
-  float10 fVar17;
-  char *pcVar18;
+  void *pvVar14;
+  int *piVar15;
+  int iVar16;
+  code *pcVar17;
+  float10 fVar18;
   char *pcVar19;
+  char *pcVar20;
   float fStack_33c;
   float fStack_334;
   float fStack_30c;
@@ -51,7 +52,7 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   *param_1 = hkpWorld::vftable;
   *(undefined2 *)((int)param_1 + 6) = 1;
   param_1[0xc] = 0x80000000;
-  iVar15 = 0;
+  iVar16 = 0;
   param_1[10] = 0;
   param_1[0xb] = 0;
   param_1[0xd] = 0;
@@ -153,19 +154,19 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   param_1[0xc9] = *(undefined4 *)(param_2 + 100);
   if (param_3 != 0xecb8) {
     FUN_00651c90(auStack_210,0x200);
-    pcVar19 = "]. **";
-    pcVar18 = "], used with code built with [";
+    pcVar20 = "]. **";
+    pcVar19 = "], used with code built with [";
     uVar11 = 0xecb8;
     FUN_00651600("** Havok libs built with version [");
     FUN_006516c0(uVar11);
-    FUN_00651600(pcVar18);
-    FUN_00651710(param_3);
     FUN_00651600(pcVar19);
+    FUN_00651710(param_3);
+    FUN_00651600(pcVar20);
     iVar12 = (**(code **)(*DAT_02dad2d0 + 0xc))
                        (3,0x53c94b42,auStack_210,".\\World\\hkpWorld.cpp",0xbc2);
     if (iVar12 != 0) {
-      pcVar16 = (code *)swi(3);
-      puVar13 = (undefined4 *)(*pcVar16)();
+      pcVar17 = (code *)swi(3);
+      puVar13 = (undefined4 *)(*pcVar17)();
       return puVar13;
     }
     FUN_00651520();
@@ -197,14 +198,14 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   param_1[0xb7] = 0;
   param_1[0xb8] = 0;
   *(undefined1 *)((int)param_1 + 0x2f7) = uVar4;
-  fVar17 = (float10)FUN_00623ff0();
-  fVar2 = (float)fVar17;
+  fVar18 = (float10)FUN_00623ff0();
+  fVar2 = (float)fVar18;
   if (fVar2 == 0.0) {
     fVar2 = 9.81;
   }
   fStack_304 = fVar2 * 0.1;
   do {
-    switch(iVar15) {
+    switch(iVar16) {
     case 0:
     case 1:
       fStack_334 = 1.1920929e-07;
@@ -227,7 +228,7 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
       fStack_33c = 0.4;
     }
     fStack_334 = fStack_334 * fVar2;
-    pfVar1 = (float *)(param_1 + iVar15 * 7 + 0x8d);
+    pfVar1 = (float *)(param_1 + iVar16 * 7 + 0x8d);
     pfVar1[2] = 1.0 - (float)param_1[0xbc] * 0.016 * ((fStack_33c * fVar2) / fStack_334);
     *pfVar1 = 1.0 / fStack_334;
     pfVar1[1] = 1.0 / (fStack_334 * fStack_304);
@@ -238,18 +239,18 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
       fStack_33c = ((float)param_1[0xbc] * 0.016) / fStack_33c;
     }
     pfVar1[3] = fStack_33c;
-    iVar15 = iVar15 + 1;
+    iVar16 = iVar16 + 1;
     fVar3 = *(float *)(param_2 + 0xa4);
     pfVar1[4] = fVar3 * fVar3;
     pfVar1[5] = fVar3 * 4.0 * fVar3 * 4.0;
     fStack_300 = (fVar3 + fVar3) * (fVar3 + fVar3);
     *(short *)(pfVar1 + 6) = (short)((uint)fStack_300 >> 0x10);
     *(short *)((int)pfVar1 + 0x1a) = (short)((uint)(fVar3 * 8.0 * fVar3 * 8.0) >> 0x10);
-  } while (iVar15 < 6);
-  iVar15 = *(int *)(param_2 + 0x6c);
-  param_1[0x14] = iVar15;
-  if (iVar15 != 0) {
-    FUN_00644790();
+  } while (iVar16 < 6);
+  iVar16 = *(int *)(param_2 + 0x6c);
+  param_1[0x14] = iVar16;
+  if (iVar16 != 0) {
+    FUN_00644790(iVar16);
   }
   cVar5 = *(char *)(param_2 + 0xca);
   *(char *)(param_1 + 0x31) = cVar5;
@@ -258,7 +259,7 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   if ((cVar5 == '\0') && (cVar6 != '\0')) {
     *(undefined1 *)((int)param_1 + 0xd1) = 0;
   }
-  pcVar16 = TlsGetValue_exref;
+  pcVar17 = TlsGetValue_exref;
   *(undefined1 *)(param_1 + 0x2b) = *(undefined1 *)(param_2 + 0xd0);
   pvVar10 = TlsGetValue(DAT_02dad240);
   puVar13 = *(undefined4 **)((int)pvVar10 + 0x88);
@@ -276,21 +277,21 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
     uVar11 = FUN_0077abd0();
   }
   param_1[0x18] = uVar11;
-  TlsGetValue(DAT_02dad240);
-  puVar13 = (undefined4 *)FUN_00645ab0(0xc,4);
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  puVar13 = (undefined4 *)FUN_00645ab0(pvVar10,0xc,4);
   *(undefined2 *)(puVar13 + 1) = 0xc;
   *(undefined2 *)((int)puVar13 + 6) = 1;
   puVar13[2] = hkpBroadPhaseListener::vftable;
   *puVar13 = hkpPhantomBroadPhaseListener::vftable;
   puVar13[2] = hkpPhantomBroadPhaseListener::vftable;
   param_1[0x19] = puVar13;
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0x10,4);
-  *(undefined2 *)(iVar15 + 4) = 0x10;
-  uVar11 = FUN_006d2a80(param_1);
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  pvVar14 = (void *)FUN_00645ab0(pvVar10,0x10,4);
+  *(undefined2 *)((int)pvVar14 + 4) = 0x10;
+  uVar11 = FUN_006d2a80(pvVar14,param_1);
   param_1[0x1a] = uVar11;
-  TlsGetValue(DAT_02dad240);
-  puVar13 = (undefined4 *)FUN_00645ab0(0xc,4);
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  puVar13 = (undefined4 *)FUN_00645ab0(pvVar10,0xc,4);
   *(undefined2 *)(puVar13 + 1) = 0xc;
   *(undefined2 *)((int)puVar13 + 6) = 1;
   puVar13[2] = hkpBroadPhaseListener::vftable;
@@ -298,83 +299,84 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
   puVar13[2] = hkpBroadPhaseBorderListener::vftable;
   param_1[0x1b] = puVar13;
   if (param_1[0x19] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x19] + 8;
+    iVar16 = param_1[0x19] + 8;
   }
-  *(int *)(param_1[0x18] + 0x28) = iVar15;
+  *(int *)(param_1[0x18] + 0x28) = iVar16;
   if (param_1[0x19] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x19] + 8;
+    iVar16 = param_1[0x19] + 8;
   }
-  *(int *)(param_1[0x18] + 0x44) = iVar15;
+  *(int *)(param_1[0x18] + 0x44) = iVar16;
   if (param_1[0x19] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x19] + 8;
+    iVar16 = param_1[0x19] + 8;
   }
-  *(int *)(param_1[0x18] + 0x48) = iVar15;
+  *(int *)(param_1[0x18] + 0x48) = iVar16;
   if (param_1[0x1a] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1a] + 8;
+    iVar16 = param_1[0x1a] + 8;
   }
-  *(int *)(param_1[0x18] + 0x24) = iVar15;
+  *(int *)(param_1[0x18] + 0x24) = iVar16;
   if (param_1[0x1b] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1b] + 8;
+    iVar16 = param_1[0x1b] + 8;
   }
-  *(int *)(param_1[0x18] + 0x2c) = iVar15;
+  *(int *)(param_1[0x18] + 0x2c) = iVar16;
   if (param_1[0x1b] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1b] + 8;
+    iVar16 = param_1[0x1b] + 8;
   }
-  *(int *)(param_1[0x18] + 100) = iVar15;
+  *(int *)(param_1[0x18] + 100) = iVar16;
   if (param_1[0x1b] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1b] + 8;
+    iVar16 = param_1[0x1b] + 8;
   }
-  *(int *)(param_1[0x18] + 0x4c) = iVar15;
+  *(int *)(param_1[0x18] + 0x4c) = iVar16;
   if (param_1[0x1b] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1b] + 8;
+    iVar16 = param_1[0x1b] + 8;
   }
-  *(int *)(param_1[0x18] + 0x68) = iVar15;
+  *(int *)(param_1[0x18] + 0x68) = iVar16;
   if (param_1[0x1b] == 0) {
-    iVar15 = 0;
+    iVar16 = 0;
   }
   else {
-    iVar15 = param_1[0x1b] + 8;
+    iVar16 = param_1[0x1b] + 8;
   }
-  *(int *)(param_1[0x18] + 0x6c) = iVar15;
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0xc,0x23);
-  *(undefined2 *)(iVar15 + 4) = 0xc;
-  uVar11 = FUN_006cecc0(param_1);
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0x1e50,0x28);
-  *(undefined2 *)(iVar15 + 4) = 0x1e50;
-  uVar11 = FUN_0068a380(FUN_0069f7c0,uVar11);
+  *(int *)(param_1[0x18] + 0x6c) = iVar16;
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  pvVar14 = (void *)FUN_00645ab0(pvVar10,0xc,0x23);
+  *(undefined2 *)((int)pvVar14 + 4) = 0xc;
+  puVar13 = (undefined4 *)FUN_006cecc0(pvVar14,param_1);
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  iVar16 = FUN_00645ab0(pvVar10,0x1e50,0x28);
+  *(undefined2 *)(iVar16 + 4) = 0x1e50;
+  uVar11 = FUN_0068a380(FUN_0069f7c0,puVar13);
   param_1[0x1f] = uVar11;
-  FUN_00644830();
-  if (*(int *)(param_2 + 0x58) == 0) {
-    TlsGetValue(DAT_02dad240);
-    puVar13 = (undefined4 *)FUN_00645ab0(0x30,0x28);
+  FUN_00644830(puVar13);
+  iVar16 = *(int *)(param_2 + 0x58);
+  if (iVar16 == 0) {
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    puVar13 = (undefined4 *)FUN_00645ab0(pvVar10,0x30,0x28);
     *(undefined2 *)(puVar13 + 1) = 0x30;
-    FUN_0067bd90();
+    FUN_0067bd90(puVar13);
     *puVar13 = hkpNullCollisionFilter::vftable;
     puVar13[2] = hkpNullCollisionFilter::vftable;
     puVar13[3] = hkpNullCollisionFilter::vftable;
@@ -382,40 +384,41 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
     puVar13[5] = hkpNullCollisionFilter::vftable;
     puVar13[8] = 1;
     param_1[0x1e] = puVar13;
-    pcVar16 = TlsGetValue_exref;
+    pcVar17 = TlsGetValue_exref;
   }
   else {
-    param_1[0x1e] = *(int *)(param_2 + 0x58);
-    FUN_00644790();
+    param_1[0x1e] = iVar16;
+    FUN_00644790(iVar16);
   }
-  if (*(int *)(param_2 + 0x5c) == 0) {
-    (*pcVar16)(DAT_02dad240);
-    puVar13 = (undefined4 *)FUN_00645ab0(8,0x28);
+  iVar16 = *(int *)(param_2 + 0x5c);
+  if (iVar16 == 0) {
+    pvVar14 = (void *)(*pcVar17)(DAT_02dad240);
+    puVar13 = (undefined4 *)FUN_00645ab0(pvVar14,8,0x28);
     *(undefined2 *)(puVar13 + 1) = 8;
     *(undefined2 *)((int)puVar13 + 6) = 1;
     *puVar13 = hkpDefaultConvexListFilter::vftable;
     param_1[0x20] = puVar13;
   }
   else {
-    param_1[0x20] = *(int *)(param_2 + 0x5c);
-    FUN_00644790();
+    param_1[0x20] = iVar16;
+    FUN_00644790(iVar16);
   }
-  iVar15 = (*pcVar16)(DAT_02dad240);
-  piVar14 = *(int **)(iVar15 + 0x68);
-  if (piVar14 == (int *)0x0) {
-    piVar14 = (int *)FUN_00645580(6,0x20);
+  iVar16 = (*pcVar17)(DAT_02dad240);
+  piVar15 = *(int **)(iVar16 + 0x68);
+  if (piVar15 == (int *)0x0) {
+    piVar15 = (int *)FUN_00645580(6,0x20);
   }
   else {
-    *(int *)(iVar15 + 0x6c) = *(int *)(iVar15 + 0x6c) + -1;
-    *(int *)(iVar15 + 0x68) = *piVar14;
+    *(int *)(iVar16 + 0x6c) = *(int *)(iVar16 + 0x6c) + -1;
+    *(int *)(iVar16 + 0x68) = *piVar15;
   }
-  param_1[0x1d] = piVar14;
-  *piVar14 = param_1[0x1f];
-  piVar14[1] = *(int *)(param_2 + 0x54);
-  piVar14[2] = param_1[0x1e];
-  piVar14[3] = param_1[0x20];
+  param_1[0x1d] = piVar15;
+  *piVar15 = param_1[0x1f];
+  piVar15[1] = *(int *)(param_2 + 0x54);
+  piVar15[2] = param_1[0x1e];
+  piVar15[3] = param_1[0x20];
   *(undefined1 *)(param_1 + 0xcc) = *(undefined1 *)(param_2 + 0x74);
-  *(undefined1 *)((int)piVar14 + 0x69) = *(undefined1 *)(param_2 + 0x75);
+  *(undefined1 *)((int)piVar15 + 0x69) = *(undefined1 *)(param_2 + 0x75);
   pvVar10 = TlsGetValue(DAT_02dad240);
   puVar13 = *(undefined4 **)((int)pvVar10 + 0x40);
   if (puVar13 == (undefined4 *)0x0) {
@@ -432,55 +435,55 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
     puVar13[1] = 0x14;
     *puVar13 = 0x3c23d70a;
   }
-  piVar14[0x1b] = (int)puVar13;
+  piVar15[0x1b] = (int)puVar13;
   *puVar13 = *(undefined4 *)(param_2 + 0x98);
-  *(undefined4 *)(piVar14[0x1b] + 4) = *(undefined4 *)(param_2 + 0x9c);
+  *(undefined4 *)(piVar15[0x1b] + 4) = *(undefined4 *)(param_2 + 0x9c);
   uVar4 = *(undefined1 *)(param_2 + 0x95);
-  piVar14[0x18] = *piVar14 + 0x1c60;
-  *(undefined1 *)(piVar14 + 0x1a) = uVar4;
-  piVar14[4] = 0;
-  piVar14[0x14] = 0;
-  piVar14[0x15] = 0;
-  piVar14[0x16] = 0;
-  piVar14[0x17] = 0;
-  pfVar1 = (float *)(piVar14 + 8);
+  piVar15[0x18] = *piVar15 + 0x1c60;
+  *(undefined1 *)(piVar15 + 0x1a) = uVar4;
+  piVar15[4] = 0;
+  piVar15[0x14] = 0;
+  piVar15[0x15] = 0;
+  piVar15[0x16] = 0;
+  piVar15[0x17] = 0;
+  pfVar1 = (float *)(piVar15 + 8);
   fVar7 = *(float *)(param_2 + 0x40) - *(float *)(param_2 + 0x30);
   fVar8 = *(float *)(param_2 + 0x44) - *(float *)(param_2 + 0x34);
   fVar9 = *(float *)(param_2 + 0x48) - *(float *)(param_2 + 0x38);
   fVar2 = *(float *)(param_2 + 0x4c);
   fVar3 = *(float *)(param_2 + 0x3c);
-  piVar14[0x10] = (int)((1.0 / fVar7) * 2.1473526e+09);
-  piVar14[0x11] = (int)((1.0 / fVar8) * 2.1473526e+09);
-  piVar14[0x12] = (int)((1.0 / fVar9) * 2.1473526e+09);
-  piVar14[0x13] = 0;
+  piVar15[0x10] = (int)((1.0 / fVar7) * 2.1473526e+09);
+  piVar15[0x11] = (int)((1.0 / fVar8) * 2.1473526e+09);
+  piVar15[0x12] = (int)((1.0 / fVar9) * 2.1473526e+09);
+  piVar15[0x13] = 0;
   *pfVar1 = -*(float *)(param_2 + 0x30);
-  piVar14[9] = (int)-*(float *)(param_2 + 0x34);
-  piVar14[10] = (int)-*(float *)(param_2 + 0x38);
-  piVar14[0xb] = (int)-*(float *)(param_2 + 0x3c);
-  piVar14[0xc] = (int)(fVar7 * 4.656897e-10 + *pfVar1);
-  piVar14[0xd] = (int)((float)piVar14[9] + fVar8 * 4.656897e-10);
-  piVar14[0xe] = (int)((float)piVar14[10] + fVar9 * 4.656897e-10);
-  piVar14[0xf] = (int)((float)piVar14[0xb] + (fVar2 - fVar3) * 4.656897e-10);
-  piVar14[0x13] = 0;
-  piVar14[0xb] = 0;
-  piVar14[0xf] = 0;
-  (**(code **)(*(int *)param_1[0x15] + 0x70))(pfVar1,piVar14 + 0xc,piVar14 + 0x10);
+  piVar15[9] = (int)-*(float *)(param_2 + 0x34);
+  piVar15[10] = (int)-*(float *)(param_2 + 0x38);
+  piVar15[0xb] = (int)-*(float *)(param_2 + 0x3c);
+  piVar15[0xc] = (int)(fVar7 * 4.656897e-10 + *pfVar1);
+  piVar15[0xd] = (int)((float)piVar15[9] + fVar8 * 4.656897e-10);
+  piVar15[0xe] = (int)((float)piVar15[10] + fVar9 * 4.656897e-10);
+  piVar15[0xf] = (int)((float)piVar15[0xb] + (fVar2 - fVar3) * 4.656897e-10);
+  piVar15[0x13] = 0;
+  piVar15[0xb] = 0;
+  piVar15[0xf] = 0;
+  (**(code **)(*(int *)param_1[0x15] + 0x70))(pfVar1,piVar15 + 0xc,piVar15 + 0x10);
   FUN_006a5040(param_1);
   if (DAT_02db0d70 != '\0') {
     *(undefined1 *)(param_2 + 0xc9) = 3;
   }
   param_1[0x2c] = 0;
-  iVar15 = (int)*(char *)(param_2 + 0xc9);
-  param_1[0x39] = iVar15;
-  if (iVar15 == 1) {
-    TlsGetValue(DAT_02dad240);
-    iVar15 = FUN_00645ab0(0x2c,0x16);
-    *(undefined2 *)(iVar15 + 4) = 0x2c;
-    uVar11 = FUN_006ba910(param_1);
+  iVar16 = (int)*(char *)(param_2 + 0xc9);
+  param_1[0x39] = iVar16;
+  if (iVar16 == 1) {
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    pvVar14 = (void *)FUN_00645ab0(pvVar10,0x2c,0x16);
+    *(undefined2 *)((int)pvVar14 + 4) = 0x2c;
+    uVar11 = FUN_006ba910(pvVar14,param_1);
   }
   else {
-    if (iVar15 != 2) {
-      if (iVar15 == 3) {
+    if (iVar16 != 2) {
+      if (iVar16 == 3) {
         pvVar10 = TlsGetValue(DAT_02dad240);
         puVar13 = *(undefined4 **)((int)pvVar10 + 0x50);
         if (puVar13 == (undefined4 *)0x0) {
@@ -513,18 +516,18 @@ undefined4 * __thiscall FUN_006a7d10(undefined4 *param_1,int param_2,int param_3
           uVar11 = FUN_0064e0a0(4000,1);
         }
         param_1[0x30] = uVar11;
-        TlsGetValue(DAT_02dad240);
-        iVar15 = FUN_00645ab0(0x180,0x16);
-        *(undefined2 *)(iVar15 + 4) = 0x180;
+        pvVar10 = TlsGetValue(DAT_02dad240);
+        iVar16 = FUN_00645ab0(pvVar10,0x180,0x16);
+        *(undefined2 *)(iVar16 + 4) = 0x180;
         uVar11 = FUN_006cb1c0(param_1);
         param_1[2] = uVar11;
         param_1[0x2c] = *(undefined4 *)(param_2 + 0xcc);
       }
       goto LAB_006a8941;
     }
-    TlsGetValue(DAT_02dad240);
-    iVar15 = FUN_00645ab0(0x50,0x16);
-    *(undefined2 *)(iVar15 + 4) = 0x50;
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    iVar16 = FUN_00645ab0(pvVar10,0x50,0x16);
+    *(undefined2 *)(iVar16 + 4) = 0x50;
     uVar11 = FUN_0071bf30(param_1);
   }
   param_1[2] = uVar11;
@@ -546,8 +549,8 @@ LAB_006a8941:
   }
   param_1[0x2f] = uVar11;
   *(undefined4 *)(param_1[2] + 0x24) = *(undefined4 *)(param_2 + 0xd4);
-  fVar17 = (float10)FUN_00623ff0();
-  fStack_30c = (float)fVar17;
+  fVar18 = (float10)FUN_00623ff0();
+  fStack_30c = (float)fVar18;
   if (fStack_30c == 0.0) {
     fStack_30c = 9.81;
   }
@@ -572,36 +575,36 @@ LAB_006a8941:
   uStack_2e6 = 5;
   FUN_00689890(&fStack_30c);
   *(int *)(param_1[0x1d] + 0x60) = param_1[0x1f] + 0x1c60;
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0x6c,0x32);
-  *(undefined2 *)(iVar15 + 4) = 0x6c;
-  iVar15 = FUN_006d1eb0(param_1);
-  param_1[8] = iVar15;
-  *(undefined2 *)(iVar15 + 0x20) = 0xffff;
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  pvVar14 = (void *)FUN_00645ab0(pvVar10,0x6c,0x32);
+  *(undefined2 *)((int)pvVar14 + 4) = 0x6c;
+  iVar16 = FUN_006d1eb0(pvVar14,param_1);
+  param_1[8] = iVar16;
+  *(undefined2 *)(iVar16 + 0x20) = 0xffff;
   *(byte *)(param_1[8] + 0x26) = *(byte *)(param_1[8] + 0x26) & 0xf3;
   *(byte *)(param_1[8] + 0x26) = *(byte *)(param_1[8] + 0x26) & 0xfc;
   if (*(char *)(param_1 + 0x31) == '\0') {
-    TlsGetValue(DAT_02dad240);
-    iVar15 = FUN_00645ab0(0x6c,0x32);
-    *(undefined2 *)(iVar15 + 4) = 0x6c;
-    iVar15 = FUN_006d1eb0(param_1);
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    pvVar14 = (void *)FUN_00645ab0(pvVar10,0x6c,0x32);
+    *(undefined2 *)((int)pvVar14 + 4) = 0x6c;
+    iVar16 = FUN_006d1eb0(pvVar14,param_1);
     if (param_1[0xb] == (param_1[0xc] & 0x3fffffff)) {
       FUN_00645410(param_1 + 10,4);
     }
-    *(int *)(param_1[10] + param_1[0xb] * 4) = iVar15;
+    *(int *)(param_1[10] + param_1[0xb] * 4) = iVar16;
     param_1[0xb] = param_1[0xb] + 1;
-    *(undefined2 *)(iVar15 + 0x20) = 0;
+    *(undefined2 *)(iVar16 + 0x20) = 0;
   }
   FUN_006b0120();
   uStack_250 = 0;
   uStack_22c = 5;
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0x220,0x2d);
-  *(undefined2 *)(iVar15 + 4) = 0x220;
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  iVar16 = FUN_00645ab0(pvVar10,0x220,0x2d);
+  *(undefined2 *)(iVar16 + 4) = 0x220;
   uVar11 = FUN_006af6d0(auStack_2e0);
   param_1[9] = uVar11;
   FUN_006a5240(uVar11,1);
-  FUN_00644830();
+  FUN_00644830((undefined4 *)param_1[9]);
   param_1[0x70] = 0;
   param_1[0x71] = 0x3c888889;
   param_1[0x72] = 0x3c888889;
@@ -611,25 +614,25 @@ LAB_006a8941:
     param_1[0x6b] = 0;
   }
   else {
-    TlsGetValue(DAT_02dad240);
-    iVar15 = FUN_00645ab0(0x44,0xd);
-    *(undefined2 *)(iVar15 + 4) = 0x44;
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    iVar16 = FUN_00645ab0(pvVar10,0x44,0xd);
+    *(undefined2 *)(iVar16 + 4) = 0x44;
     uVar11 = FUN_006d24b0(param_1,(int)*(char *)(param_2 + 0x28),*(undefined1 *)(param_2 + 0x29));
     param_1[0x6b] = uVar11;
   }
-  TlsGetValue(DAT_02dad240);
-  iVar15 = FUN_00645ab0(0x10,0x16);
-  *(undefined2 *)(iVar15 + 4) = 0x10;
-  piVar14 = (int *)FUN_006d1fa0();
-  param_1[0x13] = piVar14;
-  (**(code **)(*piVar14 + 0xc))(param_1);
+  pvVar10 = TlsGetValue(DAT_02dad240);
+  puVar13 = (undefined4 *)FUN_00645ab0(pvVar10,0x10,0x16);
+  *(undefined2 *)(puVar13 + 1) = 0x10;
+  piVar15 = (int *)FUN_006d1fa0(puVar13);
+  param_1[0x13] = piVar15;
+  (**(code **)(*piVar15 + 0xc))(param_1);
   if (*(char *)(param_2 + 0x50) == '\0') {
     param_1[0x16] = 0;
   }
   else {
-    TlsGetValue(DAT_02dad240);
-    iVar15 = FUN_00645ab0(0x1c,0x28);
-    *(undefined2 *)(iVar15 + 4) = 0x1c;
+    pvVar10 = TlsGetValue(DAT_02dad240);
+    iVar16 = FUN_00645ab0(pvVar10,0x1c,0x28);
+    *(undefined2 *)(iVar16 + 4) = 0x1c;
     uVar11 = FUN_006d0b90(param_1,0);
     param_1[0x16] = uVar11;
     *(undefined1 *)(param_1 + 0x17) = *(undefined1 *)(param_2 + 0x51);

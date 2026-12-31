@@ -7,8 +7,7 @@ void FUN_005768a0(char param_1,int param_2)
   
   if (param_1 != '\0') {
     pFVar1 = (FILE *)FUN_004dd0c0("rgl_config.txt",&DAT_007c154c);
-    if ((pFVar1 != (FILE *)0x0) ||
-       (pFVar1 = (FILE *)FUN_004dd220("rgl_config.txt",&DAT_007c154c), pFVar1 != (FILE *)0x0)) {
+    if ((pFVar1 != (FILE *)0x0) || (pFVar1 = (FILE *)FUN_004dd220(), pFVar1 != (FILE *)0x0)) {
       FUN_004162f0(pFVar1);
       _fclose(pFVar1);
     }

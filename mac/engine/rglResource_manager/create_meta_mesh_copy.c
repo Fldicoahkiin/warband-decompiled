@@ -1,6 +1,6 @@
 // rglResource_manager::create_meta_mesh_copy(rglString const&, bool)  macOS 0x100a5dafc
 
-void * FUN_100a5dafc(undefined8 param_1,undefined4 param_2)
+void * FUN_100a5dafc(long param_1,undefined4 param_2)
 
 {
   long *plVar1;
@@ -36,7 +36,7 @@ void * FUN_100a5dafc(undefined8 param_1,undefined4 param_2)
   undefined1 *local_160;
   undefined8 local_158;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   char ****local_c8;
   uint local_bc;
   char ***local_b8 [16];

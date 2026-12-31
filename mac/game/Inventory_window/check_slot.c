@@ -192,11 +192,12 @@ LAB_1009cd6ef:
       FUN_1009ce286(param_1,param_3,param_4,*(undefined1 *)(param_1 + 0xf98),
                     *(undefined4 *)(param_1 + 0xf9c));
       if (*(int *)(param_1 + 8) == 2) {
+        iVar4 = *(int *)(param_1 + 4000);
         if (param_3 == 1) {
-          if (*(int *)(param_1 + 4000) != 1) {
+          if (iVar4 != 1) {
 LAB_1009cdc28:
             if (*(char *)(param_1 + 0xf98) == '\0') {
-              local_1d4 = FUN_1009ce312(param_1,param_1 + 0xf90);
+              local_1d4 = FUN_1009ce312(param_1,param_1 + 0xf90,iVar4);
               bVar19 = *(char *)(param_1 + 0xf98) == '\0';
             }
             else {
@@ -216,7 +217,7 @@ LAB_1009cdc28:
                           *(undefined1 *)(param_1 + 0xf98));
           }
         }
-        else if (*(int *)(param_1 + 4000) == 1) goto LAB_1009cdc28;
+        else if (iVar4 == 1) goto LAB_1009cdc28;
       }
       *(undefined8 *)param_2 = *(undefined8 *)(param_1 + 0xf90);
       if ((int)param_3 < 2) {

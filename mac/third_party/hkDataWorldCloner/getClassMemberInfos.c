@@ -47,7 +47,7 @@ void FUN_10084a8c0(undefined8 param_1,long *param_2,undefined8 *param_3,undefine
   if (0 < iVar1) {
     iVar1 = 0;
     do {
-      piVar2 = (int *)FUN_100851060(*(undefined8 *)(local_40 + lVar6));
+      piVar2 = (int *)FUN_100851060(*(long *)(local_40 + lVar6));
       if (*piVar2 == 6) {
         uVar3 = FUN_100851050(piVar2);
         FUN_10084a4a0(param_1,uVar3);

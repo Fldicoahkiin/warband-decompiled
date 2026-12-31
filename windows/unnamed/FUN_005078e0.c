@@ -14,7 +14,7 @@ void FUN_005078e0(int *param_1,int param_2,undefined4 param_3,undefined4 param_4
     FUN_005037b0(param_3);
     return;
   }
-  FUN_00506900(param_3,param_4,param_2);
+  FUN_00506900(&DAT_02d54830,param_3,param_4,param_2);
   return;
 }
 

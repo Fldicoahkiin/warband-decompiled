@@ -2,7 +2,7 @@
 
 /* hkRotationd::isOrthonormal(double) const */
 
-bool hkRotationd::isOrthonormal(double param_1)
+bool __thiscall hkRotationd::isOrthonormal(hkRotationd *this,double param_1)
 
 {
   undefined1 auVar1 [16];
@@ -18,28 +18,28 @@ bool hkRotationd::isOrthonormal(double param_1)
   int iVar11;
   undefined4 in_EDX;
   uint uVar12;
-  double *in_RDI;
   bool bVar13;
   undefined1 auVar14 [16];
   
-  dVar2 = *in_RDI;
-  dVar3 = in_RDI[1];
-  dVar4 = in_RDI[2];
+  dVar2 = *(double *)this;
+  dVar3 = *(double *)(this + 8);
+  dVar4 = *(double *)(this + 0x10);
   bVar13 = false;
   if ((dVar4 * dVar4 + dVar2 * dVar2 + dVar3 * dVar3) - (double)0x3ff0000000000000 <= param_1) {
-    dVar5 = in_RDI[4];
-    dVar6 = in_RDI[5];
-    dVar7 = in_RDI[6];
+    dVar5 = *(double *)(this + 0x20);
+    dVar6 = *(double *)(this + 0x28);
+    dVar7 = *(double *)(this + 0x30);
     if ((dVar7 * dVar7 + dVar5 * dVar5 + dVar6 * dVar6) - (double)0x3ff0000000000000 <= param_1) {
-      dVar8 = in_RDI[8];
-      dVar9 = in_RDI[9];
-      dVar10 = in_RDI[10];
+      dVar8 = *(double *)(this + 0x40);
+      dVar9 = *(double *)(this + 0x48);
+      dVar10 = *(double *)(this + 0x50);
       if ((dVar10 * dVar10 + dVar8 * dVar8 + dVar9 * dVar9) - (double)0x3ff0000000000000 <= param_1)
       {
         auVar14._8_8_ = -(ulong)(ABS((dVar5 * dVar4 - dVar2 * dVar7) - dVar9) <= param_1);
         auVar14._0_8_ = -(ulong)(ABS((dVar7 * dVar3 - dVar4 * dVar6) - dVar8) <= param_1);
-        auVar1._8_8_ = -(ulong)(ABS((in_RDI[7] * in_RDI[3] - in_RDI[3] * in_RDI[7]) - in_RDI[0xb])
-                               <= param_1);
+        auVar1._8_8_ = -(ulong)(ABS((*(double *)(this + 0x38) * *(double *)(this + 0x18) -
+                                    *(double *)(this + 0x18) * *(double *)(this + 0x38)) -
+                                    *(double *)(this + 0x58)) <= param_1);
         auVar1._0_8_ = -(ulong)(ABS((dVar6 * dVar2 - dVar3 * dVar5) - dVar10) <= param_1);
         iVar11 = movmskpd(0,auVar1);
         uVar12 = movmskpd(in_EDX,auVar14);

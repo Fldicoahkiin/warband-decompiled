@@ -97,7 +97,7 @@ LAB_010b2cd2:
           if (param_1 == 1) {
             if ((uVar4 - 2 < 3) && ((uVar7 & 0x400000) != 0)) {
 LAB_010b2e2c:
-              fVar11 = (float)get_weapon_quality((Item *)this,param_2,SUB81(this_00,0),param_3);
+              fVar11 = get_weapon_quality((Item *)this,param_2,SUB81(this_00,0),param_3);
               if (fVar11 <= local_70) {
 LAB_010b2af8:
                 uVar4 = (uint)*(byte *)(lVar9 + 0xcb0);
@@ -114,7 +114,7 @@ LAB_010b2af8:
               local_48 = CONCAT44(local_48._4_4_,(int)local_48 + 1);
               if ((uVar4 != 10) ||
                  (get_ammo_info(this,iVar10,&local_54,&local_50,&local_4c), 0 < local_54)) {
-                fVar11 = (float)get_weapon_quality((Item *)this,param_2,SUB81(&local_48,0),param_3);
+                fVar11 = get_weapon_quality((Item *)this,param_2,SUB81(&local_48,0),param_3);
                 if (local_70 < fVar11) {
                   local_74 = 1;
                   local_70 = fVar11;
@@ -135,7 +135,7 @@ LAB_010b3000:
                 uVar4 = (uint)*(ulong *)(lVar9 + 0xcb0);
                 if ((*(ulong *)(lVar9 + 0xcb0) & 0x100000) == 0) {
 LAB_010b2fbf:
-                  fVar11 = (float)get_weapon_quality((Item *)this,param_2,SUB81(this_00,0),param_3);
+                  fVar11 = get_weapon_quality((Item *)this,param_2,SUB81(this_00,0),param_3);
                   if (fVar11 <= local_70) goto LAB_010b3000;
                   uVar4 = (uint)*(undefined8 *)(lVar9 + 0xcb0);
                   local_70 = fVar11;

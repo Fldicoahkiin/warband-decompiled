@@ -71,7 +71,8 @@ void __thiscall Terrain_generator::build_terrain_border(Terrain_generator *this)
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   if (3 < *(int *)(this + 0xfb877c)) {
-    rglResource_manager::get_meshes_with_base_name((rglString *)&local_78);
+    rglResource_manager::get_meshes_with_base_name
+              (&local_78,(rglResource_manager *)rgl_rm,(rglString *)(this + 0xfb8768));
     uVar9 = local_68;
     uVar8 = local_70;
     prVar7 = local_78;

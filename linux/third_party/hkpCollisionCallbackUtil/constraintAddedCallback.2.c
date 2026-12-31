@@ -7,7 +7,7 @@ hkpCollisionCallbackUtil::constraintAddedCallback
           (hkpCollisionCallbackUtil *this,hkpConstraintInstance *param_1)
 
 {
-  constraintAddedCallback((hkpConstraintInstance *)(this + -0x20));
+  constraintAddedCallback(this + -0x20,param_1);
   return;
 }
 

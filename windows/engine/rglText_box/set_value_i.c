@@ -5,7 +5,7 @@ void __thiscall FUN_0045aa40(int *param_1,int param_2)
 {
   int *piVar1;
   undefined1 local_98 [8];
-  undefined1 local_90 [144];
+  undefined4 local_90 [36];
   
   if ((char)param_1[0xbc] != '\0') {
     piVar1 = param_1 + 0xac;
@@ -24,7 +24,7 @@ void __thiscall FUN_0045aa40(int *param_1,int param_2)
       param_2 = param_1[0xae] + -1;
     }
     *piVar1 = param_2;
-    FUN_00452e40();
+    FUN_00452e40(local_90);
     FUN_00453780(piVar1);
     (**(code **)(*param_1 + 200))(local_98,local_90);
     FUN_00452ed0();

@@ -13,7 +13,7 @@ float * __thiscall FUN_00460dc0(int *param_1,float *param_2)
   float fStack_a0;
   float fStack_9c;
   float fStack_98;
-  undefined1 auStack_90 [144];
+  undefined4 auStack_90 [36];
   
   if (param_1[0x76] == 0) {
     iVar2 = FUN_00624936(0x378);
@@ -57,7 +57,7 @@ float * __thiscall FUN_00460dc0(int *param_1,float *param_2)
       param_2[1] = fStack_ac;
     }
     else {
-      FUN_00452e40();
+      FUN_00452e40(auStack_90);
       iVar2 = 0;
       if (0 < param_1[0x81]) {
         do {
@@ -96,7 +96,7 @@ float * __thiscall FUN_00460dc0(int *param_1,float *param_2)
     param_2[1] = fStack_ac;
   }
   else {
-    FUN_00452e40();
+    FUN_00452e40(auStack_90);
     iVar2 = 0;
     if (0 < param_1[0x81]) {
       do {

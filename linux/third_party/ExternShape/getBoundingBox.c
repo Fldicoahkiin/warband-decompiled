@@ -2,13 +2,10 @@
 
 /* hkgpMesh::ExternShape::getBoundingBox() const */
 
-void hkgpMesh::ExternShape::getBoundingBox(void)
+void * hkgpMesh::ExternShape::getBoundingBox(void *result,ExternShape *this)
 
 {
-  long in_RSI;
-  hkAabb *in_RDI;
-  
-  hkAabbUtil::calcAabb(*(hkVector4f **)(in_RSI + 8),*(int *)(in_RSI + 0x10),in_RDI);
-  return;
+  hkAabbUtil::calcAabb(*(hkVector4f **)(this + 8),*(int *)(this + 0x10),result);
+  return result;
 }
 

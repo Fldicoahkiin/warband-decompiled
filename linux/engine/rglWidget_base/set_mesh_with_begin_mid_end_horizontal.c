@@ -3,7 +3,7 @@
 /* rglWidget_base::set_mesh_with_begin_mid_end_horizontal(rglWidget_mesh_kind const&, rglString
    const&, rglString const&, rglString const&, rglVec2 const&, rglVec2 const&) */
 
-void __thiscall
+float __thiscall
 rglWidget_base::set_mesh_with_begin_mid_end_horizontal
           (rglWidget_base *this,rglWidget_mesh_kind *param_1,rglString *param_2,rglString *param_3,
           rglString *param_4,rglVec2 *param_5,rglVec2 *param_6)
@@ -121,8 +121,8 @@ rglWidget_base::set_mesh_with_begin_mid_end_horizontal
   (**(code **)(*(long *)prVar3 + 8))(prVar3);
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar5 + fVar6 + fVar8);
+    __stack_chk_fail();
   }
-  return;
+  return fVar5 + fVar6 + fVar8;
 }
 

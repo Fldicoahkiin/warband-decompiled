@@ -522,38 +522,40 @@ LAB_100a65346:
                                          (float)local_a8._4_4_,
                                          (float)puVar21[6] + fVar23 + (float)local_a8._0_4_);
             local_128 = (ulong)(uint)(*(float *)(puVar21 + 7) + fVar32 + (float)local_88._0_4_);
-            uVar3 = FUN_1008d9404(pvVar7,&local_130);
+            uVar3 = FUN_1008d9404((long)pvVar7,&local_130);
             local_130 = (void *)CONCAT44(((float)((ulong)puVar21[6] >> 0x20) + fVar31) -
                                          (float)local_a8._4_4_,
                                          ((float)puVar21[6] + fVar23) - (float)local_a8._0_4_);
             local_128 = (ulong)(uint)((*(float *)(puVar21 + 7) + (float)local_d8._0_4_) -
                                      (float)local_88._0_4_);
-            uVar4 = FUN_1008d9404(pvVar7,&local_130);
+            uVar4 = FUN_1008d9404((long)pvVar7,&local_130);
             local_c8 = CONCAT44(local_c8._4_4_,uVar4);
             local_130 = (void *)CONCAT44(((float)((ulong)puVar21[6] >> 0x20) - fVar31) -
                                          (float)local_a8._4_4_,
                                          ((float)puVar21[6] - fVar23) - (float)local_a8._0_4_);
             local_128 = (ulong)(uint)((*(float *)(puVar21 + 7) - (float)local_d8._0_4_) -
                                      (float)local_88._0_4_);
-            local_e8 = (float)FUN_1008d9404(pvVar7,&local_130);
+            local_e8 = (float)FUN_1008d9404((long)pvVar7,&local_130);
             local_130._0_4_ = ((float)puVar21[6] - fVar23) + (float)local_a8._0_4_;
             local_130._4_4_ = ((float)((ulong)puVar21[6] >> 0x20) - fVar31) + (float)local_a8._4_4_;
             local_128 = (ulong)(uint)((*(float *)(puVar21 + 7) - (float)local_d8._0_4_) +
                                      (float)local_88._0_4_);
-            uVar4 = FUN_1008d9404(pvVar7,&local_130);
+            uVar4 = FUN_1008d9404((long)pvVar7,&local_130);
             local_88._0_4_ = uVar4;
             local_130 = (void *)((ulong)(uint)local_130._4_4_ << 0x20);
-            uVar3 = FUN_1008d94a4(pvVar7,uVar3,(long)param_1 + 0x94,&local_ac,&local_60,&local_130);
+            uVar3 = FUN_1008d94a4((long)pvVar7,(short)uVar3,(undefined8 *)((long)param_1 + 0x94),
+                                  &local_ac,(undefined8 *)&local_60,(undefined4 *)&local_130);
             local_130 = (void *)((ulong)local_130 & 0xffffffff00000000);
-            uVar4 = FUN_1008d94a4(pvVar7,local_c8 & 0xffffffff,(long)param_1 + 0x9c,&local_ac,
-                                  &local_60,&local_130);
+            uVar4 = FUN_1008d94a4((long)pvVar7,(short)local_c8,(undefined8 *)((long)param_1 + 0x9c),
+                                  &local_ac,(undefined8 *)&local_60,(undefined4 *)&local_130);
             local_d8._0_4_ = uVar4;
             local_130 = (void *)((ulong)local_130 & 0xffffffff00000000);
-            uVar4 = FUN_1008d94a4(pvVar7,local_e8,(long)param_1 + 0xa4,&local_ac,&local_60,
-                                  &local_130);
+            uVar4 = FUN_1008d94a4((long)pvVar7,SUB42(local_e8,0),
+                                  (undefined8 *)((long)param_1 + 0xa4),&local_ac,
+                                  (undefined8 *)&local_60,(undefined4 *)&local_130);
             local_130 = (void *)((ulong)local_130 & 0xffffffff00000000);
-            uVar5 = FUN_1008d94a4(pvVar7,local_88._0_4_,(long)param_1 + 0xac,&local_ac,&local_60,
-                                  &local_130);
+            uVar5 = FUN_1008d94a4((long)pvVar7,local_88._0_2_,(undefined8 *)((long)param_1 + 0xac),
+                                  &local_ac,(undefined8 *)&local_60,(undefined4 *)&local_130);
             FUN_1008d9584(pvVar7,uVar3,local_d8._0_4_,uVar4);
             FUN_1008d9584(pvVar7,uVar3,uVar4,uVar5);
           }
@@ -588,7 +590,7 @@ LAB_100a65346:
                 local_128 = CONCAT44(local_128._4_4_,
                                      fVar24 * local_48 + fVar26 * fVar28 + fVar27 * local_68 +
                                      (float)local_38);
-                FUN_1008d9404(pvVar7,&local_130);
+                FUN_1008d9404((long)pvVar7,&local_130);
                 lVar13 = *(long *)(lVar16 + 0x1e8);
                 if ((ulong)((*(long *)(lVar16 + 0x1f0) - lVar13 >> 3) * -0x5555555555555555) <=
                     uVar11) break;

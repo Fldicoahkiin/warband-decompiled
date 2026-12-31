@@ -11,7 +11,7 @@ void FUN_0077edb0(undefined4 param_1,int param_2)
   int iVar6;
   int iVar7;
   int iVar8;
-  int *piStack_8;
+  undefined4 *puStack_8;
   int iStack_4;
   
   pvVar3 = TlsGetValue(DAT_02dad244);
@@ -31,15 +31,15 @@ void FUN_0077edb0(undefined4 param_1,int param_2)
       iVar5 = 0;
       *(undefined4 *)(iVar7 + 0x28) = 0;
       if (0 < *(int *)(param_2 + 0x2c)) {
-        piStack_8 = (int *)(param_2 + 0x30);
+        puStack_8 = (undefined4 *)(param_2 + 0x30);
         do {
-          if (*piStack_8 != 0) {
-            iVar4 = FUN_007b50e0(*piStack_8,iVar7,iVar8,iVar6);
+          if ((undefined4 *)*puStack_8 != (undefined4 *)0x0) {
+            iVar4 = FUN_007b50e0((undefined4 *)*puStack_8,iVar7,iVar8,iVar6);
             *(int *)(iVar7 + 0x28) = *(int *)(iVar7 + 0x28) + iVar4;
             iVar8 = iVar8 + iVar4 * 4;
             iVar6 = iVar6 - iVar4;
           }
-          piStack_8 = piStack_8 + 1;
+          puStack_8 = puStack_8 + 1;
           iVar5 = iVar5 + 1;
         } while (iVar5 < *(int *)(param_2 + 0x2c));
       }

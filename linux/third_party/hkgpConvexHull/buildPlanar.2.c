@@ -4,13 +4,13 @@
 /* hkgpConvexHull::buildPlanar(hkStridedVertices const&, hkVector4f const&,
    hkgpConvexHull::BuildConfig const&) */
 
-ulong __thiscall
+undefined4 __thiscall
 hkgpConvexHull::buildPlanar
           (hkgpConvexHull *this,hkStridedVertices *param_1,hkVector4f *param_2,BuildConfig *param_3)
 
 {
   int iVar1;
-  ulong uVar2;
+  undefined4 uVar2;
   long lVar3;
   undefined1 (*pauVar4) [12];
   int iVar5;
@@ -64,7 +64,6 @@ LAB_013b96b8:
   if (-1 < local_2c) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_38,local_2c << 4);
-    uVar2 = uVar2 & 0xffffffff;
   }
   return uVar2;
 }

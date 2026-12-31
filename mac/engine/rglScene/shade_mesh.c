@@ -1,7 +1,6 @@
 // rglScene::shade_mesh(rglMesh*, rglMatrix_frame const&, int)  macOS 0x1009018f4
 
-void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,undefined8 *param_5,
-                  uint param_6)
+void FUN_1009018f4(long param_1,long param_2,undefined8 *param_3,uint param_4)
 
 {
   undefined8 uVar1;
@@ -28,9 +27,9 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
   float fVar22;
   float fVar23;
   float fVar24;
-  undefined8 uVar25;
   float extraout_XMM0_Dc;
   float extraout_XMM0_Dd;
+  float fVar25;
   float fVar26;
   float fVar27;
   float fVar28;
@@ -48,7 +47,10 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
   float fVar40;
   float fVar41;
   float fVar42;
-  float fVar43;
+  two_doubles tVar43;
+  float local_1e8;
+  float local_1d8;
+  float fStack_1d4;
   float local_1c8;
   float local_1c4;
   float local_1c0;
@@ -106,35 +108,35 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
   float local_40;
   byte local_31;
   
-  local_50 = param_6;
-  FUN_1008d8058(param_4);
-  uVar25 = FUN_1008e15d6(param_5,param_4 + 0x2a8);
+  local_50 = param_4;
+  FUN_1008d8058(param_2);
+  tVar43 = FUN_1008e15d6(param_3,(float *)(param_2 + 0x2a8));
   bVar21 = DAT_102822d78;
-  fVar22 = *(float *)(param_4 + 0x278);
-  fVar24 = *(float *)(param_4 + 0x27c);
-  local_1a8 = ZEXT416(*(uint *)(param_4 + 0x280));
-  uVar1 = *param_5;
-  fVar35 = (float)uVar1;
-  fVar37 = (float)((ulong)uVar1 >> 0x20);
-  uVar2 = param_5[2];
+  fVar22 = *(float *)(param_2 + 0x278);
+  fVar24 = *(float *)(param_2 + 0x27c);
+  local_1a8 = ZEXT416(*(uint *)(param_2 + 0x280));
+  uVar1 = *param_3;
+  fVar34 = (float)uVar1;
+  fVar36 = (float)((ulong)uVar1 >> 0x20);
+  uVar2 = param_3[2];
   local_158._0_4_ = (float)uVar2;
   local_158._4_4_ = (float)((ulong)uVar2 >> 0x20);
   uStack_150._0_4_ = 0.0;
   uStack_150._4_4_ = 0.0;
-  uVar3 = param_5[4];
+  uVar3 = param_3[4];
   local_118._0_4_ = (float)uVar3;
   local_118._4_4_ = (float)((ulong)uVar3 >> 0x20);
-  local_168 = *(float *)(param_5 + 1);
-  fVar31 = *(float *)(param_5 + 3);
-  fVar43 = *(float *)(param_5 + 5);
-  fVar32 = *(float *)(param_4 + 0x288);
-  fVar26 = *(float *)(param_4 + 0x298);
-  fVar33 = *(float *)(param_4 + 0x29c);
-  fVar28 = *(float *)(param_4 + 0x2a0);
-  lVar19 = *(long *)(*(long *)(param_4 + 0x150) + 0x168);
+  local_168 = *(float *)(param_3 + 1);
+  fVar30 = *(float *)(param_3 + 3);
+  fVar42 = *(float *)(param_3 + 5);
+  fVar31 = *(float *)(param_2 + 0x288);
+  fVar25 = *(float *)(param_2 + 0x298);
+  fVar32 = *(float *)(param_2 + 0x29c);
+  fVar27 = *(float *)(param_2 + 0x2a0);
+  lVar19 = *(long *)(*(long *)(param_2 + 0x150) + 0x168);
   local_54 = *(uint *)(lVar19 + 0x324) & 0x1f;
-  fVar30 = *(float *)(param_4 + 0x28c);
-  local_198 = ZEXT416(*(uint *)(param_4 + 0x290));
+  fVar29 = *(float *)(param_2 + 0x28c);
+  local_198 = ZEXT416(*(uint *)(param_2 + 0x290));
   if (local_54 == 0x18) {
     uVar15 = CONCAT71((int7)((ulong)lVar19 >> 8),*(undefined1 *)(lVar19 + 0xac)) &
              0xffffffffffffff40;
@@ -143,30 +145,32 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
   else {
     local_98 = 0.0;
   }
-  fVar29 = fVar33 * fVar31 + fVar26 * local_168 + fVar28 * fVar43;
-  local_178 = fVar33 * (float)local_158 + fVar26 * fVar35 + fVar28 * (float)local_118;
-  fStack_174 = fVar33 * local_158._4_4_ + fVar26 * fVar37 + fVar28 * local_118._4_4_;
+  fVar28 = fVar32 * fVar30 + fVar25 * local_168 + fVar27 * fVar42;
+  local_178 = fVar32 * (float)local_158 + fVar25 * fVar34 + fVar27 * (float)local_118;
+  fStack_174 = fVar32 * local_158._4_4_ + fVar25 * fVar36 + fVar27 * local_118._4_4_;
   uStack_170._0_4_ = 0.0;
   uStack_170._4_4_ = 0.0;
-  local_a8 = *(undefined8 *)(param_3 + 0xa0);
-  local_d8 = *(undefined8 *)(param_3 + 0xa8);
+  local_a8 = *(undefined8 *)(param_1 + 0xa0);
+  local_d8 = *(undefined8 *)(param_1 + 0xa8);
   uStack_d0 = 0;
   uStack_a0 = 0;
-  local_60 = param_4;
-  local_88 = fVar43;
-  if ((*(byte *)(*(long *)(param_4 + 0x150) + 0xb0) & 0x40) == 0) {
+  local_1d8 = tVar43.low._0_4_;
+  local_1e8 = tVar43.high._0_4_;
+  local_60 = param_2;
+  local_88 = fVar42;
+  if ((*(byte *)(*(long *)(param_2 + 0x150) + 0xb0) & 0x40) == 0) {
     local_31 = SUB41(local_98,0) ^ 1;
-    local_188 = ZEXT416((uint)fVar29);
+    local_188 = ZEXT416((uint)fVar28);
     uStack_170 = 0;
-    fVar43 = 0.0;
-    fVar26 = 0.0;
+    fVar42 = 0.0;
+    fVar25 = 0.0;
+    fVar32 = 0.0;
+    fVar27 = 0.0;
     fVar33 = 0.0;
-    fVar28 = 0.0;
-    fVar34 = 0.0;
+    fVar37 = 0.0;
     fVar38 = 0.0;
     fVar39 = 0.0;
-    fVar40 = 0.0;
-    local_f0 = param_3;
+    local_f0 = param_1;
     if ((DAT_102822d78 == 0) && (local_31 == 0)) {
       local_a8._4_4_ = (float)((ulong)local_a8 >> 0x20);
       local_c8 = local_a8._4_4_;
@@ -175,12 +179,12 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
       uStack_bc = 0;
       local_1b8 = ZEXT416((uint)fVar24);
       uStack_110 = 0;
-      local_e8._0_4_ = fVar31;
-      _local_b8 = ZEXT416((uint)fVar32);
+      local_e8._0_4_ = fVar30;
+      _local_b8 = ZEXT416((uint)fVar31);
       uStack_150 = 0;
       local_148 = ZEXT416((uint)fVar22);
       uStack_130 = 0;
-      local_128 = ZEXT416((uint)fVar30);
+      local_128 = ZEXT416((uint)fVar29);
       local_158 = uVar2;
       local_138 = uVar1;
       local_118 = uVar3;
@@ -202,149 +206,149 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
         uVar12 = uVar14;
       }
       *(uint *)(local_60 + 0x164) = uVar12 | uVar10 << 0x10 | uVar11 << 8 | 0xff000000;
-      fVar29 = (float)local_188._0_4_;
+      fVar28 = (float)local_188._0_4_;
       fVar22 = (float)local_148._0_4_;
-      fVar43 = (float)local_148._8_4_;
-      fVar30 = (float)local_128._0_4_;
-      fVar26 = (float)local_128._8_4_;
-      fVar35 = (float)local_138;
-      fVar37 = local_138._4_4_;
-      fVar33 = (float)uStack_130;
-      fVar28 = uStack_130._4_4_;
+      fVar42 = (float)local_148._8_4_;
+      fVar29 = (float)local_128._0_4_;
+      fVar25 = (float)local_128._8_4_;
+      fVar34 = (float)local_138;
+      fVar36 = local_138._4_4_;
+      fVar32 = (float)uStack_130;
+      fVar27 = uStack_130._4_4_;
       fVar24 = (float)local_1b8._0_4_;
-      fVar34 = (float)local_1b8._8_4_;
-      fVar38 = (float)uStack_110;
-      fVar39 = uStack_110._4_4_;
-      fVar31 = (float)local_e8._0_4_;
-      fVar32 = (float)local_b8._0_4_;
-      fVar40 = fStack_b0;
+      fVar33 = (float)local_1b8._8_4_;
+      fVar37 = (float)uStack_110;
+      fVar38 = uStack_110._4_4_;
+      fVar30 = (float)local_e8._0_4_;
+      fVar31 = (float)local_b8._0_4_;
+      fVar39 = fStack_b0;
     }
     fVar7 = fStack_174;
     fVar6 = local_178;
     lVar19 = *(long *)(local_60 + 0x1b8);
     uVar15 = (*(long *)(local_60 + 0x1c0) - lVar19 >> 3) * -0x71c71c71c71c71c7;
     if (0 < (int)uVar15) {
-      fVar41 = (float)local_1a8._0_4_ * (float)local_118 +
-               fVar24 * (float)local_158 + fVar22 * fVar35;
-      fVar42 = (float)local_1a8._0_4_ * local_118._4_4_ + fVar24 * local_158._4_4_ + fVar22 * fVar37
+      fVar40 = (float)local_1a8._0_4_ * (float)local_118 +
+               fVar24 * (float)local_158 + fVar22 * fVar34;
+      fVar41 = (float)local_1a8._0_4_ * local_118._4_4_ + fVar24 * local_158._4_4_ + fVar22 * fVar36
       ;
-      fStack_160 = (float)local_1a8._8_4_ * fVar38 + fVar34 * (float)uStack_150 + fVar43 * fVar33;
-      fStack_15c = (float)local_1a8._8_4_ * fVar39 + fVar34 * uStack_150._4_4_ + fVar43 * fVar28;
-      fVar35 = (float)local_198._0_4_ * (float)local_118 +
-               fVar30 * (float)local_158 + fVar32 * fVar35;
-      fVar37 = (float)local_198._0_4_ * local_118._4_4_ + fVar30 * local_158._4_4_ + fVar32 * fVar37
+      fStack_160 = (float)local_1a8._8_4_ * fVar37 + fVar33 * (float)uStack_150 + fVar42 * fVar32;
+      fStack_15c = (float)local_1a8._8_4_ * fVar38 + fVar33 * uStack_150._4_4_ + fVar42 * fVar27;
+      fVar34 = (float)local_198._0_4_ * (float)local_118 +
+               fVar29 * (float)local_158 + fVar31 * fVar34;
+      fVar36 = (float)local_198._0_4_ * local_118._4_4_ + fVar29 * local_158._4_4_ + fVar31 * fVar36
       ;
       uStack_150._0_4_ =
-           (float)local_198._8_4_ * fVar38 + fVar26 * (float)uStack_150 + fVar40 * fVar33;
+           (float)local_198._8_4_ * fVar37 + fVar25 * (float)uStack_150 + fVar39 * fVar32;
       uStack_150._4_4_ =
-           (float)local_198._8_4_ * fVar39 + fVar26 * uStack_150._4_4_ + fVar40 * fVar28;
-      fVar26 = (float)local_1a8._0_4_ * local_88 + fVar24 * fVar31 + fVar22 * local_168;
-      fVar32 = (float)local_198._0_4_ * local_88 + fVar30 * fVar31 + fVar32 * local_168;
+           (float)local_198._8_4_ * fVar38 + fVar25 * uStack_150._4_4_ + fVar39 * fVar27;
+      fVar25 = (float)local_1a8._0_4_ * local_88 + fVar24 * fVar30 + fVar22 * local_168;
+      fVar31 = (float)local_198._0_4_ * local_88 + fVar29 * fVar30 + fVar31 * local_168;
       local_148[0] = local_54 == 0x18 | SUB41(local_98,0);
       local_128[0] = local_54 != 0x18 | SUB41(local_98,0);
       fVar22 = local_a8._4_4_;
       local_c8 = (float)(local_50 | 2);
       local_4c = (float)(local_50 | 4);
-      local_1a8._0_4_ = fVar26;
-      local_198._0_4_ = fVar32;
+      local_1a8._0_4_ = fVar25;
+      local_198._0_4_ = fVar31;
       local_118 = 0;
       lVar18 = 0x44;
       fVar24 = (float)uStack_170;
-      fVar31 = uStack_170._4_4_;
-      fVar43 = fVar29;
+      fVar30 = uStack_170._4_4_;
+      fVar42 = fVar28;
       uVar15 = uVar15 & 0xffffffff;
-      local_168 = fVar41;
-      fStack_164 = fVar42;
-      local_158._0_4_ = fVar35;
-      local_158._4_4_ = fVar37;
+      local_168 = fVar40;
+      fStack_164 = fVar41;
+      local_158._0_4_ = fVar34;
+      local_158._4_4_ = fVar36;
       do {
         lVar8 = local_f0;
-        fVar33 = 1.0;
+        fVar32 = 1.0;
         if (local_98._0_1_ != '\0') {
-          fVar33 = (float)*(byte *)(lVar19 + -8 + lVar18) / 255.0;
+          fVar32 = (float)*(byte *)(lVar19 + -8 + lVar18) / 255.0;
         }
         local_1b8._0_8_ = uVar15 - 1;
         uVar15 = (ulong)*(ushort *)(lVar19 + -0xc + lVar18);
         lVar4 = *(long *)(local_60 + 0x1e8);
-        fVar28 = *(float *)(lVar4 + uVar15 * 0x18);
-        fVar30 = *(float *)(lVar4 + 4 + uVar15 * 0x18);
-        fVar34 = *(float *)(lVar4 + 8 + uVar15 * 0x18);
-        fVar23 = fVar34 * local_178 + fVar30 * (float)local_158 + fVar28 * local_168 + (float)uVar25
-        ;
-        fVar27 = fVar34 * fVar43 + fVar30 * (float)local_198._0_4_ + fVar28 * (float)local_1a8._0_4_
-                 + param_2;
-        fVar38 = *(float *)(lVar19 + -0x44 + lVar18);
-        fVar39 = *(float *)(lVar19 + -0x40 + lVar18);
-        fVar40 = *(float *)(lVar19 + -0x3c + lVar18);
-        fVar36 = fVar40 * local_178 + fVar39 * (float)local_158 + fVar38 * local_168;
-        fVar43 = fVar40 * fVar43 + fVar39 * (float)local_198._0_4_ + fVar38 * (float)local_1a8._0_4_
+        fVar27 = *(float *)(lVar4 + uVar15 * 0x18);
+        fVar29 = *(float *)(lVar4 + 4 + uVar15 * 0x18);
+        fVar33 = *(float *)(lVar4 + 8 + uVar15 * 0x18);
+        fStack_1d4 = tVar43.low._4_4_;
+        fVar23 = fVar33 * local_178 + fVar29 * (float)local_158 + fVar27 * local_168 + local_1d8;
+        fVar26 = fVar33 * fVar42 + fVar29 * (float)local_198._0_4_ + fVar27 * (float)local_1a8._0_4_
+                 + local_1e8;
+        fVar37 = *(float *)(lVar19 + -0x44 + lVar18);
+        fVar38 = *(float *)(lVar19 + -0x40 + lVar18);
+        fVar39 = *(float *)(lVar19 + -0x3c + lVar18);
+        fVar35 = fVar39 * local_178 + fVar38 * (float)local_158 + fVar37 * local_168;
+        fVar42 = fVar39 * fVar42 + fVar38 * (float)local_198._0_4_ + fVar37 * (float)local_1a8._0_4_
         ;
         if ((bVar21 & 1) == 0) {
           pfVar16 = &local_100;
           pfVar13 = &local_48;
         }
         else {
-          local_e8 = ZEXT416((uint)fVar27);
-          local_138 = CONCAT44(fVar34 * fStack_174 + fVar30 * local_158._4_4_ + fVar28 * fStack_164
-                               + (float)((ulong)uVar25 >> 0x20),fVar23);
-          uStack_130 = CONCAT44(fVar31 * 0.0 + uStack_150._4_4_ * 0.0 + fStack_15c * 0.0 +
+          local_e8 = ZEXT416((uint)fVar26);
+          local_138 = CONCAT44(fVar33 * fStack_174 + fVar29 * local_158._4_4_ + fVar27 * fStack_164
+                               + fStack_1d4,fVar23);
+          uStack_130 = CONCAT44(fVar30 * 0.0 + uStack_150._4_4_ * 0.0 + fStack_15c * 0.0 +
                                 extraout_XMM0_Dd,
                                 fVar24 * 0.0 + (float)uStack_150 * 0.0 + fStack_160 * 0.0 +
                                 extraout_XMM0_Dc);
           auStack_84 = (undefined1  [12])0x0;
-          local_b8._4_4_ = fVar40 * fStack_174 + fVar39 * local_158._4_4_ + fVar38 * fStack_164;
-          local_b8._0_4_ = fVar36;
+          local_b8._4_4_ = fVar39 * fStack_174 + fVar38 * local_158._4_4_ + fVar37 * fStack_164;
+          local_b8._0_4_ = fVar35;
           fStack_b0 = fVar24 * 0.0 + (float)uStack_150 * 0.0 + fStack_160 * 0.0;
-          fStack_ac = fVar31 * 0.0 + uStack_150._4_4_ * 0.0 + fStack_15c * 0.0;
-          local_88 = fVar43;
-          FUN_100902534(fVar23,fVar27,fVar36,fVar43,0x3f800000,local_f0,&local_100,&local_48,
+          fStack_ac = fVar30 * 0.0 + uStack_150._4_4_ * 0.0 + fStack_15c * 0.0;
+          local_88 = fVar42;
+          FUN_100902534(fVar23,fVar26,fVar35,fVar42,0x3f800000,local_f0,&local_100,&local_48,
                         local_c8);
           pfVar16 = &local_70;
           pfVar13 = &local_1c8;
-          fVar33 = 1.0;
+          fVar32 = 1.0;
           fVar23 = (float)local_138;
-          fVar27 = (float)local_e8._0_4_;
-          fVar36 = (float)local_b8._0_4_;
-          fVar43 = local_88;
+          fVar26 = (float)local_e8._0_4_;
+          fVar35 = (float)local_b8._0_4_;
+          fVar42 = local_88;
         }
-        FUN_100902534(fVar23,fVar27,fVar36,fVar43,fVar33,lVar8,pfVar16,pfVar13);
+        FUN_100902534(fVar23,fVar26,fVar35,fVar42,fVar32,lVar8,pfVar16,pfVar13);
         if (local_148[0] == '\0') {
           bVar21 = DAT_102822d78;
         }
         else {
           puVar20 = (uint *)(lVar19 + -4 + lVar18);
           fVar24 = (float)puVar20[-0x10];
-          fVar31 = (float)puVar20[-0xf];
-          fVar43 = (float)puVar20[-0xe];
-          fVar38 = fVar43 * fVar7 + fVar31 * fVar37 + fVar24 * fVar42;
-          fVar39 = fVar43 * fVar6 + fVar31 * fVar35 + fVar24 * fVar41;
-          fVar40 = fVar43 * fVar29 + fVar31 * fVar32 + fVar24 * fVar26;
+          fVar30 = (float)puVar20[-0xf];
+          fVar42 = (float)puVar20[-0xe];
+          fVar37 = fVar42 * fVar7 + fVar30 * fVar36 + fVar24 * fVar41;
+          fVar38 = fVar42 * fVar6 + fVar30 * fVar34 + fVar24 * fVar40;
+          fVar39 = fVar42 * fVar28 + fVar30 * fVar31 + fVar24 * fVar25;
           fVar24 = (float)puVar20[-0xd];
-          fVar31 = (float)puVar20[-0xc];
-          fVar43 = (float)puVar20[-0xb];
-          fVar23 = fVar7 * fVar43 + fVar37 * fVar31 + fVar42 * fVar24;
-          fVar33 = fVar43 * fVar6 + fVar31 * fVar35 + fVar24 * fVar41;
-          fVar28 = fVar43 * fVar29 + fVar31 * fVar32 + fVar24 * fVar26;
+          fVar30 = (float)puVar20[-0xc];
+          fVar42 = (float)puVar20[-0xb];
+          fVar23 = fVar7 * fVar42 + fVar36 * fVar30 + fVar41 * fVar24;
+          fVar32 = fVar42 * fVar6 + fVar30 * fVar34 + fVar24 * fVar40;
+          fVar27 = fVar42 * fVar28 + fVar30 * fVar31 + fVar24 * fVar25;
           fVar24 = (float)puVar20[-10];
-          fVar31 = (float)puVar20[-9];
-          fVar43 = (float)puVar20[-8];
-          fVar27 = fVar7 * fVar43 + fVar37 * fVar31 + fVar42 * fVar24;
-          fVar30 = fVar43 * fVar6 + fVar31 * fVar35 + fVar24 * fVar41;
-          fVar31 = fVar43 * fVar29 + fVar31 * fVar32 + fVar24 * fVar26;
-          fVar43 = -local_100;
-          fVar34 = -local_f8;
+          fVar30 = (float)puVar20[-9];
+          fVar42 = (float)puVar20[-8];
+          fVar26 = fVar7 * fVar42 + fVar36 * fVar30 + fVar41 * fVar24;
+          fVar29 = fVar42 * fVar6 + fVar30 * fVar34 + fVar24 * fVar40;
+          fVar30 = fVar42 * fVar28 + fVar30 * fVar31 + fVar24 * fVar25;
+          fVar42 = -local_100;
+          fVar33 = -local_f8;
           fVar24 = (local_48 + local_44 + local_40) * 0.33;
-          uVar10 = (uint)(long)(((fVar33 * fVar43 - fVar23 * local_fc) + fVar28 * fVar34) * fVar24 *
+          uVar10 = (uint)(long)(((fVar32 * fVar42 - fVar23 * local_fc) + fVar27 * fVar33) * fVar24 *
                                 128.0 + 128.0);
           if (0xfe < uVar10) {
             uVar10 = 0xff;
           }
-          uVar11 = (uint)(long)(((fVar30 * fVar43 - fVar27 * local_fc) + fVar31 * fVar34) * fVar24 *
+          uVar11 = (uint)(long)(((fVar29 * fVar42 - fVar26 * local_fc) + fVar30 * fVar33) * fVar24 *
                                 128.0 + 128.0);
           if (0xfe < uVar11) {
             uVar11 = 0xff;
           }
-          uVar12 = (uint)(long)(fVar24 * ((fVar43 * fVar39 - local_fc * fVar38) + fVar34 * fVar40) *
+          uVar12 = (uint)(long)(fVar24 * ((fVar42 * fVar38 - local_fc * fVar37) + fVar33 * fVar39) *
                                 128.0 + 128.0);
           if (0xfe < uVar12) {
             uVar12 = 0xff;
@@ -357,19 +361,19 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
           bVar21 = DAT_102822d78;
           if (((~DAT_102822d78 | local_31) & 1) == 0) {
             fVar24 = -local_70;
-            fVar34 = -local_68;
-            fVar43 = (local_1c8 + local_1c4 + local_1c0) * 0.33;
-            uVar10 = (uint)(long)(((fVar33 * fVar24 - fVar23 * local_6c) + fVar28 * fVar34) * fVar43
+            fVar33 = -local_68;
+            fVar42 = (local_1c8 + local_1c4 + local_1c0) * 0.33;
+            uVar10 = (uint)(long)(((fVar32 * fVar24 - fVar23 * local_6c) + fVar27 * fVar33) * fVar42
                                   * 128.0 + 128.0);
             if (0xfe < uVar10) {
               uVar10 = 0xff;
             }
-            uVar11 = (uint)(long)(((fVar30 * fVar24 - fVar27 * local_6c) + fVar31 * fVar34) * fVar43
+            uVar11 = (uint)(long)(((fVar29 * fVar24 - fVar26 * local_6c) + fVar30 * fVar33) * fVar42
                                   * -128.0 + 128.0);
             if (0xfe < uVar11) {
               uVar11 = 0xff;
             }
-            uVar12 = (uint)(long)(fVar43 * ((fVar39 * fVar24 - fVar38 * local_6c) + fVar40 * fVar34)
+            uVar12 = (uint)(long)(fVar42 * ((fVar38 * fVar24 - fVar37 * local_6c) + fVar39 * fVar33)
                                   * 128.0 + 128.0);
             if (0xfe < uVar12) {
               uVar12 = 0xff;
@@ -381,7 +385,7 @@ void FUN_1009018f4(undefined8 param_1,float param_2,long param_3,long param_4,un
           if ((bVar21 & 1) == 0) goto LAB_1009022e3;
           bVar5 = false;
           fVar24 = local_48;
-          fVar31 = local_44;
+          fVar30 = local_44;
         }
         else {
           local_48 = local_48 + (float)local_a8;
@@ -397,14 +401,14 @@ LAB_1009022e3:
           local_40 = (float)_powf(local_b8._0_4_,0x3ee8ba2e);
           bVar5 = true;
           fVar24 = (float)local_e8._0_4_;
-          fVar31 = local_88;
+          fVar30 = local_88;
         }
         uVar10 = *(uint *)(lVar19 + -8 + lVar18);
         uVar11 = (uint)(long)(((float)(uVar10 >> 0x10 & 0xff) / 255.0) * fVar24 * 256.0);
         if (0xfe < uVar11) {
           uVar11 = 0xff;
         }
-        uVar12 = (uint)(long)(((float)(uVar10 >> 8 & 0xff) / 255.0) * fVar31 * 256.0);
+        uVar12 = (uint)(long)(((float)(uVar10 >> 8 & 0xff) / 255.0) * fVar30 * 256.0);
         if (0xfe < uVar12) {
           uVar12 = 0xff;
         }
@@ -434,14 +438,14 @@ LAB_100902413:
         lVar19 = *(long *)(local_60 + 0x1b8);
         lVar18 = lVar18 + 0x48;
         fVar24 = (float)uStack_170;
-        fVar31 = uStack_170._4_4_;
-        fVar43 = (float)local_188._0_4_;
+        fVar30 = uStack_170._4_4_;
+        fVar42 = (float)local_188._0_4_;
         uVar15 = local_1b8._0_8_;
       } while( true );
     }
   }
   else {
-    FUN_100902534((float)uVar25,param_2,local_178,fVar29,0x3f800000,param_3,&local_100,&local_48,
+    FUN_100902534(local_1d8,local_1e8,local_178,fVar28,0x3f800000,param_1,&local_100,&local_48,
                   local_50);
     local_70 = local_48 * 0.7 + (float)local_a8;
     local_6c = local_a8._4_4_ + local_44 * 0.7;

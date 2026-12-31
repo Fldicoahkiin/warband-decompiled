@@ -49,7 +49,7 @@ void FUN_10095bbe8(long param_1)
   }
   pcVar2 = *(code **)(*plVar3 + 0x120);
   FUN_100ab16ee(local_d0,"mp_ui_profile");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
   uVar5 = FUN_1008d7db0(uVar5);
   (*pcVar2)(plVar3,0,uVar5);
   if (local_c8 != local_b8) {

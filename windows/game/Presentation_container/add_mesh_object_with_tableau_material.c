@@ -5,10 +5,10 @@ int __thiscall FUN_005562e0(int param_1,undefined4 param_2,undefined1 param_3)
 {
   undefined4 *puVar1;
   int *piVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  uint uVar6;
+  void *this;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
   int unaff_retaddr;
   uint local_8;
   int *local_4;
@@ -27,18 +27,18 @@ int __thiscall FUN_005562e0(int param_1,undefined4 param_2,undefined1 param_3)
   local_8 = ~(*(uint *)(param_1 + 0x14) >> 7) & 0x100 | 0x200;
   (**(code **)(*piVar2 + 0x84))(&local_8);
   if (unaff_retaddr < 0) {
-    iVar4 = *piVar2;
-    uVar5 = FUN_00555dc0(&param_2,&param_3);
-    (**(code **)(iVar4 + 0x94))(0,uVar5);
+    iVar3 = *piVar2;
+    uVar4 = FUN_00555dc0(&param_2,&param_3);
+    (**(code **)(iVar3 + 0x94))(0,uVar4);
   }
   else {
-    uVar3 = FUN_00555be0(unaff_retaddr);
+    this = (void *)FUN_00555be0(unaff_retaddr);
     FUN_0050ea30();
-    uVar5 = param_2;
-    iVar4 = FUN_0050e8a0(&param_3);
-    *(undefined4 *)(iVar4 + 0x164) = uVar5;
-    FUN_00419c10(iVar4);
-    (**(code **)(*piVar2 + 0x94))(0,uVar3);
+    uVar4 = param_2;
+    iVar3 = FUN_0050e8a0(&param_3);
+    *(undefined4 *)(iVar3 + 0x164) = uVar4;
+    FUN_00419c10(this,iVar3);
+    (**(code **)(*piVar2 + 0x94))(0,this);
   }
   (**(code **)(*piVar2 + 0x20))();
   if (*(int *)(param_1 + 0x30) < 0) {
@@ -48,15 +48,15 @@ int __thiscall FUN_005562e0(int param_1,undefined4 param_2,undefined1 param_3)
     (**(code **)(**(int **)(*(int *)(*(int *)(param_1 + 4) + *(int *)(param_1 + 0x30) * 4) + 0x760)
                 + 0xf0))(piVar2);
   }
-  iVar4 = *(int *)(param_1 + 4);
-  if (iVar4 == 0) {
-    uVar6 = 0;
+  iVar3 = *(int *)(param_1 + 4);
+  if (iVar3 == 0) {
+    uVar5 = 0;
   }
   else {
-    uVar6 = *(int *)(param_1 + 0xc) - iVar4 >> 2;
+    uVar5 = *(int *)(param_1 + 0xc) - iVar3 >> 2;
   }
   puVar1 = *(undefined4 **)(param_1 + 8);
-  if ((uint)((int)puVar1 - iVar4 >> 2) < uVar6) {
+  if ((uint)((int)puVar1 - iVar3 >> 2) < uVar5) {
     *puVar1 = piVar2;
     *(undefined4 **)(param_1 + 8) = puVar1 + 1;
     return ((int)(puVar1 + 1) - *(int *)(param_1 + 4) >> 2) + -1;

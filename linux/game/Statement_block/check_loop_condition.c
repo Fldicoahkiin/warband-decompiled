@@ -2,42 +2,41 @@
 
 /* Statement_block::check_loop_condition(long long const*, Try_stack&) */
 
-bool Statement_block::check_loop_condition(longlong *param_1,Try_stack *param_2)
+bool __thiscall
+Statement_block::check_loop_condition(Statement_block *this,longlong *param_1,Try_stack *param_2)
 
 {
-  Operation *this;
+  Operation *this_00;
   bool bVar1;
   char cVar2;
   int iVar3;
   int iVar4;
   uint uVar5;
   long lVar6;
-  long in_RDX;
   int unaff_EBX;
   int in_R8D;
   long in_FS_OFFSET;
   int aiStack_28 [2];
   long local_20;
   
-  iVar4 = *(int *)(in_RDX + 0x400);
+  iVar4 = *(int *)(param_2 + 0x400);
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   bVar1 = false;
   if (iVar4 != 0) {
     if (iVar4 - 1U < 0x7f) {
-      lVar6 = in_RDX + (long)iVar4 * 8;
-      in_R8D = *(int *)(lVar6 + -8);
-      unaff_EBX = *(int *)(lVar6 + -4);
+      in_R8D = *(int *)(param_2 + (long)iVar4 * 8 + -8);
+      unaff_EBX = *(int *)(param_2 + (long)iVar4 * 8 + -4);
     }
-    this = (Operation *)(*param_1 + (long)in_R8D * 0x98);
-    iVar4 = *(int *)this;
+    this_00 = (Operation *)(*(long *)this + (long)in_R8D * 0x98);
+    iVar4 = *(int *)this_00;
     if (iVar4 == 6) {
       aiStack_28[1] = 2;
-      iVar3 = Operation::evaluate_param(this,(longlong *)param_2,aiStack_28 + 1,aiStack_28);
+      iVar3 = Operation::evaluate_param(this_00,param_1,aiStack_28 + 1,aiStack_28);
     }
     else {
       if (iVar4 == 7) {
         aiStack_28[1] = 1;
-        iVar4 = Operation::evaluate_param(this,(longlong *)param_2,aiStack_28 + 1,aiStack_28);
+        iVar4 = Operation::evaluate_param(this_00,param_1,aiStack_28 + 1,aiStack_28);
         bVar1 = iVar4 <= unaff_EBX;
         goto LAB_0102a725;
       }
@@ -55,7 +54,7 @@ bool Statement_block::check_loop_condition(longlong *param_1,Try_stack *param_2)
         if (iVar4 != 0x11) {
           aiStack_28[1] = 1;
           if (iVar4 == 0xf) {
-            uVar5 = Operation::evaluate_param(this,(longlong *)param_2,aiStack_28 + 1,aiStack_28);
+            uVar5 = Operation::evaluate_param(this_00,param_1,aiStack_28 + 1,aiStack_28);
             cVar2 = FUN_01029c20(uVar5);
             iVar3 = -1;
             if (cVar2 != '\0') {
@@ -65,7 +64,7 @@ bool Statement_block::check_loop_condition(longlong *param_1,Try_stack *param_2)
             }
           }
           else {
-            iVar3 = Operation::evaluate_param(this,(longlong *)param_2,aiStack_28 + 1,aiStack_28);
+            iVar3 = Operation::evaluate_param(this_00,param_1,aiStack_28 + 1,aiStack_28);
           }
         }
       }

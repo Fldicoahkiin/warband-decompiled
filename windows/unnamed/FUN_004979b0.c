@@ -7,7 +7,7 @@ void FUN_004979b0(int param_1)
   int iVar2;
   undefined4 uVar3;
   undefined4 *puVar4;
-  undefined1 auStack_90 [12];
+  undefined4 auStack_90 [3];
   undefined4 uStack_84;
   
   puVar4 = &DAT_0087c57c;
@@ -27,7 +27,7 @@ void FUN_004979b0(int param_1)
           DAT_0087d0f8 = DAT_0087d0f8 + -1;
         }
         else {
-          FUN_00452e40();
+          FUN_00452e40(auStack_90);
           FUN_0047e6b0(auStack_90);
           uVar3 = FUN_00452f30(uStack_84);
           FUN_00497820(pcVar1,uVar3);

@@ -4,6 +4,7 @@ int __fastcall FUN_00464480(int param_1)
 
 {
   int iVar1;
+  undefined4 *puVar2;
   
   *(undefined4 *)(param_1 + 4) = 0;
   *(undefined4 *)(param_1 + 8) = 0;
@@ -26,9 +27,11 @@ int __fastcall FUN_00464480(int param_1)
   *(undefined4 *)(param_1 + 0xb00) = DAT_008b84c8;
   *(undefined4 *)(param_1 + 0xb04) = DAT_008b84cc;
   FUN_0041c030();
+  puVar2 = (undefined4 *)(param_1 + 0xe88);
   iVar1 = 0x4f;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar2);
+    puVar2 = puVar2 + 0x24;
     iVar1 = iVar1 + -1;
   } while (-1 < iVar1);
   FUN_0041c030();
@@ -52,7 +55,7 @@ int __fastcall FUN_00464480(int param_1)
   *(undefined4 *)(param_1 + 0xfb00) = 0;
   *(undefined4 *)(param_1 + 0xfb04) = 0;
   FUN_0041c030();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)(param_1 + 0xfef0));
   FUN_0045c7b0();
   return param_1;
 }

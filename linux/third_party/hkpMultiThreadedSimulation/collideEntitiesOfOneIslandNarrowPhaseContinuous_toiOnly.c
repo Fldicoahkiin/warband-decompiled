@@ -16,7 +16,9 @@ hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiO
   hkpEntity *phVar4;
   int iVar5;
   uint uVar6;
+  void *extraout_RAX;
   long *plVar7;
+  void *extraout_RAX_00;
   long lVar8;
   uint uVar9;
   int iVar10;
@@ -54,7 +56,8 @@ hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiO
       local_a8 = *(void **)(phVar3 + 0x18);
       if ((*(int *)(phVar3 + 0x10) < (int)local_94) ||
          (*(ulong *)(phVar3 + 0x20) < (ulong)((long)(int)local_94 + (long)local_a8))) {
-        local_a8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,local_94);
+        hkLifoAllocator::allocateFromNewSlab(phVar3,local_94);
+        local_a8 = extraout_RAX_00;
       }
       else {
         *(long *)(phVar3 + 0x18) = (long)(int)local_94 + (long)local_a8;
@@ -69,7 +72,8 @@ hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiO
     local_68 = *(void **)(phVar3 + 0x18);
     if ((*(int *)(phVar3 + 0x10) < 0x1f80) || (*(ulong *)(phVar3 + 0x20) < (long)local_68 + 0x1f80U)
        ) {
-      local_68 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0x1f80);
+      hkLifoAllocator::allocateFromNewSlab(phVar3,0x1f80);
+      local_68 = extraout_RAX;
     }
     else {
       *(ulong *)(phVar3 + 0x18) = (long)local_68 + 0x1f80U;

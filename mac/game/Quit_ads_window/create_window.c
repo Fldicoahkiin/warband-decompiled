@@ -42,7 +42,7 @@ void FUN_10095facc(long param_1)
     plVar3 = *(long **)(param_1 + 0x150);
     pcVar2 = *(code **)(*plVar3 + 0x120);
     FUN_100ab16ee(&local_d0,"load_window");
-    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
     uVar4 = FUN_1008d7db0(uVar4);
     (*pcVar2)(plVar3,0,uVar4);
     if (local_c8 != local_b8) {

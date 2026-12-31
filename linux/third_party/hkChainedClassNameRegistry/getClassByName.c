@@ -2,12 +2,13 @@
 
 /* hkChainedClassNameRegistry::getClassByName(char const*) const */
 
-void __thiscall
+long __thiscall
 hkChainedClassNameRegistry::getClassByName(hkChainedClassNameRegistry *this,char *param_1)
 
 {
   long *plVar1;
   long lVar2;
+  undefined8 uVar3;
   
   lVar2 = hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::getWithDefault
                     ((hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> *)
@@ -15,9 +16,9 @@ hkChainedClassNameRegistry::getClassByName(hkChainedClassNameRegistry *this,char
   if ((lVar2 == 0) && (plVar1 = *(long **)(this + 0x30), plVar1 != (long *)0x0)) {
                     /* WARNING: Could not recover jumptable at 0x0134b209. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*plVar1 + 0x30))(plVar1,param_1);
-    return;
+    uVar3 = (**(code **)(*plVar1 + 0x30))(plVar1,param_1);
+    return uVar3;
   }
-  return;
+  return lVar2;
 }
 

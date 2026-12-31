@@ -1,6 +1,6 @@
 // FUN_00456350  Windows 0x456350
 
-void FUN_00456350(void)
+undefined4 FUN_00456350(void)
 
 {
   undefined1 local_44 [4];

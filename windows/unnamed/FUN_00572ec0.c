@@ -9,7 +9,7 @@ undefined4 * __fastcall FUN_00572ec0(undefined4 *param_1)
   puVar2 = param_1 + 3;
   iVar1 = 0xc;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar2);
     puVar2[0x25] = 0;
     puVar2 = puVar2 + 0x26;
     iVar1 = iVar1 + -1;

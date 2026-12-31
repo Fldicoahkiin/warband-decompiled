@@ -22,8 +22,9 @@ void __thiscall FUN_005914c0(int param_1,uint param_2,int *param_3,int *param_4,
   do {
     while( true ) {
       while( true ) {
+        cVar2 = (char)uVar1;
         if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-          FUN_00455da0("Hash vector failed at index %d",uVar1);
+          FUN_00455da0("Hash vector failed at index %d",cVar2);
         }
         uVar3 = FUN_004a1f70(uVar1);
         if (*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) + 0x250 +
@@ -31,13 +32,13 @@ void __thiscall FUN_005914c0(int param_1,uint param_2,int *param_3,int *param_4,
           return;
         }
         if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-          FUN_00455da0("Hash vector failed at index %d",uVar1);
+          FUN_00455da0("Hash vector failed at index %d",cVar2);
         }
         uVar3 = FUN_004a1f70(uVar1);
         if ((*(byte *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) +
                                 0x244 + (uVar3 & 0xf) * 0x5d28) + 8 + iVar4) & 1) == 0) break;
         if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-          FUN_00455da0("Hash vector failed at index %d",uVar1);
+          FUN_00455da0("Hash vector failed at index %d",cVar2);
         }
         uVar3 = FUN_004a1f70(uVar1);
         param_2 = param_2 + 1;
@@ -47,7 +48,7 @@ void __thiscall FUN_005914c0(int param_1,uint param_2,int *param_3,int *param_4,
         iVar4 = iVar4 + 0x20;
       }
       if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-        FUN_00455da0("Hash vector failed at index %d",uVar1);
+        FUN_00455da0("Hash vector failed at index %d",cVar2);
       }
       uVar3 = FUN_004a1f70(uVar1);
       if ((*(uint *)(*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4)
@@ -55,7 +56,7 @@ void __thiscall FUN_005914c0(int param_1,uint param_2,int *param_3,int *param_4,
                      0x248 + *(int *)(param_1 + 0x140f0)) & 0x10) == 0) break;
       *param_3 = *param_3 + 1;
       if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-        FUN_00455da0("Hash vector failed at index %d",uVar1);
+        FUN_00455da0("Hash vector failed at index %d",cVar2);
       }
       uVar3 = FUN_004a1f70(uVar1);
       cVar2 = FUN_004fe2f0(*(undefined4 *)
@@ -67,14 +68,14 @@ void __thiscall FUN_005914c0(int param_1,uint param_2,int *param_3,int *param_4,
       iVar4 = iVar4 + 0x20;
     }
     if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-      FUN_00455da0("Hash vector failed at index %d",uVar1);
+      FUN_00455da0("Hash vector failed at index %d",cVar2);
     }
     uVar3 = FUN_004a1f70(uVar1);
     *param_3 = *param_3 +
                *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) +
                                  0x244 + (uVar3 & 0xf) * 0x5d28) + iVar4);
     if (*(uint *)(param_1 + 0x140c4) <= uVar1) {
-      FUN_00455da0("Hash vector failed at index %d",uVar1);
+      FUN_00455da0("Hash vector failed at index %d",cVar2);
     }
     uVar3 = FUN_004a1f70(uVar1);
     *param_4 = *param_4 +

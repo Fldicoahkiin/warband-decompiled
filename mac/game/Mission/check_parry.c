@@ -1,6 +1,6 @@
 // Mission::check_parry(int const&, int const&, Missile const*, rglVec3 const&, rglVec3 const&, Attack_rec const&, float&, float&) const  macOS 0x100a43b9c
 
-char FUN_100a43b9c(undefined8 param_1,uint *param_2,uint *param_3,long param_4,undefined8 *param_5,
+char FUN_100a43b9c(long param_1,uint *param_2,uint *param_3,long param_4,undefined8 *param_5,
                   undefined8 *param_6,int *param_7,undefined4 *param_8,float *param_9)
 
 {
@@ -28,6 +28,7 @@ char FUN_100a43b9c(undefined8 param_1,uint *param_2,uint *param_3,long param_4,u
   undefined1 auVar21 [16];
   undefined1 auVar22 [16];
   float fVar23;
+  float extraout_XMM1_Da;
   float fVar24;
   undefined1 auVar25 [12];
   float fVar26;
@@ -39,8 +40,10 @@ char FUN_100a43b9c(undefined8 param_1,uint *param_2,uint *param_3,long param_4,u
   float fVar32;
   float fVar33;
   undefined **local_2c0;
-  undefined8 local_2b8;
-  undefined8 uStack_2b0;
+  undefined4 local_2b8;
+  undefined4 uStack_2b4;
+  undefined4 uStack_2b0;
+  undefined4 uStack_2ac;
   undefined8 local_2a8;
   undefined4 local_2a0;
   undefined8 local_298;
@@ -49,8 +52,10 @@ char FUN_100a43b9c(undefined8 param_1,uint *param_2,uint *param_3,long param_4,u
   undefined8 local_280;
   undefined4 local_278;
   undefined **local_228;
-  undefined8 local_220;
-  undefined8 uStack_218;
+  undefined4 local_220;
+  undefined4 uStack_21c;
+  undefined4 uStack_218;
+  undefined4 uStack_214;
   undefined8 local_210;
   undefined4 local_208;
   undefined8 local_200;
@@ -254,8 +259,10 @@ LAB_100a43dc2:
     if (*(char *)(DAT_1028261e8 + 0xcb0 + (long)iVar7 * 0xd28) != '\a') {
       return '\0';
     }
-    local_220 = 0x8ffffffff;
-    uStack_218 = 0x5f5e100ffffffff;
+    local_220 = 0xffffffff;
+    uStack_21c = 8;
+    uStack_218 = 0xffffffff;
+    uStack_214 = 100000000;
     local_210 = 0xfa0a1f0005f5e100;
     local_208 = 0xfa0a1f00;
     uVar6 = 0;
@@ -265,8 +272,10 @@ LAB_100a43dc2:
     local_1f8 = 0;
     local_200 = 0;
     local_228 = &PTR_FUN_1012c2418;
-    local_2b8 = 0x8ffffffff;
-    uStack_2b0 = 0x5f5e100ffffffff;
+    local_2b8 = 0xffffffff;
+    uStack_2b4 = 8;
+    uStack_2b0 = 0xffffffff;
+    uStack_2ac = 100000000;
     local_2a8 = 0xfa0a1f0005f5e100;
     local_2a0 = 0xfa0a1f00;
     local_280 = 0;
@@ -275,7 +284,7 @@ LAB_100a43dc2:
     local_290 = 0;
     local_298 = 0;
     local_2c0 = &PTR_FUN_1012c2418;
-    FUN_100a865c8(local_98);
+    FUN_100a865c8(local_98,(long *)&local_2c0,-NAN,extraout_XMM1_Da);
     local_68._0_4_ = (float)*param_5 - local_118 * 0.5;
     local_68._4_4_ = (float)((ulong)*param_5 >> 0x20) - fStack_114 * 0.5;
     fStack_60 = 0.0 - fStack_110 * 0.0;
@@ -580,8 +589,8 @@ LAB_100a43dc2:
     bVar16 = (*(byte *)(lVar13 + 0xcb6 + (long)iVar8 * 0xd28) & 0x20) >> 5;
   }
   local_48 = (undefined8 *)CONCAT44(local_48._4_4_,(float)local_48 + -3.1415927);
-  fVar17 = (float)FUN_100a3c05c(local_b8,*(undefined4 *)CONCAT44(fStack_114,local_118),
-                                *(undefined4 *)local_a8,bVar16);
+  fVar17 = FUN_100a3c05c(local_b8,*(uint *)CONCAT44(fStack_114,local_118),(ulong)*(uint *)local_a8,
+                         bVar16);
   auVar25 = ZEXT812(0x3fc00000);
   if (fVar17 <= auVar25._0_4_) {
     auVar25._4_8_ = auVar25._4_8_;

@@ -4,12 +4,13 @@ void FUN_004f1bf0(undefined4 param_1,int param_2,int param_3)
 
 {
   int iVar1;
+  void *this;
   int iVar2;
   int *piVar3;
-  undefined1 local_54 [4];
+  undefined4 local_54;
   int local_50;
   char local_4c [12];
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   local_4c[0] = '\0';
   local_4c[1] = '\0';
@@ -27,25 +28,26 @@ void FUN_004f1bf0(undefined4 param_1,int param_2,int param_3)
   do {
     iVar1 = *(int *)(param_2 + iVar2 * 8);
     if ((-1 < iVar1) &&
-       (iVar1 = iVar1 * 0xc38 + DAT_008b8554,
-       (*(uint *)(iVar1 + 0xbd8) & 0xf0000000) != 0 || (*(uint *)(iVar1 + 0xbdc) & 7) != 0)) {
-      FUN_004a03c0(local_40,local_54,&local_50);
+       (this = (void *)(iVar1 * 0xc38 + DAT_008b8554),
+       (*(uint *)((int)this + 0xbd8) & 0xf0000000) != 0 || (*(uint *)((int)this + 0xbdc) & 7) != 0))
+    {
+      FUN_004a03c0(this,local_40,&local_54,&local_50);
       if ((local_4c[local_50] == '\0') &&
-         ((*(char *)(iVar1 + 0xbd0) != '\a' || ((*(uint *)(param_2 + 4 + iVar2 * 8) & 0xffff) != 0))
-         )) {
+         ((*(char *)((int)this + 0xbd0) != '\a' ||
+          ((*(uint *)(param_2 + 4 + iVar2 * 8) & 0xffff) != 0)))) {
         local_4c[local_50] = '\x01';
         if (piVar3[4] == 0) {
           if (piVar3[-4] != 0) {
             *(undefined4 *)(piVar3[-4] + 0xe0) = 0xffff;
             iVar1 = piVar3[-4];
             FUN_004c2fb0(iVar1);
-            FUN_004c5020(local_54,iVar1,local_40);
+            FUN_004c5020(&local_54,iVar1,local_40);
           }
           if (*piVar3 != 0) {
             *(undefined4 *)(*piVar3 + 0xe0) = 0xffff;
             iVar1 = *piVar3;
             FUN_004c2fb0(iVar1);
-            FUN_004c5020(local_54,iVar1,local_40);
+            FUN_004c5020(&local_54,iVar1,local_40);
           }
         }
         else {

@@ -16,15 +16,17 @@ Conversation_manager::get_sentence_options
   ulong uVar6;
   uint uVar7;
   long lVar8;
-  long lVar9;
+  rglString *prVar9;
   ulong uVar10;
   long lVar11;
-  uint uVar12;
+  rglString *prVar12;
   uint uVar13;
+  uint uVar14;
   long in_FS_OFFSET;
   long local_118;
   int local_104;
   int local_f0;
+  bool local_d9;
   rglString local_d8 [152];
   long local_40;
   
@@ -91,34 +93,43 @@ LAB_01015568:
           lVar11 = local_118 + *(long *)(this + 8);
         }
         else {
+          local_d9 = false;
           *(int *)(param_1 + (long)*param_3 * 0xa8) = local_f0;
           *(uint *)(param_1 + (long)*param_3 * 0xa8 + 4) = uVar3;
-          lVar11 = local_118 + *(long *)(this + 8);
-          if (*(int *)(lVar11 + 0xac) == 0) {
+          prVar12 = (rglString *)(local_118 + *(long *)(this + 8));
+          if (*(int *)(prVar12 + 0xac) == 0) {
             uVar7 = 0;
           }
           else {
             uVar7 = 0;
-            uVar12 = 0;
+            uVar13 = 0;
             do {
-              uVar13 = uVar12 + 1;
-              pcVar5 = (char *)rglString::operator[]((rglString *)(lVar11 + 0x98),uVar12);
+              uVar14 = uVar13 + 1;
+              pcVar5 = (char *)rglString::operator[](prVar12 + 0x98,uVar13);
               uVar7 = ((int)*pcVar5 + uVar7 * 0x3b) % 0xdf3;
-              uVar12 = uVar13;
-            } while (uVar13 < *(uint *)(lVar11 + 0xac));
+              uVar13 = uVar14;
+            } while (uVar14 < *(uint *)(prVar12 + 0xac));
           }
           uVar6 = (ulong)uVar7;
-          lVar8 = (&language_manager)[uVar6 * 3];
-          iVar4 = (int)((&DAT_0449f368)[uVar6 * 3] - lVar8 >> 3) * 0x286bca1b;
-          if (0 < iVar4) {
-            lVar9 = 0;
-            while ((cVar1 = rglString::same_as((rglString *)(lVar8 + lVar9),
-                                               (rglString *)(lVar11 + 0x98)), cVar1 == '\0' &&
-                   (lVar9 = lVar9 + 0x98, lVar9 != ((ulong)(iVar4 - 1) + 1) * 0x98))) {
-              lVar8 = (&language_manager)[uVar6 * 3];
-            }
+          lVar11 = (&language_manager)[uVar6 * 3];
+          iVar4 = (int)((&DAT_0449f368)[uVar6 * 3] - lVar11 >> 3) * 0x286bca1b;
+          if (iVar4 < 1) {
+LAB_01015798:
+            prVar9 = prVar12;
           }
-          Basic_game::process_text(local_d8,(bool *)basic_game);
+          else {
+            lVar8 = 0;
+            while (cVar1 = rglString::same_as((rglString *)(lVar11 + lVar8),prVar12 + 0x98),
+                  cVar1 == '\0') {
+              lVar8 = lVar8 + 0x98;
+              if (lVar8 == ((ulong)(iVar4 - 1) + 1) * 0x98) goto LAB_01015798;
+              lVar11 = (&language_manager)[uVar6 * 3];
+            }
+            prVar9 = (rglString *)(lVar8 + (&DAT_044b4228)[uVar6 * 3]);
+            if ((rglString *)(lVar8 + (&DAT_044b4228)[uVar6 * 3]) == (rglString *)0x0)
+            goto LAB_01015798;
+          }
+          Basic_game::process_text(local_d8,(Basic_game *)basic_game,prVar9,&local_d9);
                     /* try { // try from 01015753 to 01015757 has its CatchHandler @ 010159cd */
           rglString::operator=((rglString *)(param_1 + (long)*param_3 * 0xa8 + 0x10),local_d8);
           rglString::~rglString(local_d8);
@@ -144,8 +155,8 @@ LAB_0101583b:
                 lVar8 = (long)(((int)lVar8 + 0x4f) % 0x2717);
                 if (uVar3 == *(uint *)(cur_game + 0x870 + lVar8 * 8)) {
                   uVar3 = 0;
-                  if (iVar4 != 1000) goto LAB_0101583b;
-                  goto LAB_01015846;
+                  if (iVar4 == 1000) goto LAB_01015846;
+                  goto LAB_0101583b;
                 }
               } while (iVar4 != 1000);
               uVar3 = 0;

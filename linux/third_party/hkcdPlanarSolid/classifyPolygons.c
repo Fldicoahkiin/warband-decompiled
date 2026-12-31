@@ -16,6 +16,7 @@ hkcdPlanarSolid::classifyPolygons
 {
   hkLifoAllocator *phVar1;
   uint uVar2;
+  undefined4 *extraout_RAX;
   int iVar3;
   undefined4 *puVar4;
   uint uVar5;
@@ -72,7 +73,8 @@ hkcdPlanarSolid::classifyPolygons
     local_de8 = *(undefined4 **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar8) ||
        (*(ulong *)(phVar1 + 0x20) < (ulong)((long)(int)uVar8 + (long)local_de8))) {
-      local_de8 = (undefined4 *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar8);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar8);
+      local_de8 = extraout_RAX;
     }
     else {
       *(long *)(phVar1 + 0x18) = (long)(int)uVar8 + (long)local_de8;

@@ -33,7 +33,7 @@ void __thiscall Network_buffer::append_string(Network_buffer *this,rglString *pa
   else {
     local_bc = *param_2 + -1;
     local_c0 = 0;
-    rglString::get_substring((int *)local_b8,(int *)param_1);
+    rglString::get_substring(local_b8,param_1,&local_c0,&local_bc);
     local_bc = 0;
     local_c0 = 0x10;
     local_c2 = (ushort)local_a4;

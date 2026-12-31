@@ -43,7 +43,7 @@ void __thiscall FUN_00461d90(int *param_1,int *param_2)
   undefined4 auStack_15c [27];
   undefined1 auStack_f0 [36];
   undefined1 auStack_cc [120];
-  undefined1 auStack_54 [84];
+  undefined4 auStack_54 [21];
   
   param_1[0x6b] = *param_2;
   param_1[0x6c] = param_2[1];

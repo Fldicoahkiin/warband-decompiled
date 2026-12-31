@@ -29,8 +29,8 @@ long FUN_1007ce610(long param_1,int param_2,undefined1 *param_3)
     lVar8 = param_1;
   }
   else {
-    lVar8 = FUN_1007ce100(*(ushort *)(param_1 + 6) >> 1,*(undefined1 *)(param_1 + 8),
-                          *(undefined1 *)(param_1 + 9),*(undefined2 *)(param_1 + 0xc));
+    lVar8 = FUN_1007ce100((uint)(*(ushort *)(param_1 + 6) >> 1),(uint)*(byte *)(param_1 + 8),
+                          (uint)*(byte *)(param_1 + 9),*(undefined2 *)(param_1 + 0xc));
     *(undefined4 *)(lVar8 + 0x10) = *(undefined4 *)(param_1 + 0x10);
     *(undefined2 *)(lVar8 + 0x14) = *(undefined2 *)(param_1 + 0x14);
     *(undefined2 *)(lVar8 + 0x16) = *(undefined2 *)(param_1 + 0x16);

@@ -11,6 +11,7 @@ void __thiscall hkpWorld::updateCollisionFilterOnPhantom(hkpWorld *this,long *pa
   undefined8 uVar4;
   ulong uVar5;
   undefined4 uVar6;
+  void *extraout_RAX;
   ulong extraout_RDX;
   ulong extraout_RDX_00;
   ulong uVar7;
@@ -52,7 +53,8 @@ void __thiscall hkpWorld::updateCollisionFilterOnPhantom(hkpWorld *this,long *pa
     local_48 = *(void **)(phVar3 + 0x18);
     if ((*(int *)(phVar3 + 0x10) < (int)uVar9) ||
        (*(ulong *)(phVar3 + 0x20) < (ulong)((long)(int)uVar9 + (long)local_48))) {
-      local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar9);
+      hkLifoAllocator::allocateFromNewSlab(phVar3,uVar9);
+      local_48 = extraout_RAX;
     }
     else {
       *(long *)(phVar3 + 0x18) = (long)(int)uVar9 + (long)local_48;

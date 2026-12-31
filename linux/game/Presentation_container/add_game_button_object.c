@@ -192,11 +192,11 @@ Presentation_container::add_game_button_object(Presentation_container *this,rglS
     fVar16 = fVar1 * 0.65;
     fVar17 = *(float *)(this_00 + 0x1b4);
     rglString::operator=((rglString *)(this_00 + 0x230),param_1);
-    if (*(long *)(this_00 + 0x228) == 0) {
-      fVar15 = (float)FUN_01029d20(fVar16,rgl_default_font,param_1);
+    if (*(rglFont **)(this_00 + 0x228) == (rglFont *)0x0) {
+      fVar15 = FUN_01029d20(fVar16,rgl_default_font,param_1);
     }
     else {
-      fVar15 = (float)FUN_01029d20(fVar16,*(long *)(this_00 + 0x228),param_1);
+      fVar15 = FUN_01029d20(fVar16,*(rglFont **)(this_00 + 0x228),param_1);
     }
     if (*(int *)(this_00 + 800) == 0) {
       fVar17 = fVar17 - (fVar1 * 0.085) / 0.072;

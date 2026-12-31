@@ -6,12 +6,12 @@ void __thiscall FUN_00417540(int param_1,FILE *param_2)
   int iVar1;
   int iVar2;
   int iVar3;
-  undefined1 local_220 [144];
-  undefined1 local_190 [144];
+  undefined4 local_220 [36];
+  undefined4 local_190 [36];
   char local_100 [256];
   
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(local_220);
+  FUN_00452e40(local_190);
   *(undefined4 *)(param_1 + 0x120000) = 0;
   iVar1 = _feof(param_2);
   do {
@@ -34,8 +34,8 @@ void __thiscall FUN_00417540(int param_1,FILE *param_2)
       if (*(int *)(param_1 + 0x120000) < 0x1000) {
         FUN_00417470(local_100,local_220,local_190);
         FUN_004535a0();
-        FUN_00452fb0(local_220);
-        FUN_00452fb0(local_190);
+        FUN_00452fb0((void *)(*(int *)(param_1 + 0x120000) * 0x120 + param_1),local_220);
+        FUN_00452fb0((void *)(*(int *)(param_1 + 0x120000) * 0x120 + 0x90 + param_1),local_190);
         *(int *)(param_1 + 0x120000) = *(int *)(param_1 + 0x120000) + 1;
       }
       else {

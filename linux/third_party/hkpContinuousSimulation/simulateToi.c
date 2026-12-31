@@ -14,6 +14,7 @@ hkpContinuousSimulation::simulateToi
   hkpWorld *this_00;
   long lVar4;
   int iVar5;
+  void *extraout_RAX;
   undefined8 *puVar6;
   long lVar7;
   long lVar8;
@@ -198,7 +199,8 @@ hkpContinuousSimulation::simulateToi
   local_548 = *(void **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < (int)uVar13) ||
      (*(ulong *)(phVar2 + 0x20) < (ulong)((long)(int)uVar13 + (long)local_548))) {
-    local_548 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar13);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,uVar13);
+    local_548 = extraout_RAX;
   }
   else {
     *(long *)(phVar2 + 0x18) = (long)(int)uVar13 + (long)local_548;

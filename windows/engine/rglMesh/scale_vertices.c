@@ -62,14 +62,14 @@ uint __thiscall FUN_00444180(int param_1,float *param_2,char param_3,float param
            *(float *)(iVar3 + 0x28 + *(int *)(param_1 + 0x19c)) * param_2[1];
       *(float *)(iVar3 + 0x2c + *(int *)(param_1 + 0x19c)) =
            *(float *)(iVar3 + 0x2c + *(int *)(param_1 + 0x19c)) * param_2[2];
-      FUN_0040f340();
+      FUN_0040f340((float *)(iVar3 + 0x24 + *(int *)(param_1 + 0x19c)));
       *(float *)(iVar3 + *(int *)(param_1 + 0x19c)) =
            *param_2 * *(float *)(iVar3 + *(int *)(param_1 + 0x19c));
       *(float *)(iVar3 + 4 + *(int *)(param_1 + 0x19c)) =
            *(float *)(iVar3 + 4 + *(int *)(param_1 + 0x19c)) * param_2[1];
       pfVar2 = (float *)(iVar3 + 8 + *(int *)(param_1 + 0x19c));
       *pfVar2 = param_2[2] * *pfVar2;
-      FUN_0040f340();
+      FUN_0040f340((float *)(*(int *)(param_1 + 0x19c) + iVar3));
       uVar6 = uVar6 + 1;
       iVar3 = iVar3 + 0x48;
     } while (uVar6 < (uint)((*(int *)(param_1 + 0x1a0) - *(int *)(param_1 + 0x19c)) / 0x48));
@@ -103,11 +103,12 @@ uint __thiscall FUN_00444180(int param_1,float *param_2,char param_3,float param
         *(float *)(iVar3 + 0xc) = *(float *)(iVar3 + 0xc) * *param_2;
         *(float *)(iVar3 + 0x10) = *(float *)(iVar3 + 0x10) * param_2[1];
         *(float *)(iVar3 + 0x14) = *(float *)(iVar3 + 0x14) * param_2[2];
-        FUN_0040f340();
-        *(float *)(iVar3 + 0x18) = *param_2 * *(float *)(iVar3 + 0x18);
+        FUN_0040f340((float *)(iVar3 + 0xc));
+        pfVar2 = (float *)(iVar3 + 0x18);
+        *pfVar2 = *param_2 * *pfVar2;
         *(float *)(iVar3 + 0x1c) = *(float *)(iVar3 + 0x1c) * param_2[1];
         *(float *)(iVar3 + 0x20) = param_2[2] * *(float *)(iVar3 + 0x20);
-        FUN_0040f340();
+        FUN_0040f340(pfVar2);
         _param_3 = _param_3 + 0x48;
         uVar6 = (*(int *)(param_1 + 0x1a0) - *(int *)(param_1 + 0x19c)) / 0x48;
         uVar7 = uVar7 + 1;

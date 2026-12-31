@@ -7,6 +7,7 @@ void hkpWorldOperationUtil::removePhantomBP(hkpWorld *param_1,hkpPhantom *param_
 {
   hkLifoAllocator *phVar1;
   int iVar2;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
   uint uVar3;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
@@ -28,7 +29,8 @@ void hkpWorldOperationUtil::removePhantomBP(hkpWorld *param_1,hkpPhantom *param_
     local_28 = *(hkpTypedBroadPhaseHandlePair **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar4) ||
        (*(hkpTypedBroadPhaseHandlePair **)(phVar1 + 0x20) < local_28 + (int)uVar4)) {
-      local_28 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar4);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar4);
+      local_28 = extraout_RAX;
     }
     else {
       *(hkpTypedBroadPhaseHandlePair **)(phVar1 + 0x18) = local_28 + (int)uVar4;

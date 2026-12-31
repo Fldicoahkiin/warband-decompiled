@@ -1,6 +1,6 @@
 // FUN_10090f57e  macOS 0x10090f57e
 
-void FUN_10090f57e(undefined8 *param_1,ulong param_2,long param_3,undefined8 param_4)
+undefined4 FUN_10090f57e(undefined8 *param_1,ulong param_2,long param_3,undefined8 param_4)
 
 {
   void *pvVar1;
@@ -26,6 +26,6 @@ void FUN_10090f57e(undefined8 *param_1,ulong param_2,long param_3,undefined8 par
   param_1[2] = pvVar2;
   param_1[1] = pvVar2;
   param_1[3] = (void *)(param_2 * 0x5c + (long)pvVar1);
-  return;
+  return (int)pvVar1;
 }
 

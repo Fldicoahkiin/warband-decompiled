@@ -165,7 +165,7 @@ undefined8 communicate_as_client(void *param_1)
                     /* try { // try from 01022248 to 0102224c has its CatchHandler @ 01022b21 */
     rglString::rglString(local_758,"chkserial");
                     /* try { // try from 01022262 to 01022266 has its CatchHandler @ 01022b1c */
-    send_https_message_to_server(local_6b8,local_758);
+    send_https_message_to_server(local_6b8,local_758,local_b18);
                     /* try { // try from 01022275 to 01022279 has its CatchHandler @ 01022afc */
     rglString::operator=(local_7f8,local_6b8);
     rglString::~rglString(local_6b8);

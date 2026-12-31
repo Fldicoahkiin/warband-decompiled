@@ -5,22 +5,23 @@
 void __thiscall hkStringPtr::hkStringPtr(hkStringPtr *this,char *param_1,int param_2)
 
 {
-  int iVar1;
+  undefined8 uVar1;
   char *pcVar2;
   undefined8 *in_FS_OFFSET;
   
   *(undefined8 *)this = 0;
   if (param_1 != (char *)0x0) {
     if (param_2 == -1) {
-      iVar1 = hkString::strLen(param_1);
+      uVar1 = hkString::strLen(param_1);
       pcVar2 = (char *)hkMemoryRouter::easyAlloc
-                                 (*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58),iVar1 + 1);
+                                 (*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58),
+                                  (int)uVar1 + 1);
       hkString::strCpy(pcVar2,param_1);
     }
     else {
-      iVar1 = hkString::strLen(param_1);
-      if (iVar1 <= param_2) {
-        param_2 = iVar1;
+      uVar1 = hkString::strLen(param_1);
+      if ((int)uVar1 <= param_2) {
+        param_2 = (int)uVar1;
       }
       pcVar2 = (char *)hkMemoryRouter::easyAlloc
                                  (*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58),param_2 + 1

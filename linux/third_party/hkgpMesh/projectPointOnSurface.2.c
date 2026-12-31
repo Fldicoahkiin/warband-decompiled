@@ -2,7 +2,7 @@
 
 /* hkgpMesh::projectPointOnSurface(float, hkVector4f&, int) const */
 
-void __thiscall
+float __thiscall
 hkgpMesh::projectPointOnSurface(hkgpMesh *this,float param_1,hkVector4f *param_2,int param_3)
 
 {
@@ -24,6 +24,7 @@ hkgpMesh::projectPointOnSurface(hkgpMesh *this,float param_1,hkVector4f *param_2
   undefined1 in_XMM4 [16];
   undefined1 auVar12 [16];
   float fVar15;
+  float local_2a8;
   uint local_268;
   uint uStack_264;
   uint uStack_260;
@@ -43,6 +44,7 @@ hkgpMesh::projectPointOnSurface(hkgpMesh *this,float param_1,hkVector4f *param_2
   local_23c = -0x7fffffe0;
   if (param_3 < 0x21) {
     if (param_3 < 1) {
+      local_2a8 = hkMath::hkSse_floatThree._0_4_;
       in_XMM4 = hkMath::hkSse_floatThree;
       goto LAB_013e43ca;
     }
@@ -56,6 +58,7 @@ hkgpMesh::projectPointOnSurface(hkgpMesh *this,float param_1,hkVector4f *param_2
               ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,&local_248,iVar4,0x10);
   }
   iVar4 = 0;
+  local_2a8 = 3.0;
   do {
     iVar4 = iVar4 + 1;
     auVar10._0_8_ =
@@ -140,11 +143,15 @@ LAB_013e43ca:
   ;
   auVar6._8_8_ = extraout_XMM0_Qb_00;
   local_240 = 0;
-  rsqrtps(in_XMM4,auVar6);
+  auVar10 = rsqrtps(in_XMM4,auVar6);
+  fVar5 = (float)auVar6._0_8_;
+  fVar7 = auVar10._0_4_;
   if (-1 < local_23c) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_248,local_23c << 4);
   }
-  return;
+  return (float)(~-(uint)(fVar5 <= 0.0) &
+                 (uint)(fVar7 * 0.5 * (local_2a8 - fVar5 * fVar7 * fVar7) * fVar5) ^
+                local_268 & 0x80000000);
 }
 

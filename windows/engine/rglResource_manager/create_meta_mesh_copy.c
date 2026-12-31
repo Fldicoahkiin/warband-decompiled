@@ -21,8 +21,9 @@ int __thiscall FUN_00442d20(int param_1,undefined4 param_2,char param_3)
   uint local_12c;
   char *local_128;
   char *local_124;
-  undefined1 local_120 [12];
+  undefined4 local_120 [3];
   int local_114;
+  undefined4 local_90 [36];
   
   FUN_004536e0(param_2);
   if (DAT_00a6f328 != 0) {
@@ -35,9 +36,9 @@ int __thiscall FUN_00442d20(int param_1,undefined4 param_2,char param_3)
   else {
     local_13c = FUN_004418c0();
   }
-  FUN_00452e40();
+  FUN_00452e40(local_90);
   iVar3 = local_114;
-  FUN_00452fb0(local_120);
+  FUN_00452fb0((void *)(local_13c + 0xe4),local_120);
   if (local_114 < 2) {
     uVar4 = FUN_00452f30(param_3);
     FUN_00455e60("Incorrect mesh prefix for meta mesh copy: %s (ref:%d)",uVar4);

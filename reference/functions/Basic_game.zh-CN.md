@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Basic_game.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 19 个函数，其中 10 个在 macOS 版、15 个在 Windows 版中找到对应。
+共 19 个函数，其中 9 个在 macOS 版、15 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -11,7 +11,7 @@
 | `_fill_local_application_filename(char*, int const&)` | [`0x10da1d0`](../../linux/game/Basic_game/fill_local_application_filename.c) 365 |  |  |
 | `_open_local_application_file(char*, char*)` | [`0x10da050`](../../linux/game/Basic_game/open_local_application_file.c) 373 | [`0x100ab47da`](../../mac/game/Basic_game/open_local_application_file.c) 367 | [`0x4dd220`](../../windows/game/Basic_game/open_local_application_file.c) 158 |
 | `Basic_game()` | [`0x10d93a0`](../../linux/game/Basic_game/Basic_game.c) 1,650 |  | [`0x4de640`](../../windows/game/Basic_game/Basic_game.c) 1,058 |
-| `fill_character_filename_old(char*, int const&)` | [`0x10da990`](../../linux/game/Basic_game/fill_character_filename_old.c) 5 | [`0x10096c12c`](../../mac/game/Basic_game/fill_character_filename_old.c) 98 ? | [`0x4dd580`](../../windows/game/Basic_game/fill_character_filename_old.c) 171 |
+| `fill_character_filename_old(char*, int const&)` | [`0x10da990`](../../linux/game/Basic_game/fill_character_filename_old.c) 5 |  | [`0x4dd580`](../../windows/game/Basic_game/fill_character_filename_old.c) 171 |
 | `fill_personal_characters_filename(char*, int const&)` | [`0x10da7f0`](../../linux/game/Basic_game/fill_personal_characters_filename.c) 406 |  | [`0x4dd630`](../../windows/game/Basic_game/fill_personal_characters_filename.c) 171 |
 | `fill_personal_common_filename(char*, int const&)` | [`0x10d9ed0`](../../linux/game/Basic_game/fill_personal_common_filename.c) 383 |  |  |
 | `fill_personal_savegames_filename(char*, int const&)` | [`0x10da340`](../../linux/game/Basic_game/fill_personal_savegames_filename.c) 383 | [`0x100ab4ac4`](../../mac/game/Basic_game/fill_personal_savegames_filename.c) 395 | [`0x4dd370`](../../windows/game/Basic_game/fill_personal_savegames_filename.c) 171 |

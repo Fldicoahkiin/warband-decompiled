@@ -20,7 +20,7 @@ void __thiscall Agent::create_havok_physics(Agent *this)
   undefined4 local_f8;
   undefined4 local_f4;
   undefined4 local_ec;
-  rglVec3 local_e8 [16];
+  undefined1 local_e8 [16];
   undefined **local_d8;
   undefined4 local_d0;
   undefined1 local_c8 [16];
@@ -113,14 +113,14 @@ void __thiscall Agent::create_havok_physics(Agent *this)
   local_58 = 10;
   local_54 = 0;
   local_80 = this_00;
-  get_hk_vec(local_e8);
+  get_hk_vec(local_e8,(rglVec3 *)(this + 0x44));
   local_a4 = 0;
   local_a8 = 0x3f800000;
   local_70 = 4;
   local_98 = 0;
   uStack_90 = 0x3f800000;
   local_60 = local_f4;
-  get_hk_vec(local_e8);
+  get_hk_vec(local_e8,(rglVec3 *)(this + 0x9210));
   local_78 = 0x3d4ccccd;
   local_58 = 3;
   local_5c = 0x41200000;

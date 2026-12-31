@@ -2,7 +2,7 @@
 
 /* rglCamera::compute_clip_planes() */
 
-void __thiscall rglCamera::compute_clip_planes(rglCamera *this)
+undefined4 __thiscall rglCamera::compute_clip_planes(rglCamera *this)
 
 {
   float fVar1;
@@ -74,7 +74,7 @@ void __thiscall rglCamera::compute_clip_planes(rglCamera *this)
     *(float *)(this + 0xb8) = -fVar4;
     *(float *)(this + 0xbc) = -fVar5;
     *(float *)(this + 0xc0) = -fVar6;
-    return;
+    return (int)*(undefined8 *)(this + 0xe8);
   }
   uVar8 = *(undefined8 *)(this + 0xf8);
   uVar9 = *(undefined8 *)(this + 0x100);
@@ -162,6 +162,6 @@ void __thiscall rglCamera::compute_clip_planes(rglCamera *this)
   *(float *)(this + 0xc0) = -fVar1;
   *(float *)(this + 0xb0) = *(float *)(this + 0x100) - fVar2 * fVar1;
   *(float *)(this + 0xac) = *(float *)(this + 0xfc) - fVar2 * fVar10;
-  return;
+  return (int)*(undefined8 *)(this + 0xe8);
 }
 

@@ -17,9 +17,10 @@ int __thiscall FUN_0066af70(int param_1,int param_2)
     do {
       iVar2 = *(int *)(param_1 + 8);
       piVar1 = (int *)(*(int *)(param_1 + 0x14) + iVar4);
-      pcVar3 = (char *)FUN_00683e60(&param_2,*piVar1 * 0x10 + iVar2,
-                                    *(int *)(*(int *)(param_1 + 0x14) + 4 + iVar4) * 0x10 + iVar2,
-                                    piVar1[2] * 0x10 + iVar2,_DAT_00867490);
+      pcVar3 = (char *)FUN_00683e60((undefined1 *)&param_2,(float *)(*piVar1 * 0x10 + iVar2),
+                                    (float *)(*(int *)(*(int *)(param_1 + 0x14) + 4 + iVar4) * 0x10
+                                             + iVar2),(float *)(piVar1[2] * 0x10 + iVar2),
+                                    _DAT_00867490);
       if (*pcVar3 == '\0') {
         return iVar5;
       }

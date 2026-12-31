@@ -87,7 +87,7 @@ void FUN_100981dd8(long param_1)
     _free(local_c8);
   }
   FUN_100ab16ee(&local_d0,"options_window");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar7 = FUN_1008d7db0(uVar7);
   if (local_c8 != local_b8) {
     _free(local_c8);
@@ -204,7 +204,7 @@ void FUN_100981dd8(long param_1)
   plVar12 = *(long **)(param_1 + 0x160);
   pcVar3 = *(code **)(*plVar12 + 0x120);
   FUN_100ab16ee(&local_d0,"warrider_logo");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar7 = FUN_1008d7db0(uVar7);
   (*pcVar3)(plVar12,0,uVar7);
   if (local_c8 != local_b8) {

@@ -10,6 +10,7 @@ void hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree
   hkpConstraintInstance **pphVar1;
   hkLifoAllocator *phVar2;
   int iVar3;
+  void *extraout_RAX;
   long lVar4;
   uint uVar5;
   undefined8 *in_FS_OFFSET;
@@ -37,7 +38,8 @@ void hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree
     local_28 = *(void **)(phVar2 + 0x18);
     if ((*(int *)(phVar2 + 0x10) < (int)uVar5) ||
        (*(ulong *)(phVar2 + 0x20) < (ulong)((long)(int)uVar5 + (long)local_28))) {
-      local_28 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      local_28 = extraout_RAX;
     }
     else {
       *(long *)(phVar2 + 0x18) = (long)(int)uVar5 + (long)local_28;
@@ -58,7 +60,7 @@ void hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree
   fStack_40 = param_4;
   fStack_3c = param_4;
   local_38 = local_28;
-  FUN_01320e50(&local_38,param_3,&local_48);
+  FUN_01320e50((long *)&local_38,(hkMatrix3f *)param_3,&local_48);
   iVar3 = 0;
   if (local_38 != local_28) {
     iVar3 = local_30;

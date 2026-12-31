@@ -8,26 +8,27 @@ int hkMonitorStreamAnalyzer::findMaxTimerNameIndent
 
 {
   int iVar1;
-  int iVar2;
+  undefined8 uVar2;
   long lVar3;
+  int iVar4;
   
-  iVar1 = hkString::strLen(*(char **)(param_1 + 0x80));
-  iVar1 = param_3 * param_2 + 8 + iVar1;
+  uVar2 = hkString::strLen(*(char **)(param_1 + 0x80));
+  iVar4 = param_3 * param_2 + 8 + (int)uVar2;
   if ((!param_4) || (((byte)param_1[0x88] & 1) != 0)) {
     lVar3 = 0;
     if (0 < *(int *)(param_1 + 0x68)) {
       do {
-        iVar2 = findMaxTimerNameIndent
+        iVar1 = findMaxTimerNameIndent
                           (*(Node **)(*(long *)(param_1 + 0x60) + lVar3 * 8),param_2 + 1,param_3,
                            param_4);
-        if (iVar1 < iVar2) {
-          iVar1 = iVar2;
+        if (iVar4 < iVar1) {
+          iVar4 = iVar1;
         }
-        iVar2 = (int)lVar3;
+        iVar1 = (int)lVar3;
         lVar3 = lVar3 + 1;
-      } while (iVar2 + 1 < *(int *)(param_1 + 0x68));
+      } while (iVar1 + 1 < *(int *)(param_1 + 0x68));
     }
   }
-  return iVar1;
+  return iVar4;
 }
 

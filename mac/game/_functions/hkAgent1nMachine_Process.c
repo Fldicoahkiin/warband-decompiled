@@ -261,7 +261,7 @@ LAB_10089972e:
             local_2af0[0] = 0;
             plStack_c0 = (long *)FUN_1008bc7d0(plStack_c0,local_628,local_5a8,4,local_2af0);
             lVar6 = *plStack_c0;
-            FUN_100804800(&local_98,local_c8[2],plStack_c0[2]);
+            FUN_100804800((float *)&local_98,(float *)local_c8[2],(float *)plStack_c0[2]);
             pbVar36[4] = 0xff;
             pbVar36[5] = 0xff;
             pbVar36[6] = 0xff;
@@ -758,7 +758,7 @@ switchD_100899c05_caseD_a:
   local_2960 = local_d8;
   local_2af8[0] = 0;
   plStack_c0 = (long *)FUN_1008bc7d0(plStack_c0,local_628,local_5a8,4,local_2af8);
-  FUN_100804800(&local_98,local_c8[2],plStack_c0[2]);
+  FUN_100804800((float *)&local_98,(float *)local_c8[2],(float *)plStack_c0[2]);
   bVar19 = bVar19 & 0xf7;
   bVar44 = false;
   bVar20 = false;

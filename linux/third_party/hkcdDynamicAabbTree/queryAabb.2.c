@@ -10,6 +10,7 @@ hkcdDynamicAabbTree::queryAabb(hkcdDynamicAabbTree *this,hkAabb *param_1,hkArray
   DefaultTree48Storage *pDVar1;
   hkLifoAllocator *phVar2;
   undefined4 uVar3;
+  void *extraout_RAX;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
   undefined4 local_88 [4];
@@ -45,7 +46,8 @@ hkcdDynamicAabbTree::queryAabb(hkcdDynamicAabbTree *this,hkAabb *param_1,hkArray
     local_78 = param_2;
     if ((*(int *)(phVar2 + 0x10) < 0x100) || (*(ulong *)(phVar2 + 0x20) < (long)local_58 + 0x100U))
     {
-      local_58 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x100);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,0x100);
+      local_58 = extraout_RAX;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = (long)local_58 + 0x100U;

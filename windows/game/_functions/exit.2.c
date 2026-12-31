@@ -5,10 +5,12 @@
    
    Library: Visual Studio 2008 Release */
 
-void __exit(undefined4 param_1)
+undefined4 __exit(undefined4 param_1)
 
 {
-  doexit(param_1,1,0);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = doexit(param_1,1,0);
+  return uVar1;
 }
 

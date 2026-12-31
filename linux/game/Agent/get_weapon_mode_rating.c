@@ -2,7 +2,7 @@
 
 /* Agent::get_weapon_mode_rating(int, float, bool, bool, bool&) const */
 
-void __thiscall
+float __thiscall
 Agent::get_weapon_mode_rating
           (Agent *this,int param_1,float param_2,bool param_3,bool param_4,bool *param_5)
 
@@ -47,7 +47,7 @@ Agent::get_weapon_mode_rating
       }
       else if ((uVar6 == 4) && (param_1 == 3)) {
 LAB_010a1838:
-        fVar10 = (float)get_weapon_quality((Item *)this,param_2,SUB81(pAVar8,0),param_3);
+        fVar10 = get_weapon_quality((Item *)this,param_2,SUB81(pAVar8,0),param_3);
         bVar3 = false;
         goto LAB_010a186a;
       }
@@ -63,7 +63,7 @@ LAB_010a17d0:
     goto LAB_010a17d0;
     local_48 = (int)*(undefined8 *)pAVar8;
     _local_48 = CONCAT44((int)((ulong)*(undefined8 *)pAVar8 >> 0x20),local_48 + 1);
-    fVar10 = (float)get_weapon_quality((Item *)this,param_2,SUB81(&local_48,0),param_3);
+    fVar10 = get_weapon_quality((Item *)this,param_2,SUB81(&local_48,0),param_3);
     bVar3 = true;
 LAB_010a186a:
     if (fVar10 <= fVar11) goto LAB_010a17d0;
@@ -83,8 +83,8 @@ LAB_010a17de:
   }
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar10);
+    __stack_chk_fail();
   }
-  return;
+  return fVar10;
 }
 

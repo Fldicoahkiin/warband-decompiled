@@ -148,7 +148,8 @@ LAB_00f8eb26:
   fVar12 = *(float *)(*(long *)(this + 0x158) + 0x1b8) + 0.001;
   rglString::rglString((rglString *)&local_168,"_log_collection");
                     /* try { // try from 00f8eb83 to 00f8eb87 has its CatchHandler @ 00f8f521 */
-  rglString::operator+((rglString *)&local_c8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_c8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_168);
                     /* try { // try from 00f8eb8d to 00f8eb91 has its CatchHandler @ 00f8f55e */
   this_02 = ::operator_new(0x3d0);
                     /* try { // try from 00f8eba0 to 00f8eba4 has its CatchHandler @ 00f8f551 */

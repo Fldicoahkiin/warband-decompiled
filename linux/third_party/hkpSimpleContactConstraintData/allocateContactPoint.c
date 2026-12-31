@@ -3,7 +3,7 @@
 /* hkpSimpleContactConstraintData::allocateContactPoint(hkpConstraintOwner&, hkContactPoint**,
    hkpContactPointProperties**) */
 
-void __thiscall
+int __thiscall
 hkpSimpleContactConstraintData::allocateContactPoint
           (hkpSimpleContactConstraintData *this,hkpConstraintOwner *param_1,hkContactPoint **param_2
           ,hkpContactPointProperties **param_3)
@@ -109,7 +109,7 @@ LAB_0129875e:
     while( true ) {
       if (cVar4 == -1) {
         *pcVar2 = (char)uVar5;
-        return;
+        return iVar11;
       }
       iVar11 = iVar11 + -1;
       if (iVar11 == -1) break;
@@ -124,7 +124,8 @@ LAB_0129875e:
     uVar16 = *(uint *)(this + 0x20);
   }
   *(char *)(*(long *)(this + 0x18) + (long)(int)uVar16) = (char)uVar5;
-  *(int *)(this + 0x20) = *(int *)(this + 0x20) + 1;
-  return;
+  iVar11 = *(int *)(this + 0x20);
+  *(int *)(this + 0x20) = iVar11 + 1;
+  return iVar11;
 }
 

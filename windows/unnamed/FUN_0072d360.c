@@ -1,6 +1,6 @@
 // FUN_0072d360  Windows 0x72d360
 
-void __fastcall FUN_0072d360(int param_1)
+undefined4 __fastcall FUN_0072d360(int param_1)
 
 {
   uint uVar1;
@@ -37,9 +37,9 @@ void __fastcall FUN_0072d360(int param_1)
   } while (iVar5 != 0);
   if (iVar6 < 0x19) {
     *(int *)(param_1 + 8) = iVar6;
-    return;
+    return 0;
   }
   *(undefined4 *)(param_1 + 8) = 0x18;
-  return;
+  return 0x18;
 }
 

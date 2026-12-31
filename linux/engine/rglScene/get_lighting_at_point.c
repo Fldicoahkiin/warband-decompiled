@@ -99,7 +99,7 @@ LAB_00edb19f:
 LAB_00edb147:
         local_70 = CONCAT44(local_70._4_4_,param_2 - (float)piVar3[0xb]);
         local_78 = CONCAT44(fVar8 - (float)piVar3[10],fVar5 - (float)piVar3[9]);
-        fVar6 = (float)rglVec3::normalize((rglVec3 *)&local_78);
+        fVar6 = rglVec3::normalize((rglVec3 *)&local_78);
         fVar11 = 1.0;
         goto LAB_00edb19f;
       }

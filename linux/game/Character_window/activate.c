@@ -152,7 +152,8 @@ void __thiscall Character_window::activate(Character_window *this)
   rglString::~rglString((rglString *)&local_178);
   rglString::rglString((rglString *)&local_178,"_skills");
                     /* try { // try from 00f838b3 to 00f838b7 has its CatchHandler @ 00f860ce */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00f838bd to 00f838c1 has its CatchHandler @ 00f860c4 */
   prVar11 = ::operator_new(0x3d0);
                     /* try { // try from 00f838d0 to 00f838d4 has its CatchHandler @ 00f860c9 */
@@ -754,7 +755,8 @@ LAB_00f84708:
 LAB_00f84a98:
   rglString::rglString((rglString *)&local_178,"_attribs");
                     /* try { // try from 00f84ac8 to 00f84acc has its CatchHandler @ 00f85fde */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00f84ad2 to 00f84ad6 has its CatchHandler @ 00f85fe0 */
   prVar11 = ::operator_new(0x3d0);
                     /* try { // try from 00f84ae5 to 00f84ae9 has its CatchHandler @ 00f85fe5 */
@@ -769,7 +771,8 @@ LAB_00f84a98:
   rglString::~rglString((rglString *)&local_d8);
   rglString::rglString((rglString *)&local_178,"general");
                     /* try { // try from 00f84b76 to 00f84b7a has its CatchHandler @ 00f860f7 */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00f84b80 to 00f84b84 has its CatchHandler @ 00f860fc */
   prVar11 = ::operator_new(0x3d0);
                     /* try { // try from 00f84b93 to 00f84b97 has its CatchHandler @ 00f86101 */
@@ -1031,7 +1034,8 @@ LAB_00f8554e:
 LAB_00f855aa:
   rglString::rglString((rglString *)&local_178,"skill_desc");
                     /* try { // try from 00f855da to 00f855de has its CatchHandler @ 00f86049 */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00f855e4 to 00f855e8 has its CatchHandler @ 00f8603f */
   prVar11 = ::operator_new(0x3d0);
                     /* try { // try from 00f855f7 to 00f855fb has its CatchHandler @ 00f86029 */

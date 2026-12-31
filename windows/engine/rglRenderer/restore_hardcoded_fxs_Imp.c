@@ -14,8 +14,11 @@ void __fastcall FUN_0042bb10(int param_1)
   HANDLE hFindFile;
   LPCSTR lpText;
   int iVar6;
+  undefined4 unaff_EDI;
   undefined4 *puVar7;
+  char *pcVar8;
   UINT uType;
+  int *piVar9;
   undefined1 auStack_a98 [8];
   undefined1 auStack_8c0 [80];
   _WIN32_FIND_DATAA _Stack_870;
@@ -33,12 +36,12 @@ void __fastcall FUN_0042bb10(int param_1)
       iVar3 = D3DXCreateEffectFromFileA(DAT_00a6ed00,"earlyZ.fxo");
       if (-1 < iVar3) break;
       if (iVar3 == -0x7ff8fff2) {
-        FUN_00455da0();
+        FUN_00455da0("Error on creating shaders: Out of video memory!",(char)unaff_EDI);
       }
       else {
         iVar3 = MessageBoxA((HWND)0x0,"Error loading earlyZ shaders!","earlyz.fxo",0x15);
         if (iVar3 != 4) {
-          FUN_00455da0();
+          FUN_00455da0("Exiting...",(char)unaff_EDI);
         }
       }
     }
@@ -53,8 +56,8 @@ void __fastcall FUN_0042bb10(int param_1)
     uVar4 = (**(code **)(*(int *)*piVar1 + 0x34))
                       ((int *)*piVar1,"earlyz_normal_solid_shader_Instanced");
     *(undefined4 *)(param_1 + 0x1802b4) = uVar4;
-    uVar4 = (**(code **)(*(int *)*piVar1 + 0x34))
-                      ((int *)*piVar1,"earlyz_normal_alphatested_shader_Instanced");
+    piVar9 = (int *)*piVar1;
+    uVar4 = (**(code **)(*piVar9 + 0x34))(piVar9,"earlyz_normal_alphatested_shader_Instanced");
     *(undefined4 *)(param_1 + 0x1802bc) = uVar4;
     *(undefined4 *)(param_1 + 0x1802c4) = 0;
     *(undefined4 *)(param_1 + 0x1802cc) = 0;
@@ -96,15 +99,19 @@ void __fastcall FUN_0042bb10(int param_1)
       FUN_00452ed0();
       FUN_00453780();
       if (iVar3 == -0x7ff8fff2) {
+        pcVar8 = "Error on creating shaders: Out of video memory!";
 LAB_0042bf7c:
-        FUN_00455da0();
+        FUN_00455da0(pcVar8,(char)piVar9);
       }
       else {
         uType = 0x15;
         pCVar5 = (LPCSTR)FUN_00452f30();
         lpText = (LPCSTR)FUN_00452f30();
         iVar3 = MessageBoxA((HWND)0x0,lpText,pCVar5,uType);
-        if (iVar3 != 4) goto LAB_0042bf7c;
+        if (iVar3 != 4) {
+          pcVar8 = "Exiting...";
+          goto LAB_0042bf7c;
+        }
       }
       FUN_00452ed0();
     }

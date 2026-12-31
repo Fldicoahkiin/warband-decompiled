@@ -237,7 +237,7 @@ LAB_100843769:
     goto LAB_1008443a3;
   case 0x18:
     uVar8 = FUN_1007fcde0(param_2);
-    uVar6 = FUN_1007fcdf0(param_2,puVar20);
+    uVar6 = FUN_1007fcdf0((long)param_2,puVar20);
     local_3d0 = 0;
     iVar5 = FUN_10080ce10(uVar8,uVar6,&local_3d0);
     if (iVar5 == 0) {
@@ -449,7 +449,7 @@ LAB_100843769:
     break;
   case 0x1f:
     uVar8 = FUN_1007fcde0(param_2);
-    uVar6 = FUN_1007fcdf0(param_2,puVar20);
+    uVar6 = FUN_1007fcdf0((long)param_2,puVar20);
     local_3e0 = 0;
     local_3d8 = 0;
     local_3d4 = -0x80000000;

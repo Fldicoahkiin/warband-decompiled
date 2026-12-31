@@ -84,8 +84,9 @@ void FUN_1008cc8f0(long *param_1,long *param_2,long param_3,long *param_4)
   fStack_54 = fVar3 * pfVar6[9] + fVar2 * pfVar6[5] + fVar1 * pfVar6[1] + pfVar6[0xd];
   fStack_50 = fVar3 * pfVar6[10] + fVar2 * pfVar6[6] + fVar1 * pfVar6[2] + pfVar6[0xe];
   fStack_4c = fVar3 * pfVar6[0xb] + fVar2 * pfVar6[7] + fVar1 * pfVar6[3] + pfVar6[0xf];
-  iVar10 = FUN_10089fc40(*(undefined4 *)(param_3 + 0x10),&local_98,lVar5 + 0x18,&local_58,
-                         lVar7 + 0x18,&local_b8);
+  iVar10 = FUN_10089fc40(*(undefined4 *)(param_3 + 0x10),(long)&local_98,
+                         (undefined4 *)(lVar5 + 0x18),(long)&local_58,(undefined4 *)(lVar7 + 0x18),
+                         &local_b8);
   if (iVar10 == 0) {
     local_88 = local_a8;
     fStack_84 = fStack_a4;

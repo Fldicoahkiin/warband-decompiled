@@ -1,11 +1,12 @@
 // Basic_game::_open_local_application_file(char*, char*)  macOS 0x100ab47da
 
-void FUN_100ab47da(undefined8 param_1)
+undefined8 FUN_100ab47da(undefined8 param_1)
 
 {
   size_t sVar1;
   char *pcVar2;
   int *piVar3;
+  undefined8 uVar4;
   undefined1 local_3a8 [80];
   char local_358 [8];
   char acStack_350 [264];
@@ -37,11 +38,11 @@ void FUN_100ab47da(undefined8 param_1)
     } while (pcVar2 != (char *)0x0);
   }
   FUN_1008ee48e(local_138,0x104,"%s/%s",local_358,param_1);
-  FUN_100923954(local_138,"r");
+  uVar4 = FUN_100923954(local_138,"r");
   if (*(long *)PTR____stack_chk_guard_100c10798 != local_30) {
                     /* WARNING: Subroutine does not return */
     ___stack_chk_fail();
   }
-  return;
+  return uVar4;
 }
 

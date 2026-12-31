@@ -152,7 +152,7 @@ LAB_004b928f:
       if (*(int *)(iVar4 + 0x20) != 0) {
         iVar4 = *(int *)(iVar4 + 0x20);
       }
-      iVar4 = FUN_004276a0(iVar4);
+      iVar4 = FUN_004276a0(&DAT_00a6f388,iVar4);
     }
     else {
       iVar4 = *(int *)(local_d0 + 0x124);

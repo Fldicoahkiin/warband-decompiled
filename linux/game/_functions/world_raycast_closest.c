@@ -2,8 +2,8 @@
 
 /* world_raycast_closest(rglVec3 const&, rglVec3 const&, rglBody_part**, rglEntity**) */
 
-void world_raycast_closest
-               (rglVec3 *param_1,rglVec3 *param_2,rglBody_part **param_3,rglEntity **param_4)
+float world_raycast_closest
+                (rglVec3 *param_1,rglVec3 *param_2,rglBody_part **param_3,rglEntity **param_4)
 
 {
   float fVar1;
@@ -363,9 +363,9 @@ LAB_01084208:
 LAB_01084156:
       if (lVar3 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-        __stack_chk_fail(fStack_30164);
+        __stack_chk_fail();
       }
-      return;
+      return fStack_30164;
     }
   } while( true );
 }

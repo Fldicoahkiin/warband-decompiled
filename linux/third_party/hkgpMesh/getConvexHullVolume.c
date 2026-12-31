@@ -2,13 +2,14 @@
 
 /* hkgpMesh::getConvexHullVolume() const */
 
-void __thiscall hkgpMesh::getConvexHullVolume(hkgpMesh *this)
+float __thiscall hkgpMesh::getConvexHullVolume(hkgpMesh *this)
 
 {
   hkgpConvexHull *this_00;
+  float fVar1;
   
   this_00 = (hkgpConvexHull *)getConvexHull(this);
-  hkgpConvexHull::getVolume(this_00);
-  return;
+  fVar1 = (float)hkgpConvexHull::getVolume(this_00);
+  return fVar1;
 }
 

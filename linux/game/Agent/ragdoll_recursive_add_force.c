@@ -14,7 +14,7 @@ void Agent::ragdoll_recursive_add_force(rglVec3 *param_1,int *param_2,int *param
   undefined1 auVar5 [12];
   undefined1 auVar6 [12];
   float fVar7;
-  rglVec3 local_68 [16];
+  undefined1 local_68 [16];
   float local_58;
   float local_54;
   float local_50;
@@ -38,7 +38,7 @@ void Agent::ragdoll_recursive_add_force(rglVec3 *param_1,int *param_2,int *param
     local_50 = (float)param_2[2] * local_58;
     local_54 = (float)param_2[1] * local_58;
     local_58 = local_58 * (float)*param_2;
-    get_hk_vec(local_68);
+    get_hk_vec(local_68,(rglVec3 *)&local_58);
     auVar5 = ZEXT812(0x3ccccccd);
     if (auVar5._0_4_ <= DAT_019dcd18) {
       auVar5._4_8_ = auVar5._4_8_;

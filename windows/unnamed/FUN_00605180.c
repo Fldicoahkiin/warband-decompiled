@@ -29,7 +29,7 @@ void FUN_00605180(void)
           iVar4 = iVar4 + 0x24;
         } while (uVar3 < (uint)((*(int *)(iVar1 + 8) - *(int *)(iVar1 + 4)) / 0x24));
       }
-      FUN_004fe670();
+      FUN_004fe670(0xdcf460);
       if (DAT_008613dd != '\0') {
         FUN_0046b630(1);
         FUN_0046b610(1);

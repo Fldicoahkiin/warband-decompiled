@@ -1,6 +1,6 @@
 // TurkceEkler::iyelikEkiSeslisiStr(rglString const&)  macOS 0x100a04726
 
-void FUN_100a04726(undefined8 param_1)
+void FUN_100a04726(undefined4 *param_1)
 
 {
   char cVar1;
@@ -75,7 +75,7 @@ LAB_100a048a2:
     }
     puVar4 = &DAT_10383a060;
   }
-  FUN_100ab1754(param_1,puVar4);
+  FUN_100ab1754(param_1,(long)puVar4);
 LAB_100a048bb:
   if (local_328 != local_318) {
     _free(local_328);

@@ -19,6 +19,9 @@ hkMemoryMeshBody::hkMemoryMeshBody
   hkIndexedTransformSet *this_00;
   undefined8 uVar8;
   long lVar9;
+  hkReferencedObject **extraout_RAX;
+  long *extraout_RAX_00;
+  hkReferencedObject **extraout_RAX_01;
   long *plVar10;
   uint uVar11;
   hkLifoAllocator *phVar12;
@@ -162,8 +165,9 @@ LAB_011ce562:
     local_198 = *(hkReferencedObject ***)(phVar12 + 0x18);
     if ((*(int *)(phVar12 + 0x10) < (int)uVar15) ||
        (*(ulong *)(phVar12 + 0x20) < (ulong)((long)local_198 + lVar14))) {
-      local_198 = (hkReferencedObject **)hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
+      hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
       phVar12 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      local_198 = extraout_RAX;
     }
     else {
       *(long *)(phVar12 + 0x18) = (long)local_198 + lVar14;
@@ -177,8 +181,9 @@ LAB_011ce562:
     local_170 = uVar6;
     if ((*(int *)(phVar12 + 0x10) < (int)uVar15) ||
        (*(ulong *)(phVar12 + 0x20) < (ulong)((long)local_178 + lVar14))) {
-      local_178 = (long *)hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
+      hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
       phVar12 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      local_178 = extraout_RAX_00;
     }
     else {
       *(long *)(phVar12 + 0x18) = (long)local_178 + lVar14;
@@ -193,7 +198,8 @@ LAB_011ce562:
     local_150 = uVar6;
     if ((*(int *)(phVar12 + 0x10) < (int)uVar15) ||
        (*(ulong *)(phVar12 + 0x20) < (ulong)(lVar14 + (long)local_158))) {
-      local_158 = (hkReferencedObject **)hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
+      hkLifoAllocator::allocateFromNewSlab(phVar12,uVar15);
+      local_158 = extraout_RAX_01;
     }
     else {
       *(long *)(phVar12 + 0x18) = lVar14 + (long)local_158;

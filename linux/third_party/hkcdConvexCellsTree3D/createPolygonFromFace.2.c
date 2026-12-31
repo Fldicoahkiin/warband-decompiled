@@ -16,7 +16,10 @@ hkcdConvexCellsTree3D::createPolygonFromFace
   uint uVar6;
   int iVar7;
   int iVar8;
+  int *extraout_RAX;
+  void *extraout_RAX_00;
   ulong uVar9;
+  void *extraout_RAX_01;
   long lVar10;
   uint *puVar11;
   uint uVar12;
@@ -74,10 +77,11 @@ hkcdConvexCellsTree3D::createPolygonFromFace
   if ((iVar8 < (int)uVar6) ||
      (pvVar24 = (void *)((long)local_140 + (long)(int)uVar6), *(void **)(phVar21 + 0x20) < pvVar24))
   {
-    local_140 = (int *)hkLifoAllocator::allocateFromNewSlab(phVar21,uVar6);
+    hkLifoAllocator::allocateFromNewSlab(phVar21,uVar6);
     phVar21 = *(hkLifoAllocator **)*in_FS_OFFSET;
     pvVar24 = *(void **)(phVar21 + 0x18);
     iVar8 = *(int *)(phVar21 + 0x10);
+    local_140 = extraout_RAX;
   }
   else {
     *(void **)(phVar21 + 0x18) = pvVar24;
@@ -88,10 +92,11 @@ hkcdConvexCellsTree3D::createPolygonFromFace
   if ((iVar8 < (int)uVar12) ||
      (pvVar16 = (void *)((long)(int)uVar12 + (long)pvVar24), *(void **)(phVar21 + 0x20) < pvVar16))
   {
-    pvVar24 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar21,uVar12);
+    hkLifoAllocator::allocateFromNewSlab(phVar21,uVar12);
     phVar21 = *(hkLifoAllocator **)*in_FS_OFFSET;
     pvVar16 = *(void **)(phVar21 + 0x18);
     iVar8 = *(int *)(phVar21 + 0x10);
+    pvVar24 = extraout_RAX_00;
   }
   else {
     *(void **)(phVar21 + 0x18) = pvVar16;
@@ -99,7 +104,8 @@ hkcdConvexCellsTree3D::createPolygonFromFace
   uVar13 = iVar18 * 4 + 0x7fU & 0xffffff80;
   if ((iVar8 < (int)uVar13) ||
      (uVar9 = (long)(int)uVar13 + (long)pvVar16, *(ulong *)(phVar21 + 0x20) < uVar9)) {
-    pvVar16 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar21,uVar13);
+    hkLifoAllocator::allocateFromNewSlab(phVar21,uVar13);
+    pvVar16 = extraout_RAX_01;
   }
   else {
     *(ulong *)(phVar21 + 0x18) = uVar9;

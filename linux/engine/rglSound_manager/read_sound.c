@@ -16,8 +16,10 @@ void rglSound_manager::read_sound(rglIO_Stream *param_1,rglString *param_2,int *
   char *pcVar9;
   FILE *pFVar10;
   long in_FS_OFFSET;
+  float fVar11;
   float local_2f0;
-  float local_2ec [2];
+  float local_2ec;
+  int local_2e8;
   uint local_2e4;
   rglSound *local_2e0;
   rglString local_2d8 [160];
@@ -111,15 +113,14 @@ void rglSound_manager::read_sound(rglIO_Stream *param_1,rglString *param_2,int *
   }
   if (-1 < *(int *)local_2e0) {
     FMOD::Sound::getDefaults
-              (*(float **)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8),
-               (float *)(local_2e0 + 0xa8),&local_2f0,(int *)local_2ec);
-    rglSound::get_priority(local_2e0);
+              (*(void **)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8),
+               (float *)(local_2e0 + 0xa8),&local_2f0,&local_2ec,&local_2e8);
+    fVar11 = (float)rglSound::get_priority(local_2e0);
     FMOD::Sound::setDefaults
-              (*(float *)(local_2e0 + 0xa8),local_2f0,local_2ec[0],
-               (int)*(undefined8 *)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8));
+              (*(void **)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8),
+               *(float *)(local_2e0 + 0xa8),local_2f0,local_2ec,(int)(fVar11 * 250.0));
     FMOD::Sound::getLength
-              (*(uint **)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8),(uint)&local_2e4
-              );
+              (*(void **)(rgl_sound_manager._4128_8_ + (long)*(int *)local_2e0 * 8),&local_2e4,2);
     *(uint *)(local_2e0 + 0xac) = local_2e4;
     *(float *)(local_2e0 + 8) = (float)local_2e4 / *(float *)(local_2e0 + 0xa8);
   }

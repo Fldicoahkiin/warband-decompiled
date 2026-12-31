@@ -2,7 +2,7 @@
 
 /* Yes_no_window::check(float) */
 
-void Yes_no_window::check(float param_1)
+void __thiscall Yes_no_window::check(Yes_no_window *this,float param_1)
 
 {
   uint uVar1;
@@ -11,15 +11,14 @@ void Yes_no_window::check(float param_1)
   undefined4 *puVar4;
   byte bVar5;
   undefined4 uVar6;
-  rglString *this;
-  long in_RDI;
+  rglString *this_00;
   float extraout_XMM0_Da;
   
-  plVar2 = *(long **)(in_RDI + 0x180);
+  plVar2 = *(long **)(this + 0x180);
   DAT_020b0e28 = 1;
   if (plVar2 == (long *)0x0) {
 LAB_00ee5672:
-    plVar2 = *(long **)(in_RDI + 0x188);
+    plVar2 = *(long **)(this + 0x188);
     if (plVar2 != (long *)0x0) {
       if (*(code **)(*plVar2 + 0xb8) == rglWidget_base::get_event) {
         uVar1 = *(uint *)(plVar2 + 0x1b);
@@ -37,8 +36,8 @@ LAB_00ee5672:
           return;
         }
       }
-      if (*(undefined4 **)(in_RDI + 0x1b0) != (undefined4 *)0x0) {
-        **(undefined4 **)(in_RDI + 0x1b0) = 1;
+      if (*(undefined4 **)(this + 0x1b0) != (undefined4 *)0x0) {
+        **(undefined4 **)(this + 0x1b0) = 1;
       }
       goto LAB_00ee56ce;
     }
@@ -58,17 +57,16 @@ LAB_00ee5672:
     }
     if (bVar5 == 0) goto LAB_00ee5672;
   }
-  if (*(undefined4 **)(in_RDI + 0x1b0) != (undefined4 *)0x0) {
-    **(undefined4 **)(in_RDI + 0x1b0) = 0;
+  if (*(undefined4 **)(this + 0x1b0) != (undefined4 *)0x0) {
+    **(undefined4 **)(this + 0x1b0) = 0;
   }
-  if ((*(rglString **)(in_RDI + 0x1b8) != (rglString *)0x0) && (*(long *)(in_RDI + 0x168) != 0)) {
+  if ((*(rglString **)(this + 0x1b8) != (rglString *)0x0) && (*(long *)(this + 0x168) != 0)) {
     param_1 = (float)rglString::operator=
-                               (*(rglString **)(in_RDI + 0x1b8),
-                                (rglString *)(*(long *)(in_RDI + 0x168) + 0x230));
+                               (*(rglString **)(this + 0x1b8),
+                                (rglString *)(*(long *)(this + 0x168) + 0x230));
   }
-  puVar4 = *(undefined4 **)(in_RDI + 0x1d0);
-  if ((puVar4 != (undefined4 *)0x0) && (plVar2 = *(long **)(in_RDI + 0x178), plVar2 != (long *)0x0))
-  {
+  puVar4 = *(undefined4 **)(this + 0x1d0);
+  if ((puVar4 != (undefined4 *)0x0) && (plVar2 = *(long **)(this + 0x178), plVar2 != (long *)0x0)) {
     if (*(code **)(*plVar2 + 0x90) == rglWidget_base::get_value_i) {
       *puVar4 = (int)plVar2[0x5f];
     }
@@ -77,28 +75,28 @@ LAB_00ee5672:
       *puVar4 = uVar6;
     }
   }
-  if ((*(rglString **)(in_RDI + 0x1c0) != (rglString *)0x0) && (*(long *)(in_RDI + 400) != 0)) {
-    rglString::operator=
-              (*(rglString **)(in_RDI + 0x1c0),(rglString *)(*(long *)(in_RDI + 400) + 0x230));
+  if ((*(rglString **)(this + 0x1c0) != (rglString *)0x0) && (*(long *)(this + 400) != 0)) {
+    rglString::operator=(*(rglString **)(this + 0x1c0),(rglString *)(*(long *)(this + 400) + 0x230))
+    ;
   }
-  if ((*(rglString **)(in_RDI + 0x1c8) != (rglString *)0x0) && (*(long *)(in_RDI + 0x198) != 0)) {
+  if ((*(rglString **)(this + 0x1c8) != (rglString *)0x0) && (*(long *)(this + 0x198) != 0)) {
     rglString::operator=
-              (*(rglString **)(in_RDI + 0x1c8),(rglString *)(*(long *)(in_RDI + 0x198) + 0x230));
+              (*(rglString **)(this + 0x1c8),(rglString *)(*(long *)(this + 0x198) + 0x230));
   }
 LAB_00ee56ce:
-  prVar3 = *(rglString **)(in_RDI + 0x308);
+  prVar3 = *(rglString **)(this + 0x308);
   if (prVar3 != (rglString *)0x0) {
-    this = prVar3 + *(long *)(prVar3 + -8) * 0x98;
-    if (prVar3 != this) {
+    this_00 = prVar3 + *(long *)(prVar3 + -8) * 0x98;
+    if (prVar3 != this_00) {
       do {
-        this = this + -0x98;
-        rglString::~rglString(this);
-      } while (*(rglString **)(in_RDI + 0x308) != this);
+        this_00 = this_00 + -0x98;
+        rglString::~rglString(this_00);
+      } while (*(rglString **)(this + 0x308) != this_00);
     }
-    operator_delete__(this + -8);
-    *(undefined8 *)(in_RDI + 0x308) = 0;
+    operator_delete__(this_00 + -8);
+    *(undefined8 *)(this + 0x308) = 0;
   }
-  *(undefined8 *)(in_RDI + 0x180) = 0;
+  *(undefined8 *)(this + 0x180) = 0;
   Game_screen::pop_active_window((Game_screen *)&game_screen);
   return;
 }

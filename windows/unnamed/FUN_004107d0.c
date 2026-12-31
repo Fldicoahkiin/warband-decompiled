@@ -1,6 +1,6 @@
 // FUN_004107d0  Windows 0x4107d0
 
-void __fastcall FUN_004107d0(int *param_1)
+undefined4 * __fastcall FUN_004107d0(int *param_1)
 
 {
   int iVar1;
@@ -33,11 +33,11 @@ void __fastcall FUN_004107d0(int *param_1)
     param_1[3] = param_1[3] + 1;
     *param_1 = (int)puVar2;
     param_1[1] = (int)puVar2;
-    return;
+    return puVar2;
   }
   *(undefined4 **)param_1[1] = puVar2;
   param_1[3] = param_1[3] + 1;
   param_1[1] = (int)puVar2;
-  return;
+  return puVar2;
 }
 

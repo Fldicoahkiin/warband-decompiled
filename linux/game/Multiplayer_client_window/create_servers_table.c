@@ -98,9 +98,9 @@ void __thiscall Multiplayer_client_window::create_servers_table(Multiplayer_clie
                     /* try { // try from 00f38714 to 00f38718 has its CatchHandler @ 00f39a49 */
   rglString::rglString(local_218,"_");
                     /* try { // try from 00f38730 to 00f38734 has its CatchHandler @ 00f39b45 */
-  rglString::operator+(local_178,(rglString *)(plVar1 + 99));
+  rglString::operator+(local_178,(rglString *)(plVar1 + 99),local_218);
                     /* try { // try from 00f3874a to 00f3874e has its CatchHandler @ 00f39ab6 */
-  rglString::operator+(local_d8,local_178);
+  rglString::operator+(local_d8,local_178,local_2b8);
                     /* try { // try from 00f3875a to 00f3875e has its CatchHandler @ 00f39ab1 */
   FUN_00ebb570(this_01,local_d8);
   rglString::~rglString(local_d8);

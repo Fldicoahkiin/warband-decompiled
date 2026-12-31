@@ -31,8 +31,10 @@ hkpHeightFieldAgent::processCollision
   ushort uVar20;
   uint uVar21;
   long lVar22;
+  float *extraout_RAX;
   long lVar23;
   float *pfVar24;
+  float *extraout_RAX_00;
   float *pfVar25;
   int iVar26;
   float fVar27;
@@ -85,7 +87,8 @@ hkpHeightFieldAgent::processCollision
   lVar22 = (long)(int)uVar21;
   if ((*(int *)(phVar29 + 0x10) < (int)uVar21) ||
      (*(ulong *)(phVar29 + 0x20) < (ulong)((long)local_d0 + lVar22))) {
-    local_d0 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar29,uVar21);
+    hkLifoAllocator::allocateFromNewSlab(phVar29,uVar21);
+    local_d0 = extraout_RAX;
   }
   else {
     *(long *)(phVar29 + 0x18) = (long)local_d0 + lVar22;
@@ -113,7 +116,8 @@ hkpHeightFieldAgent::processCollision
   local_c0 = *(float **)(phVar29 + 0x18);
   if ((*(int *)(phVar29 + 0x10) < (int)uVar21) ||
      (*(ulong *)(phVar29 + 0x20) < (ulong)((long)local_c0 + lVar22))) {
-    local_c0 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar29,uVar21);
+    hkLifoAllocator::allocateFromNewSlab(phVar29,uVar21);
+    local_c0 = extraout_RAX_00;
   }
   else {
     *(long *)(phVar29 + 0x18) = (long)local_c0 + lVar22;

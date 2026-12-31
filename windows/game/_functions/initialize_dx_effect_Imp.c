@@ -13,6 +13,7 @@ int FUN_00586f80(void)
   undefined4 uVar6;
   int iVar7;
   char *pcVar8;
+  undefined1 local_260 [144];
   undefined1 auStack_1d0 [144];
   _WIN32_FIND_DATAA _Stack_140;
   
@@ -30,7 +31,7 @@ int FUN_00586f80(void)
     FindClose(pvVar5);
     goto LAB_005870b4;
   }
-  FUN_00452fb0(&DAT_02dab540);
+  FUN_00452fb0(local_260,(undefined4 *)&DAT_02dab540);
   if (((((DAT_008b8270 == 0) || (DAT_00a6ee20 < 0x16)) || (((byte)DAT_00a6ee18 & 1) == 0)) ||
       ((((byte)DAT_00a6ee18 & 2) == 0 || (((byte)DAT_00a6ee18 & 4) == 0)))) ||
      (((byte)DAT_00a6ee18 & 8) == 0)) {

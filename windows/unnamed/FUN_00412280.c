@@ -74,7 +74,7 @@ void FUN_00412280(int param_1,int param_2,int param_3,int param_4,int *param_5)
       local_44 = *(float *)(param_2 + 0x54) - local_34;
       local_40 = *(float *)(param_2 + 0x58) - local_30;
       local_3c = *(float *)(param_2 + 0x5c) - local_2c;
-      FUN_0040f340();
+      FUN_0040f340(&local_44);
       local_4 = fVar5 - (float)fVar9;
       local_24[0] = local_44;
       local_24[2] = local_3c;

@@ -4,7 +4,9 @@
 /* WARNING: Removing unreachable block (ram,0x013a08ff) */
 /* hkcdConvexPenetrationUtil::calculatePenetrationDepth(hkcdGsk::GetClosestPointOutput&) */
 
-undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointOutput *param_1)
+undefined8 __thiscall
+hkcdConvexPenetrationUtil::calculatePenetrationDepth
+          (hkcdConvexPenetrationUtil *this,GetClosestPointOutput *param_1)
 
 {
   long *plVar1;
@@ -35,14 +37,13 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
   Triangle *pTVar26;
   hkVector4f *phVar27;
   Triangle *pTVar28;
-  undefined1 (*in_RSI) [16];
   float *pfVar29;
   hkPadSpu *phVar30;
   hkPadSpu *phVar31;
   hkPadSpu *phVar32;
   ulong uVar33;
   undefined4 uVar34;
-  GetClosestPointOutput *pGVar35;
+  hkcdConvexPenetrationUtil *phVar35;
   hkPadSpu *phVar36;
   float fVar37;
   float fVar49;
@@ -176,23 +177,23 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
   undefined4 auStack_31c4 [32];
   undefined4 auStack_3144 [3141];
   
-  uVar11 = *(uint *)(param_1 + 0xa0);
+  uVar11 = *(uint *)(this + 0xa0);
   if (4 < uVar11) goto LAB_0139fdd2;
   do {
                     /* WARNING: Switch is manually overridden */
     switch(uVar11) {
     case 0:
-      fVar37 = *(float *)(param_1 + 0x60);
+      fVar37 = *(float *)(this + 0x60);
       break;
     case 1:
-      phVar27 = *(hkVector4f **)(param_1 + 0x98);
-      fVar37 = *(float *)(param_1 + 0x60);
+      phVar27 = *(hkVector4f **)(this + 0x98);
+      fVar37 = *(float *)(this + 0x60);
       if (*(float *)(phVar27 + 8) * *(float *)(phVar27 + 8) +
           *(float *)(phVar27 + 4) * *(float *)(phVar27 + 4) + *(float *)phVar27 * *(float *)phVar27
           <= fVar37) goto LAB_0139ff84;
       goto LAB_013a02c3;
     case 2:
-      phVar27 = *(hkVector4f **)(param_1 + 0x98);
+      phVar27 = *(hkVector4f **)(this + 0x98);
       iVar10 = -1;
       auVar91._0_4_ = *(float *)phVar27 - *(float *)(phVar27 + 0x10);
       auVar91._4_4_ = *(float *)(phVar27 + 4) - *(float *)(phVar27 + 0x14);
@@ -203,11 +204,11 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
       fVar59 = fVar57 + fVar37;
       fVar61 = fVar57 + fVar37;
       fVar57 = fVar57 + fVar37;
-      fVar37 = *(float *)(param_1 + 0x60);
+      fVar37 = *(float *)(this + 0x60);
       if (auVar91._8_4_ * auVar91._8_4_ + fVar59 <= fVar37) goto LAB_0139ff48;
       goto LAB_013a0001;
     case 3:
-      phVar27 = *(hkVector4f **)(param_1 + 0x98);
+      phVar27 = *(hkVector4f **)(this + 0x98);
       iVar10 = -1;
       goto LAB_0139fe9c;
     case 4:
@@ -215,28 +216,27 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
       goto LAB_013a03fe;
     }
     while( true ) {
-      fVar57 = *(float *)(param_1 + 0x30);
-      fVar59 = *(float *)(param_1 + 0x38);
-      uStack_4658 = *(ulong *)(param_1 + 0x30) ^ 0x8000000080000000;
-      uStack_4650 = *(ulong *)(param_1 + 0x38) ^ 0x8000000080000000;
-      if (fVar59 * fVar59 +
-          *(float *)(param_1 + 0x34) * *(float *)(param_1 + 0x34) + fVar57 * fVar57 <= fVar37) {
+      fVar57 = *(float *)(this + 0x30);
+      fVar59 = *(float *)(this + 0x38);
+      uStack_4658 = *(ulong *)(this + 0x30) ^ 0x8000000080000000;
+      uStack_4650 = *(ulong *)(this + 0x38) ^ 0x8000000080000000;
+      if (fVar59 * fVar59 + *(float *)(this + 0x34) * *(float *)(this + 0x34) + fVar57 * fVar57 <=
+          fVar37) {
         uStack_4658 = 0x3f80000000000000;
         uStack_4650 = 0;
       }
-      getPointForSimplex((hkcdConvexPenetrationUtil *)param_1,(hkVector4f *)&uStack_4658,
-                         (Vertex *)&fStack_4338);
-      puVar3 = *(undefined8 **)(param_1 + 0x98);
+      getPointForSimplex(this,(hkVector4f *)&uStack_4658,(Vertex *)&fStack_4338);
+      puVar3 = *(undefined8 **)(this + 0x98);
       *puVar3 = CONCAT44(fStack_4334,fStack_4338);
       puVar3[1] = CONCAT44(fStack_432c,fStack_4330);
-      puVar3 = *(undefined8 **)(param_1 + 0x88);
+      puVar3 = *(undefined8 **)(this + 0x88);
       *puVar3 = CONCAT44(uStack_4324,iStack_4328);
       puVar3[1] = uStack_4320;
-      puVar3 = *(undefined8 **)(param_1 + 0x90);
+      puVar3 = *(undefined8 **)(this + 0x90);
       *puVar3 = uStack_4318;
       puVar3[1] = uStack_4310;
-      phVar27 = *(hkVector4f **)(param_1 + 0x98);
-      *(undefined4 *)(param_1 + 0xa0) = 1;
+      phVar27 = *(hkVector4f **)(this + 0x98);
+      *(undefined4 *)(this + 0xa0) = 1;
       fVar37 = *(float *)phVar27 * *(float *)phVar27;
       fVar57 = *(float *)(phVar27 + 4) * *(float *)(phVar27 + 4);
       fVar59 = *(float *)(phVar27 + 8) * *(float *)(phVar27 + 8);
@@ -244,30 +244,30 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
       auVar89._4_4_ = fVar59 + fVar57 + fVar37;
       auVar89._8_4_ = fVar59 + fVar57 + fVar37;
       auVar89._12_4_ = fVar59 + fVar57 + fVar37;
-      if (auVar89._0_4_ <= *(float *)(param_1 + 0x60)) {
+      if (auVar89._0_4_ <= *(float *)(this + 0x60)) {
         auVar91 = rsqrtps(in_XMM5,auVar89);
         fVar61 = auVar91._0_4_;
         fVar62 = auVar91._4_4_;
         fVar70 = auVar91._8_4_;
         fVar72 = auVar91._12_4_;
-        *(ulong *)in_RSI[2] = CONCAT44(uStack_4324,iStack_4328);
-        *(undefined8 *)(in_RSI[2] + 8) = uStack_4320;
+        *(ulong *)(param_1 + 0x20) = CONCAT44(uStack_4324,iStack_4328);
+        *(undefined8 *)(param_1 + 0x28) = uStack_4320;
         fVar37 = (float)uStack_4658 * (float)uStack_4658;
         fVar57 = uStack_4658._4_4_ * uStack_4658._4_4_;
         fVar59 = (float)uStack_4650 * (float)uStack_4650;
-        *(uint *)*in_RSI =
+        *(uint *)param_1 =
              ~-(uint)(auVar89._0_4_ <= 0.0) &
              (uint)(fVar61 * (float)0x3f000000 *
                     ((float)0x40400000 - auVar89._0_4_ * fVar61 * fVar61) * auVar89._0_4_);
-        *(uint *)(*in_RSI + 4) =
+        *(uint *)(param_1 + 4) =
              ~-(uint)(auVar89._4_4_ <= 0.0) &
              (uint)(fVar62 * (float)0x3f000000 *
                     ((float)0x40400000 - auVar89._4_4_ * fVar62 * fVar62) * auVar89._4_4_);
-        *(uint *)(*in_RSI + 8) =
+        *(uint *)(param_1 + 8) =
              ~-(uint)(auVar89._8_4_ <= 0.0) &
              (uint)(fVar70 * (float)0x3f000000 *
                     ((float)0x40400000 - auVar89._8_4_ * fVar70 * fVar70) * auVar89._8_4_);
-        *(uint *)(*in_RSI + 0xc) =
+        *(uint *)(param_1 + 0xc) =
              ~-(uint)(auVar89._12_4_ <= 0.0) &
              (uint)(fVar72 * (float)0x3f000000 *
                     ((float)0x40400000 - auVar89._12_4_ * fVar72 * fVar72) * auVar89._12_4_);
@@ -284,41 +284,40 @@ undefined8 hkcdConvexPenetrationUtil::calculatePenetrationDepth(GetClosestPointO
         fVar57 = auVar91._4_4_;
         fVar59 = auVar91._8_4_;
         fVar61 = auVar91._12_4_;
-        *(float *)in_RSI[1] =
+        *(float *)(param_1 + 0x10) =
              (float)(~-(uint)(auVar46._0_4_ <= 0.0) &
                     (uint)(fVar37 * (float)0x3f000000 *
                           ((float)0x40400000 - auVar46._0_4_ * fVar37 * fVar37))) *
              (float)uStack_4658;
-        *(float *)(in_RSI[1] + 4) =
+        *(float *)(param_1 + 0x14) =
              (float)(~-(uint)(auVar46._4_4_ <= 0.0) &
                     (uint)(fVar57 * (float)0x3f000000 *
                           ((float)0x40400000 - auVar46._4_4_ * fVar57 * fVar57))) *
              uStack_4658._4_4_;
-        *(float *)(in_RSI[1] + 8) =
+        *(float *)(param_1 + 0x18) =
              (float)(~-(uint)(auVar46._8_4_ <= 0.0) &
                     (uint)(fVar59 * (float)0x3f000000 *
                           ((float)0x40400000 - auVar46._8_4_ * fVar59 * fVar59))) *
              (float)uStack_4650;
-        *(float *)(in_RSI[1] + 0xc) =
+        *(float *)(param_1 + 0x1c) =
              (float)(~-(uint)(auVar46._12_4_ <= 0.0) &
                     (uint)(fVar61 * (float)0x3f000000 *
                           ((float)0x40400000 - auVar46._12_4_ * fVar61 * fVar61))) *
              uStack_4650._4_4_;
         return 1;
       }
-      if (auVar89._0_4_ <= *(float *)(param_1 + 0x60)) break;
+      if (auVar89._0_4_ <= *(float *)(this + 0x60)) break;
 LAB_013a02c3:
       do {
-        getPointForSimplex((hkcdConvexPenetrationUtil *)param_1,phVar27,(Vertex *)&uStack_4658);
-        pfVar29 = *(float **)(param_1 + 0x98);
+        getPointForSimplex(this,phVar27,(Vertex *)&uStack_4658);
+        pfVar29 = *(float **)(this + 0x98);
         fVar37 = (float)uStack_4658 - *pfVar29;
         fVar57 = uStack_4658._4_4_ - pfVar29[1];
         fVar59 = (float)uStack_4650 - pfVar29[2];
         uStack_46d8 = *(ulong *)phVar27 ^ 0x8000000080000000;
         uStack_46d0 = *(ulong *)(phVar27 + 8) ^ 0x8000000080000000;
-        getPointForSimplex((hkcdConvexPenetrationUtil *)param_1,(hkVector4f *)&uStack_46d8,
-                           (Vertex *)&fStack_4338);
-        pfVar29 = *(float **)(param_1 + 0x98);
+        getPointForSimplex(this,(hkVector4f *)&uStack_46d8,(Vertex *)&fStack_4338);
+        pfVar29 = *(float **)(this + 0x98);
         fVar61 = (fStack_4338 - *pfVar29) * (fStack_4338 - *pfVar29);
         in_XMM5._4_4_ = fVar61;
         in_XMM5._0_4_ = fVar61;
@@ -329,28 +328,28 @@ LAB_013a02c3:
             fVar59 * fVar59 + fVar57 * fVar57 + fVar37 * fVar37) {
           *(ulong *)(pfVar29 + 4) = uStack_4658;
           *(ulong *)(pfVar29 + 6) = uStack_4650;
-          lVar14 = *(long *)(param_1 + 0x88);
+          lVar14 = *(long *)(this + 0x88);
           *(undefined8 *)(lVar14 + 0x10) = uStack_4648;
           *(undefined8 *)(lVar14 + 0x18) = uStack_4640;
-          lVar14 = *(long *)(param_1 + 0x90);
+          lVar14 = *(long *)(this + 0x90);
           *(undefined8 *)(lVar14 + 0x10) = uStack_4638;
           *(undefined8 *)(lVar14 + 0x18) = uStack_4630;
-          *(undefined4 *)(param_1 + 0xa0) = 2;
+          *(undefined4 *)(this + 0xa0) = 2;
         }
         else {
           pfVar29[4] = fStack_4338;
           pfVar29[5] = fStack_4334;
           pfVar29[6] = fStack_4330;
           pfVar29[7] = fStack_432c;
-          lVar14 = *(long *)(param_1 + 0x88);
+          lVar14 = *(long *)(this + 0x88);
           *(ulong *)(lVar14 + 0x10) = CONCAT44(uStack_4324,iStack_4328);
           *(undefined8 *)(lVar14 + 0x18) = uStack_4320;
-          lVar14 = *(long *)(param_1 + 0x90);
+          lVar14 = *(long *)(this + 0x90);
           *(undefined8 *)(lVar14 + 0x10) = uStack_4318;
           *(undefined8 *)(lVar14 + 0x18) = uStack_4310;
-          *(undefined4 *)(param_1 + 0xa0) = 2;
+          *(undefined4 *)(this + 0xa0) = 2;
         }
-        phVar27 = *(hkVector4f **)(param_1 + 0x98);
+        phVar27 = *(hkVector4f **)(this + 0x98);
         auVar91._0_4_ = *(float *)phVar27 - *(float *)(phVar27 + 0x10);
         auVar91._4_4_ = *(float *)(phVar27 + 4) - *(float *)(phVar27 + 0x14);
         auVar91._8_4_ = *(float *)(phVar27 + 8) - *(float *)(phVar27 + 0x18);
@@ -361,7 +360,7 @@ LAB_013a02c3:
         fVar61 = fVar57 + fVar37;
         fVar57 = fVar57 + fVar37;
         fVar37 = auVar91._8_4_ * auVar91._8_4_ + fVar59;
-        if (fVar37 < *(float *)(param_1 + 0x60) || fVar37 == *(float *)(param_1 + 0x60))
+        if (fVar37 < *(float *)(this + 0x60) || fVar37 == *(float *)(this + 0x60))
         goto LAB_0139fdd2;
 LAB_013a0001:
         do {
@@ -433,36 +432,34 @@ LAB_013a0001:
                                  (float)(~-(uint)(auVar43._8_4_ <= 0.0) &
                                         (uint)(fVar59 * (float)0x3f000000 * in_XMM5._8_4_)) * fVar62
                                 );
-          fVar37 = (float)findBestProjection((hkcdConvexPenetrationUtil *)param_1,
-                                             (hkVector4f *)&uStack_46e8,phVar27,
+          fVar37 = (float)findBestProjection(this,(hkVector4f *)&uStack_46e8,phVar27,
                                              (Vertex *)&uStack_4658);
-          fVar57 = (float)findBestProjection((hkcdConvexPenetrationUtil *)param_1,phStack_4720,
-                                             *(hkVector4f **)(param_1 + 0x98),(Vertex *)&fStack_4338
-                                            );
-          lVar14 = *(long *)(param_1 + 0x98);
+          fVar57 = (float)findBestProjection(this,phStack_4720,*(hkVector4f **)(this + 0x98),
+                                             (Vertex *)&fStack_4338);
+          lVar14 = *(long *)(this + 0x98);
           if (fVar57 < fVar37) {
             *(ulong *)(lVar14 + 0x20) = uStack_4658;
             *(ulong *)(lVar14 + 0x28) = uStack_4650;
-            lVar14 = *(long *)(param_1 + 0x88);
+            lVar14 = *(long *)(this + 0x88);
             *(undefined8 *)(lVar14 + 0x20) = uStack_4648;
             *(undefined8 *)(lVar14 + 0x28) = uStack_4640;
-            lVar14 = *(long *)(param_1 + 0x90);
+            lVar14 = *(long *)(this + 0x90);
             *(undefined8 *)(lVar14 + 0x20) = uStack_4638;
             *(undefined8 *)(lVar14 + 0x28) = uStack_4630;
-            *(undefined4 *)(param_1 + 0xa0) = 3;
+            *(undefined4 *)(this + 0xa0) = 3;
           }
           else {
             *(ulong *)(lVar14 + 0x20) = CONCAT44(fStack_4334,fStack_4338);
             *(ulong *)(lVar14 + 0x28) = CONCAT44(fStack_432c,fStack_4330);
-            lVar14 = *(long *)(param_1 + 0x88);
+            lVar14 = *(long *)(this + 0x88);
             *(ulong *)(lVar14 + 0x20) = CONCAT44(uStack_4324,iStack_4328);
             *(undefined8 *)(lVar14 + 0x28) = uStack_4320;
-            lVar14 = *(long *)(param_1 + 0x90);
+            lVar14 = *(long *)(this + 0x90);
             *(undefined8 *)(lVar14 + 0x20) = uStack_4318;
             *(undefined8 *)(lVar14 + 0x28) = uStack_4310;
-            *(undefined4 *)(param_1 + 0xa0) = 3;
+            *(undefined4 *)(this + 0xa0) = 3;
           }
-          phVar27 = *(hkVector4f **)(param_1 + 0x98);
+          phVar27 = *(hkVector4f **)(this + 0x98);
           iVar10 = 2;
 LAB_0139fe9c:
           while( true ) {
@@ -514,17 +511,16 @@ LAB_0139fe9c:
             uStack_46f0._4_4_ =
                  (float)(~-(uint)(auVar50._12_4_ <= 0.0) &
                         (uint)(fVar61 * (float)0x3f000000 * in_XMM5._12_4_)) * uStack_46f0._4_4_;
-            fVar37 = (float)findBestProjection((hkcdConvexPenetrationUtil *)param_1,
-                                               (hkVector4f *)auStack_46f8,phVar27,
+            fVar37 = (float)findBestProjection(this,(hkVector4f *)auStack_46f8,phVar27,
                                                (Vertex *)&fStack_4338);
-            if (fVar37 < *(float *)(param_1 + 0x40)) {
-              *(undefined4 *)*in_RSI = 0;
-              *(undefined4 *)(*in_RSI + 4) = 0;
-              *(undefined4 *)(*in_RSI + 8) = 0;
-              *(undefined4 *)(*in_RSI + 0xc) = 0;
-              *(undefined8 *)in_RSI[1] = _auStack_46f8;
-              *(undefined8 *)(in_RSI[1] + 8) = uStack_46f0;
-              pfVar29 = *(float **)(param_1 + 0x98);
+            if (fVar37 < *(float *)(this + 0x40)) {
+              *(undefined4 *)param_1 = 0;
+              *(undefined4 *)(param_1 + 4) = 0;
+              *(undefined4 *)(param_1 + 8) = 0;
+              *(undefined4 *)(param_1 + 0xc) = 0;
+              *(undefined8 *)(param_1 + 0x10) = _auStack_46f8;
+              *(undefined8 *)(param_1 + 0x18) = uStack_46f0;
+              pfVar29 = *(float **)(this + 0x98);
               fVar37 = *pfVar29;
               fVar57 = pfVar29[1];
               fVar59 = pfVar29[2];
@@ -564,7 +560,7 @@ LAB_0139fe9c:
               auVar53._8_4_ = fVar94 + auVar77._8_4_;
               auVar53._12_4_ = fVar94 + auVar77._12_4_;
               auVar91 = rcpps(auVar77,auVar53);
-              pfVar29 = *(float **)(param_1 + 0x88);
+              pfVar29 = *(float **)(this + 0x88);
               fVar60 = (float)(~-(uint)(auVar53._0_4_ == 0.0) &
                               (uint)(((float)0x40000000 - auVar53._0_4_ * auVar91._0_4_) *
                                     auVar91._0_4_)) * fVar60;
@@ -583,25 +579,26 @@ LAB_0139fe9c:
               fVar72 = pfVar29[9];
               fVar74 = pfVar29[10];
               fVar58 = pfVar29[0xb];
-              *(float *)in_RSI[2] = fVar60 * *pfVar29 + fVar49 * pfVar29[4] + fVar94 * pfVar29[8];
-              *(float *)(in_RSI[2] + 4) = fVar60 * fVar37 + fVar49 * fVar61 + fVar94 * fVar72;
-              *(float *)(in_RSI[2] + 8) = fVar60 * fVar57 + fVar49 * fVar62 + fVar94 * fVar74;
-              *(float *)(in_RSI[2] + 0xc) = fVar60 * fVar59 + fVar49 * fVar70 + fVar94 * fVar58;
+              *(float *)(param_1 + 0x20) =
+                   fVar60 * *pfVar29 + fVar49 * pfVar29[4] + fVar94 * pfVar29[8];
+              *(float *)(param_1 + 0x24) = fVar60 * fVar37 + fVar49 * fVar61 + fVar94 * fVar72;
+              *(float *)(param_1 + 0x28) = fVar60 * fVar57 + fVar49 * fVar62 + fVar94 * fVar74;
+              *(float *)(param_1 + 0x2c) = fVar60 * fVar59 + fVar49 * fVar70 + fVar94 * fVar58;
               return 1;
             }
-            lVar14 = *(long *)(param_1 + 0x98);
+            lVar14 = *(long *)(this + 0x98);
             *(ulong *)(lVar14 + 0x30) = CONCAT44(fStack_4334,fStack_4338);
             *(ulong *)(lVar14 + 0x38) = CONCAT44(fStack_432c,fStack_4330);
-            lVar14 = *(long *)(param_1 + 0x88);
+            lVar14 = *(long *)(this + 0x88);
             *(ulong *)(lVar14 + 0x30) = CONCAT44(uStack_4324,iStack_4328);
             *(undefined8 *)(lVar14 + 0x38) = uStack_4320;
-            lVar14 = *(long *)(param_1 + 0x90);
+            lVar14 = *(long *)(this + 0x90);
             *(undefined8 *)(lVar14 + 0x30) = uStack_4318;
             *(undefined8 *)(lVar14 + 0x38) = uStack_4310;
             iVar10 = 3;
-            *(undefined4 *)(param_1 + 0xa0) = 4;
+            *(undefined4 *)(this + 0xa0) = 4;
 LAB_013a03fe:
-            phVar27 = *(hkVector4f **)(param_1 + 0x98);
+            phVar27 = *(hkVector4f **)(this + 0x98);
             fVar37 = *(float *)phVar27 - *(float *)(phVar27 + 0x10);
             fVar57 = *(float *)(phVar27 + 4) - *(float *)(phVar27 + 0x14);
             fVar59 = *(float *)(phVar27 + 8) - *(float *)(phVar27 + 0x18);
@@ -621,10 +618,10 @@ LAB_013a03fe:
                      (*(float *)(phVar27 + 0x30) - *(float *)phVar27) * auVar39._4_4_;
             if ((auVar39._0_4_ * auVar39._0_4_ +
                 auVar39._8_4_ * auVar39._8_4_ + auVar39._4_4_ * auVar39._4_4_) *
-                *(float *)(param_1 + 0x60) < fVar37 * fVar37) {
-              puVar3 = *(undefined8 **)(param_1 + 0x88);
+                *(float *)(this + 0x60) < fVar37 * fVar37) {
+              puVar3 = *(undefined8 **)(this + 0x88);
               fStack_4330 = 5.60519e-45;
-              puVar4 = *(undefined8 **)(param_1 + 0x90);
+              puVar4 = *(undefined8 **)(this + 0x90);
               uStack_4308 = *puVar3;
               uStack_4300 = puVar3[1];
               uStack_42f8 = *puVar4;
@@ -658,7 +655,7 @@ LAB_013a03fe:
               goto LAB_013a05ab;
             }
             if (iVar10 == 3) goto LAB_0139fdd2;
-            *(undefined4 *)(param_1 + 0xa0) = 3;
+            *(undefined4 *)(this + 0xa0) = 3;
           }
           if (1 < iVar10) {
             fVar37 = *(float *)phVar27 - fVar37;
@@ -695,24 +692,24 @@ LAB_013a03fe:
             fVar62 = auVar91._4_4_;
             fVar70 = auVar91._8_4_;
             fVar72 = auVar91._12_4_;
-            *in_RSI = ZEXT816(0);
-            *(float *)in_RSI[1] =
+            *(undefined1 (*) [16])param_1 = ZEXT816(0);
+            *(float *)(param_1 + 0x10) =
                  (float)(~-(uint)(auVar52._0_4_ <= 0.0) &
                         (uint)(fVar61 * (float)0x3f000000 *
                               ((float)0x40400000 - auVar52._0_4_ * fVar61 * fVar61))) * fVar37;
-            *(float *)(in_RSI[1] + 4) =
+            *(float *)(param_1 + 0x14) =
                  (float)(~-(uint)(auVar52._4_4_ <= 0.0) &
                         (uint)(fVar62 * (float)0x3f000000 *
                               ((float)0x40400000 - auVar52._4_4_ * fVar62 * fVar62))) * fVar57;
-            *(float *)(in_RSI[1] + 8) =
+            *(float *)(param_1 + 0x18) =
                  (float)(~-(uint)(auVar52._8_4_ <= 0.0) &
                         (uint)(fVar70 * (float)0x3f000000 *
                               ((float)0x40400000 - auVar52._8_4_ * fVar70 * fVar70))) * fVar59;
-            *(float *)(in_RSI[1] + 0xc) =
+            *(float *)(param_1 + 0x1c) =
                  (float)(~-(uint)(auVar52._12_4_ <= 0.0) &
                         (uint)(fVar72 * (float)0x3f000000 *
                               ((float)0x40400000 - auVar52._12_4_ * fVar72 * fVar72))) * 0.0;
-            pfVar29 = *(float **)(param_1 + 0x98);
+            pfVar29 = *(float **)(this + 0x98);
             fVar37 = ABS(*pfVar29);
             fVar57 = ABS(pfVar29[1]);
             fVar72 = ABS(pfVar29[2]);
@@ -729,30 +726,30 @@ LAB_013a03fe:
             auVar45._8_4_ = fVar60 + fVar60 + (float)0x34000000;
             auVar45._12_4_ = fVar72 + fVar72 + (float)0x34000000;
             auVar91 = rcpps(auVar65,auVar45);
-            pfVar29 = *(float **)(param_1 + 0x88);
+            pfVar29 = *(float **)(this + 0x88);
             fVar37 = pfVar29[1];
             fVar57 = pfVar29[2];
             fVar59 = pfVar29[3];
             fVar61 = pfVar29[5];
             fVar62 = pfVar29[6];
             fVar70 = pfVar29[7];
-            *(float *)in_RSI[2] =
+            *(float *)(param_1 + 0x20) =
                  ((float)0x40000000 - auVar45._0_4_ * auVar91._0_4_) * auVar91._0_4_ * fVar74 *
                  (pfVar29[4] - *pfVar29) + *pfVar29;
-            *(float *)(in_RSI[2] + 4) =
+            *(float *)(param_1 + 0x24) =
                  ((float)0x40000000 - auVar45._4_4_ * auVar91._4_4_) * auVar91._4_4_ * fVar58 *
                  (fVar61 - fVar37) + fVar37;
-            *(float *)(in_RSI[2] + 8) =
+            *(float *)(param_1 + 0x28) =
                  ((float)0x40000000 - auVar45._8_4_ * auVar91._8_4_) * auVar91._8_4_ * fVar60 *
                  (fVar62 - fVar57) + fVar57;
-            *(float *)(in_RSI[2] + 0xc) =
+            *(float *)(param_1 + 0x2c) =
                  ((float)0x40000000 - auVar45._12_4_ * auVar91._12_4_) * auVar91._12_4_ * fVar72 *
                  (fVar70 - fVar59) + fVar59;
             return 1;
                     /* WARNING: Read-only address (ram,0x01444970) is written */
                     /* WARNING: Read-only address (ram,0x01445b80) is written */
           }
-          *(undefined4 *)(param_1 + 0xa0) = 2;
+          *(undefined4 *)(this + 0xa0) = 2;
           auVar91._0_4_ = *(float *)phVar27 - *(float *)(phVar27 + 0x10);
           auVar91._4_4_ = *(float *)(phVar27 + 4) - *(float *)(phVar27 + 0x14);
           auVar91._8_4_ = *(float *)(phVar27 + 8) - *(float *)(phVar27 + 0x18);
@@ -762,23 +759,23 @@ LAB_013a03fe:
           fVar59 = fVar57 + fVar37;
           fVar61 = fVar57 + fVar37;
           fVar57 = fVar57 + fVar37;
-          fVar37 = *(float *)(param_1 + 0x60);
+          fVar37 = *(float *)(this + 0x60);
         } while (fVar37 < auVar91._8_4_ * auVar91._8_4_ + fVar59);
         if (0 < iVar10) goto LAB_0139fdd2;
 LAB_0139ff48:
-        *(undefined4 *)(param_1 + 0xa0) = 1;
+        *(undefined4 *)(this + 0xa0) = 1;
       } while (fVar37 < *(float *)(phVar27 + 8) * *(float *)(phVar27 + 8) +
                         *(float *)(phVar27 + 4) * *(float *)(phVar27 + 4) +
                         *(float *)phVar27 * *(float *)phVar27);
       if (iVar10 != -1) break;
 LAB_0139ff84:
-      *(undefined4 *)(param_1 + 0xa0) = 0;
+      *(undefined4 *)(this + 0xa0) = 0;
     }
 LAB_0139fdd2:
-    iVar10 = *(int *)(param_1 + 0x80) + 1;
-    *(int *)(param_1 + 0x80) = iVar10;
+    iVar10 = *(int *)(this + 0x80) + 1;
+    *(int *)(this + 0x80) = iVar10;
     if (iVar10 == 1) {
-      *(undefined4 *)(param_1 + 0xa0) = 1;
+      *(undefined4 *)(this + 0xa0) = 1;
       uVar11 = 1;
     }
     else {
@@ -788,14 +785,14 @@ LAB_0139fdd2:
         return 7;
       }
       in_XMM5 = ZEXT816(0);
-      *(undefined4 *)(param_1 + 0xa0) = 0;
+      *(undefined4 *)(this + 0xa0) = 0;
       uVar11 = 0;
       fVar37 = ((float)(iVar10 * 0x41c64e6d + 0x3039U & 0x7fffffff) * 4.656613e-10 + -0.0001) *
                0.0002;
-      *(float *)(param_1 + 0x30) = *(float *)(param_1 + 0x30) + fVar37;
-      *(float *)(param_1 + 0x34) = *(float *)(param_1 + 0x34) + fVar37;
-      *(float *)(param_1 + 0x38) = *(float *)(param_1 + 0x38) + fVar37;
-      *(float *)(param_1 + 0x3c) = *(float *)(param_1 + 0x3c) + 0.0;
+      *(float *)(this + 0x30) = *(float *)(this + 0x30) + fVar37;
+      *(float *)(this + 0x34) = *(float *)(this + 0x34) + fVar37;
+      *(float *)(this + 0x38) = *(float *)(this + 0x38) + fVar37;
+      *(float *)(this + 0x3c) = *(float *)(this + 0x3c) + 0.0;
     }
   } while( true );
 LAB_013a05ab:
@@ -818,20 +815,20 @@ LAB_013a05ab:
     } while (iVar10 != -1);
   }
   lVar14 = (long)(int)fStack_4330;
-  plVar25 = *(long **)(param_1 + 0x50);
+  plVar25 = *(long **)(this + 0x50);
   fStack_4330 = (float)((int)fStack_4330 + 1);
   lVar15 = lVar14 * 0x40;
   phVar27 = (hkVector4f *)(auStack_42e8 + lVar14 * 8 + -6);
-  uVar16 = *(undefined8 *)(param_1 + 0x78);
+  uVar16 = *(undefined8 *)(this + 0x78);
   auStack_42e8[lVar14 * 8] = 0;
-  uVar17 = *(undefined8 *)(param_1 + 0x70);
-  pGVar35 = param_1;
+  uVar17 = *(undefined8 *)(this + 0x70);
+  phVar35 = this;
   (**(code **)(*plVar25 + 0x10))
-            (plVar25,uVar17,pTVar28,uVar16,param_1,auStack_42e8 + lVar14 * 8 + -4,&uStack_46d8,
+            (plVar25,uVar17,pTVar28,uVar16,this,auStack_42e8 + lVar14 * 8 + -4,&uStack_46d8,
              &uStack_4658);
   iVar10 = iStack_4328;
   fVar61 = fStack_432c;
-  uVar34 = SUB84(pGVar35,0);
+  uVar34 = SUB84(phVar35,0);
   fVar62 = *(float *)(auStack_42e8 + lVar14 * 8 + -4) - (float)uStack_4658;
   fVar70 = *(float *)((long)auStack_42e8 + lVar15 + -0x1c) - uStack_4658._4_4_;
   fVar72 = *(float *)(auStack_42e8 + lVar14 * 8 + -3) - (float)uStack_4650;
@@ -859,16 +856,16 @@ LAB_013a05ab:
   in_XMM5._12_4_ = fVar59;
   auVar44._4_4_ =
        -(uint)(fVar37 * (fVar62 - *pfStack_46a8) + (fVar70 - pfStack_46a8[1]) * fVar57 +
-               (fVar72 - pfStack_46a8[2]) * fVar59 < *(float *)(param_1 + 0x44));
+               (fVar72 - pfStack_46a8[2]) * fVar59 < *(float *)(this + 0x44));
   auVar44._0_4_ =
        -(uint)(fVar37 * (fVar62 - *pfStack_46c8) + (fVar70 - pfStack_46c8[1]) * fVar57 +
-               (fVar72 - pfStack_46c8[2]) * fVar59 < *(float *)(param_1 + 0x40));
+               (fVar72 - pfStack_46c8[2]) * fVar59 < *(float *)(this + 0x40));
   auVar44._8_4_ =
        -(uint)(fVar37 * (fVar62 - *pfStack_4688) + (fVar70 - pfStack_4688[1]) * fVar57 +
-               (fVar72 - pfStack_4688[2]) * fVar59 < *(float *)(param_1 + 0x48));
+               (fVar72 - pfStack_4688[2]) * fVar59 < *(float *)(this + 0x48));
   auVar44._12_4_ =
        -(uint)(fVar37 * (fVar70 - pfStack_4688[1]) + fVar74 * fVar57 + fVar74 * fVar59 <
-              *(float *)(param_1 + 0x4c));
+              *(float *)(this + 0x4c));
   uVar11 = movmskps((int)uVar17,auVar44);
   if ((uVar11 & 7) != 0) {
     uVar16 = 1;
@@ -1185,47 +1182,47 @@ LAB_013a06d4:
     fVar72 = pfVar23[5];
     fVar74 = pfVar23[6];
     fVar58 = pfVar23[7];
-    *(float *)in_RSI[2] = fVar60 * pfVar29[4] + fVar49 * pfVar21[4] + fVar94 * pfVar23[4];
-    *(float *)(in_RSI[2] + 4) = fVar60 * fVar37 + fVar49 * fVar61 + fVar94 * fVar72;
-    *(float *)(in_RSI[2] + 8) = fVar60 * fVar57 + fVar49 * fVar62 + fVar94 * fVar74;
-    *(float *)(in_RSI[2] + 0xc) = fVar60 * fVar59 + fVar49 * fVar70 + fVar94 * fVar58;
-    puVar3 = *(undefined8 **)(param_1 + 0x88);
+    *(float *)(param_1 + 0x20) = fVar60 * pfVar29[4] + fVar49 * pfVar21[4] + fVar94 * pfVar23[4];
+    *(float *)(param_1 + 0x24) = fVar60 * fVar37 + fVar49 * fVar61 + fVar94 * fVar72;
+    *(float *)(param_1 + 0x28) = fVar60 * fVar57 + fVar49 * fVar62 + fVar94 * fVar74;
+    *(float *)(param_1 + 0x2c) = fVar60 * fVar59 + fVar49 * fVar70 + fVar94 * fVar58;
+    puVar3 = *(undefined8 **)(this + 0x88);
     uVar17 = *(undefined8 *)(pfVar29 + 6);
     *puVar3 = *(undefined8 *)(pfVar29 + 4);
     puVar3[1] = uVar17;
-    puVar3 = *(undefined8 **)(param_1 + 0x90);
+    puVar3 = *(undefined8 **)(this + 0x90);
     uVar17 = *(undefined8 *)(pfVar29 + 10);
     *puVar3 = *(undefined8 *)(pfVar29 + 8);
     puVar3[1] = uVar17;
-    lVar14 = *(long *)(param_1 + 0x88);
+    lVar14 = *(long *)(this + 0x88);
     uVar17 = *(undefined8 *)(pfVar21 + 6);
     *(undefined8 *)(lVar14 + 0x10) = *(undefined8 *)(pfVar21 + 4);
     *(undefined8 *)(lVar14 + 0x18) = uVar17;
-    lVar14 = *(long *)(param_1 + 0x90);
+    lVar14 = *(long *)(this + 0x90);
     uVar17 = *(undefined8 *)(pfVar21 + 10);
     *(undefined8 *)(lVar14 + 0x10) = *(undefined8 *)(pfVar21 + 8);
     *(undefined8 *)(lVar14 + 0x18) = uVar17;
-    lVar14 = *(long *)(param_1 + 0x88);
+    lVar14 = *(long *)(this + 0x88);
     uVar17 = *(undefined8 *)(pfVar23 + 6);
     *(undefined8 *)(lVar14 + 0x20) = *(undefined8 *)(pfVar23 + 4);
     *(undefined8 *)(lVar14 + 0x28) = uVar17;
-    lVar14 = *(long *)(param_1 + 0x90);
+    lVar14 = *(long *)(this + 0x90);
     uVar17 = *(undefined8 *)(pfVar23 + 10);
     *(undefined8 *)(lVar14 + 0x20) = *(undefined8 *)(pfVar23 + 8);
     *(undefined8 *)(lVar14 + 0x28) = uVar17;
-    *(undefined4 *)(param_1 + 0xa0) = 3;
+    *(undefined4 *)(this + 0xa0) = 3;
     fVar37 = *(float *)(pTVar28 + 0x70);
     uVar11 = *(uint *)(pTVar28 + 4);
     uVar6 = *(uint *)(pTVar28 + 8);
     uVar7 = *(uint *)(pTVar28 + 0xc);
-    *(uint *)in_RSI[1] = *(uint *)pTVar28 ^ 0x80000000;
-    *(uint *)(in_RSI[1] + 4) = uVar11 ^ 0x80000000;
-    *(uint *)(in_RSI[1] + 8) = uVar6 ^ 0x80000000;
-    *(uint *)(in_RSI[1] + 0xc) = uVar7 ^ 0x80000000;
-    *(float *)*in_RSI = 0.0 - fVar37;
-    *(float *)(*in_RSI + 4) = 0.0 - fVar37;
-    *(float *)(*in_RSI + 8) = 0.0 - fVar37;
-    *(float *)(*in_RSI + 0xc) = 0.0 - fVar37;
+    *(uint *)(param_1 + 0x10) = *(uint *)pTVar28 ^ 0x80000000;
+    *(uint *)(param_1 + 0x14) = uVar11 ^ 0x80000000;
+    *(uint *)(param_1 + 0x18) = uVar6 ^ 0x80000000;
+    *(uint *)(param_1 + 0x1c) = uVar7 ^ 0x80000000;
+    *(float *)param_1 = 0.0 - fVar37;
+    *(float *)(param_1 + 4) = 0.0 - fVar37;
+    *(float *)(param_1 + 8) = 0.0 - fVar37;
+    *(float *)(param_1 + 0xc) = 0.0 - fVar37;
     return uVar16;
   }
   phVar30 = (hkPadSpu *)(ulong)((int)fStack_432c - 1U);

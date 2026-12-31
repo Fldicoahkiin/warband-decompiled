@@ -1,6 +1,6 @@
 // Missile::create_missile_meta_mesh() const  Windows 0x4d95a0
 
-int __fastcall FUN_004d95a0(int param_1)
+int __fastcall FUN_004d95a0(void *param_1)
 
 {
   int iVar1;
@@ -17,12 +17,12 @@ int __fastcall FUN_004d95a0(int param_1)
   undefined4 local_80 [16];
   undefined1 local_40 [64];
   
-  iVar1 = *(int *)(param_1 + 0x2040);
+  iVar1 = *(int *)((int)param_1 + 0x2040);
   iVar5 = -1;
   if ((-1 < iVar1) && (iVar5 = iVar1, *(char *)(iVar1 * 0xc38 + 0xbd0 + DAT_008b8554) != '\n')) {
-    iVar5 = *(int *)(param_1 + 0x2048);
+    iVar5 = *(int *)((int)param_1 + 0x2048);
   }
-  FUN_004a1540(&local_c8);
+  FUN_004a1540(param_1,&local_c8);
   if (((-1 < iVar5) && (-1 < local_c8)) && (local_c8 < DAT_008b8558)) {
     if (local_c8 < 0) {
       local_c4 = 0;
@@ -42,12 +42,12 @@ int __fastcall FUN_004d95a0(int param_1)
         if ((*(uint *)(iVar5 + 0xbd8 + DAT_008b8554) & 0xff000) == 0x30000) {
           fVar7 = (float10)FUN_004043b0();
           local_cc = (float)(fVar7 * (float10)0.4000000059604645 + (float10)0.5);
-          FUN_00423f10(&local_cc);
+          FUN_00423f10(local_c0,&local_cc);
         }
         if ((*(uint *)(iVar5 + 0xbd8 + DAT_008b8554) & 0xff000) == 0x20000) {
           fVar7 = (float10)FUN_004043b0();
           local_cc = (float)(fVar7 * (float10)0.4000000059604645 + (float10)3.2415926456451416);
-          FUN_00423f10(&local_cc);
+          FUN_00423f10(local_c0,&local_cc);
         }
       }
       local_cc = 0.0;

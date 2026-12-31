@@ -12,7 +12,7 @@ undefined4 FUN_00736b70(undefined4 param_1,float param_2,float *param_3)
   undefined1 local_2c [44];
   
   FUN_007631b0();
-  FUN_00761370();
+  FUN_00761370(local_2c);
   local_2c[0] = 1;
   FUN_007636b0(param_1,local_2c);
   iVar1 = FUN_00761410();

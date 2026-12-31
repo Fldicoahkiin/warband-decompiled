@@ -13,7 +13,7 @@ int __thiscall FUN_00555be0(int *param_1,float param_2)
   float local_40;
   float local_3c;
   float local_38;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   iVar4 = (int)param_2 * 0x14c;
   iVar3 = *param_1 + iVar4;
@@ -42,11 +42,11 @@ int __thiscall FUN_00555be0(int *param_1,float param_2)
   if (((local_50 != 0.0) || (local_4c != 0.0)) || (local_48 != 0.0)) {
     FUN_00414630(local_30);
     param_2 = *(float *)(iVar1 + 0x134) * 0.017453292;
-    FUN_00423c90(&param_2);
+    FUN_00423c90(local_30,&param_2);
     param_2 = *(float *)(iVar4 + 0x138 + *param_1) * 0.017453292;
     FUN_00423dd0(&param_2);
     param_2 = *(float *)(iVar4 + 0x13c + *param_1) * 0.017453292;
-    FUN_00423f10(&param_2);
+    FUN_00423f10(local_30,&param_2);
     FUN_004e23f0(local_30);
   }
   param_2 = local_38 * local_38 + local_3c * local_3c + local_40 * local_40;

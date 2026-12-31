@@ -103,7 +103,7 @@ void __thiscall FUN_00515b00(int param_1,int param_2)
           local_124 = fVar7 * local_14c - *(float *)(iVar13 + 4);
           local_120 = local_148 * fVar7 - *(float *)(iVar13 + 8);
           local_11c = fVar7 * local_144 - *(float *)(iVar13 + 0xc);
-          FUN_0040f340();
+          FUN_0040f340(&local_124);
           piVar9 = piVar9 + 1;
           local_140 = (float)((int)local_140 + -1);
           local_10c = local_124 * 0.1;

@@ -10,11 +10,11 @@ int * __thiscall FUN_004395d0(int *param_1,int *param_2)
   char *pcVar4;
   bool bVar5;
   longlong lVar6;
-  undefined1 local_110 [140];
+  undefined4 local_110 [35];
   char acStack_84 [4];
   undefined4 local_80 [32];
   
-  FUN_00452e40();
+  FUN_00452e40(local_110);
   iVar2 = *param_2;
   iVar1 = param_2[1];
   bVar5 = false;

@@ -1,6 +1,6 @@
 // FUN_0074c860  Windows 0x74c860
 
-void FUN_0074c860(int param_1)
+undefined1 * FUN_0074c860(int param_1)
 
 {
   undefined1 uVar1;
@@ -19,6 +19,6 @@ void FUN_0074c860(int param_1)
     puVar2 = puVar2 + 4;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
-  return;
+  return puVar2;
 }
 

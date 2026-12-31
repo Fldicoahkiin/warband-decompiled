@@ -414,7 +414,7 @@ LAB_00eb5af3:
     if ((*(int *)(this + 0x20) != 0) || (*(int *)(this + 0x14) != 499)) goto LAB_00eb5b50;
 LAB_00eb6278:
     *(undefined4 *)(this + 0x20) = 1;
-    update_entity_frame();
+    update_entity_frame(this);
   }
   else {
     if (*(int *)(this + 0x2060) == 1) {
@@ -576,7 +576,7 @@ LAB_00eb6370:
     }
   }
 LAB_00eb5b50:
-  update_entity_frame();
+  update_entity_frame(this);
   iVar18 = basic_game._32304_4_;
   pMVar9 = cur_mission;
   if ((basic_game._32304_4_ != 1) && (*(int *)(this + 0x20) != 0)) {

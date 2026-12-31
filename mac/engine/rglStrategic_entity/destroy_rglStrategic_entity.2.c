@@ -86,7 +86,7 @@ void FUN_100a69988(undefined8 *param_1)
     local_e0 = local_d0;
     if (DAT_1038398b8 < DAT_1038398c0) {
       *DAT_1038398b8 = 0x16;
-      FUN_100ab1754(puVar4 + 2,local_e8);
+      FUN_100ab1754(puVar4 + 2,(long)local_e8);
       puVar4[0x2c] = local_40;
       *(long *)(puVar4 + 0x2a) = local_48;
       *(undefined8 *)(puVar4 + 0x28) = local_50;

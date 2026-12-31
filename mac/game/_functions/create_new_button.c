@@ -1,7 +1,7 @@
 // create_new_button(rglContainer_widget*, rglString const&, float, float, float, rglString const&, rglString const&, float, float, float)  macOS 0x100929b78
 
 long * FUN_100929b78(undefined4 param_1,undefined4 param_2,float param_3,float param_4,float param_5
-                    ,long *param_6,undefined8 param_7,undefined8 param_8,undefined8 param_9)
+                    ,long *param_6,undefined8 param_7,long param_8,long param_9)
 
 {
   long *plVar1;

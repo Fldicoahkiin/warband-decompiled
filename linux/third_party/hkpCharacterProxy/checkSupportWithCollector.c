@@ -21,6 +21,9 @@ hkpCharacterProxy::checkSupportWithCollector
   undefined4 uVar10;
   undefined4 uVar11;
   float *pfVar12;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
   uint uVar13;
   uint uVar14;
   float *pfVar15;
@@ -106,7 +109,8 @@ hkpCharacterProxy::checkSupportWithCollector
     local_108 = *(void **)(phVar4 + 0x18);
     if ((*(int *)(phVar4 + 0x10) < (int)uVar13) ||
        (*(ulong *)(phVar4 + 0x20) < (ulong)((long)(int)uVar13 + (long)local_108))) {
-      local_108 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar13);
+      hkLifoAllocator::allocateFromNewSlab(phVar4,uVar13);
+      local_108 = extraout_RAX_01;
     }
     else {
       *(long *)(phVar4 + 0x18) = (long)(int)uVar13 + (long)local_108;
@@ -218,7 +222,8 @@ hkpCharacterProxy::checkSupportWithCollector
     local_e8 = *(void **)(phVar4 + 0x18);
     if ((*(int *)(phVar4 + 0x10) < (int)uVar13) ||
        (*(ulong *)(phVar4 + 0x20) < (ulong)((long)(int)uVar13 + (long)local_e8))) {
-      local_e8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar13);
+      hkLifoAllocator::allocateFromNewSlab(phVar4,uVar13);
+      local_e8 = extraout_RAX;
     }
     else {
       *(long *)(phVar4 + 0x18) = (long)(int)uVar13 + (long)local_e8;
@@ -239,7 +244,8 @@ hkpCharacterProxy::checkSupportWithCollector
       local_c8 = *(void **)(phVar4 + 0x18);
       if ((*(int *)(phVar4 + 0x10) < (int)uVar18) ||
          (*(ulong *)(phVar4 + 0x20) < (ulong)((long)(int)uVar18 + (long)local_c8))) {
-        local_c8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,uVar18);
+        hkLifoAllocator::allocateFromNewSlab(phVar4,uVar18);
+        local_c8 = extraout_RAX_00;
       }
       else {
         *(long *)(phVar4 + 0x18) = (long)(int)uVar18 + (long)local_c8;

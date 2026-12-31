@@ -10,9 +10,7 @@ hkpVehicleSteeringAckerman::calcSteering
           FilteredDriverInputOutput *param_3,SteeringAnglesOutput *param_4)
 
 {
-  calcMainSteeringAngle
-            (param_1,(hkpVehicleInstance *)this,(FilteredDriverInputOutput *)param_2,
-             (SteeringAnglesOutput *)param_3);
+  calcMainSteeringAngle(this,param_1,param_2,param_3,param_4);
   calcAckermanOuterAngles(this,param_2,param_4);
   return;
 }

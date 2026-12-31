@@ -108,11 +108,9 @@ void hkgpMesh::fixTJunctions(float param_1,bool param_2)
                      fVar16 = *(float *)(lVar11 + 0x28) - *(float *)(lVar3 + 0x28),
                      fVar16 * fVar16 + fVar15 * fVar15 + fVar13 * fVar13 <= fVar12))
                   goto LAB_013e2309;
-                  fVar13 = (float)hkGeometryProcessing::squaredDistanceFromPointToLine
-                                            ((hkVector4f *)(lVar11 + 0x20),
-                                             (hkVector4f *)(lVar2 + 0x20),
-                                             (hkVector4f *)(lVar3 + 0x20),
-                                             (hkSimdFloat32 *)&local_278);
+                  fVar13 = hkGeometryProcessing::squaredDistanceFromPointToLine
+                                     ((hkVector4f *)(lVar11 + 0x20),(hkVector4f *)(lVar2 + 0x20),
+                                      (hkVector4f *)(lVar3 + 0x20),(hkSimdFloat32 *)&local_278);
                   if (((local_278._0_4_ <= (float)0x34000000) || (0.9999999 <= local_278._0_4_)) ||
                      (fVar12 < fVar13)) goto LAB_013e2309;
 LAB_013e2430:
@@ -137,11 +135,9 @@ LAB_013e2309:
                      fVar15 = *(float *)(lVar11 + 0x24) - *(float *)(lVar3 + 0x24),
                      fVar16 = *(float *)(lVar11 + 0x28) - *(float *)(lVar3 + 0x28),
                      fVar12 < fVar16 * fVar16 + fVar15 * fVar15 + fVar13 * fVar13)) {
-                    fVar13 = (float)hkGeometryProcessing::squaredDistanceFromPointToLine
-                                              ((hkVector4f *)(lVar11 + 0x20),
-                                               (hkVector4f *)(lVar2 + 0x20),
-                                               (hkVector4f *)(lVar3 + 0x20),
-                                               (hkSimdFloat32 *)&local_278);
+                    fVar13 = hkGeometryProcessing::squaredDistanceFromPointToLine
+                                       ((hkVector4f *)(lVar11 + 0x20),(hkVector4f *)(lVar2 + 0x20),
+                                        (hkVector4f *)(lVar3 + 0x20),(hkSimdFloat32 *)&local_278);
                     if ((((float)0x34000000 < local_278._0_4_) && (local_278._0_4_ < 0.9999999)) &&
                        (fVar13 <= fVar12)) goto LAB_013e2430;
                   }
@@ -159,11 +155,9 @@ LAB_013e2309:
                      fVar15 = *(float *)(lVar11 + 0x24) - *(float *)(lVar3 + 0x24),
                      fVar16 = *(float *)(lVar11 + 0x28) - *(float *)(lVar3 + 0x28),
                      fVar12 < fVar16 * fVar16 + fVar15 * fVar15 + fVar13 * fVar13)) {
-                    fVar13 = (float)hkGeometryProcessing::squaredDistanceFromPointToLine
-                                              ((hkVector4f *)(lVar11 + 0x20),
-                                               (hkVector4f *)(lVar2 + 0x20),
-                                               (hkVector4f *)(lVar3 + 0x20),
-                                               (hkSimdFloat32 *)&local_278);
+                    fVar13 = hkGeometryProcessing::squaredDistanceFromPointToLine
+                                       ((hkVector4f *)(lVar11 + 0x20),(hkVector4f *)(lVar2 + 0x20),
+                                        (hkVector4f *)(lVar3 + 0x20),(hkSimdFloat32 *)&local_278);
                     if ((((float)0x34000000 < local_278._0_4_) && (local_278._0_4_ < 0.9999999)) &&
                        (fVar13 <= fVar12)) goto LAB_013e2430;
                   }

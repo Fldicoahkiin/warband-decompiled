@@ -7,7 +7,6 @@ void __fastcall FUN_00451b40(int param_1)
 {
   float unaff_EDI;
   float10 fVar1;
-  float *pfVar2;
   undefined4 local_18;
   float local_14;
   float local_10;
@@ -48,29 +47,28 @@ void __fastcall FUN_00451b40(int param_1)
         }
       }
       if (*(char *)(param_1 + 0x104d) != '\0') {
-        FMOD::Channel::setVolume(*(float *)(param_1 + 0x1008));
+        FMOD::Channel::setVolume(*(void **)(param_1 + 0x1008),_DAT_008618f0);
       }
-      if (*(float **)(param_1 + 0x1004) != (float *)0x0) {
-        pfVar2 = &local_10;
-        FMOD::Channel::getVolume(*(float **)(param_1 + 0x1004));
-        if ((local_14 != unaff_EDI) || (*(char *)(param_1 + 0x104d) != '\0')) {
-          if (*(char *)(param_1 + 0x104d) != '\0') {
-            fVar1 = (float10)FUN_00448e90(pfVar2);
-            if (fVar1 <= (float10)5.0) {
-              local_18 = 1.0;
-              fVar1 = (float10)FUN_00448e90(pfVar2);
-              local_10 = (float)(fVar1 / (float10)5.0);
-              FUN_00416670(&local_10,(int)register0x00000010 + -0x1c,&local_18);
-            }
-            else {
-              *(undefined4 *)(param_1 + 0x38) = 0;
-            }
+      if ((*(void **)(param_1 + 0x1004) != (void *)0x0) &&
+         ((FMOD::Channel::getVolume(*(void **)(param_1 + 0x1004),&local_10), local_14 != unaff_EDI
+          || (*(char *)(param_1 + 0x104d) != '\0')))) {
+        if (*(char *)(param_1 + 0x104d) != '\0') {
+          fVar1 = (float10)FUN_00448e90();
+          if (fVar1 <= (float10)5.0) {
+            local_18 = 1.0;
+            fVar1 = (float10)FUN_00448e90();
+            local_10 = (float)(fVar1 / (float10)5.0);
+            fVar1 = (float10)FUN_00416670(&local_10,(int)register0x00000010 + -0x1c,&local_18);
+            unaff_EDI = (float)(((float10)1 - fVar1) * (float10)unaff_EDI);
           }
-          FMOD::Channel::setVolume(*(float *)(param_1 + 0x1004));
+          else {
+            *(undefined4 *)(param_1 + 0x38) = 0;
+          }
         }
+        FMOD::Channel::setVolume(*(void **)(param_1 + 0x1004),unaff_EDI);
       }
     }
-    FMOD::System::update();
+    FMOD::System::update(*(void **)(param_1 + 0xe58));
   }
   return;
 }

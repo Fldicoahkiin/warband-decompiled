@@ -55,12 +55,13 @@ Server_network::network_server_process_received_event
   int *piVar41;
   uint uVar42;
   uint uVar43;
+  ulong uVar44;
   long in_FS_OFFSET;
-  float fVar44;
   float fVar45;
-  double dVar46;
-  float fVar47;
-  int *piVar48;
+  float fVar46;
+  double dVar47;
+  float fVar48;
+  int *piVar49;
   rglString *local_e70;
   int local_e48;
   int local_e44;
@@ -244,14 +245,14 @@ Server_network::network_server_process_received_event
         if (DAT_040f30f0 == '\0') {
           MPL_event::MPL_event((MPL_event *)&local_af8);
           piVar41 = &DAT_03117f34;
-          piVar48 = &DAT_03117f48;
+          piVar49 = &DAT_03117f48;
           piVar40 = &DAT_040f30d8;
           puVar25 = &DAT_040f30cc;
           piVar21 = &DAT_040f30c8;
         }
         else {
           MPL_event::MPL_event((MPL_event *)&local_af8);
-          piVar48 = &DAT_040f30ec;
+          piVar49 = &DAT_040f30ec;
           piVar41 = &DAT_040f30e8;
           piVar40 = &DAT_040f30e4;
           puVar25 = &DAT_040f30e0;
@@ -259,7 +260,7 @@ Server_network::network_server_process_received_event
         }
         Network_manager::get_map_info_event
                   ((Network_manager *)&network_manager,(MPL_event *)&local_af8,piVar21,puVar25,
-                   piVar40,piVar41,piVar48,(rglString *)&DAT_03117e78);
+                   piVar40,piVar41,piVar49,(rglString *)&DAT_03117e78);
         Network_player::add_event_to_send_include_semi_active(pNVar32,(MPL_event *)&local_af8);
       }
       else {
@@ -294,8 +295,8 @@ Server_network::network_server_process_received_event
             iVar10 = 0;
             do {
               pfVar34 = (float *)(lVar20 + *(long *)(lVar16 + 0x1f8));
-              fVar44 = pfVar34[3];
-              if (fVar44 == 2.8026e-45) {
+              fVar45 = pfVar34[3];
+              if (fVar45 == 2.8026e-45) {
                 if (pfVar34[2] <=
                     (float)((&rgl_cur_msec)[(int)pfVar34[0x60]] - *(long *)(pfVar34 + 0x62)) /
                     100000.0) {
@@ -304,19 +305,19 @@ Server_network::network_server_process_received_event
                   goto LAB_00ea6890;
                 }
               }
-              else if (fVar44 == 0.0) {
+              else if (fVar45 == 0.0) {
 LAB_00ea6890:
-                fVar44 = *pfVar34;
-                if (fVar44 <= -0.1) {
-                  fVar45 = floorf(fVar44);
-                  iVar26 = (int)fVar45 + 1;
-                  if (fVar44 - fVar45 <= 0.5) {
-                    iVar26 = (int)fVar45;
+                fVar45 = *pfVar34;
+                if (fVar45 <= -0.1) {
+                  fVar46 = floorf(fVar45);
+                  iVar26 = (int)fVar46 + 1;
+                  if (fVar45 - fVar46 <= 0.5) {
+                    iVar26 = (int)fVar46;
                   }
                   if (iVar26 == -0xf) {
                     cVar6 = Statement_block::run((Statement_block *)(pfVar34 + 4),-0xf);
                     if (cVar6 == '\0') {
-                      fVar44 = pfVar34[3];
+                      fVar45 = pfVar34[3];
                       goto LAB_00ea67f9;
                     }
                     uVar17 = (&rgl_cur_msec)[(int)pfVar34[0x60]];
@@ -328,7 +329,7 @@ LAB_00ea6890:
               }
               else {
 LAB_00ea67f9:
-                if ((fVar44 == 1.4013e-45) &&
+                if ((fVar45 == 1.4013e-45) &&
                    (pfVar34[1] <=
                     (float)((&rgl_cur_msec)[(int)pfVar34[0x5c]] - *(long *)(pfVar34 + 0x5e)) /
                     100000.0)) {
@@ -654,7 +655,7 @@ LAB_00ea4e9f:
       iVar10 = rglString::search_char(local_b98,(char *)&local_e20,0);
       if (iVar10 == -1) {
                     /* try { // try from 00ea5aaa to 00ea5aae has its CatchHandler @ 00ea6d20 */
-        rglString::remove_capped_parts();
+        rglString::remove_capped_parts((rglString *)&local_af8,local_b98);
                     /* try { // try from 00ea5ab8 to 00ea5abc has its CatchHandler @ 00ea6cf0 */
         process_send_message_team_event(this,param_1,(rglString *)&local_af8);
 LAB_00ea5abd:
@@ -678,7 +679,7 @@ LAB_00ea5abd:
       iVar10 = rglString::search_char(local_b98,(char *)&local_e20,0);
       if (iVar10 == -1) {
                     /* try { // try from 00ea6b76 to 00ea6b7a has its CatchHandler @ 00ea6d22 */
-        rglString::remove_capped_parts();
+        rglString::remove_capped_parts((rglString *)&local_af8,local_b98);
                     /* try { // try from 00ea6b84 to 00ea6b88 has its CatchHandler @ 00ea6dc3 */
         process_send_message_all_event(this,param_1,(rglString *)&local_af8);
         goto LAB_00ea5abd;
@@ -690,9 +691,9 @@ LAB_00ea4d24:
     break;
   case 0xe:
     if (iVar10 < *(int *)(param_2 + 0x5fc) + 0x33) {
-      fVar44 = 0.0;
       fVar45 = 0.0;
-      fVar47 = 0.0;
+      fVar46 = 0.0;
+      fVar48 = 0.0;
     }
     else {
       pNVar1 = param_2 + 0x5fc;
@@ -710,12 +711,12 @@ LAB_00ea4d24:
       read_bits_from_buffer_to_uint32
                 (*(uint **)(param_2 + 0x5f0),(int *)pNVar1,(uint *)&local_af0,(int *)&DAT_0141f1f8,
                  (int *)&local_e20);
-      fVar47 = (float)(local_af8 & 0xffffffff) * 0.01 - 50.0;
-      fVar45 = (float)(local_af8 >> 0x20) * 0.01 - 50.0;
-      fVar44 = (float)(local_af0 & 0xffffffff) * 0.01 - 50.0;
+      fVar48 = (float)(local_af8 & 0xffffffff) * 0.01 - 50.0;
+      fVar46 = (float)(local_af8 >> 0x20) * 0.01 - 50.0;
+      fVar45 = (float)(local_af0 & 0xffffffff) * 0.01 - 50.0;
     }
-    local_af8 = CONCAT44(fVar45,fVar47);
-    local_af0 = (ulong)(uint)fVar44;
+    local_af8 = CONCAT44(fVar46,fVar48);
+    local_af0 = (ulong)(uint)fVar45;
     if (((((*param_3 < uVar43) && ((&DAT_03117f78)[lVar16 * 0x40f2] == 2)) &&
          (uVar13 = (&DAT_031272fc)[lVar16 * 0x40f2], -1 < (int)uVar13)) &&
         (((int)uVar13 < *(int *)(cur_mission + 0xc) &&
@@ -1001,22 +1002,22 @@ LAB_00ea5cb2:
           Network_player::add_event_to_send_include_semi_active(pNVar32,(MPL_event *)&local_af8);
           if (local_e40 == 3) {
                     /* try { // try from 00ea6bd1 to 00ea6bd5 has its CatchHandler @ 00ea6d74 */
-            dVar46 = (double)DXUtil_Timer(5);
-            fVar45 = (float)((dVar46 - 300.0) + 10.0);
-            fVar44 = (float)DAT_044de8c0;
-            if (fVar45 <= (float)DAT_044de8c0) {
-              fVar44 = fVar45;
+            dVar47 = (double)DXUtil_Timer(5);
+            fVar46 = (float)((dVar47 - 300.0) + 10.0);
+            fVar45 = (float)DAT_044de8c0;
+            if (fVar46 <= (float)DAT_044de8c0) {
+              fVar45 = fVar46;
             }
           }
           else {
-            dVar46 = (double)DXUtil_Timer(5);
-            fVar45 = (float)((dVar46 - 300.0) + 40.0);
-            fVar44 = (float)DAT_044de8c0;
-            if (fVar45 <= (float)DAT_044de8c0) {
-              fVar44 = fVar45;
+            dVar47 = (double)DXUtil_Timer(5);
+            fVar46 = (float)((dVar47 - 300.0) + 40.0);
+            fVar45 = (float)DAT_044de8c0;
+            if (fVar46 <= (float)DAT_044de8c0) {
+              fVar45 = fVar46;
             }
           }
-          DAT_044de8c0 = (double)fVar44;
+          DAT_044de8c0 = (double)fVar45;
           goto LAB_00ea5ed7;
         }
         if (((int)local_e40 < 2) && (DAT_03117f1c != DAT_03117f20)) {
@@ -1150,14 +1151,15 @@ joined_r0x00ea4577:
         }
         *(undefined8 **)(&DAT_031273a0 + lVar16 * 0x103c8) = puVar3 + 0x45;
       }
-      dVar46 = (double)DXUtil_Timer(5);
-      *(double *)(&DAT_031273b0 + lVar16 * 0x103c8) = dVar46 + 0.2;
+      dVar47 = (double)DXUtil_Timer(5);
+      *(double *)(&DAT_031273b0 + lVar16 * 0x103c8) = dVar47 + 0.2;
     }
     break;
   case 0x15:
     uVar13 = *(uint *)(param_2 + 0x5fc);
     if (iVar10 < (int)(uVar13 + 0x10)) {
-      uVar38 = 0;
+      uVar29 = 0;
+      uVar44 = 0;
       iVar10 = 0;
     }
     else {
@@ -1180,7 +1182,8 @@ joined_r0x00ea4577:
         uVar38 = (basic_game._32372_4_ << sVar23 & puVar25[lVar16]) >> sVar23;
       }
       *(uint *)(param_2 + 0x5fc) = uVar13 + 0x10;
-      uVar38 = uVar38 & 0xffff;
+      uVar29 = uVar38 & 0xffff;
+      uVar44 = (ulong)uVar38;
       local_e30 = CONCAT44(local_e30._4_4_,0x10);
       local_e28 = (ulong)local_e28._4_4_ << 0x20;
       if (iVar10 < (int)(uVar13 + 0x20)) {
@@ -1196,9 +1199,10 @@ joined_r0x00ea4577:
     }
     pGVar5 = cur_game;
     local_e38 = CONCAT44(local_e38._4_4_,iVar10);
-    if ((uVar43 <= *param_3) || (*(int *)(cur_game + 0x14210) <= (int)uVar38)) break;
+    if ((uVar43 <= *param_3) || (*(int *)(cur_game + 0x14210) <= (int)uVar29)) break;
     if (iVar10 < 0) {
-      Site::get_file_string();
+      Site::get_file_string
+                (local_b98,(Site *)((uVar44 & 0xffff) * 0x8328 + *(long *)(cur_game + 0x14208)));
                     /* try { // try from 00ea6a7f to 00ea6aec has its CatchHandler @ 00ea6e76 */
       uVar17 = rglString::char_p(local_b98);
       rgl_snprintf((char *)local_848,0x1c2,"%s",uVar17);
@@ -1214,7 +1218,7 @@ joined_r0x00ea4577:
     rglString::rglString(local_e18,"SceneObj/");
                     /* try { // try from 00ea41ea to 00ea4202 has its CatchHandler @ 00ea6ddd */
     rglString::append(local_e18,
-                      (rglString *)((long)(int)uVar38 * 0x8328 + *(long *)(pGVar5 + 0x14208) + 0x28)
+                      (rglString *)((long)(int)uVar29 * 0x8328 + *(long *)(pGVar5 + 0x14208) + 0x28)
                      );
     rglString::rglString((rglString *)&local_af8,".sco");
                     /* try { // try from 00ea420d to 00ea4211 has its CatchHandler @ 00ea6dcd */

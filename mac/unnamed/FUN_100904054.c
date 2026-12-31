@@ -36,14 +36,14 @@ undefined4 FUN_100904054(char *param_1,uint param_2,undefined4 *param_3)
   char *****local_498 [2];
   char ****local_488 [16];
   char local_408 [264];
-  uint local_300;
+  uint local_300 [32];
   ulong local_280;
   undefined8 local_278;
   undefined4 uStack_270;
   uint uStack_26c;
   undefined8 local_268;
   long local_260;
-  byte local_258 [16];
+  uint local_258 [4];
   ulong local_248;
   long local_240;
   undefined *local_d0 [17];
@@ -73,7 +73,7 @@ LAB_1009040ff:
       uVar18 = uVar18 + 1;
     } while (local_268._4_4_ != uVar18);
     if (uVar14 == local_268._4_4_) goto LAB_1009040ff;
-    local_300 = local_268._4_4_;
+    local_300[0] = local_268._4_4_;
     FUN_100ab1e02(local_4a0,&local_278,uVar14 + 1);
   }
   if ((long *)CONCAT44(uStack_26c,uStack_270) != &local_260) {
@@ -117,7 +117,7 @@ LAB_100904606:
     local_278 = PTR_DAT_100c101a0 + 0x18;
     uStack_270 = 0;
     uStack_26c = 0;
-    std::ios_base::init(local_d0);
+    std::ios_base::init(local_d0,&local_268);
     local_48 = 0;
     local_40 = 0xffffffff;
     puVar1 = PTR_DAT_100c10640 + 0x18;
@@ -138,18 +138,20 @@ LAB_100904606:
       puVar8 = local_4b8;
     }
     FUN_1008d4dd6(&local_278,puVar8,4);
-    if ((local_258[*(long *)(local_278 + -0x18)] & 5) == 0) {
+    if ((*(byte *)((long)local_258 + *(long *)(local_278 + -0x18)) & 5) == 0) {
       std::istream::seekg(&local_278,0,2);
-      std::istream::tellg();
+      std::istream::tellg(local_300);
       std::istream::seekg(&local_278,0,0);
       if (DAT_10145c060 != (byte *)0x0) {
         operator_delete__(DAT_10145c060);
       }
       DAT_10145c060 = operator_new__(local_280 & 0xffffffff);
-      std::istream::read((char *)&local_278,(long)DAT_10145c060);
+      std::istream::read(&local_278,(char *)DAT_10145c060,local_280 & 0xffffffff);
       lVar9 = FUN_1008d4e8a(&local_268);
       if (lVar9 == 0) {
-        std::ios_base::clear((int)&local_278 + (int)*(undefined8 *)(local_278 + -0x18));
+        std::ios_base::clear
+                  ((void *)((long)local_258 + *(long *)(local_278 + -0x18) + -0x20),
+                   *(uint *)((long)local_258 + *(long *)(local_278 + -0x18)) | 4);
       }
       if ((DAT_10145c060 != (byte *)0x0) && (DAT_10145c060[1] < 2)) {
         DAT_10145c04c = DAT_10145c060[2];
@@ -272,22 +274,10 @@ LAB_100904de6:
   }
   local_240 = 0;
   local_248 = 0;
-  local_258[8] = 0;
-  local_258[9] = 0;
-  local_258[10] = 0;
-  local_258[0xb] = 0;
-  local_258[0xc] = 0;
-  local_258[0xd] = 0;
-  local_258[0xe] = 0;
-  local_258[0xf] = 0;
-  local_258[0] = 0;
-  local_258[1] = 0;
   local_258[2] = 0;
   local_258[3] = 0;
-  local_258[4] = 0;
-  local_258[5] = 0;
-  local_258[6] = 0;
-  local_258[7] = 0;
+  local_258[0] = 0;
+  local_258[1] = 0;
   local_260 = 0;
   local_268 = 0;
   uStack_270 = 0;

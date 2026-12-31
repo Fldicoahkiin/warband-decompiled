@@ -35,7 +35,7 @@ void __thiscall Banner_selection_window::create_window(Banner_selection_window *
     *(int *)(this + 0x170) = iVar4;
     rglString::rglString(local_c8,"_presentation");
                     /* try { // try from 00fa4880 to 00fa4884 has its CatchHandler @ 00fa4af1 */
-    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99));
+    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99),local_c8);
                     /* try { // try from 00fa488a to 00fa488e has its CatchHandler @ 00fa4af3 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa4898 to 00fa489c has its CatchHandler @ 00fa4ae7 */

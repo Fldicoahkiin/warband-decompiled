@@ -5,7 +5,7 @@
    
    Library: Visual Studio 2008 Release */
 
-void __setmbcp_nolock(undefined4 param_1,int param_2)
+undefined4 __setmbcp_nolock(undefined4 param_1,int param_2)
 
 {
   BYTE *pBVar1;
@@ -16,11 +16,12 @@ void __setmbcp_nolock(undefined4 param_1,int param_2)
   BOOL BVar6;
   undefined2 *puVar7;
   byte *pbVar8;
+  undefined4 uVar9;
   int extraout_ECX;
-  undefined2 *puVar9;
-  int iVar10;
+  undefined2 *puVar10;
+  int iVar11;
   undefined4 extraout_EDX;
-  BYTE *pBVar11;
+  BYTE *pBVar12;
   threadmbcinfostruct *unaff_EDI;
   uint local_24;
   byte *local_20;
@@ -52,24 +53,24 @@ LAB_0062e14c:
     } while (local_24 < 4);
     *(uint *)(param_2 + 4) = uVar4;
     *(undefined4 *)(param_2 + 8) = 1;
-    iVar10 = CPtoLCID((int)unaff_EDI);
-    *(int *)(param_2 + 0xc) = iVar10;
+    iVar11 = CPtoLCID((int)unaff_EDI);
+    *(int *)(param_2 + 0xc) = iVar11;
     puVar7 = (undefined2 *)(param_2 + 0x10);
-    puVar9 = (undefined2 *)(&DAT_00863644 + extraout_ECX);
-    iVar10 = 6;
+    puVar10 = (undefined2 *)(&DAT_00863644 + extraout_ECX);
+    iVar11 = 6;
     do {
-      *puVar7 = *puVar9;
-      puVar9 = puVar9 + 1;
+      *puVar7 = *puVar10;
+      puVar10 = puVar10 + 1;
       puVar7 = puVar7 + 1;
-      iVar10 = iVar10 + -1;
-    } while (iVar10 != 0);
+      iVar11 = iVar11 + -1;
+    } while (iVar11 != 0);
     goto LAB_0062e27d;
   }
 LAB_0062e139:
   setSBCS(unaff_EDI);
 LAB_0062e2e4:
-  __security_check_cookie(local_8 ^ (uint)(&local_1c)[1].DefaultChar);
-  return;
+  uVar9 = __security_check_cookie(local_8 ^ (uint)(&local_1c)[1].DefaultChar);
+  return uVar9;
 code_r0x0062e158:
   local_20 = (byte *)((int)local_20 + 1);
   uVar5 = uVar5 + 0x30;
@@ -88,27 +89,27 @@ code_r0x0062e165:
     }
     else {
       if (local_1c.LeadByte[0] != '\0') {
-        pBVar11 = local_1c.LeadByte + 1;
+        pBVar12 = local_1c.LeadByte + 1;
         do {
-          bVar3 = *pBVar11;
+          bVar3 = *pBVar12;
           if (bVar3 == 0) break;
-          for (uVar4 = (uint)pBVar11[-1]; uVar4 <= bVar3; uVar4 = uVar4 + 1) {
+          for (uVar4 = (uint)pBVar12[-1]; uVar4 <= bVar3; uVar4 = uVar4 + 1) {
             pbVar8 = (byte *)(param_2 + 0x1d + uVar4);
             *pbVar8 = *pbVar8 | 4;
           }
-          pBVar1 = pBVar11 + 1;
-          pBVar11 = pBVar11 + 2;
+          pBVar1 = pBVar12 + 1;
+          pBVar12 = pBVar12 + 2;
         } while (*pBVar1 != 0);
       }
       pbVar8 = (byte *)(param_2 + 0x1e);
-      iVar10 = 0xfe;
+      iVar11 = 0xfe;
       do {
         *pbVar8 = *pbVar8 | 8;
         pbVar8 = pbVar8 + 1;
-        iVar10 = iVar10 + -1;
-      } while (iVar10 != 0);
-      iVar10 = CPtoLCID((int)unaff_EDI);
-      *(int *)(param_2 + 0xc) = iVar10;
+        iVar11 = iVar11 + -1;
+      } while (iVar11 != 0);
+      iVar11 = CPtoLCID((int)unaff_EDI);
+      *(int *)(param_2 + 0xc) = iVar11;
       *(undefined4 *)(param_2 + 8) = extraout_EDX;
     }
     *(undefined4 *)(param_2 + 0x10) = 0;

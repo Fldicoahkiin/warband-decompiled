@@ -167,7 +167,8 @@ LAB_0059c436:
               }
               goto LAB_0059c436;
             }
-            FUN_00452fb0(*(int *)(*(int *)(param_1 + 4) + uVar10 * 4) + 0x1f8);
+            FUN_00452fb0(&DAT_00dd3570,
+                         (undefined4 *)(*(int *)(*(int *)(param_1 + 4) + uVar10 * 4) + 0x1f8));
           }
 LAB_0059c442:
           FUN_0051c2e0(0xffffffc2);

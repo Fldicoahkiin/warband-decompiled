@@ -2,7 +2,7 @@
 
 /* rgl_distance_between_parts(rglBody_part const*, rglBody_part const*) */
 
-void rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
+float rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
 
 {
   bool bVar1;
@@ -31,6 +31,7 @@ void rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
   float fVar23;
   float fVar24;
   float fVar25;
+  float local_68;
   
   do {
     prVar4 = param_1;
@@ -52,16 +53,17 @@ void rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
     if (iVar3 == 0) {
       iVar3 = (**(code **)(*(long *)param_2 + 0x10))(param_2);
       if (iVar3 == 0) {
-        fVar11 = (*(float *)(prVar4 + 0x68) - *(float *)(param_2 + 0x68)) *
-                 (*(float *)(prVar4 + 0x68) - *(float *)(param_2 + 0x68)) +
-                 (*(float *)(prVar4 + 100) - *(float *)(param_2 + 100)) *
-                 (*(float *)(prVar4 + 100) - *(float *)(param_2 + 100)) +
-                 (*(float *)(prVar4 + 0x60) - *(float *)(param_2 + 0x60)) *
-                 (*(float *)(prVar4 + 0x60) - *(float *)(param_2 + 0x60));
-        if (NAN(SQRT(fVar11))) {
-          sqrtf(fVar11);
+        fVar9 = (*(float *)(prVar4 + 0x68) - *(float *)(param_2 + 0x68)) *
+                (*(float *)(prVar4 + 0x68) - *(float *)(param_2 + 0x68)) +
+                (*(float *)(prVar4 + 100) - *(float *)(param_2 + 100)) *
+                (*(float *)(prVar4 + 100) - *(float *)(param_2 + 100)) +
+                (*(float *)(prVar4 + 0x60) - *(float *)(param_2 + 0x60)) *
+                (*(float *)(prVar4 + 0x60) - *(float *)(param_2 + 0x60));
+        fVar11 = SQRT(fVar9);
+        if (NAN(fVar11)) {
+          fVar11 = sqrtf(fVar9);
         }
-        return;
+        return fVar11 - (*(float *)(prVar4 + 0x70) + *(float *)(param_2 + 0x70));
       }
     }
     else {
@@ -71,7 +73,7 @@ void rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
         if (iVar3 == 2) {
           rgl_error("distance between quad - . function not implemented!");
         }
-        return;
+        return local_68;
       }
       iVar3 = (**(code **)(*(long *)param_2 + 0x10))(param_2);
       if (iVar3 == 0) {
@@ -118,10 +120,11 @@ void rgl_distance_between_parts(rglBody_part *param_1,rglBody_part *param_2)
         fVar23 = fVar23 - *(float *)(param_2 + 0x60);
         fVar12 = fVar12 - *(float *)(param_2 + 0x68);
         fVar11 = fVar12 * fVar12 + fVar24 * fVar24 + fVar23 * fVar23;
-        if (NAN(SQRT(fVar11))) {
-          sqrtf(fVar11);
+        fVar9 = SQRT(fVar11);
+        if (NAN(fVar9)) {
+          fVar9 = sqrtf(fVar11);
         }
-        return;
+        return fVar9 - (*(float *)(param_2 + 0x70) + *(float *)(prVar4 + 0x90));
       }
       iVar3 = (**(code **)(*(long *)param_2 + 0x10))(param_2);
       if (iVar3 == 1) {
@@ -312,12 +315,13 @@ LAB_00e591ac:
         fVar23 = *(float *)(prVar5 + 4);
         fVar24 = *(float *)(prVar5 + 8);
 LAB_00e58cb9:
-        fVar11 = (fVar16 - fVar24) * (fVar16 - fVar24) +
-                 (fVar9 - fVar23) * (fVar9 - fVar23) + (fVar11 - fVar22) * (fVar11 - fVar22);
-        if (NAN(SQRT(fVar11))) {
-          sqrtf(fVar11);
+        fVar9 = (fVar16 - fVar24) * (fVar16 - fVar24) +
+                (fVar9 - fVar23) * (fVar9 - fVar23) + (fVar11 - fVar22) * (fVar11 - fVar22);
+        fVar11 = SQRT(fVar9);
+        if (NAN(fVar11)) {
+          fVar11 = sqrtf(fVar9);
         }
-        return;
+        return fVar11 - (*(float *)(prVar4 + 0x90) + *(float *)(param_2 + 0x90));
       }
     }
     param_1 = param_2;

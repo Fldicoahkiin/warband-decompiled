@@ -6,9 +6,9 @@ undefined4 * __fastcall FUN_0054d910(undefined4 *param_1)
   uint uVar1;
   
   *param_1 = Party::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 3);
+  FUN_00452e40(param_1 + 0x28);
+  FUN_00452e40(param_1 + 0x55);
   param_1[0x91] = 0;
   param_1[0x92] = 0;
   param_1[0x93] = 0;

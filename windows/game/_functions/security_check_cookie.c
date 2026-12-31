@@ -6,13 +6,15 @@
    Libraries: Visual Studio 2005 Release, Visual Studio 2008 Release, Visual Studio 2010 Release
    __fastcall __security_check_cookie,4 */
 
-void __fastcall __security_check_cookie(int param_1)
+undefined4 __fastcall __security_check_cookie(int param_1)
 
 {
+  undefined4 in_EAX;
+  
   if (param_1 != DAT_0086388c) {
                     /* WARNING: Subroutine does not return */
     ___report_gsfailure();
   }
-  return;
+  return in_EAX;
 }
 

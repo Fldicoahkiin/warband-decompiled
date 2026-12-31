@@ -142,7 +142,7 @@ void __thiscall FUN_004ea8d0(int param_1,uint param_2)
             *(int *)(iVar6 + 0x294) = local_80[0x43];
             iStack_44 = local_74;
             if (*(int *)(iVar6 + 0x6b0) != 0) {
-              uVar2 = FUN_004265c0(&local_20,iVar6 + 0x5f68);
+              uVar2 = FUN_004265c0(&local_20,(undefined4 *)(iVar6 + 0x5f68));
               FUN_0073d1b0(uVar2);
               FUN_00426940(*(undefined4 *)(iVar6 + 0x6b0),*(undefined4 *)(iVar6 + 0x40),
                            *(undefined4 *)(iVar6 + 0x44),*(undefined4 *)(iVar6 + 0x48),

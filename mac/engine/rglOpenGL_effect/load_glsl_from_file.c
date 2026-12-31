@@ -18,7 +18,7 @@ char * FUN_100a53186(char *param_1)
   undefined *local_278;
   undefined8 uStack_270;
   undefined1 local_268 [16];
-  byte abStack_258 [8];
+  uint auStack_258 [2];
   long alStack_250 [12];
   FILE *local_1f0;
   undefined4 local_e0;
@@ -31,7 +31,7 @@ char * FUN_100a53186(char *param_1)
   local_d0[0] = PTR_DAT_100c101a0 + 0x40;
   local_278 = PTR_DAT_100c101a0 + 0x18;
   uStack_270 = 0;
-  std::ios_base::init(local_d0);
+  std::ios_base::init(local_d0,local_268);
   local_48 = 0;
   local_40 = 0xffffffff;
   puVar1 = PTR_DAT_100c10640 + 0x18;
@@ -46,9 +46,11 @@ char * FUN_100a53186(char *param_1)
       goto LAB_100a53261;
     }
   }
-  std::ios_base::clear((int)&local_278 + (int)*(undefined8 *)(local_278 + -0x18));
+  std::ios_base::clear
+            (local_268 + *(long *)(local_278 + -0x18) + -0x10,
+             *(uint *)((long)auStack_258 + *(long *)(local_278 + -0x18)) | 4);
 LAB_100a53261:
-  if ((abStack_258[*(long *)(local_278 + -0x18)] & 5) == 0) {
+  if ((*(byte *)((long)auStack_258 + *(long *)(local_278 + -0x18)) & 5) == 0) {
     plVar2 = *(long **)((long)alStack_250 + *(long *)(local_278 + -0x18));
     local_298 = (undefined1  [16])0x0;
     local_288 = (char *)0x0;
@@ -85,7 +87,9 @@ LAB_100a53261:
     _strcpy(pcVar5,pcVar8);
     lVar6 = FUN_1008d4e8a(local_268);
     if (lVar6 == 0) {
-      std::ios_base::clear((int)&local_278 + (int)*(undefined8 *)(local_278 + -0x18));
+      std::ios_base::clear
+                (local_268 + *(long *)(local_278 + -0x18) + -0x10,
+                 *(uint *)((long)auStack_258 + *(long *)(local_278 + -0x18)) | 4);
     }
     if ((local_298[0] & 1) != 0) {
       operator_delete(local_288);

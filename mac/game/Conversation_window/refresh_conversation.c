@@ -37,7 +37,7 @@ void FUN_1009943e4(long param_1,int param_2,undefined4 *param_3)
   float local_21dc;
   float local_21d8;
   float local_21d4;
-  undefined1 local_21d0 [8];
+  undefined4 local_21d0 [2];
   undefined1 *local_21c8;
   undefined1 local_21b8 [128];
   char local_2138 [256];
@@ -97,7 +97,7 @@ LAB_100994461:
   }
   plVar3 = *(long **)(param_1 + 0x2b0);
   pcVar4 = *(code **)(*plVar3 + 0x198);
-  FUN_100ab1754(local_21d0,&DAT_103834508);
+  FUN_100ab1754(local_21d0,0x103834508);
   FUN_100ab21e6(&local_2038,local_21d0);
   (*pcVar4)(plVar3,&local_2038);
   if ((undefined1 *)CONCAT44(uStack_202c,local_2030) != local_2020) {
@@ -185,7 +185,7 @@ LAB_10099484a:
   do {
     (**(code **)(**(long **)(param_1 + 0x2e0 + lVar10 * 8) + 0x1c0))();
     local_21e8 = lVar10;
-    FUN_100ab1754(&local_2038,&DAT_1037e0510 + (long)(int)lVar10 * 0x2a);
+    FUN_100ab1754(&local_2038,(long)(&DAT_1037e0510 + (long)(int)lVar10 * 0x2a));
     FUN_100ab21e6(local_21d0,&local_2038);
     if ((undefined1 *)CONCAT44(uStack_202c,local_2030) != local_2020) {
       _free((undefined1 *)CONCAT44(uStack_202c,local_2030));
@@ -278,7 +278,7 @@ LAB_100994b09:
     plVar3 = *(long **)(param_1 + 0x2e0 + local_21e8 * 8);
     (**(code **)(*plVar3 + 0x198))(plVar3,local_21d0);
     FUN_100ab16ee(&local_2038,"dlg_button");
-    uVar12 = FUN_100a5d7b0(&DAT_10384ba20,&local_2038);
+    uVar12 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2038);
     uVar12 = FUN_1008d7db0(uVar12);
     if ((undefined1 *)CONCAT44(uStack_202c,local_2030) != local_2020) {
       _free((undefined1 *)CONCAT44(uStack_202c,local_2030));
@@ -291,7 +291,7 @@ LAB_100994b09:
     plVar3 = *(long **)(param_1 + 0x2e0 + local_21e8 * 8);
     (**(code **)(*plVar3 + 0x130))(plVar3,4,uVar12);
     FUN_100ab16ee(&local_2038,"dlg_button_down");
-    uVar12 = FUN_100a5d7b0(&DAT_10384ba20,&local_2038);
+    uVar12 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_2038);
     uVar12 = FUN_1008d7db0(uVar12);
     if ((undefined1 *)CONCAT44(uStack_202c,local_2030) != local_2020) {
       _free((undefined1 *)CONCAT44(uStack_202c,local_2030));

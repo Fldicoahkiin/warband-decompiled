@@ -46,8 +46,8 @@ undefined4 __thiscall FUN_00577310(int param_1,HWND param_2,int param_3,uint par
   int local_1b10;
   tagRECT local_1b0c;
   LOGFONTA local_1afc;
-  undefined1 local_1ac0 [144];
-  undefined1 local_1a30 [12];
+  undefined4 local_1ac0 [36];
+  undefined4 local_1a30 [3];
   int local_1a24;
   undefined1 local_19a0 [144];
   undefined1 local_1910 [144];
@@ -103,7 +103,7 @@ undefined4 __thiscall FUN_00577310(int param_1,HWND param_2,int param_3,uint par
     SetDlgItemTextA(*(HWND *)(param_1 + 0x394),0x4b4,
                     "When the game freezes, press 1 to process the next line, 2 to step into the currently called script, 3 to step out of the current script or to proceed to the next occurence of the line that we want the debugger to stop at, 4 to process the whole script, and 5 to leave the debug mode."
                    );
-    FUN_00452e40();
+    FUN_00452e40(local_1ac0);
     FUN_00488350("module_system_folder",local_1ac0);
     FUN_00452e60("ID_scripts.py");
     FUN_00453740(local_1640);
@@ -120,7 +120,7 @@ undefined4 __thiscall FUN_00577310(int param_1,HWND param_2,int param_3,uint par
     }
     else {
       uVar9 = FUN_00455bf0(pFVar8);
-      FUN_00452e40();
+      FUN_00452e40(local_1a30);
       FUN_00452ef0(pFVar8,uVar9);
       _fclose(pFVar8);
       local_1b34 = 0;
@@ -198,7 +198,7 @@ LAB_00577f54:
     }
     else if ((uVar4 == 0x4bb) && (param_4 >> 0x10 == 9)) {
       if (*(int *)(DAT_008b82a0 + 0x19304) == 0) {
-        FUN_00452e40();
+        FUN_00452e40(local_1ac0);
         FUN_00488350("module_system_folder",local_1ac0);
         FUN_00452e60("module_scripts.py");
         FUN_00453740(local_15b0);
@@ -215,7 +215,7 @@ LAB_00577f54:
           goto LAB_00577f54;
         }
         local_1b0c.left = FUN_00455bf0(pFVar8);
-        FUN_00452e40();
+        FUN_00452e40(local_1a30);
         FUN_00452ef0(pFVar8,local_1b0c.left);
         _fclose(pFVar8);
         local_1b14 = local_1a24 + -1;
@@ -229,7 +229,7 @@ LAB_00577f54:
           if ((local_1b14 < 0) || (local_1b10 < 0)) break;
           FUN_00453cc0(&local_1b14,&local_1b10);
         }
-        FUN_00452fb0(local_1a30);
+        FUN_00452fb0((void *)(DAT_008b82a0 + 0x192f8),local_1a30);
         lpString = (LPCSTR)FUN_00452f30();
         SetDlgItemTextA(*(HWND *)(param_1 + 0x394),0x4b0,lpString);
         local_1b24.left = 0;

@@ -14,7 +14,7 @@ Item_kind * __thiscall Item_kind::get_plural_name(Item_kind *this)
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(arStack_158,"_pl");
                     /* try { // try from 01056cce to 01056cd2 has its CatchHandler @ 01056d2e */
-  rglString::operator+(local_b8,(rglString *)(this + 0x130));
+  rglString::operator+(local_b8,(rglString *)(this + 0x130),arStack_158);
                     /* try { // try from 01056ce0 to 01056ce4 has its CatchHandler @ 01056d29 */
   pIVar1 = (Item_kind *)
            Language_Manager::get_data_text((Language_Manager *)&language_manager,local_b8);

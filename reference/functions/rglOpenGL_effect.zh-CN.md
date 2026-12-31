@@ -13,11 +13,11 @@
 | `CommitChanges()` | [`0xe52620`](../../linux/engine/rglOpenGL_effect/CommitChanges.c) 8,689 | [`0x100a53888`](../../mac/engine/rglOpenGL_effect/CommitChanges.c) 7,103 |  |
 | `dump_glsl_to_file(char const*, char const*)` | [`0xe525d0`](../../linux/engine/rglOpenGL_effect/dump_glsl_to_file.c) 62 |  |  |
 | `get_attrib_location(int)` | [`0xe54840`](../../linux/engine/rglOpenGL_effect/get_attrib_location.c) 816 |  |  |
-| `GetTechniqueByName(char const*)` | [`0xe34490`](../../linux/engine/rglOpenGL_effect/GetTechniqueByName.c) 634 | [`0x1008f39dc`](../../mac/engine/rglOpenGL_effect/GetTechniqueByName.c) 248 |  |
+| `GetTechniqueByName(char const*)` | [`0xe34490`](../../linux/engine/rglOpenGL_effect/GetTechniqueByName.c) 634 | [`0x1008f39dc`](../../mac/engine/rglOpenGL_effect/GetTechniqueByName.c) 248 | [`0x42ba20`](../../windows/engine/rglOpenGL_effect/GetTechniqueByName.c) 231 ? |
 | `load_glsl_from_file(char const*)` | [`0xe54d80`](../../linux/engine/rglOpenGL_effect/load_glsl_from_file.c) 709 | [`0x100a53186`](../../mac/engine/rglOpenGL_effect/load_glsl_from_file.c) 628 |  |
 | `load_techniques_xml(rglOpenGL_effect_type)` | [`0xe550e0`](../../linux/engine/rglOpenGL_effect/load_techniques_xml.c) 3,713 | [`0x100a52294`](../../mac/engine/rglOpenGL_effect/load_techniques_xml.c) 3,431 |  |
 | `Release()` | [`0xe54be0`](../../linux/engine/rglOpenGL_effect/Release.c) 279 | [`0x100a53694`](../../mac/engine/rglOpenGL_effect/Release.c) 407 |  |
-| `rglOpenGL_effect(rglOpenGL_effect_type)` | [`0xe560d0`](../../linux/engine/rglOpenGL_effect/rglOpenGL_effect.c) 347 | [`0x100a5355a`](../../mac/engine/rglOpenGL_effect/rglOpenGL_effect.c) 207 | [`0x4337e0`](../../windows/engine/rglOpenGL_effect/rglOpenGL_effect.c) 131 ? |
+| `rglOpenGL_effect(rglOpenGL_effect_type)` | [`0xe560d0`](../../linux/engine/rglOpenGL_effect/rglOpenGL_effect.c) 347 | [`0x100a5355a`](../../mac/engine/rglOpenGL_effect/rglOpenGL_effect.c) 207 |  |
 | `SetScriptShaderParam(char const*, float)` | [`0x10e35d0`](../../linux/engine/rglOpenGL_effect/SetScriptShaderParam.2.c) 2,477 |  |  |
 | `SetScriptShaderParam(char const*, int)` | [`0x10e2b30`](../../linux/engine/rglOpenGL_effect/SetScriptShaderParam.c) 2,516 |  |  |
 | `SetScriptShaderParam(char const*, rglMatrix_frame*)` | [`0x10e4030`](../../linux/engine/rglOpenGL_effect/SetScriptShaderParam.3.c) 2,726 |  |  |

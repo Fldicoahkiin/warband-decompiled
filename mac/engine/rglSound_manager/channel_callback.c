@@ -1,6 +1,6 @@
 // rglSound_manager::channel_callback(FMOD_CHANNEL*, FMOD_CHANNEL_CALLBACKTYPE, void*, void*)  macOS 0x100aad67e
 
-undefined8 FUN_100aad67e(void **param_1,int param_2)
+undefined8 FUN_100aad67e(void *param_1,int param_2)
 
 {
   undefined *local_30;
@@ -11,7 +11,7 @@ undefined8 FUN_100aad67e(void **param_1,int param_2)
   local_28 = 1;
   FUN_100a64712(&DAT_1018456f0,1);
   if (param_2 == 0) {
-    FMOD::Channel::getUserData(param_1);
+    FMOD::Channel::getUserData(param_1,&local_20);
     if (local_20 != (undefined4 *)0x0) {
       *local_20 = 0xffffffff;
     }

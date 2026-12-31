@@ -18,7 +18,7 @@ void FUN_0040f890(int param_1)
   iVar1 = param_1;
   piVar8 = DAT_008b829c;
   piVar5 = DAT_008b829c + 1;
-  uVar2 = FUN_0040f7b0();
+  uVar2 = FUN_0040f7b0(piVar5);
   if ((int)uVar2 < *piVar5) {
     do {
       iVar3 = (uVar2 & 0xf) * 0x6200 + *(int *)(piVar8[8] + (uVar2 >> 4) * 4);

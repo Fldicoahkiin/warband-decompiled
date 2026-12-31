@@ -3,9 +3,9 @@
 /* hkGeometryProcessing::nearestDistanceBetweenLines(hkVector4f const&, hkVector4f const&,
    hkVector4f const&, hkVector4f const&, hkSimdFloat32&, hkSimdFloat32&) */
 
-void hkGeometryProcessing::nearestDistanceBetweenLines
-               (hkVector4f *param_1,hkVector4f *param_2,hkVector4f *param_3,hkVector4f *param_4,
-               hkSimdFloat32 *param_5,hkSimdFloat32 *param_6)
+float hkGeometryProcessing::nearestDistanceBetweenLines
+                (hkVector4f *param_1,hkVector4f *param_2,hkVector4f *param_3,hkVector4f *param_4,
+                hkSimdFloat32 *param_5,hkSimdFloat32 *param_6)
 
 {
   undefined1 auVar1 [16];
@@ -89,7 +89,7 @@ void hkGeometryProcessing::nearestDistanceBetweenLines
     *(undefined8 *)(param_5 + 8) = 0;
     *(undefined8 *)param_6 = 0;
     *(undefined8 *)(param_6 + 8) = 0;
-    return;
+    return (float)0x7f7fffee;
   }
   auVar36._0_4_ = 0.0 - fVar30;
   auVar36._4_4_ = 0.0 - fVar31;
@@ -163,11 +163,15 @@ void hkGeometryProcessing::nearestDistanceBetweenLines
   fVar10 = fVar10 * fVar10;
   fVar11 = fVar11 * fVar11;
   fVar21 = fVar21 * fVar21;
+  fVar17 = fVar21 + fVar11 + fVar10;
   auVar37._4_4_ = fVar21 + fVar11 + fVar10;
-  auVar37._0_4_ = fVar21 + fVar11 + fVar10;
+  auVar37._0_4_ = fVar17;
   auVar37._8_4_ = fVar21 + fVar11 + fVar10;
   auVar37._12_4_ = fVar21 + fVar11 + fVar10;
-  rsqrtps(auVar25,auVar37);
-  return;
+  auVar8 = rsqrtps(auVar25,auVar37);
+  fVar23 = auVar8._0_4_;
+  return (float)(~-(uint)(fVar17 <= 0.0) &
+                (uint)(fVar23 * (float)0x3f000000 * ((float)0x40400000 - fVar17 * fVar23 * fVar23) *
+                      fVar17));
 }
 

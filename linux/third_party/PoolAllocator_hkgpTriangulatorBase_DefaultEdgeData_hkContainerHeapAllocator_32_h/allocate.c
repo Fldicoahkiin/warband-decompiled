@@ -3,7 +3,7 @@
 /* hkGeometryProcessing::PoolAllocator<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,
    32, hkContainerHeapAllocator>::allocate() */
 
-void __thiscall
+long * __thiscall
 hkGeometryProcessing::
 PoolAllocator<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,32,hkContainerHeapAllocator>
 ::allocate(PoolAllocator<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,32,hkContainerHeapAllocator>
@@ -29,6 +29,6 @@ LAB_013f2e1d:
   *(undefined4 *)(plVar2 + 1) = 0;
   *plVar2 = (long)(plVar2 + 2);
   *(undefined4 *)((long)plVar2 + 0xc) = 0x80000002;
-  return;
+  return plVar2;
 }
 

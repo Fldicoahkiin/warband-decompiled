@@ -18,6 +18,7 @@ undefined4 __thiscall FUN_00440e70(int param_1,undefined4 param_2,undefined4 par
   undefined4 local_124;
   undefined1 local_120 [12];
   int local_114;
+  undefined4 local_90 [36];
   
   local_12c = 0;
   local_128 = 0;
@@ -26,7 +27,7 @@ undefined4 __thiscall FUN_00440e70(int param_1,undefined4 param_2,undefined4 par
   if (DAT_00a6f328 != 0) {
     FUN_004535a0();
   }
-  FUN_00452e40();
+  FUN_00452e40(local_90);
   if (local_114 < 2) {
     uVar3 = FUN_00452f30();
     FUN_00455e60("Incorrect base name: %s",uVar3);

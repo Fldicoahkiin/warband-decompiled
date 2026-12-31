@@ -124,7 +124,8 @@ int __fastcall FUN_00402230(int *param_1)
     }
     piVar7 = (int *)(**(code **)(PTR_vftable_008617a0 + 0x28))
                               ("WARNING: Could not create DirectX device, retrying.. Code:");
-    piVar7 = (int *)(**(code **)(*piVar7 + 0x20))(&piStack_238);
+    cVar3 = (char)&piStack_238;
+    piVar7 = (int *)(**(code **)(*piVar7 + 0x20))();
     (**(code **)(*piVar7 + 0x28))(&DAT_007bf1fc);
     param_1[0x42] = 0;
     param_1[0x43] = 0;
@@ -141,9 +142,8 @@ int __fastcall FUN_00402230(int *param_1)
                       ((int *)param_1[2],piStack_23c,tStack_250.right,param_1[0x31],uVar10,
                        param_1 + 0x3e,piVar8);
     if (iVar6 < 0) {
-      FUN_00455da0(
-                  "Unable to create Direct3D device! Please check your configure and restart the game!"
-                  );
+      FUN_00455da0("Unable to create Direct3D device! Please check your configure and restart the game!"
+                   ,cVar3);
       goto LAB_004026c9;
     }
   }

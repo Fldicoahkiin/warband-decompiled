@@ -1,7 +1,8 @@
 // FUN_00681ab0  Windows 0x681ab0
 
-void FUN_00681ab0(undefined1 *param_1,float *param_2,float *param_3,int param_4,float *param_5,
-                 float *param_6,float *param_7)
+undefined1 *
+FUN_00681ab0(undefined1 *param_1,float *param_2,float *param_3,int param_4,float *param_5,
+            float *param_6,float *param_7)
 
 {
   float fVar1;
@@ -32,7 +33,7 @@ void FUN_00681ab0(undefined1 *param_1,float *param_2,float *param_3,int param_4,
       fVar2 = param_5[3] + local_3c * param_5[1] + local_40 * *param_5 + local_38 * param_5[2];
       if ((0.0 <= fVar1) && (0.0 <= fVar2)) {
         *param_1 = 0;
-        return;
+        return param_1;
       }
       if (fVar2 * fVar1 < 0.0) {
         fVar7 = fVar1 / (fVar1 - fVar2);
@@ -67,6 +68,6 @@ void FUN_00681ab0(undefined1 *param_1,float *param_2,float *param_3,int param_4,
              (local_50 - *param_2) * fVar6 + (fVar4 - param_2[1]) * fVar7) / fVar9;
   *param_7 = ((local_3c - fVar2) * fVar7 + (local_40 - fVar1) * fVar6 + (local_38 - fVar3) * fVar8)
              / fVar9;
-  return;
+  return param_1;
 }
 

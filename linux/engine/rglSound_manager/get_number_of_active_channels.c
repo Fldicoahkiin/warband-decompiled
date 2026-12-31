@@ -2,16 +2,16 @@
 
 /* rglSound_manager::get_number_of_active_channels() */
 
-undefined4 __thiscall rglSound_manager::get_number_of_active_channels(rglSound_manager *this)
+int __thiscall rglSound_manager::get_number_of_active_channels(rglSound_manager *this)
 
 {
-  long lVar1;
   long in_FS_OFFSET;
-  undefined4 local_14;
+  int local_14;
+  long local_10;
   
-  lVar1 = *(long *)(in_FS_OFFSET + 0x28);
-  FMOD::System::getChannelsPlaying(*(int **)(this + 0x1018));
-  if (lVar1 != *(long *)(in_FS_OFFSET + 0x28)) {
+  local_10 = *(long *)(in_FS_OFFSET + 0x28);
+  FMOD::System::getChannelsPlaying(*(void **)(this + 0x1018),&local_14);
+  if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }

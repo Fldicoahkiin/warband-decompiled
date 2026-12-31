@@ -173,7 +173,7 @@ LAB_00fe3d50:
     }
     local_318 = CONCAT44(local_350 - local_344,local_354 - local_330);
     local_310 = (ulong)(uint)(local_34c - local_348);
-    fVar20 = (float)rglVec3::normalize((rglVec3 *)&local_318);
+    fVar20 = rglVec3::normalize((rglVec3 *)&local_318);
     uVar10 = *param_5;
     if (((int)uVar10 < 0) ||
        (cVar8 = Agent::is_charging((Agent *)((ulong)(uVar10 & 0xf) * 0x94c0 +
@@ -213,7 +213,7 @@ LAB_00fe3d50:
                             );
       }
       rglVec3::normalize((rglVec3 *)local_2f8);
-      fVar23 = (float)get_swing_power(this,param_5,param_6,bVar19);
+      fVar23 = get_swing_power(this,param_5,param_6,bVar19);
       uVar10 = *param_5;
       if (((int)uVar10 < 0) ||
          (fVar22 = 15.5,

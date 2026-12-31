@@ -5,7 +5,7 @@
    
    Library: Visual Studio 2008 Release */
 
-void __crt_waiting_on_module_handle(LPCWSTR param_1)
+HMODULE __crt_waiting_on_module_handle(LPCWSTR param_1)
 
 {
   HMODULE pHVar1;
@@ -17,9 +17,9 @@ void __crt_waiting_on_module_handle(LPCWSTR param_1)
     pHVar1 = GetModuleHandleW(param_1);
     dwMilliseconds = dwMilliseconds + 1000;
     if (60000 < dwMilliseconds) {
-      return;
+      return pHVar1;
     }
   } while (pHVar1 == (HMODULE)0x0);
-  return;
+  return pHVar1;
 }
 

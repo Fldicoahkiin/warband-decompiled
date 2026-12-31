@@ -3,7 +3,7 @@
 /* hkpSampledHeightFieldShape::hkpSampledHeightFieldShape(hkpSampledHeightFieldBaseCinfo const&,
    hkpSampledHeightFieldShape::HeightFieldType) */
 
-void __thiscall
+undefined4 __thiscall
 hkpSampledHeightFieldShape::hkpSampledHeightFieldShape
           (hkpSampledHeightFieldShape *this,undefined1 (*param_1) [16],
           hkpSampledHeightFieldShape param_3)
@@ -144,6 +144,6 @@ hkpSampledHeightFieldShape::hkpSampledHeightFieldShape
   *(undefined4 *)(this + 0x74) = 0;
   *(float *)(this + 0x78) = fVar21 * fVar7;
   *(float *)(this + 0x7c) = fVar21 * fVar8;
-  return;
+  return 0;
 }
 

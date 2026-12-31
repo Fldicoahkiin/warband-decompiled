@@ -6,9 +6,9 @@ void __fastcall FUN_0057b7b0(int param_1)
   uint uVar1;
   undefined1 local_95;
   undefined4 local_94;
-  undefined1 local_90 [144];
+  undefined4 local_90 [36];
   
-  FUN_00452e40();
+  FUN_00452e40(local_90);
   if (*(int *)(param_1 + 0xe870) != 0) {
     if (*(int *)(param_1 + 0xe870) == 0) {
       FUN_00453000("No messages");
@@ -16,7 +16,7 @@ void __fastcall FUN_0057b7b0(int param_1)
       goto LAB_0057b837;
     }
     do {
-      FUN_00452fb0(*(int *)(param_1 + 0xe874) * 0x90 + 0xe878 + param_1);
+      FUN_00452fb0(local_90,(undefined4 *)(*(int *)(param_1 + 0xe874) * 0x90 + 0xe878 + param_1));
       local_94 = *(undefined4 *)(param_1 + 0xfa78 + *(int *)(param_1 + 0xe874) * 4);
       uVar1 = *(int *)(param_1 + 0xe874) + 1U & 0x8000001f;
       if ((int)uVar1 < 0) {

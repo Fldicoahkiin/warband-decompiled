@@ -29,7 +29,7 @@ void __thiscall FUN_004f2b30(int param_1,int param_2,char param_3,char param_4)
   iVar5 = (**(code **)(*(int *)*piVar1 + 0x38))();
   fStack_4 = ABS(*(float *)(iVar5 + 8) - local_8);
   if ((1.5 < fStack_4) || (param_4 != '\0')) {
-    uVar6 = FUN_004ce890();
+    uVar6 = FUN_004ce890((int *)(param_1 + 0xc72c));
     (**(code **)(*(int *)(*(int *)(*(int *)(param_1 + 0xc748) + (uVar6 >> 4) * 4) +
                          (uVar6 & 0xf) * 0x30) + 4))();
     FUN_004e06b0(*piVar1,1);
@@ -51,7 +51,7 @@ void __thiscall FUN_004f2b30(int param_1,int param_2,char param_3,char param_4)
     FUN_004526c0(piVar1);
     if (DAT_00861920 < (uint)(*(int *)(param_1 + 0xc724) - *(int *)(param_1 + 0xc720) >> 2)) {
       do {
-        uVar6 = FUN_004ce890();
+        uVar6 = FUN_004ce890((int *)(param_1 + 0xc72c));
         (**(code **)(*(int *)(*(int *)(*(int *)(param_1 + 0xc748) + (uVar6 >> 4) * 4) +
                              (uVar6 & 0xf) * 0x30) + 4))();
         FUN_004e06b0(**(undefined4 **)(param_1 + 0xc720),1);

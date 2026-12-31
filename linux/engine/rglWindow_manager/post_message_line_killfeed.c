@@ -45,7 +45,7 @@ rglWindow_manager::post_message_line_killfeed
     rglString::rglString(local_2b8);
     if ((DAT_044de0e8 == '\0') || (*param_3 != false)) {
                     /* try { // try from 00dd6442 to 00dd6446 has its CatchHandler @ 00dd6938 */
-      rglString::remove_capped_parts_except_img();
+      rglString::remove_capped_parts_except_img(local_178,param_1);
                     /* try { // try from 00dd6451 to 00dd6455 has its CatchHandler @ 00dd693d */
       rglString::operator=(local_2b8,local_178);
       rglString::~rglString(local_178);
@@ -54,7 +54,7 @@ rglWindow_manager::post_message_line_killfeed
                     /* try { // try from 00dd65bd to 00dd65e5 has its CatchHandler @ 00dd6938 */
       rglString::operator=(local_2b8,param_1);
       Basic_game::subprocess_text_for_ru((rglString *)basic_game);
-      rglString::remove_capped_parts_except_img();
+      rglString::remove_capped_parts_except_img(local_218,local_2b8);
                     /* try { // try from 00dd65f4 to 00dd65f8 has its CatchHandler @ 00dd691a */
       rglString::operator=(local_2b8,local_218);
       rglString::~rglString(local_218);
@@ -74,11 +74,12 @@ rglWindow_manager::post_message_line_killfeed
       } while (uVar1 < 0x50);
       if (0 < (int)local_2d4) {
         local_2cc = 0.0;
-        rglString::get_substring((int *)local_178,(int *)local_2b8);
+        rglString::get_substring(local_178,local_2b8,(int *)&local_2cc,(int *)&local_2d4);
         local_2cc = local_2a4;
         local_2d0 = (float)(local_2d4 + 1);
                     /* try { // try from 00dd655d to 00dd6561 has its CatchHandler @ 00dd6915 */
-        rglString::get_substring((int *)&local_d8,(int *)local_2b8);
+        rglString::get_substring
+                  ((rglString *)&local_d8,local_2b8,(int *)&local_2d0,(int *)&local_2cc);
         local_2cc = (float)((uint)local_2cc & 0xffffff00);
                     /* try { // try from 00dd6575 to 00dd6591 has its CatchHandler @ 00dd68ee */
         post_message_line_killfeed(this,local_178,param_2,(bool *)&local_2cc);

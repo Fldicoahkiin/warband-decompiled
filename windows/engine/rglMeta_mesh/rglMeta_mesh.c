@@ -6,7 +6,7 @@ int __fastcall FUN_004418c0(int param_1)
   undefined4 *puVar1;
   int iVar2;
   undefined4 *puVar3;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   FUN_00419b50();
   *(undefined4 *)(param_1 + 0x4c) = 0;
@@ -24,7 +24,7 @@ int __fastcall FUN_004418c0(int param_1)
   *(undefined4 *)(param_1 + 0x8c) = 0;
   *(undefined4 *)(param_1 + 0x90) = 0;
   *(undefined4 *)(param_1 + 0x94) = 0;
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)(param_1 + 0xe4));
   *(undefined4 *)(param_1 + 0x98) = 0;
   puVar1 = (undefined4 *)FUN_004146c0(local_40);
   puVar3 = (undefined4 *)(param_1 + 0xa0);

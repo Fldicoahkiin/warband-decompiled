@@ -1,6 +1,6 @@
 // FUN_00681530  Windows 0x681530
 
-void FUN_00681530(undefined1 *param_1,float *param_2,float *param_3,int param_4)
+undefined1 * FUN_00681530(undefined1 *param_1,float *param_2,float *param_3,int param_4)
 
 {
   byte bVar1;
@@ -65,7 +65,7 @@ void FUN_00681530(undefined1 *param_1,float *param_2,float *param_3,int param_4)
       }
       if ((byte)(bVar1 | bVar2 | bVar3) != 0xe) {
         *param_1 = 0;
-        return;
+        return param_1;
       }
     }
   }
@@ -127,11 +127,11 @@ void FUN_00681530(undefined1 *param_1,float *param_2,float *param_3,int param_4)
       }
       if ((byte)(bVar1 | bVar2 | bVar3) != 0xe) {
         *param_1 = 0;
-        return;
+        return param_1;
       }
     }
   }
   *param_1 = 1;
-  return;
+  return param_1;
 }
 

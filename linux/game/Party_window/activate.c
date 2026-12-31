@@ -145,7 +145,7 @@ void __thiscall Party_window::activate(Party_window *this)
   rglString::~rglString(local_d8);
   rglString::rglString(local_178,"_info");
                     /* try { // try from 00f7fabe to 00f7fac2 has its CatchHandler @ 00f8087e */
-  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+(local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),local_178);
                     /* try { // try from 00f7fac8 to 00f7facc has its CatchHandler @ 00f80880 */
   this_01 = ::operator_new(0x3d0);
                     /* try { // try from 00f7fadb to 00f7fadf has its CatchHandler @ 00f80882 */

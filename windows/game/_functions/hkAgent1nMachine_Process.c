@@ -82,7 +82,7 @@ void FUN_006fe0b0(int *param_1,undefined4 param_2,undefined4 *param_3,int *param
   float fStack_182c;
   float fStack_1828;
   float fStack_1824;
-  undefined1 auStack_1820 [56];
+  int aiStack_1820 [14];
   undefined1 auStack_17e8 [8];
   undefined1 auStack_17e0 [8];
   undefined4 uStack_17d8;
@@ -487,8 +487,8 @@ LAB_006fe563:
             iVar17 = *(int *)pbStack_1928;
             uStack_1970._0_2_ = (ushort)(byte)uStack_1970;
             uStack_194c = uVar21;
-            piStack_1924 = (int *)FUN_00719070(piStack_1924,&fStack_1828,auStack_12e8,4,
-                                               (int)&uStack_1970 + 1);
+            piStack_1924 = (int *)FUN_00719070(piStack_1924,(int *)&fStack_1828,(int)auStack_12e8,4,
+                                               (undefined1 *)((int)&uStack_1970 + 1));
             iVar18 = *piStack_1924;
             FUN_006450c0(*(undefined4 *)(pbStack_1928 + 8),piStack_1924[2]);
             pbVar16 = pbStack_196c;
@@ -656,7 +656,7 @@ switchD_006fe58e_caseD_a:
   iStack_1948 = (**(code **)(*param_4 + 0x14))(uVar21,auStack_14e0);
   uStack_1944 = uVar21;
   uStack_1955 = 0;
-  local_1920[1] = (int *)FUN_00719070(local_1920[1],auStack_1820,auStack_12e0,4,&uStack_1955);
+  local_1920[1] = (int *)FUN_00719070(local_1920[1],aiStack_1820,(int)auStack_12e0,4,&uStack_1955);
   FUN_006450c0(local_1920[0][2],local_1920[1][2]);
   uStack_1970 = (float)((uint)uStack_1970 & 0xf7);
   cStack_1966 = '\x01';

@@ -40,7 +40,7 @@ Presentation_container::init
     *(undefined4 *)(this + 0x40) = 0xffffffff;
     rglString::rglString(local_178,"_presentation");
                     /* try { // try from 00fa1562 to 00fa1566 has its CatchHandler @ 00fa1960 */
-    rglString::operator+(local_d8,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_d8,(rglString *)(param_1 + 0x318),local_178);
                     /* try { // try from 00fa156c to 00fa1570 has its CatchHandler @ 00fa196a */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa157f to 00fa1583 has its CatchHandler @ 00fa1965 */

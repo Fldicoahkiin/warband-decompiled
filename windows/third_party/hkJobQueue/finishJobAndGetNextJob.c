@@ -40,7 +40,7 @@ int __thiscall FUN_007596b0(int param_1,int param_2,undefined4 param_3,undefined
             else {
               iVar5 = iVar5 * 2;
             }
-            FUN_00759ed0(iVar5);
+            FUN_00759ed0(piVar1,iVar5);
           }
           if (piVar1[2] == 0) {
             piVar1[2] = piVar1[1];
@@ -63,7 +63,7 @@ int __thiscall FUN_007596b0(int param_1,int param_2,undefined4 param_3,undefined
             else {
               iVar5 = iVar5 * 2;
             }
-            FUN_00759ed0(iVar5);
+            FUN_00759ed0(piVar1,iVar5);
           }
           if (piVar1[3] == piVar1[1]) {
             piVar1[3] = 0;

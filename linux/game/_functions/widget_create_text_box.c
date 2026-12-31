@@ -41,9 +41,9 @@ widget_create_text_box
   if (((local_d8 == -1.0) && (fStack_d4 == -1.0)) && (*param_6 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ee3a88 to 00ee3a8c has its CatchHandler @ 00ee3b24 */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ee3aa5 to 00ee3aa9 has its CatchHandler @ 00ee3b1f */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00ee3ab0 to 00ee3ab4 has its CatchHandler @ 00ee3b1a */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

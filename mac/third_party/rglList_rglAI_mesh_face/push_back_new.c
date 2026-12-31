@@ -1,6 +1,6 @@
 // rglList<rglAI_mesh_face>::push_back_new()  macOS 0x10090d288
 
-void FUN_10090d288(long *param_1)
+undefined8 * FUN_10090d288(long *param_1)
 
 {
   long lVar1;
@@ -47,6 +47,6 @@ void FUN_10090d288(long *param_1)
   *plVar3 = (long)puVar2;
   param_1[1] = (long)puVar2;
   *(int *)(param_1 + 3) = (int)param_1[3] + 1;
-  return;
+  return puVar2;
 }
 

@@ -25,6 +25,7 @@ hkGeometryProcessing::generateUniformDistribution
   undefined4 uVar8;
   uint uVar9;
   undefined1 (*pauVar10) [16];
+  void *extraout_RAX;
   void *pvVar11;
   long lVar12;
   long lVar13;
@@ -326,7 +327,8 @@ LAB_013b5010:
           local_118[0] = (float *)local_198;
           if ((*(int *)(phVar3 + 0x10) < 0x200) ||
              (*(ulong *)(phVar3 + 0x20) < (long)pvVar11 + 0x200U)) {
-            pvVar11 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0x200);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x200);
+            pvVar11 = extraout_RAX;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = (long)pvVar11 + 0x200U;

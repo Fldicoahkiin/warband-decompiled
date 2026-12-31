@@ -25,9 +25,11 @@ void __fastcall FUN_0047bb30(int param_1)
   int local_8 [2];
   
   *(undefined4 *)(&DAT_00fc04dc + param_1) = 0;
+  piVar4 = (int *)(param_1 + 0x130);
   iVar3 = 0xfa;
   do {
-    FUN_0048b100();
+    FUN_0048b100(piVar4);
+    piVar4 = piVar4 + 0x4084;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
   *(undefined4 *)(param_1 + 0xd0) = 0;

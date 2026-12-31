@@ -7,18 +7,18 @@ ulong FUN_100a1f89a(void)
   undefined8 unaff_R14;
   undefined7 uVar3;
   ulong uVar2;
-  undefined1 local_150 [8];
+  undefined4 local_150 [2];
   char *local_148;
   int local_13c;
   char local_138 [128];
-  undefined1 local_b8 [8];
+  undefined4 local_b8 [2];
   char *local_b0;
   int local_a4;
   char local_a0 [128];
   long local_20;
   
   local_20 = *(long *)PTR____stack_chk_guard_100c10798;
-  FUN_100ab1754(local_b8,&DAT_1014a3f90);
+  FUN_100ab1754(local_b8,0x1014a3f90);
   uVar3 = (undefined7)((ulong)unaff_R14 >> 8);
   if (local_a4 != 0) {
     iVar1 = _strcmp(local_b0,"cns");
@@ -27,7 +27,7 @@ ulong FUN_100a1f89a(void)
       goto LAB_100a1f93c;
     }
   }
-  FUN_100ab1754(local_150,&DAT_1014a3f90);
+  FUN_100ab1754(local_150,0x1014a3f90);
   if (local_13c == 0) {
     uVar2 = 0;
   }

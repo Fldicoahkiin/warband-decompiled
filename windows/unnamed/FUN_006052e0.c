@@ -354,7 +354,7 @@ LAB_00605f10:
             *(float *)(iVar8 + 0x48) = local_16fc;
             *(HWND *)(iVar8 + 0x4c) = local_16f8;
             *(float *)(iVar8 + 0x50) = local_16f4;
-            FUN_0040f340();
+            FUN_0040f340((float *)(**(int **)(*DAT_008b829c + 0xdc) + 0x44));
             if (cStack_16e5 != '\0') {
               FUN_00605180();
               return 0;
@@ -1320,7 +1320,7 @@ LAB_00607292:
     FUN_005bb280();
     goto LAB_00607489;
   case 0x4aa:
-    cVar4 = FUN_005be810();
+    cVar4 = FUN_005be810((int)(DAT_008b829c + 0x31e3));
     if (cVar4 == '\0') {
       MessageBoxA(*(HWND *)(param_1 + 0x390),
                   "Action not performed. You must select only 3 or 4 vertices (or edges that has 3 or 4 different edges) that are not a member of the same face and that are not members of any edges with 2 faces."
@@ -1392,7 +1392,7 @@ LAB_006086d9:
       iVar8 = 0;
     }
     else {
-      iVar8 = FUN_00626c10();
+      iVar8 = FUN_00626c10((char *)abStack_16c0);
       if (iVar8 < 0x100) {
         if (-1 < iVar8) goto LAB_00608709;
         iVar8 = 0;
@@ -1413,7 +1413,7 @@ LAB_00608709:
   case 0x4ce:
     if (param_4 >> 0x10 == 0x400) {
       GetDlgItemTextA(*(HWND *)(param_1 + 0x390),0x4ce,(LPSTR)abStack_16c0,0x40);
-      if ((abStack_16c0[0] == 0) || (iVar8 = FUN_00626c10(), iVar8 < 0)) {
+      if ((abStack_16c0[0] == 0) || (iVar8 = FUN_00626c10((char *)abStack_16c0), iVar8 < 0)) {
         iVar8 = 0;
       }
       else if (0xff < iVar8) {
@@ -1436,7 +1436,7 @@ LAB_0060878d:
       iVar8 = 0;
     }
     else {
-      iVar8 = FUN_00626c10();
+      iVar8 = FUN_00626c10((char *)abStack_16c0);
       if (iVar8 < 0x100) {
         if (-1 < iVar8) goto LAB_006087bd;
         iVar8 = 0;
@@ -1476,7 +1476,7 @@ LAB_006087bd:
   case 0x4d1:
     if (param_4 >> 0x10 == 0x400) {
       GetDlgItemTextA(*(HWND *)(param_1 + 0x390),0x4d1,(LPSTR)abStack_16c0,0x40);
-      if ((abStack_16c0[0] == 0) || (iVar8 = FUN_00626c10(), iVar8 < 0)) {
+      if ((abStack_16c0[0] == 0) || (iVar8 = FUN_00626c10((char *)abStack_16c0), iVar8 < 0)) {
         iVar8 = 0;
       }
       else if (0xff < iVar8) {

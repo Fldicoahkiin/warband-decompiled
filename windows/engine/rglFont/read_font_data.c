@@ -1,6 +1,6 @@
 // rglFont::read_font_data(rglString const&, rglString const&, rglString const&)  Windows 0x5be280
 
-void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void __thiscall FUN_005be280(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -11,6 +11,7 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
   int *piVar6;
   float *pfVar7;
   float *pfVar8;
+  char unaff_DI;
   undefined1 *puVar9;
   float fStack_188;
   undefined4 uStack_184;
@@ -36,6 +37,7 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
   undefined4 *puStack_ec;
   undefined **local_d8;
   undefined4 *local_a4;
+  undefined1 local_90 [144];
   
   piVar6 = (int *)(param_1 + 8);
   *piVar6 = 0x200;
@@ -47,9 +49,9 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
   FUN_00453740(param_3);
   uVar3 = FUN_00452f30();
   FUN_00467b70(uVar3);
-  cVar2 = FUN_00469170(0);
+  cVar2 = FUN_00469170(local_120,0);
   if (cVar2 == '\0') {
-    FUN_00452fb0(param_2);
+    FUN_00452fb0(local_90,param_2);
     FUN_00453740(param_4);
     uVar3 = FUN_00452f30();
     uVar3 = FUN_00467b70(uVar3);
@@ -59,7 +61,7 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
       FUN_00625b52(local_a4);
     }
     FUN_00467640();
-    cVar2 = FUN_00469170(0);
+    cVar2 = FUN_00469170(local_120,0);
     if (cVar2 == '\0') {
       uVar3 = FUN_00452f30();
       uVar3 = FUN_00467b70(uVar3);
@@ -69,7 +71,7 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
         FUN_00625b52(local_a4);
       }
       FUN_00467640();
-      cVar2 = FUN_00469170(0);
+      cVar2 = FUN_00469170(local_120,0);
       if (cVar2 == '\0') {
         uVar3 = FUN_00452f30();
         uVar3 = FUN_00467b70(uVar3);
@@ -79,9 +81,9 @@ void __thiscall FUN_005be280(int param_1,undefined4 param_2,undefined4 param_3,u
           FUN_00625b52(local_a4);
         }
         FUN_00467640();
-        cVar2 = FUN_00469170(0);
+        cVar2 = FUN_00469170(local_120,0);
         if (cVar2 == '\0') {
-          FUN_00455da0("Unable To Load Font File!");
+          FUN_00455da0("Unable To Load Font File!",unaff_DI);
           FUN_00469620();
           goto LAB_005be7f5;
         }

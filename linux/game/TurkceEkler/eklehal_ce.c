@@ -44,7 +44,7 @@ TurkceEkler * __thiscall TurkceEkler::eklehal_ce(TurkceEkler *this,rglString *pa
                     /* try { // try from 00eabcd2 to 00eabcd6 has its CatchHandler @ 00eabdf6 */
     rglString::rglString(local_158,"a");
                     /* try { // try from 00eabcea to 00eabcee has its CatchHandler @ 00eabe0c */
-    rglString::operator+(local_b8,(rglString *)this);
+    rglString::operator+(local_b8,(rglString *)this,local_158);
                     /* try { // try from 00eabcfa to 00eabcfe has its CatchHandler @ 00eabe21 */
     rglString::operator=((rglString *)this,local_b8);
     rglString::~rglString(local_b8);
@@ -64,7 +64,7 @@ TurkceEkler * __thiscall TurkceEkler::eklehal_ce(TurkceEkler *this,rglString *pa
                     /* try { // try from 00eabc3e to 00eabc42 has its CatchHandler @ 00eabdf6 */
     rglString::rglString(local_338,"e");
                     /* try { // try from 00eabc56 to 00eabc5a has its CatchHandler @ 00eabdd2 */
-    rglString::operator+(local_298,(rglString *)this);
+    rglString::operator+(local_298,(rglString *)this,local_338);
                     /* try { // try from 00eabc66 to 00eabc6a has its CatchHandler @ 00eabde4 */
     rglString::operator=((rglString *)this,local_298);
     rglString::~rglString(local_298);

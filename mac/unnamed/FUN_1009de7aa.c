@@ -1,24 +1,28 @@
 // FUN_1009de7aa  macOS 0x1009de7aa
 
-undefined8 FUN_1009de7aa(void)
+two_doubles FUN_1009de7aa(void)
 
 {
   float fVar1;
-  float fVar2;
+  double dVar2;
+  double dVar3;
+  two_doubles tVar4;
   
   fVar1 = (float)_fmodf((float)DAT_101843d98 / 100000.0,0x41c00000);
   if (20.0 <= fVar1 || fVar1 < 4.0) {
-    fVar1 = 0.11;
-    fVar2 = 0.18;
+    dVar2 = 5.662443817722185e-09;
+    dVar3 = 5.18065378653631e-315;
   }
   else {
-    fVar1 = 0.65;
-    fVar2 = 0.68;
+    dVar2 = 0.00022949223018713382;
+    dVar3 = 5.23950601177273e-315;
   }
   if (DAT_102822d78 == '\0') {
-    fVar1 = SQRT(fVar1);
-    fVar2 = SQRT(fVar2);
+    dVar2 = (double)CONCAT44(SQRT((float)((ulong)dVar2 >> 0x20)),SQRT(SUB84(dVar2,0)));
+    dVar3 = (double)(ulong)(uint)SQRT(SUB84(dVar3,0));
   }
-  return CONCAT44(fVar2,fVar1);
+  tVar4.high = dVar3;
+  tVar4.low = dVar2;
+  return tVar4;
 }
 

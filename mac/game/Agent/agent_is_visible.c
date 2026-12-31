@@ -18,8 +18,8 @@ bool FUN_100a73400(long param_1,uint param_2,long param_3)
   float extraout_XMM0_Dd;
   float fVar12;
   float fVar13;
-  ulong uVar14;
-  float fVar15;
+  float fVar14;
+  two_doubles tVar15;
   undefined **local_160;
   undefined4 local_158;
   undefined4 uStack_154;
@@ -34,11 +34,11 @@ bool FUN_100a73400(long param_1,uint param_2,long param_3)
   undefined4 local_118;
   undefined8 local_110;
   ulong local_108;
-  undefined8 local_100;
+  double local_100;
   undefined8 local_f8;
   undefined8 local_f0;
   ulong local_e8;
-  undefined8 local_e0;
+  double local_e0;
   undefined8 local_d8;
   undefined4 local_d0;
   undefined8 local_c8;
@@ -61,7 +61,7 @@ bool FUN_100a73400(long param_1,uint param_2,long param_3)
   undefined8 local_60;
   ulong local_58;
   int local_4c;
-  undefined8 local_48;
+  double local_48;
   undefined8 local_40;
   float local_34;
   
@@ -111,43 +111,43 @@ LAB_100a73821:
     local_70 = fVar13 * (float)*(undefined8 *)(lVar4 + 0x88) +
                fVar10 * (float)*(undefined8 *)(lVar4 + 0x78) +
                fVar9 * (float)*(undefined8 *)(lVar4 + 0x68);
-    fVar15 = fVar13 * (float)((ulong)*(undefined8 *)(lVar4 + 0x88) >> 0x20) +
+    fVar14 = fVar13 * (float)((ulong)*(undefined8 *)(lVar4 + 0x88) >> 0x20) +
              fVar10 * (float)((ulong)*(undefined8 *)(lVar4 + 0x78) >> 0x20) +
              fVar9 * (float)((ulong)*(undefined8 *)(lVar4 + 0x68) >> 0x20);
-    fVar13 = fVar13 * *(float *)(lVar4 + 0x90) +
-             fVar10 * *(float *)(lVar4 + 0x80) + fVar9 * *(float *)(lVar4 + 0x70);
+    fVar9 = fVar13 * *(float *)(lVar4 + 0x90) +
+            fVar10 * *(float *)(lVar4 + 0x80) + fVar9 * *(float *)(lVar4 + 0x70);
     uStack_64 = 0;
-    fVar9 = SQRT(fVar13 * fVar13 + local_70 * local_70 + fVar15 * fVar15);
-    fVar10 = 0.0;
+    local_68 = SQRT(fVar9 * fVar9 + local_70 * local_70 + fVar14 * fVar14);
     local_34 = 0.0;
-    if (fVar9 <= 1e-10) {
+    if (local_68 <= 1e-10) {
       fStack_6c = 1.0;
-      fVar13 = 0.0;
+      fVar9 = 0.0;
       local_70 = 0.0;
-      fVar15 = 0.0;
+      fVar14 = 0.0;
       local_68 = 0.0;
     }
     else {
-      fVar10 = 1.0 / fVar9;
-      local_70 = local_70 * fVar10;
-      fStack_6c = fVar15 * fVar10;
-      local_68 = fVar13 * fVar10;
+      local_68 = 1.0 / local_68;
+      local_70 = local_70 * local_68;
+      fStack_6c = fVar14 * local_68;
+      local_68 = fVar9 * local_68;
     }
-    uVar14 = (ulong)(uint)fVar10;
-    local_88 = CONCAT44(fVar15,local_70);
+    local_88 = CONCAT44(fVar14,local_70);
     uStack_80 = 0;
-    local_c8 = CONCAT44(fVar13,fStack_6c);
+    local_c8 = CONCAT44(fVar9,fStack_6c);
     uStack_c0 = 0;
-    local_b8 = CONCAT44(fVar13,local_68);
+    local_b8 = CONCAT44(fVar9,local_68);
     uStack_b0 = 0;
     lVar5 = *(long *)(lVar5 + 0xa38 + lVar7);
-    local_48 = FUN_1008e15d6(lVar5 + 0x68,*(long *)(*(long *)(lVar5 + 0x338) + 8) + 0x1540);
-    fVar15 = (float)uVar14 + 0.2;
-    local_40 = CONCAT44((int)(uVar14 >> 0x20),fVar15);
-    fVar9 = (float)local_48 - local_98;
-    fVar10 = (float)((ulong)local_48 >> 0x20) - fStack_94;
-    fVar15 = fVar15 - (float)local_a8._0_4_;
-    fVar13 = SQRT(fVar15 * fVar15 + fVar10 * fVar10 + fVar9 * fVar9);
+    tVar15 = FUN_1008e15d6((undefined8 *)(lVar5 + 0x68),
+                           (float *)(*(long *)(*(long *)(lVar5 + 0x338) + 8) + 0x1540));
+    local_48 = tVar15.low;
+    fVar14 = tVar15.high._0_4_ + 0.2;
+    local_40 = CONCAT44(tVar15.high._4_4_,fVar14);
+    fVar9 = tVar15.low._0_4_ - local_98;
+    fVar10 = tVar15.low._4_4_ - fStack_94;
+    fVar14 = fVar14 - (float)local_a8._0_4_;
+    fVar13 = SQRT(fVar14 * fVar14 + fVar10 * fVar10 + fVar9 * fVar9);
     if (fVar13 <= 1e-10) {
       fVar9 = 0.0;
       fVar10 = 1.0;
@@ -160,7 +160,7 @@ LAB_100a73821:
       fVar10 = fVar10 * local_34;
       fVar11 = (extraout_XMM0_Dc - fStack_90) * 0.0;
       fVar12 = (extraout_XMM0_Dd - fStack_8c) * 0.0;
-      local_34 = fVar15 * local_34;
+      local_34 = fVar14 * local_34;
     }
     if (lVar2 != 0) {
       local_a8._4_4_ = fVar10;

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Missile.zh-CN.md) · [All classes](README.md) · [Reference](../README.md) · [Data of the class](../classes/Missile.md)
 
-19 functions, of which 10 were found on macOS and 17 on Windows.
+19 functions, of which 10 were found on macOS and 16 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -11,7 +11,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `_rgl_construct_obj()` | [`0x1002c90`](../../linux/game/Missile/rgl_construct_obj.c) 56 | [`0x100a377c8`](../../mac/game/Missile/rgl_construct_obj.c) 52 | [`0x5032f0`](../../windows/game/Missile/rgl_construct_obj.c) 41 |
 | `create_missile_meta_mesh() const` | [`0xeb79d0`](../../linux/game/Missile/create_missile_meta_mesh.c) 4,807 | [`0x100a1742a`](../../mac/game/Missile/create_missile_meta_mesh.c) 898 | [`0x4d95a0`](../../windows/game/Missile/create_missile_meta_mesh.c) 491 |
 | `get_missile_rotation_frame() const` | [`0xeaf370`](../../linux/game/Missile/get_missile_rotation_frame.c) 747 | [`0x100a17102`](../../mac/game/Missile/get_missile_rotation_frame.c) 493 | [`0x4e3310`](../../windows/game/Missile/get_missile_rotation_frame.c) 242 |
-| `get_movement_dir() const` | [`0xeaf230`](../../linux/game/Missile/get_movement_dir.c) 306 | [`0x100a17060`](../../mac/game/Missile/get_movement_dir.c) 161 | [`0x4e2bb0`](../../windows/game/Missile/get_movement_dir.c) 52 ? |
+| `get_movement_dir() const` | [`0xeaf230`](../../linux/game/Missile/get_movement_dir.c) 306 | [`0x100a17060`](../../mac/game/Missile/get_movement_dir.c) 161 |  |
 | `get_trajectory_capsule(rglCapsule&, rglVec3 const&)` | [`0xeae7d0`](../../linux/game/Missile/get_trajectory_capsule.c) 256 |  | [`0x4e3410`](../../windows/game/Missile/get_trajectory_capsule.c) 216 |
 | `get_velocity_vec() const` | [`0xeaf180`](../../linux/game/Missile/get_velocity_vec.c) 166 |  | [`0x4e3280`](../../windows/game/Missile/get_velocity_vec.c) 102 |
 | `missile_collides_world(rglCapsule&, rglVec3 const&, float&)` | [`0xeb18c0`](../../linux/game/Missile/missile_collides_world.c) 2,238 |  | [`0x4e48c0`](../../windows/game/Missile/missile_collides_world.c) 792 |

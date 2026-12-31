@@ -116,7 +116,7 @@ hkgpMesh::generateEmptySpaceSamples
     local_d0 = 0;
     local_cc = 0x80000000;
     local_d8 = (hkAabb *)0x0;
-    getBoundingBox();
+    getBoundingBox(&local_88,this);
     hkArrayBase<hkAabb>::_pushBack
               ((hkArrayBase<hkAabb> *)&local_d8,
                (hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,(hkAabb *)&local_88);

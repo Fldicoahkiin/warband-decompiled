@@ -8,7 +8,7 @@ uint __thiscall FUN_004918e0(uint param_1,int param_2)
   uint local_4;
   
   local_4 = param_1;
-  local_4 = FUN_00475010();
+  local_4 = FUN_00475010((int *)(param_1 + 0xc75c));
   iVar1 = *(int *)(param_1 + 0xc75c);
   if ((int)local_4 < iVar1) {
     iVar2 = *(int *)(param_1 + 0xc778);

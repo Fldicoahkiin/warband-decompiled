@@ -1,11 +1,11 @@
 // rglWidget_base::set_text(rglString const&)  Windows 0x458ca0
 
-int __thiscall FUN_00458ca0(int *param_1,int param_2,undefined4 param_3)
+int __thiscall FUN_00458ca0(int *param_1,int param_2,undefined4 *param_3)
 
 {
   uint uVar1;
   code *pcVar2;
-  undefined4 uVar3;
+  int iVar3;
   undefined4 local_8;
   undefined4 local_4;
   
@@ -14,7 +14,7 @@ int __thiscall FUN_00458ca0(int *param_1,int param_2,undefined4 param_3)
     param_1[0xa5] = (int)local_8;
     param_1[0xa4] = (int)local_8;
   }
-  FUN_00452fb0(param_3);
+  FUN_00452fb0(param_1 + 0x7e,param_3);
   if (DAT_008e2460 != '\0') {
     FUN_004dcb70(param_1 + 0x7e);
   }
@@ -38,8 +38,8 @@ int __thiscall FUN_00458ca0(int *param_1,int param_2,undefined4 param_3)
   }
   *(undefined1 *)((int)param_1 + 0x1ee) = 1;
   if ((param_1[0xa7] & 0x10000U) != 0) {
-    uVar3 = FUN_00456d00();
-    FUN_00419c10(uVar3);
+    iVar3 = FUN_00456d00();
+    FUN_00419c10((void *)param_1[0x76],iVar3);
   }
   return param_2;
 }

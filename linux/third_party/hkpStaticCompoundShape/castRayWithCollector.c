@@ -16,6 +16,7 @@ hkpStaticCompoundShape::castRayWithCollector
   undefined1 auVar5 [16];
   uint uVar6;
   undefined4 uVar7;
+  void *extraout_RAX;
   undefined8 *in_FS_OFFSET;
   undefined1 in_XMM3 [16];
   undefined1 auVar8 [16];
@@ -110,7 +111,8 @@ hkpStaticCompoundShape::castRayWithCollector
   local_40 = param_2;
   local_38 = param_3;
   if ((*(int *)(phVar3 + 0x10) < 0xc00) || (*(ulong *)(phVar3 + 0x20) < (long)local_118 + 0xc00U)) {
-    local_118 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    local_118 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar3 + 0x18) = (long)local_118 + 0xc00U;

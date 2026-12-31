@@ -95,7 +95,8 @@ void FUN_0047f220(int param_1,double *param_2)
     }
     pfVar3 = local_60c + 2;
   }
-  FUN_0046dc90(pfVar3,&DAT_0080dadc,&DAT_0080dae0,&DAT_0080dae4);
+  FUN_0046dc90(local_60c + 3,pfVar3,(int *)&DAT_0080dadc,(float *)&DAT_0080dae0,
+               (float *)&DAT_0080dae4);
   FUN_0047d1b0(local_60c + 3);
   if (local_1c != 0) {
     FUN_00624159(local_1c);

@@ -3,6 +3,7 @@
 void __thiscall FUN_004a26b0(int param_1,int *param_2)
 
 {
+  void *this;
   int iVar1;
   code *pcVar2;
   float *pfVar3;
@@ -28,8 +29,9 @@ void __thiscall FUN_004a26b0(int param_1,int *param_2)
   if (*(int *)(param_1 + 0x28) == 0) {
     if (*(int *)(param_1 + 0x868) != 0) {
       iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x868) + 0x2d4) + 4);
-      FUN_0040f400(&local_a0,iVar1 + 0x708);
-      FUN_0040f400(&local_c8,iVar1 + 0xd5c);
+      this = (void *)(param_1 + 0xc4);
+      FUN_0040f400(this,&local_a0,(float *)(iVar1 + 0x708));
+      FUN_0040f400(this,&local_c8,(float *)(iVar1 + 0xd5c));
       local_b4 = local_c8 + local_a0;
       local_a8 = local_bc;
       local_b0 = local_c4 + local_9c;
@@ -39,9 +41,9 @@ void __thiscall FUN_004a26b0(int param_1,int *param_2)
       local_c8 = fVar5;
       local_c4 = fVar6;
       local_ac = local_c0;
-      pfVar3 = (float *)FUN_0040f400(&local_c8,
-                                     *(int *)(*(int *)(*(int *)(param_1 + 0x868) + 0x2d4) + 4) +
-                                     0x13b0);
+      pfVar3 = (float *)FUN_0040f400(this,&local_c8,
+                                     (float *)(*(int *)(*(int *)(*(int *)(param_1 + 0x868) + 0x2d4)
+                                                       + 4) + 0x13b0));
       local_98 = pfVar3[2];
       local_a4 = *(float *)(param_1 + 0x288) * 0.38;
       fVar4 = *pfVar3;

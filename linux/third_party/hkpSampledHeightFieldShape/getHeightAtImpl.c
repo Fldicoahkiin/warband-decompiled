@@ -2,7 +2,7 @@
 
 /* hkpSampledHeightFieldShape::getHeightAtImpl(int, int) const */
 
-void hkpSampledHeightFieldShape::getHeightAtImpl(int param_1,int param_2)
+float hkpSampledHeightFieldShape::getHeightAtImpl(int param_1,int param_2)
 
 {
   long in_FS_OFFSET;
@@ -19,8 +19,8 @@ void hkpSampledHeightFieldShape::getHeightAtImpl(int param_1,int param_2)
   hkErrStream::~hkErrStream(ahStack_238);
   if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(0);
+    __stack_chk_fail();
   }
-  return;
+  return 0.0;
 }
 

@@ -24,7 +24,7 @@ void __fastcall FUN_004b4350(int param_1)
   }
   iVar1 = DAT_008b829c + (local_c * 5 + 0x28aa) * 4;
   piVar7 = (int *)(DAT_008b829c + 4);
-  uVar3 = FUN_0040f7b0();
+  uVar3 = FUN_0040f7b0(piVar7);
   if ((int)uVar3 < *piVar7) {
     do {
       iVar5 = (uVar3 & 0xf) * 0x6200 + *(int *)(*(int *)(iVar6 + 0x20) + (uVar3 >> 4) * 4);

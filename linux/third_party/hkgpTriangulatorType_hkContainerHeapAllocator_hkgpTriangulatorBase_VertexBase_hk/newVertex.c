@@ -6,7 +6,7 @@
    hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,
    hkContainerHeapAllocator>, -1, 4, 15, false>::newVertex(int, int, unsigned int) */
 
-void __thiscall
+long __thiscall
 hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>
 ::newVertex(hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,_1,4,15,false>
             *this,int param_1,int param_2,uint param_3)
@@ -24,6 +24,6 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
     *(byte *)(lVar1 + 0x18) = *(byte *)(lVar1 + 0x18) & 0xfc | (byte)param_3 & 1;
     *(ulong *)(lVar1 + 0x18) = *(ulong *)(lVar1 + 0x18) | 0xfffffffffffffffc;
   }
-  return;
+  return lVar1;
 }
 

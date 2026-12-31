@@ -3,206 +3,222 @@
 void FUN_005bc5c0(void)
 
 {
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  char *pcVar4;
-  char cVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint *puVar8;
-  char *pcVar9;
-  uint uVar10;
-  undefined4 *puVar11;
-  int iVar12;
-  uint *puVar13;
-  undefined *puVar14;
-  int iStack_4c0;
-  int iStack_4bc;
+  int iVar1;
+  char *pcVar2;
+  char cVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int *piVar6;
+  char *pcVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  int *piVar10;
+  undefined *puVar11;
+  undefined1 auStack_540 [4];
+  undefined1 auStack_53c [132];
   int iStack_4b8;
+  undefined **local_4b4;
+  int local_4b0;
+  int iStack_4ac;
+  undefined **ppuStack_4a8;
+  undefined4 local_420;
+  undefined1 local_41c;
+  undefined4 local_418;
+  undefined1 local_414;
+  undefined4 local_410 [36];
   undefined4 local_380;
-  char local_37c [4];
-  char local_378 [20];
-  char local_364 [232];
-  undefined **ppuStack_27c;
-  undefined **ppuStack_278;
-  undefined4 uStack_1e4;
-  undefined1 uStack_1e0;
+  undefined1 local_37c;
+  char cStack_379;
+  char local_378 [4];
+  char local_374 [4];
+  char local_370 [20];
+  char acStack_35c [232];
+  undefined1 auStack_274 [4];
+  undefined **ppuStack_270;
+  undefined **appuStack_26c [36];
   undefined4 uStack_1dc;
   undefined1 uStack_1d8;
-  undefined4 uStack_144;
-  undefined **appuStack_140 [37];
-  undefined4 uStack_ac;
-  undefined1 uStack_a8;
+  undefined4 uStack_1d4;
+  undefined1 uStack_1d0;
+  undefined4 auStack_1cc [36];
+  undefined4 uStack_13c;
+  undefined **ppuStack_138;
+  undefined4 uStack_134;
+  undefined **appuStack_130 [35];
   undefined4 uStack_a4;
   undefined1 uStack_a0;
-  undefined4 uStack_c;
-  undefined1 uStack_8;
+  undefined4 uStack_9c;
+  undefined1 uStack_98;
+  undefined4 auStack_94 [36];
+  undefined4 uStack_4;
   
-  FUN_00452e40();
-  FUN_00452e40();
-  local_37c[0] = '\x01';
+  local_4b4 = rglIO_Stream::vftable;
+  FUN_00452e40(&local_4b0);
+  FUN_00452e40(local_410);
+  local_41c = 0;
+  local_418 = 0;
+  local_37c = 1;
   local_380 = 0;
+  local_420 = 0;
+  local_414 = 0;
+  local_4b4 = rglInput_text_file_stream::vftable;
   FUN_004536e0(&DAT_02dab540);
   FUN_00452e60("Data/item_modifiers.txt");
   FUN_00453740(local_378);
   FUN_00452ed0();
-  uVar6 = FUN_00452f30();
-  cVar5 = FUN_00439d80(uVar6);
-  if (cVar5 == '\0') {
-    iVar7 = 0;
+  uVar4 = FUN_00452f30();
+  cVar3 = FUN_00439d80(uVar4);
+  if (cVar3 == '\0') {
+    iVar5 = 0;
     do {
-      cVar5 = (&DAT_007c0dd8)[iVar7];
-      local_378[iVar7] = cVar5;
-      iVar7 = iVar7 + 1;
-    } while (cVar5 != '\0');
-    pcVar4 = local_37c + 3;
+      cVar3 = (&DAT_007c0dd8)[iVar5];
+      local_378[iVar5] = cVar3;
+      iVar5 = iVar5 + 1;
+    } while (cVar3 != '\0');
+    pcVar2 = &cStack_379;
     do {
-      pcVar9 = pcVar4;
-      pcVar4 = pcVar9 + 1;
-    } while (pcVar9[1] != '\0');
-    builtin_strncpy(pcVar9 + 1,"Data/item_modifiers.txt",0x18);
-    cVar5 = FUN_00439d80(local_378);
-    if (cVar5 == '\0') {
-      FUN_00455da0("Unable to open %s",local_378);
+      pcVar7 = pcVar2;
+      pcVar2 = pcVar7 + 1;
+    } while (pcVar7[1] != '\0');
+    builtin_strncpy(pcVar7 + 1,"Data/item_modifiers.txt",0x18);
+    cVar3 = FUN_00439d80(local_378);
+    if (cVar3 == '\0') {
+      FUN_00455da0("Unable to open %s",(char)local_378);
     }
   }
-  puVar11 = &DAT_01d9af08;
+  puVar8 = &DAT_01d9af08;
   do {
-    FUN_00439910(puVar11 + -0x24);
-    (**(code **)(iStack_4b8 + 0x54))(puVar11 + -0x48);
+    (**(code **)(iStack_4ac + 0x54))(puVar8 + -0x24);
+    (**(code **)(local_4b0 + 0x54))(puVar8 + -0x48);
     FUN_00453530();
-    (**(code **)(iStack_4bc + 0x38))(puVar11);
-    (**(code **)(iStack_4c0 + 0x38))(puVar11 + 1);
-    puVar11 = puVar11 + 0x4a;
-  } while ((int)puVar11 < 0x1d9e0c0);
-  local_37c[0] = '\x01';
-  ppuStack_278 = rglIO_Stream::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
-  uStack_1e0 = 0;
-  uStack_1dc = 0;
-  appuStack_140[0] = (undefined **)CONCAT31(appuStack_140[0]._1_3_,1);
-  uStack_144 = 0;
-  uStack_1e4 = 0;
+    (*(code *)local_4b4[0xe])(puVar8);
+    (**(code **)(iStack_4b8 + 0x38))(puVar8 + 1);
+    puVar8 = puVar8 + 0x4a;
+  } while ((int)puVar8 < 0x1d9e0c0);
+  local_374[0] = '\x01';
+  ppuStack_270 = rglIO_Stream::vftable;
+  FUN_00452e40(appuStack_26c);
+  FUN_00452e40(auStack_1cc);
   uStack_1d8 = 0;
-  ppuStack_278 = rglInput_text_file_stream::vftable;
-  FUN_00452fb0(&DAT_02dab540);
+  uStack_1d4 = 0;
+  ppuStack_138 = (undefined **)CONCAT31(ppuStack_138._1_3_,1);
+  uStack_13c = 0;
+  uStack_1dc = 0;
+  uStack_1d0 = 0;
+  ppuStack_270 = rglInput_text_file_stream::vftable;
+  FUN_00452fb0(auStack_53c,(undefined4 *)&DAT_02dab540);
   FUN_00452e60("Data/flora_kinds.txt");
-  FUN_00453740(local_378);
+  FUN_00453740(local_370);
   FUN_00452ed0();
-  uVar6 = FUN_00452f30();
-  cVar5 = FUN_00439d80(uVar6);
-  if (cVar5 == '\0') {
-    iVar7 = 0;
+  uVar4 = FUN_00452f30();
+  cVar3 = FUN_00439d80(uVar4);
+  if (cVar3 == '\0') {
+    iVar5 = 0;
     do {
-      cVar5 = (&DAT_007c0dd8)[iVar7];
-      local_378[iVar7] = cVar5;
-      iVar7 = iVar7 + 1;
-    } while (cVar5 != '\0');
-    pcVar4 = local_37c + 3;
+      cVar3 = (&DAT_007c0dd8)[iVar5];
+      local_370[iVar5] = cVar3;
+      iVar5 = iVar5 + 1;
+    } while (cVar3 != '\0');
+    pcVar2 = local_374 + 3;
     do {
-      pcVar9 = pcVar4;
-      pcVar4 = pcVar9 + 1;
-    } while (pcVar9[1] != '\0');
-    builtin_strncpy(pcVar9 + 1,"Data/flora_kinds.txt",0x15);
-    cVar5 = FUN_00439d80(local_378);
-    if (cVar5 == '\0') {
-      FUN_00455da0("Unable to open %s",local_378);
+      pcVar7 = pcVar2;
+      pcVar2 = pcVar7 + 1;
+    } while (pcVar7[1] != '\0');
+    builtin_strncpy(pcVar7 + 1,"Data/flora_kinds.txt",0x15);
+    cVar3 = FUN_00439d80(local_370);
+    if (cVar3 == '\0') {
+      FUN_00455da0("Unable to open %s",(char)local_370);
     }
   }
-  (*(code *)ppuStack_278[0x13])(&DAT_008b8578);
-  if (DAT_008b8574 != (uint *)0x0) {
-    iVar2 = *(int *)((int)DAT_008b8574 + -4);
-    iVar7 = (int)DAT_008b8574 + -4;
-    iVar12 = iVar2 * 0xa8 + (int)DAT_008b8574;
-    while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      piVar1 = (int *)(iVar12 + -4);
-      iVar12 = iVar12 + -0xa8;
-      if (*piVar1 != 0) {
+  (*(code *)ppuStack_270[0x13])(&DAT_008b8578);
+  if (DAT_008b8574 != (int *)0x0) {
+    iVar1 = *(int *)((int)DAT_008b8574 + -4);
+    iVar5 = (int)DAT_008b8574 + -4;
+    iVar9 = iVar1 * 0xa8 + (int)DAT_008b8574;
+    while (iVar1 = iVar1 + -1, -1 < iVar1) {
+      piVar6 = (int *)(iVar9 + -4);
+      iVar9 = iVar9 + -0xa8;
+      if (*piVar6 != 0) {
         FUN_0046bfa0(3);
       }
       FUN_00452ed0();
     }
-    FUN_00625b52(iVar7);
-    DAT_008b8574 = (uint *)0x0;
+    FUN_00625b52(iVar5);
+    DAT_008b8574 = (int *)0x0;
   }
-  uVar3 = DAT_008b8578;
-  uVar10 = -(uint)((int)((ulonglong)DAT_008b8578 * 0xa8 >> 0x20) != 0) |
-           (uint)((ulonglong)DAT_008b8578 * 0xa8);
-  puVar8 = (uint *)FUN_00623e32(-(uint)(0xfffffffb < uVar10) | uVar10 + 4);
-  if (puVar8 == (uint *)0x0) {
-    DAT_008b8574 = (uint *)0x0;
+  iVar5 = DAT_008b8578;
+  piVar6 = (int *)FUN_00623e32();
+  if (piVar6 == (int *)0x0) {
+    DAT_008b8574 = (int *)0x0;
   }
   else {
-    *puVar8 = uVar3;
-    puVar13 = puVar8 + 1;
-    while (uVar3 = uVar3 - 1, -1 < (int)uVar3) {
-      FUN_00452e40();
-      puVar13[0x27] = 0xbf800000;
-      puVar13[0x26] = 0;
-      puVar13[0x28] = 0xbf800000;
-      puVar13[0x29] = 0;
-      puVar13 = puVar13 + 0x2a;
+    *piVar6 = iVar5;
+    piVar10 = piVar6 + 1;
+    while (iVar5 = iVar5 + -1, -1 < iVar5) {
+      FUN_00452e40(piVar10);
+      piVar10[0x27] = -0x40800000;
+      piVar10[0x26] = 0;
+      piVar10[0x28] = -0x40800000;
+      piVar10[0x29] = 0;
+      piVar10 = piVar10 + 0x2a;
     }
-    DAT_008b8574 = puVar8 + 1;
+    DAT_008b8574 = piVar6 + 1;
   }
-  iVar7 = 0;
-  if (0 < (int)DAT_008b8578) {
+  iVar5 = 0;
+  if (0 < DAT_008b8578) {
     do {
-      FUN_00579860(&ppuStack_27c);
-      iVar7 = iVar7 + 1;
-    } while (iVar7 < (int)DAT_008b8578);
+      FUN_00579860(auStack_274);
+      iVar5 = iVar5 + 1;
+    } while (iVar5 < DAT_008b8578);
   }
-  uStack_144 = CONCAT31(uStack_144._1_3_,1);
-  appuStack_140[0] = rglIO_Stream::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
-  uStack_a8 = 0;
-  uStack_a4 = 0;
-  uStack_8 = 1;
-  uStack_c = 0;
-  uStack_ac = 0;
+  uStack_13c = CONCAT31(uStack_13c._1_3_,1);
+  ppuStack_138 = rglIO_Stream::vftable;
+  FUN_00452e40(&uStack_134);
+  FUN_00452e40(auStack_94);
   uStack_a0 = 0;
-  appuStack_140[0] = rglInput_text_file_stream::vftable;
-  FUN_00452fb0(&DAT_02dab540);
+  uStack_9c = 0;
+  uStack_4 = 0;
+  uStack_a4 = 0;
+  uStack_98 = 0;
+  ppuStack_138 = rglInput_text_file_stream::vftable;
+  FUN_00452fb0(auStack_540,(undefined4 *)&DAT_02dab540);
   FUN_00452e60("Data/ground_specs.txt");
-  FUN_00453740(local_37c);
+  FUN_00453740(local_374);
   FUN_00452ed0();
-  uVar6 = FUN_00452f30();
-  cVar5 = FUN_00439d80(uVar6);
-  if (cVar5 == '\0') {
-    iVar7 = 0;
+  uVar4 = FUN_00452f30();
+  cVar3 = FUN_00439d80(uVar4);
+  if (cVar3 == '\0') {
+    iVar5 = 0;
     do {
-      cVar5 = (&DAT_007c0dd8)[iVar7];
-      local_37c[iVar7] = cVar5;
-      iVar7 = iVar7 + 1;
-    } while (cVar5 != '\0');
-    pcVar4 = (char *)((int)&local_380 + 3);
+      cVar3 = (&DAT_007c0dd8)[iVar5];
+      local_374[iVar5] = cVar3;
+      iVar5 = iVar5 + 1;
+    } while (cVar3 != '\0');
+    pcVar2 = local_378 + 3;
     do {
-      pcVar9 = pcVar4;
-      pcVar4 = pcVar9 + 1;
-    } while (pcVar9[1] != '\0');
-    builtin_strncpy(pcVar9 + 1,"Data/ground_specs.txt",0x16);
-    cVar5 = FUN_00439d80(local_37c);
-    if (cVar5 == '\0') {
-      FUN_00455da0("Unable to open %s",local_37c);
+      pcVar7 = pcVar2;
+      pcVar2 = pcVar7 + 1;
+    } while (pcVar7[1] != '\0');
+    builtin_strncpy(pcVar7 + 1,"Data/ground_specs.txt",0x16);
+    cVar3 = FUN_00439d80(local_374);
+    if (cVar3 == '\0') {
+      FUN_00455da0("Unable to open %s",(char)local_374);
     }
   }
-  puVar14 = &DAT_02d54098;
+  puVar11 = &DAT_02d54098;
   do {
-    FUN_00572d60(appuStack_140);
-    puVar14 = puVar14 + 0xb0;
-  } while ((int)puVar14 < 0x2d54828);
-  uStack_8 = 1;
+    FUN_00572d60(appuStack_130);
+    puVar11 = puVar11 + 0xb0;
+  } while ((int)puVar11 < 0x2d54828);
   FUN_00578130();
-  appuStack_140[0] = rglIO_Input_text_file_stream::vftable;
+  appuStack_130[0] = rglIO_Input_text_file_stream::vftable;
   FUN_00452ed0();
   FUN_00452ed0();
-  ppuStack_27c = rglIO_Input_text_file_stream::vftable;
+  appuStack_26c[0] = rglIO_Input_text_file_stream::vftable;
   FUN_00452ed0();
   FUN_00452ed0();
   FUN_00452ed0();
+  ppuStack_4a8 = rglIO_Input_text_file_stream::vftable;
   FUN_00452ed0();
   FUN_00452ed0();
   return;

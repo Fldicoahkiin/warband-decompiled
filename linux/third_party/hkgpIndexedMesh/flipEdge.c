@@ -2,7 +2,7 @@
 
 /* hkgpIndexedMesh::flipEdge(hkgpIndexedMeshDefinitions::Edge) */
 
-void hkgpIndexedMesh::flipEdge(undefined8 param_1,long param_2,int param_3)
+long hkgpIndexedMesh::flipEdge(undefined8 param_1,long param_2,int param_3)
 
 {
   int *piVar1;
@@ -65,6 +65,6 @@ void hkgpIndexedMesh::flipEdge(undefined8 param_1,long param_2,int param_3)
   if ((uVar4 & 0xfffffffffffffffc) != 0) {
     *(ulong *)((uVar4 & 0xfffffffffffffffc) + 0x28 + (ulong)((uint)uVar4 & 3) * 8) = uVar12 + 2;
   }
-  return;
+  return param_2;
 }
 

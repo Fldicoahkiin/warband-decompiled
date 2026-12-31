@@ -2,7 +2,7 @@
 
 /* Presentation_window::check(float) */
 
-void Presentation_window::check(float param_1)
+void __thiscall Presentation_window::check(Presentation_window *this,float param_1)
 
 {
   undefined4 uVar1;
@@ -12,19 +12,18 @@ void Presentation_window::check(float param_1)
   long lVar5;
   long lVar6;
   int iVar7;
-  long in_RDI;
   long in_FS_OFFSET;
   float fVar8;
   bool local_11;
   long local_10;
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
-  Presentation_container::tick((float *)(in_RDI + 0x158));
+  Presentation_container::tick((float *)(this + 0x158));
   lVar6 = cur_game;
   lVar5 = DAT_040f4030;
   plVar4 = DAT_040f3fd8;
-  fVar8 = (float)((&rgl_cur_msec)[*(int *)(in_RDI + 0x178)] - *(long *)(in_RDI + 0x180)) / 100000.0;
-  if (fVar8 < *(float *)(in_RDI + 0x188) || fVar8 == *(float *)(in_RDI + 0x188)) {
+  fVar8 = (float)((&rgl_cur_msec)[*(int *)(this + 0x178)] - *(long *)(this + 0x180)) / 100000.0;
+  if (fVar8 < *(float *)(this + 0x188) || fVar8 == *(float *)(this + 0x188)) {
     lVar2 = *(long *)(cur_game + 0x820);
     lVar3 = *(long *)(cur_game + 0x818);
     if (lVar2 - lVar3 >> 3 == 0) goto LAB_00fcaef5;
@@ -104,7 +103,7 @@ void Presentation_window::check(float param_1)
     *(undefined4 *)(DAT_040f3fe8 + 0x1c) = *(undefined4 *)(DAT_040f4030 + 0x1c);
   }
   else {
-    iVar7 = *(int *)(in_RDI + 0x1c);
+    iVar7 = *(int *)(this + 0x1c);
     if (iVar7 == 100) {
 LAB_00fcaf78:
       Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_11);

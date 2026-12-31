@@ -1,6 +1,6 @@
 // FUN_1008d9aa0  macOS 0x1008d9aa0
 
-void FUN_1008d9aa0(undefined8 *param_1,ulong param_2,long param_3,undefined8 param_4)
+undefined4 FUN_1008d9aa0(undefined8 *param_1,ulong param_2,long param_3,undefined8 param_4)
 
 {
   void *pvVar1;
@@ -25,7 +25,8 @@ void FUN_1008d9aa0(undefined8 *param_1,ulong param_2,long param_3,undefined8 par
   pvVar1 = (void *)((long)pvVar2 + param_3 * 0x48);
   param_1[2] = pvVar1;
   param_1[1] = pvVar1;
-  param_1[3] = (void *)((long)pvVar2 + param_2 * 0x48);
-  return;
+  pvVar2 = (void *)((long)pvVar2 + param_2 * 0x48);
+  param_1[3] = pvVar2;
+  return (int)pvVar2;
 }
 

@@ -98,7 +98,7 @@ void __thiscall FUN_0056ba20(int param_1,undefined4 *param_2,undefined4 param_3)
     do {
       if ((0xe < iVar9) || (-1 < *(int *)((iVar9 + 1) * 0xa8 + param_1))) {
         if (iVar9 == 0xf) {
-          FUN_004fe670();
+          FUN_004fe670(0xdcf460);
         }
         local_15c = 0;
         if (0 < *(int *)(&DAT_00fb4d24 + param_1)) {
@@ -128,7 +128,7 @@ LAB_0056bc1e:
       iVar9 = iVar9 + 1;
     } while (iVar9 < (int)local_164);
   }
-  FUN_004fe670();
+  FUN_004fe670(0xdcf460);
   local_128 = *(float *)(&DAT_00f930d8 + param_1) * 0.5;
   iVar9 = 0;
   *param_2 = 0;

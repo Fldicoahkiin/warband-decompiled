@@ -1,7 +1,7 @@
 // Agent::get_attack_action_melee(int, int, int&, int&) const  Windows 0x4a7f10
 
 void __thiscall
-FUN_004a7f10(int param_1,undefined4 param_2,int param_3,undefined4 *param_4,undefined4 *param_5)
+FUN_004a7f10(void *param_1,int param_2,int param_3,undefined4 *param_4,undefined4 *param_5)
 
 {
   uint uVar1;
@@ -13,7 +13,7 @@ FUN_004a7f10(int param_1,undefined4 param_2,int param_3,undefined4 *param_4,unde
   
   *param_4 = 0xffffffff;
   *param_5 = 0xffffffff;
-  FUN_004a38d0(local_8,param_2);
+  FUN_004a38d0(param_1,local_8,param_2);
   iVar3 = local_8[0];
   if (local_8[0] == -1) {
     if (param_3 == 2) {
@@ -35,11 +35,11 @@ FUN_004a7f10(int param_1,undefined4 param_2,int param_3,undefined4 *param_4,unde
     *param_5 = 0xc9;
     return;
   }
-  FUN_004a38d0(local_8,1);
+  FUN_004a38d0(param_1,local_8,1);
   bVar5 = local_8[0] == -1;
   uVar1 = *(uint *)(iVar3 * 0xc38 + 0xbd8 + DAT_008b8554);
   uVar2 = *(uint *)(iVar3 * 0xc38 + 0xbdc + DAT_008b8554);
-  if (*(int *)(param_1 + 0x114) == -1) {
+  if (*(int *)((int)param_1 + 0x114) == -1) {
     if (param_3 == 0) {
       if (((uVar1 & 0x10) != 0) && (bVar5)) {
         *param_4 = 0xe6;

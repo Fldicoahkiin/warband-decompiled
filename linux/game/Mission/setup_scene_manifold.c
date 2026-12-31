@@ -166,7 +166,7 @@ void Mission::setup_scene_manifold(int param_1,int param_2)
       local_58 = 0;
       local_54 = 0;
       local_50 = 0;
-      rglQuad::set_frame((rglMatrix_frame *)this_01);
+      rglQuad::set_frame(this_01,(rglMatrix_frame *)&local_88);
       *(uint *)(this_01 + 0xc) = *(uint *)(this_01 + 0xc) | 1;
       *(rglQuad **)(local_98 + 0xb0) = this_01;
     }

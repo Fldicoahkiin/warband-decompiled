@@ -14,7 +14,7 @@ void FUN_1008cdb10(long *param_1,long *param_2,undefined8 param_3,long *param_4)
   undefined1 local_208 [8];
   ushort local_200;
   byte local_1fe;
-  undefined1 local_1f8 [64];
+  float local_1f8 [16];
   uint local_1b8;
   uint uStack_1b4;
   uint local_1b0;
@@ -36,7 +36,7 @@ void FUN_1008cdb10(long *param_1,long *param_2,undefined8 param_3,long *param_4)
   }
   plVar2 = (long *)*param_1;
   plVar3 = (long *)*param_2;
-  FUN_100804800(local_1f8,param_1[2],param_2[2]);
+  FUN_100804800(local_1f8,(float *)param_1[2],(float *)param_2[2]);
   if (*(char *)((long)plVar3 + 0xc) == '\x02') {
     FUN_100768e20();
   }

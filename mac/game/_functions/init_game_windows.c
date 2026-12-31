@@ -205,7 +205,7 @@ undefined8 FUN_10091a3a6(void)
   if (local_208[1] != local_1f0) {
     _free(local_208[1]);
   }
-  FUN_100ab1754(local_208,&DAT_1014a3f90);
+  FUN_100ab1754((undefined4 *)local_208,0x1014a3f90);
   FUN_100ab192e(local_100,local_208);
   if (local_208[1] != local_1f0) {
     _free(local_208[1]);

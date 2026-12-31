@@ -1,6 +1,6 @@
 // FUN_0050d440  Windows 0x50d440
 
-void __fastcall FUN_0050d440(int *param_1)
+uint __fastcall FUN_0050d440(int *param_1)
 
 {
   uint uVar1;
@@ -20,6 +20,6 @@ void __fastcall FUN_0050d440(int *param_1)
   if (*param_1 <= (int)uVar1) {
     *param_1 = uVar1 + 1;
   }
-  return;
+  return uVar1;
 }
 

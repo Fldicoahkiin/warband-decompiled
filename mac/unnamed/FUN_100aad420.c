@@ -46,8 +46,8 @@ void FUN_100aad420(undefined8 *param_1)
     _DAT_101846aa8 = uVar2;
     _DAT_101846ab8 = uVar1;
     FMOD::System::set3DListenerAttributes
-              ((int)DAT_101846728,(FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_38,(FMOD_VECTOR *)0x0,
-               (FMOD_VECTOR *)&local_28);
+              (DAT_101846728,0,(FMOD_VECTOR *)&local_38,(FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_28,
+               (FMOD_VECTOR *)&local_18);
     return;
   }
   return;

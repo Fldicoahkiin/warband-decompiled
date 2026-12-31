@@ -157,7 +157,7 @@ undefined4 * __thiscall FUN_00672ad0(int param_1,uint param_2,undefined4 *param_
     param_3[0x13] = fVar17 * fVar17;
     return param_3;
   }
-  FUN_006740f0(auStack_c0,uVar21 * 0x40 + *(int *)(param_1 + 0xb0));
+  FUN_006740f0((int)auStack_c0,uVar21 * 0x40 + *(int *)(param_1 + 0xb0));
   puVar23 = *(undefined4 **)(local_ac + uVar25 * 4);
   if (local_a4 == '\0') {
     if (local_a3 == '\0') {

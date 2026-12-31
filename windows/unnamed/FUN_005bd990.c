@@ -1,11 +1,11 @@
 // FUN_005bd990  Windows 0x5bd990
 
-int __thiscall FUN_005bd990(int param_1,int param_2)
+void * __thiscall FUN_005bd990(void *param_1,int param_2)
 
 {
-  undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  char *pcVar1;
+  int iVar2;
+  undefined4 uVar3;
   void *local_10;
   code *pcStack_c;
   undefined4 local_8;
@@ -13,24 +13,23 @@ int __thiscall FUN_005bd990(int param_1,int param_2)
   local_8 = 0xffffffff;
   pcStack_c = FUN_007b5b80;
   local_10 = ExceptionList;
-  puVar1 = (undefined *)((*(int *)(param_2 + 8) - *(int *)(param_2 + 4)) / 0x10c);
-  uVar2 = 0;
+  pcVar1 = (char *)((*(int *)(param_2 + 8) - *(int *)(param_2 + 4)) / 0x10c);
   ExceptionList = &local_10;
-  *(undefined4 *)(param_1 + 4) = 0;
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined4 *)(param_1 + 0xc) = 0;
-  if (puVar1 != (undefined *)0x0) {
-    if (&DAT_00f4898d < puVar1) {
-      uVar2 = FUN_004144f0();
+  *(undefined4 *)((int)param_1 + 4) = 0;
+  *(undefined4 *)((int)param_1 + 8) = 0;
+  *(undefined4 *)((int)param_1 + 0xc) = 0;
+  if (pcVar1 != (char *)0x0) {
+    if (&DAT_00f4898d < pcVar1) {
+      FUN_004144f0();
     }
-    iVar3 = FUN_00573070(puVar1,uVar2);
-    *(int *)(param_1 + 4) = iVar3;
-    *(int *)(param_1 + 8) = iVar3;
-    *(int *)(param_1 + 0xc) = (int)puVar1 * 0x10c + iVar3;
+    iVar2 = FUN_00573070(pcVar1);
+    *(int *)((int)param_1 + 4) = iVar2;
+    *(int *)((int)param_1 + 8) = iVar2;
+    *(int *)((int)param_1 + 0xc) = (int)pcVar1 * 0x10c + iVar2;
     local_8 = 0;
-    uVar2 = FUN_005ba0c0(*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),
-                         *(undefined4 *)(param_1 + 4));
-    *(undefined4 *)(param_1 + 8) = uVar2;
+    uVar3 = FUN_005ba0c0(param_1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),
+                         *(undefined4 *)((int)param_1 + 4));
+    *(undefined4 *)((int)param_1 + 8) = uVar3;
   }
   ExceptionList = local_10;
   return param_1;

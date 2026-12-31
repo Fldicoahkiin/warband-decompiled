@@ -38,7 +38,7 @@ void __fastcall FUN_0059d4d0(int param_1)
     *(int *)(param_1 + 0x148) = *(int *)(param_1 + 0x144);
   }
   DAT_008b8518 = 0;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   DAT_008b7fb0 = 0;
   return;
 }

@@ -13,6 +13,7 @@ void __thiscall Agent::update_cur_weapon_offset_for_lancer(Agent *this)
   uint uVar6;
   long lVar7;
   long lVar8;
+  Item_kind *this_00;
   Agent *pAVar9;
   long lVar10;
   long lVar11;
@@ -60,7 +61,8 @@ void __thiscall Agent::update_cur_weapon_offset_for_lancer(Agent *this)
   }
   if (((fVar12 == fVar14) || (*(int *)(this + 0xa00) < 0)) ||
      (*(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870) == 0)) goto LAB_010a8689;
-  uVar1 = *(ulong *)((long)iVar5 * 0xd28 + item_kinds + 0xcb0);
+  this_00 = (Item_kind *)((long)iVar5 * 0xd28 + item_kinds);
+  uVar1 = *(ulong *)(this_00 + 0xcb0);
   uVar6 = (uint)uVar1 & 0xf00;
   if ((uVar1 & 0xf00) == 0) {
     uVar6 = (uint)uVar1 & 0xff;
@@ -85,7 +87,7 @@ void __thiscall Agent::update_cur_weapon_offset_for_lancer(Agent *this)
     }
   }
 LAB_010a856b:
-  Item_kind::get_weapon_frame();
+  Item_kind::get_weapon_frame(&local_78,this_00);
   fVar12 = fStack_44 + *(float *)(this + 0x2c4);
   prVar2 = *(rglMeta_mesh **)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
   piVar3 = *(int **)(*(long *)(this + 0xa38) + 0x338);

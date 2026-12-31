@@ -17,7 +17,7 @@ void __thiscall FUN_004490e0(int param_1,float *param_2)
   float fStack_b0;
   float fStack_ac;
   int local_a4;
-  undefined1 auStack_90 [16];
+  float afStack_90 [4];
   undefined4 auStack_80 [16];
   undefined4 auStack_40 [16];
   
@@ -28,8 +28,8 @@ void __thiscall FUN_004490e0(int param_1,float *param_2)
     pfVar1 = (float *)(param_1 + 0x88);
     if (((*(float *)(iVar8 + 0x140) == 1.0) && (*(float *)(iVar8 + 0x144) == 1.0)) &&
        (*(float *)(iVar8 + 0x148) == 1.0)) {
-      FUN_00410d10(&fStack_b4,pfVar1);
-      pfVar6 = (float *)FUN_0040f400(auStack_90,&fStack_b4);
+      FUN_00410d10((void *)(iVar8 + 0x18),&fStack_b4,pfVar1);
+      pfVar6 = (float *)FUN_0040f400((void *)(iVar8 + 0x58),afStack_90,&fStack_b4);
       local_a4 = param_1;
     }
     else {
@@ -43,7 +43,7 @@ void __thiscall FUN_004490e0(int param_1,float *param_2)
       }
       fStack_b0 = 1.0 / *(float *)(iVar8 + 0x144);
       fStack_ac = 1.0 / *(float *)(iVar8 + 0x148);
-      FUN_00446cc0(&fStack_b4);
+      FUN_00446cc0(auStack_80,&fStack_b4);
       puVar9 = (undefined4 *)(*(int *)(local_a4 + 0x160) + 0x58);
       puVar10 = auStack_40;
       for (iVar8 = 0x10; iVar8 != 0; iVar8 = iVar8 + -1) {
@@ -51,9 +51,9 @@ void __thiscall FUN_004490e0(int param_1,float *param_2)
         puVar9 = puVar9 + 1;
         puVar10 = puVar10 + 1;
       }
-      FUN_00446cc0(&fStack_b4);
-      FUN_00410d10(&fStack_b4,pfVar1);
-      pfVar6 = (float *)FUN_0040f400(auStack_90,&fStack_b4);
+      FUN_00446cc0(auStack_40,&fStack_b4);
+      FUN_00410d10(auStack_80,&fStack_b4,pfVar1);
+      pfVar6 = (float *)FUN_0040f400(auStack_40,afStack_90,&fStack_b4);
     }
     fVar2 = pfVar6[1];
     fVar3 = pfVar6[2];

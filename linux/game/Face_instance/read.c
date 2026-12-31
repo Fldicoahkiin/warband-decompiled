@@ -779,7 +779,7 @@ LAB_00f51e63:
       lVar14 = *(long *)(this + 0x428);
       rglString::rglString(local_2b8,".LOD");
                     /* try { // try from 00f5149e to 00f514a2 has its CatchHandler @ 00f52033 */
-      rglString::operator+(local_218,(rglString *)(lVar12 + *(long *)(this + 0x428)));
+      rglString::operator+(local_218,(rglString *)(lVar12 + *(long *)(this + 0x428)),local_2b8);
                     /* try { // try from 00f514b0 to 00f514b4 has its CatchHandler @ 00f52471 */
       uVar9 = rglResource_manager::get_material((rglResource_manager *)rgl_rm,local_218);
       *(undefined8 *)(lVar12 + lVar14 + 0xa0) = uVar9;

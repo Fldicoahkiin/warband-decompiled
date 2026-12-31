@@ -12,6 +12,7 @@ hkcdStaticAabbTree::getClosestPoint
   DefaultTreeStorage6 *pDVar1;
   hkLifoAllocator *phVar2;
   undefined4 uVar3;
+  void *extraout_RAX;
   uint uVar4;
   undefined8 *in_FS_OFFSET;
   void *local_a8;
@@ -60,7 +61,8 @@ hkcdStaticAabbTree::getClosestPoint
   uStack_40 = uStack_70;
   fStack_2c = fStack_6c;
   if ((*(int *)(phVar2 + 0x10) < 0xc00) || (*(ulong *)(phVar2 + 0x20) < (long)local_98 + 0xc00U)) {
-    local_98 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,0xc00);
+    local_98 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar2 + 0x18) = (long)local_98 + 0xc00U;

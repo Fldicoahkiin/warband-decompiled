@@ -19,11 +19,11 @@ void __thiscall rglGame_button_widget::set_text(rglGame_button_widget *this,rglS
   fVar4 = *(float *)(this + 0x1b4);
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::operator=((rglString *)(this + 0x230),param_1);
-  if (*(long *)(this + 0x228) == 0) {
-    fVar2 = (float)FUN_00ebb4d0(fVar3,rgl_default_font,param_1);
+  if (*(rglFont **)(this + 0x228) == (rglFont *)0x0) {
+    fVar2 = FUN_00ebb4d0(fVar3,rgl_default_font,param_1);
   }
   else {
-    fVar2 = (float)FUN_00ebb4d0(fVar3,*(long *)(this + 0x228),param_1);
+    fVar2 = FUN_00ebb4d0(fVar3,*(rglFont **)(this + 0x228),param_1);
   }
   if (*(int *)(this + 800) == 0) {
     fVar4 = fVar4 - (fVar1 * 0.085) / 0.072;

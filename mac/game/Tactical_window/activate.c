@@ -97,7 +97,7 @@ void FUN_10099d690(long param_1)
     local_e0 = local_d0;
     if (DAT_1038398b8 < DAT_1038398c0) {
       *DAT_1038398b8 = 0xc;
-      FUN_100ab1754(puVar15 + 2,&local_e8);
+      FUN_100ab1754(puVar15 + 2,(long)&local_e8);
       puVar15[0x2c] = local_40;
       *(undefined8 *)(puVar15 + 0x2a) = local_48;
       *(undefined8 *)(puVar15 + 0x28) = local_50;
@@ -223,7 +223,7 @@ LAB_10099d941:
     _free(local_2b0);
   }
   FUN_100ab16ee(&local_f0,"status_background_player");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_f0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_f0);
   lVar9 = FUN_1008d7db0(uVar8);
   if ((undefined8 *)CONCAT44(uStack_e4,local_e8) != &local_d8) {
     _free((undefined8 *)CONCAT44(uStack_e4,local_e8));
@@ -232,7 +232,7 @@ LAB_10099d941:
   *(undefined1 *)(lVar9 + 0x3c9) = 0;
   (**(code **)(**(long **)(param_1 + 0x200) + 0x120))(*(long **)(param_1 + 0x200),0,lVar9);
   FUN_100ab16ee(&local_f0,"status_background_horse");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_f0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_f0);
   lVar9 = FUN_1008d7db0(uVar8);
   if ((undefined8 *)CONCAT44(uStack_e4,local_e8) != &local_d8) {
     _free((undefined8 *)CONCAT44(uStack_e4,local_e8));
@@ -273,7 +273,7 @@ LAB_10099d941:
     _free(local_510);
   }
   FUN_100ab16ee(&local_f0,"status_health_bar");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_f0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_f0);
   *(undefined8 *)(param_1 + 0x298) = uVar8;
   if ((undefined8 *)CONCAT44(uStack_e4,local_e8) != &local_d8) {
     _free((undefined8 *)CONCAT44(uStack_e4,local_e8));
@@ -320,7 +320,7 @@ LAB_10099d941:
   }
   if (iVar5 < 0) {
     FUN_100ab16ee(&local_f0,"status_ammo_ready");
-    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_f0);
+    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_f0);
     uVar8 = FUN_1008d7db0(uVar8);
     *(undefined8 *)(param_1 + 0x250) = uVar8;
     if ((undefined8 *)CONCAT44(uStack_e4,local_e8) != &local_d8) {
@@ -412,7 +412,7 @@ LAB_10099d941:
     (**(code **)(*plVar14 + 0x108))(plVar14,&local_f0);
     fVar20 = *(float *)(plVar14 + 0x5a);
     FUN_100ab16ee(&local_f0,"mp_ui_order_button");
-    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_f0);
+    uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_f0);
     uVar8 = FUN_1008d7db0(uVar8);
     if ((undefined8 *)CONCAT44(uStack_e4,local_e8) != &local_d8) {
       _free((undefined8 *)CONCAT44(uStack_e4,local_e8));

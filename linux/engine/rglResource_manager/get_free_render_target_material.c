@@ -2,7 +2,7 @@
 
 /* rglResource_manager::get_free_render_target_material(int, int, _D3DFORMAT, int) */
 
-void __thiscall
+rglMaterial * __thiscall
 rglResource_manager::get_free_render_target_material
           (rglResource_manager *this,int param_1,int param_2,int param_4,int param_5)
 
@@ -112,6 +112,6 @@ LAB_00e411b0:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
+  return prVar6;
 }
 

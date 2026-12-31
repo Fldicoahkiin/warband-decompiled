@@ -1,25 +1,27 @@
 // hkgpConvexHull::buildFromPlanes(hkVector4f const*, int, hkgpConvexHull::BuildConfig const&)  Windows 0x763930
 
-undefined4 __thiscall FUN_00763930(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
+undefined4 __thiscall FUN_00763930(undefined4 param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
-  undefined4 *puVar1;
-  undefined8 uVar2;
-  float *pfVar3;
-  uint uVar4;
-  LPVOID pvVar5;
+  undefined8 uVar1;
+  float *pfVar2;
+  uint uVar3;
+  LPVOID pvVar4;
+  int iVar5;
   int iVar6;
   undefined4 uVar7;
-  int iVar8;
-  float *pfVar9;
-  float *pfVar10;
-  code *pcVar11;
-  int iVar12;
-  int local_8c;
+  void *pvVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  float *pfVar11;
+  float *pfVar12;
+  code *pcVar13;
+  undefined4 *puVar14;
+  undefined4 *local_8c;
   float *local_88;
-  int local_84;
+  undefined4 *local_84;
   float *local_80;
-  int local_74;
+  undefined4 *local_74;
   int local_6c;
   uint local_68;
   uint local_64;
@@ -43,117 +45,117 @@ undefined4 __thiscall FUN_00763930(undefined4 param_1,int param_2,int param_3,un
   float local_18;
   float local_14;
   
-  pcVar11 = TlsGetValue_exref;
+  pcVar13 = TlsGetValue_exref;
   local_6c = 0;
   local_68 = 0;
   local_64 = 0x80000000;
-  pvVar5 = TlsGetValue(DAT_02dad244);
-  puVar1 = *(undefined4 **)((int)pvVar5 + 4);
-  if (puVar1 < *(undefined4 **)((int)pvVar5 + 0xc)) {
-    *puVar1 = "TtVertexEnumeration";
-    uVar2 = rdtsc();
-    puVar1[1] = (int)uVar2;
-    *(undefined4 **)((int)pvVar5 + 4) = puVar1 + 3;
+  pvVar4 = TlsGetValue(DAT_02dad244);
+  puVar10 = *(undefined4 **)((int)pvVar4 + 4);
+  if (puVar10 < *(undefined4 **)((int)pvVar4 + 0xc)) {
+    *puVar10 = "TtVertexEnumeration";
+    uVar1 = rdtsc();
+    puVar10[1] = (int)uVar1;
+    *(undefined4 **)((int)pvVar4 + 4) = puVar10 + 3;
   }
-  iVar8 = param_3 * 3;
-  if ((int)(local_64 & 0x3fffffff) < iVar8) {
-    iVar12 = (local_64 & 0x3fffffff) * 2;
-    if (iVar12 <= iVar8) {
-      iVar12 = iVar8;
+  iVar6 = param_3 * 3;
+  if ((int)(local_64 & 0x3fffffff) < iVar6) {
+    iVar5 = (local_64 & 0x3fffffff) * 2;
+    if (iVar5 <= iVar6) {
+      iVar5 = iVar6;
     }
-    FUN_00645390(&local_6c,iVar12,0x10);
+    FUN_00645390(&local_6c,iVar5,0x10);
   }
-  local_84 = 0;
+  local_84 = (undefined4 *)0x0;
   if (0 < param_3) {
     local_80 = (float *)(param_2 + 0xc);
     do {
-      iVar8 = local_84 + 1;
+      puVar10 = (undefined4 *)((int)local_84 + 1);
       local_50 = -*local_80;
-      if (iVar8 < param_3) {
-        local_8c = iVar8;
-        pfVar3 = local_80;
+      if ((int)puVar10 < param_3) {
+        local_8c = puVar10;
+        pfVar2 = local_80;
         do {
-          local_88 = pfVar3 + 4;
-          local_74 = local_8c + 1;
+          local_88 = pfVar2 + 4;
+          local_74 = (undefined4 *)((int)local_8c + 1);
           local_4c = -*local_88;
-          if (local_74 < param_3) {
-            pfVar10 = pfVar3 + 7;
-            iVar12 = local_74;
+          if ((int)local_74 < param_3) {
+            pfVar12 = pfVar2 + 7;
+            puVar14 = local_74;
             do {
               local_40 = local_80[-3];
-              local_3c = pfVar3[1];
-              local_38 = pfVar10[-2];
+              local_3c = pfVar2[1];
+              local_38 = pfVar12[-2];
               local_34 = 0.0;
               local_30 = local_80[-2];
-              local_2c = pfVar3[2];
-              local_28 = pfVar10[-1];
+              local_2c = pfVar2[2];
+              local_28 = pfVar12[-1];
               local_24 = 0.0;
               local_20 = local_80[-1];
-              local_1c = pfVar3[3];
-              local_18 = *pfVar10;
+              local_1c = pfVar2[3];
+              local_18 = *pfVar12;
               local_14 = 0.0;
-              local_48 = -pfVar10[1];
+              local_48 = -pfVar12[1];
               iVar6 = FUN_0064e6d0(0x34000000);
               if (iVar6 == 0) {
-                iVar6 = 0;
-                pfVar9 = (float *)(param_2 + 8);
+                puVar9 = (undefined4 *)0x0;
+                pfVar11 = (float *)(param_2 + 8);
                 local_60 = local_50 * local_40 + local_4c * local_30 + local_48 * local_20;
                 local_5c = local_1c * local_48 + local_2c * local_4c + local_50 * local_3c;
                 local_58 = local_18 * local_48 + local_28 * local_4c + local_50 * local_38;
                 local_54 = local_48 * local_14 + local_4c * local_24 + local_50 * local_34;
                 do {
-                  if ((((iVar6 != local_84) && (iVar6 != local_8c)) && (iVar6 != iVar12)) &&
+                  if ((((puVar9 != local_84) && (puVar9 != local_8c)) && (puVar9 != puVar14)) &&
                      (1.1920929e-07 <
-                      *pfVar9 * local_58 + pfVar9[-2] * local_60 + pfVar9[-1] * local_5c + pfVar9[1]
-                     )) goto LAB_00763bfb;
-                  iVar6 = iVar6 + 1;
-                  pfVar9 = pfVar9 + 4;
-                } while (iVar6 < param_3);
+                      *pfVar11 * local_58 + pfVar11[-2] * local_60 + pfVar11[-1] * local_5c +
+                      pfVar11[1])) goto LAB_00763bfb;
+                  puVar9 = (undefined4 *)((int)puVar9 + 1);
+                  pfVar11 = pfVar11 + 4;
+                } while ((int)puVar9 < param_3);
                 if (local_68 == (local_64 & 0x3fffffff)) {
                   FUN_00645410(&local_6c,0x10);
                 }
-                pfVar9 = (float *)(local_68 * 0x10 + local_6c);
+                pfVar11 = (float *)(local_68 * 0x10 + local_6c);
                 local_68 = local_68 + 1;
-                *pfVar9 = local_60;
-                pfVar9[1] = local_5c;
-                pfVar9[2] = local_58;
-                pfVar9[3] = local_54;
+                *pfVar11 = local_60;
+                pfVar11[1] = local_5c;
+                pfVar11[2] = local_58;
+                pfVar11[3] = local_54;
               }
 LAB_00763bfb:
-              iVar12 = iVar12 + 1;
-              pfVar10 = pfVar10 + 4;
-            } while (iVar12 < param_3);
+              puVar14 = (undefined4 *)((int)puVar14 + 1);
+              pfVar12 = pfVar12 + 4;
+            } while ((int)puVar14 < param_3);
           }
           local_8c = local_74;
-          pfVar3 = local_88;
-        } while (local_74 < param_3);
-        pcVar11 = TlsGetValue_exref;
+          pfVar2 = local_88;
+        } while ((int)local_74 < param_3);
+        pcVar13 = TlsGetValue_exref;
       }
       local_80 = local_80 + 4;
-      local_84 = iVar8;
-    } while (iVar8 < param_3);
+      local_84 = puVar10;
+    } while ((int)puVar10 < param_3);
   }
-  iVar8 = (*pcVar11)(DAT_02dad244);
-  uVar4 = local_68;
-  puVar1 = *(undefined4 **)(iVar8 + 4);
-  if (puVar1 < *(undefined4 **)(iVar8 + 0xc)) {
-    *puVar1 = &DAT_0083b1d0;
-    uVar2 = rdtsc();
-    puVar1[1] = (int)uVar2;
-    *(undefined4 **)(iVar8 + 4) = puVar1 + 3;
+  iVar6 = (*pcVar13)(DAT_02dad244);
+  uVar3 = local_68;
+  puVar10 = *(undefined4 **)(iVar6 + 4);
+  if (puVar10 < *(undefined4 **)(iVar6 + 0xc)) {
+    *puVar10 = &DAT_0083b1d0;
+    uVar1 = rdtsc();
+    puVar10[1] = (int)uVar1;
+    *(undefined4 **)(iVar6 + 4) = puVar10 + 3;
   }
   if (local_6c < 4) {
     if (-1 < (int)local_68) {
-      (*pcVar11)(DAT_02dad240);
-      FUN_00645b20(local_74,uVar4 << 4,0x18);
+      pvVar8 = (void *)(*pcVar13)(DAT_02dad240);
+      FUN_00645b20(pvVar8,local_74,uVar3 << 4,0x18);
     }
     return 0xffffffff;
   }
-  uVar7 = FUN_00763670(param_1,local_6c,param_4);
-  uVar4 = local_68;
+  uVar7 = FUN_00763670(local_74,param_1,local_6c,param_4);
+  uVar3 = local_68;
   if (-1 < (int)local_68) {
-    (*pcVar11)(DAT_02dad240);
-    FUN_00645b20(local_74,uVar4 << 4,0x18);
+    pvVar8 = (void *)(*pcVar13)(DAT_02dad240);
+    FUN_00645b20(pvVar8,local_74,uVar3 << 4,0x18);
   }
   return uVar7;
 }

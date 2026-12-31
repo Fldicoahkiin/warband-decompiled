@@ -16,7 +16,7 @@ void __thiscall Combat_message::display_message(Combat_message *this)
   
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
   uVar1 = *(uint *)(this + 8);
-  generate_message_string();
+  generate_message_string(local_2e8,this);
   if ((0 < local_2d4) && (basic_game[0x81d0] != '\0')) {
     if ((basic_game._32304_4_ == 1) ||
        ((-1 < *(int *)(this + 4) && (*(int *)(this + 4) == *(int *)(cur_mission + 0xd0))))) {

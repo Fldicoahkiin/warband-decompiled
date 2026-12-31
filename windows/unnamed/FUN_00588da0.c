@@ -14,7 +14,7 @@ int FUN_00588da0(void)
   iVar3 = DAT_008b82a0;
   uVar2 = *(uint *)(DAT_008b82a0 + 0x6cc);
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar2) {
-    FUN_00455da0("Hash vector failed at index %d",uVar2);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar2);
   }
   iVar1 = DAT_008b82a0;
   uVar2 = FUN_004a1f70(uVar2);

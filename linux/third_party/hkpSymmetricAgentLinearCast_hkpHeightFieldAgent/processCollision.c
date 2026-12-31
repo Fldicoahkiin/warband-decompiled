@@ -36,8 +36,10 @@ hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision
   float fVar25;
   ushort uVar26;
   uint uVar27;
+  float *extraout_RAX;
   long lVar28;
   float *pfVar29;
+  float *extraout_RAX_00;
   float *pfVar30;
   float *pfVar31;
   long lVar32;
@@ -93,7 +95,8 @@ hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision
   local_e0 = *(float **)(phVar37 + 0x18);
   if ((*(int *)(phVar37 + 0x10) < (int)uVar27) ||
      (*(ulong *)(phVar37 + 0x20) < (ulong)((long)local_e0 + lVar35))) {
-    local_e0 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar37,uVar27);
+    hkLifoAllocator::allocateFromNewSlab(phVar37,uVar27);
+    local_e0 = extraout_RAX;
   }
   else {
     *(long *)(phVar37 + 0x18) = (long)local_e0 + lVar35;
@@ -121,7 +124,8 @@ hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision
   local_c8 = *(float **)(phVar37 + 0x18);
   if ((*(int *)(phVar37 + 0x10) < (int)uVar27) ||
      (*(ulong *)(phVar37 + 0x20) < (ulong)((long)local_c8 + lVar35))) {
-    local_c8 = (float *)hkLifoAllocator::allocateFromNewSlab(phVar37,uVar27);
+    hkLifoAllocator::allocateFromNewSlab(phVar37,uVar27);
+    local_c8 = extraout_RAX_00;
   }
   else {
     *(long *)(phVar37 + 0x18) = (long)local_c8 + lVar35;

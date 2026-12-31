@@ -3,12 +3,12 @@
 /* WARNING: Removing unreachable block (ram,0x013b95ba) */
 /* hkgpConvexHull::build(hkStridedVertices const&, hkgpConvexHull::BuildConfig const&) */
 
-ulong __thiscall
+undefined4 __thiscall
 hkgpConvexHull::build(hkgpConvexHull *this,hkStridedVertices *param_1,BuildConfig *param_2)
 
 {
   int iVar1;
-  ulong uVar2;
+  undefined4 uVar2;
   long lVar3;
   hkVector4f *phVar4;
   int iVar5;
@@ -62,7 +62,6 @@ LAB_013b9514:
   if (-1 < local_2c) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_38,local_2c << 4);
-    uVar2 = uVar2 & 0xffffffff;
   }
   return uVar2;
 }

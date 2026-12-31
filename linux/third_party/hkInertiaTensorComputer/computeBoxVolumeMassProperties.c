@@ -3,10 +3,12 @@
 /* hkInertiaTensorComputer::computeBoxVolumeMassProperties(hkVector4f const&, float,
    hkMassProperties&) */
 
-void hkInertiaTensorComputer::computeBoxVolumeMassProperties
-               (hkVector4f *param_1,float param_2,hkMassProperties *param_3)
+undefined4
+hkInertiaTensorComputer::computeBoxVolumeMassProperties
+          (hkVector4f *param_1,float param_2,hkMassProperties *param_3)
 
 {
+  undefined4 uVar1;
   float local_18 [4];
   
   *(undefined8 *)(param_3 + 0x10) = 0;
@@ -16,8 +18,8 @@ void hkInertiaTensorComputer::computeBoxVolumeMassProperties
   local_18[1] = 0.0;
   local_18[2] = 0.0;
   local_18[3] = 0.0;
-  computeBoxVolumeMassPropertiesDiagonalized
-            (param_1,param_2,(hkVector4f *)local_18,(float *)param_3);
+  uVar1 = computeBoxVolumeMassPropertiesDiagonalized
+                    (param_1,param_2,(hkVector4f *)local_18,(float *)param_3);
   *(float *)(param_3 + 0x20) = local_18[0] * (float)0x3f800000;
   *(float *)(param_3 + 0x24) = local_18[1] * (float)0;
   *(float *)(param_3 + 0x28) = local_18[2] * (float)0;
@@ -30,6 +32,6 @@ void hkInertiaTensorComputer::computeBoxVolumeMassProperties
   *(float *)(param_3 + 0x44) = local_18[1] * (float)0;
   *(float *)(param_3 + 0x48) = local_18[2] * (float)0x3f800000;
   *(float *)(param_3 + 0x4c) = local_18[3] * (float)0;
-  return;
+  return uVar1;
 }
 

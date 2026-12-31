@@ -1,6 +1,6 @@
 // FUN_0047efc0  Windows 0x47efc0
 
-void FUN_0047efc0(undefined4 param_1)
+undefined4 FUN_0047efc0(undefined4 param_1)
 
 {
   int unaff_ESI;
@@ -18,6 +18,6 @@ void FUN_0047efc0(undefined4 param_1)
   }
   FUN_0047ecf0(unaff_EDI,local_120);
   FUN_00452ed0();
-  return;
+  return unaff_EDI;
 }
 

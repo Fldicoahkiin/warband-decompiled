@@ -17,6 +17,7 @@ hkDataWorldDict::ObjectTracker::removeClassContent(ObjectTracker *this,hkDataCla
   int iVar7;
   uint uVar8;
   ulong uVar9;
+  long extraout_RAX;
   Dummy *pDVar10;
   long *plVar11;
   char *pcVar12;
@@ -71,7 +72,8 @@ hkDataWorldDict::ObjectTracker::removeClassContent(ObjectTracker *this,hkDataCla
     this_01 = *(hkLifoAllocator **)*in_FS_OFFSET;
     local_258 = *(long *)(this_01 + 0x18);
     if ((*(int *)(this_01 + 0x10) < 0x1000) || (*(ulong *)(this_01 + 0x20) < local_258 + 0x1000U)) {
-      local_258 = hkLifoAllocator::allocateFromNewSlab(this_01,0x1000);
+      hkLifoAllocator::allocateFromNewSlab(this_01,0x1000);
+      local_258 = extraout_RAX;
     }
     else {
       *(ulong *)(this_01 + 0x18) = local_258 + 0x1000U;

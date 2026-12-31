@@ -149,9 +149,9 @@ LAB_00f5dabf:
                     /* try { // try from 00f5db40 to 00f5db44 has its CatchHandler @ 00f5df5a */
   rglString::rglString(local_208,"_");
                     /* try { // try from 00f5db5d to 00f5db61 has its CatchHandler @ 00f5df7c */
-  rglString::operator+((rglString *)&local_168,(rglString *)(plVar3 + 99));
+  rglString::operator+(&local_168,(rglString *)(plVar3 + 99),local_208);
                     /* try { // try from 00f5db77 to 00f5db7b has its CatchHandler @ 00f5df81 */
-  rglString::operator+((rglString *)&local_c8,(rglString *)&local_168);
+  rglString::operator+(&local_c8,(rglString *)&local_168,local_2a8);
                     /* try { // try from 00f5db87 to 00f5db8b has its CatchHandler @ 00f5dfb4 */
   FUN_00ebb570(prVar6,&local_c8);
   rglString::~rglString((rglString *)&local_c8);

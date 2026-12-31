@@ -1,16 +1,19 @@
 // FUN_00405f30  Windows 0x405f30
 
-void FUN_00405f30(int *param_1)
+int * FUN_00405f30(int *param_1)
 
 {
   char cVar1;
+  int *piVar2;
+  int *piVar3;
   
-  param_1 = (int *)*param_1;
-  cVar1 = *(char *)((int)param_1 + 0x2d);
-  while (cVar1 == '\0') {
-    param_1 = (int *)*param_1;
-    cVar1 = *(char *)((int)param_1 + 0x2d);
+  cVar1 = *(char *)(*param_1 + 0x2d);
+  piVar2 = (int *)*param_1;
+  while (piVar3 = piVar2, cVar1 == '\0') {
+    piVar2 = (int *)*piVar3;
+    cVar1 = *(char *)((int)piVar2 + 0x2d);
+    param_1 = piVar3;
   }
-  return;
+  return param_1;
 }
 

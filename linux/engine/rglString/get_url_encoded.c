@@ -2,17 +2,15 @@
 
 /* rglString::get_url_encoded(bool const&) const */
 
-bool * rglString::get_url_encoded(bool *param_1)
+void * rglString::get_url_encoded(void *result,rglString *this,bool *param_3)
 
 {
   byte bVar1;
   byte *pbVar2;
-  char *in_RDX;
   byte *pbVar3;
   byte *pbVar4;
   byte *pbVar5;
   byte *pbVar6;
-  rglString *in_RSI;
   byte *pbVar7;
   long in_FS_OFFSET;
   rglString arStack_e8 [8];
@@ -22,8 +20,8 @@ bool * rglString::get_url_encoded(bool *param_1)
   long local_30;
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  if (*(int *)(in_RSI + 0x14) < 1) {
-    rglString((rglString *)param_1,in_RSI);
+  if (*(int *)(this + 0x14) < 1) {
+    rglString(result,this);
     goto LAB_00dedd08;
   }
   abStack_50[8] = 0x30;
@@ -34,7 +32,7 @@ bool * rglString::get_url_encoded(bool *param_1)
   abStack_50[0xd] = 0x35;
   abStack_50[0xe] = 0x36;
   abStack_50[0xf] = 0x37;
-  pbVar5 = *(byte **)(in_RSI + 8);
+  pbVar5 = *(byte **)(this + 8);
   abStack_50[0x10] = 0x38;
   abStack_50[0x11] = 0x39;
   abStack_50[0x12] = 0x41;
@@ -44,10 +42,10 @@ bool * rglString::get_url_encoded(bool *param_1)
   abStack_50[0x16] = 0x45;
   abStack_50[0x17] = 0x46;
   abStack_50[0x18] = 0;
-  pbVar2 = operator_new__((long)(*(int *)(in_RSI + 0x14) * 3));
-  pbVar7 = pbVar5 + *(int *)(in_RSI + 0x14);
+  pbVar2 = operator_new__((long)(*(int *)(this + 0x14) * 3));
+  pbVar7 = pbVar5 + *(int *)(this + 0x14);
   pbVar3 = pbVar2;
-  if (*in_RDX == '\0') {
+  if (*param_3 == false) {
 LAB_00dedc78:
     pbVar4 = pbVar3;
     if (pbVar5 < pbVar7) {
@@ -85,7 +83,7 @@ LAB_00dedcd3:
   *pbVar3 = 0;
   rglString(arStack_e8,(char *)pbVar2);
   operator_delete__(pbVar2);
-  rglString((rglString *)param_1,arStack_e8);
+  rglString(result,arStack_e8);
   if (local_e0 != local_d0) {
     free(local_e0);
   }
@@ -94,6 +92,6 @@ LAB_00dedd08:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return param_1;
+  return result;
 }
 

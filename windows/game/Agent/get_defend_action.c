@@ -1,6 +1,6 @@
 // Agent::get_defend_action(int const&, int&, int&) const  Windows 0x4a8890
 
-void __thiscall FUN_004a8890(int param_1,uint *param_2,undefined4 *param_3,undefined4 *param_4)
+void __thiscall FUN_004a8890(void *param_1,uint *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -9,32 +9,32 @@ void __thiscall FUN_004a8890(int param_1,uint *param_2,undefined4 *param_3,undef
   uint uVar4;
   uint uVar5;
   int iVar6;
-  undefined4 local_8;
+  int local_8;
   int local_4;
   
   *param_3 = 0xffffffff;
   *param_4 = 0xffffffff;
-  iVar1 = *(int *)(param_1 + 0x830);
+  iVar1 = *(int *)((int)param_1 + 0x830);
   uVar5 = 0;
   local_8 = 0;
   piVar3 = (int *)0x0;
-  if ((-1 < iVar1) && (-1 < *(int *)(param_1 + 0x7d4 + iVar1 * 8))) {
-    piVar3 = (int *)(param_1 + 0x7d4 + iVar1 * 8);
+  if ((-1 < iVar1) && (-1 < *(int *)((int)param_1 + iVar1 * 8 + 0x7d4))) {
+    piVar3 = (int *)((int)param_1 + iVar1 * 8 + 0x7d4);
   }
   iVar6 = -1;
   if (piVar3 != (int *)0x0) {
     iVar6 = *piVar3;
     local_4 = piVar3[1];
-    if (((-1 < iVar6) && (*(int *)(param_1 + 0x844 + iVar1 * 4) != 0)) &&
+    if (((-1 < iVar6) && (*(int *)((int)param_1 + iVar1 * 4 + 0x844) != 0)) &&
        ((*(uint *)(iVar6 * 0xc38 + 0xbd0 + DAT_008b8554) & 0x20000000) != 0)) {
       iVar6 = iVar6 + 1;
     }
     if (iVar6 != -1) {
-      local_8 = *(undefined4 *)(iVar6 * 0xc38 + 0xbd8 + DAT_008b8554);
+      local_8 = *(int *)(iVar6 * 0xc38 + 0xbd8 + DAT_008b8554);
       uVar5 = *(uint *)(iVar6 * 0xc38 + 0xbdc + DAT_008b8554);
     }
   }
-  piVar3 = (int *)FUN_004a38d0(&local_8,1);
+  piVar3 = (int *)FUN_004a38d0(param_1,&local_8,1);
   if (0 < *piVar3) {
     *param_3 = 0x13f;
     *param_4 = 0x140;

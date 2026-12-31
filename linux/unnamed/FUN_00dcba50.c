@@ -3,9 +3,9 @@
 /* WARNING: Removing unreachable block (ram,0x00dcba65) */
 /* WARNING: Removing unreachable block (ram,0x00dcba6f) */
 
-void FUN_00dcba50(void)
+undefined4 FUN_00dcba50(void)
 
 {
-  return;
+  return 7;
 }
 

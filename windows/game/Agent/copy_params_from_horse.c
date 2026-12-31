@@ -4,7 +4,7 @@ void __fastcall FUN_004a9ad0(int param_1)
 
 {
   int iVar1;
-  undefined1 local_20 [8];
+  undefined4 local_20 [2];
   float local_18;
   
   iVar1 = (*(uint *)(param_1 + 0x114) & 0xf) * 0x6200 +
@@ -45,7 +45,7 @@ void __fastcall FUN_004a9ad0(int param_1)
   *(undefined4 *)(param_1 + 0x2b4) = *(undefined4 *)(iVar1 + 0x2b4);
   *(undefined4 *)(param_1 + 0x2b8) = *(undefined4 *)(iVar1 + 0x2b8);
   if (*(int *)(param_1 + 0x6b0) != 0) {
-    FUN_004265c0(local_20,iVar1 + 0x40);
+    FUN_004265c0(local_20,(undefined4 *)(iVar1 + 0x40));
     local_18 = local_18 + 2.6;
     iVar1 = FUN_0073d1d0();
     iVar1 = iVar1 + 0xa0;

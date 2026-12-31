@@ -5,11 +5,13 @@
    
    Library: Visual Studio 2008 Release */
 
-void __invalid_parameter(wchar_t *param_1,wchar_t *param_2,wchar_t *param_3,uint param_4,
-                        uintptr_t param_5)
+undefined4
+__invalid_parameter(wchar_t *param_1,wchar_t *param_2,wchar_t *param_3,uint param_4,
+                   uintptr_t param_5)
 
 {
   code *UNRECOVERED_JUMPTABLE;
+  undefined4 uVar1;
   
   UNRECOVERED_JUMPTABLE = (code *)__decode_pointer(DAT_02dabfc0);
   if (UNRECOVERED_JUMPTABLE == (code *)0x0) {
@@ -19,7 +21,7 @@ void __invalid_parameter(wchar_t *param_1,wchar_t *param_2,wchar_t *param_3,uint
   }
                     /* WARNING: Could not recover jumptable at 0x0062dcbe. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)();
-  return;
+  uVar1 = (*UNRECOVERED_JUMPTABLE)();
+  return uVar1;
 }
 

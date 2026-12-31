@@ -8,7 +8,7 @@ void __thiscall FUN_00549480(int param_1,int param_2,int param_3)
   uint uVar3;
   int iVar4;
   
-  uVar3 = FUN_00475010();
+  uVar3 = FUN_00475010((int *)(param_1 + 0xc75c));
   if ((int)uVar3 < *(int *)(param_1 + 0xc75c)) {
     do {
       iVar4 = (uVar3 & 0xf) * 0x298;
@@ -16,7 +16,8 @@ void __thiscall FUN_00549480(int param_1,int param_2,int param_3)
       iVar1 = *(int *)(*(int *)(param_1 + 0xc778) + iVar2);
       if ((*(int *)(iVar1 + 0x1ac + iVar4) == 2) && (*(int *)(iVar1 + iVar4 + 0x1b0) == param_2)) {
         *(int *)(*(int *)(*(int *)(param_1 + 0xc778) + iVar2) + 0x1b0 + iVar4) = param_3;
-        FUN_00452fb0(param_3 * 0xf0 + DAT_008b8560);
+        FUN_00452fb0((void *)(*(int *)(*(int *)(param_1 + 0xc778) + iVar2) + 0x1b4 + iVar4),
+                     (undefined4 *)(param_3 * 0xf0 + DAT_008b8560));
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0xc778) + iVar2) + 0x1ac + iVar4) = 0;
       }
       iVar1 = *(int *)(param_1 + 0xc75c);

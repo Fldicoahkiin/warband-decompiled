@@ -1,6 +1,6 @@
 // FUN_004fd060  Windows 0x4fd060
 
-undefined4 __thiscall FUN_004fd060(int param_1,undefined4 param_2,int *param_3)
+undefined4 * __thiscall FUN_004fd060(int param_1,undefined4 *param_2,int *param_3)
 
 {
   uint *puVar1;
@@ -9,7 +9,7 @@ undefined4 __thiscall FUN_004fd060(int param_1,undefined4 param_2,int *param_3)
   undefined8 uVar4;
   int iStack0000000c;
   
-  FUN_00452e40();
+  FUN_00452e40(param_2);
   uVar4 = __allshl();
   iVar3 = 0;
   iStack0000000c = -1;
@@ -33,7 +33,7 @@ undefined4 __thiscall FUN_004fd060(int param_1,undefined4 param_2,int *param_3)
   if (iStack0000000c == -1) {
     return param_2;
   }
-  FUN_00452fb0(iStack0000000c * 0x98 + 0x250 + param_1);
+  FUN_00452fb0(param_2,(undefined4 *)(iStack0000000c * 0x98 + 0x250 + param_1));
   return param_2;
 }
 

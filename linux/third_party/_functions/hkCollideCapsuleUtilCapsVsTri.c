@@ -20,10 +20,10 @@ void hkCollideCapsuleUtilCapsVsTri
   undefined4 uVar8;
   bool bVar9;
   undefined1 auVar10 [16];
-  uint uVar11;
-  long lVar12;
-  float *pfVar13;
-  ulong uVar14;
+  byte bVar11;
+  uint uVar12;
+  long lVar13;
+  float *pfVar14;
   int iVar15;
   float fVar16;
   float fVar17;
@@ -195,17 +195,17 @@ void hkCollideCapsuleUtilCapsVsTri
   fStack_d0 = *(float *)(param_1 + 0x18) - fVar36;
   fStack_cc = *(float *)(param_1 + 0x1c) - fVar37;
   while( true ) {
-    lVar12 = (long)iVar15;
-    pfVar13 = local_e8 + lVar12 * 4;
-    fVar18 = *pfVar13;
-    fVar34 = local_e8[lVar12 * 4 + 1];
-    fVar36 = local_e8[lVar12 * 4 + 2];
-    *pfVar13 = fVar18 * auVar63._4_4_ + fVar34 * auVar63._8_4_ + fVar36 * auVar63._0_4_ +
+    lVar13 = (long)iVar15;
+    pfVar14 = local_e8 + lVar13 * 4;
+    fVar18 = *pfVar14;
+    fVar34 = local_e8[lVar13 * 4 + 1];
+    fVar36 = local_e8[lVar13 * 4 + 2];
+    *pfVar14 = fVar18 * auVar63._4_4_ + fVar34 * auVar63._8_4_ + fVar36 * auVar63._0_4_ +
                (0.0 - fVar38) * fVar17;
-    local_e8[lVar12 * 4 + 1] = fVar18 * fVar55 + fVar34 * fVar57 + fVar36 * fStack_a4 + 0.0;
-    local_e8[lVar12 * 4 + 2] =
+    local_e8[lVar13 * 4 + 1] = fVar18 * fVar55 + fVar34 * fVar57 + fVar36 * fStack_a4 + 0.0;
+    local_e8[lVar13 * 4 + 2] =
          fVar18 * register0x00001244 + fVar34 * register0x00001248 + fVar36 * fVar84 + 0.0;
-    local_e8[lVar12 * 4 + 3] = fVar18 * fVar50 + fVar34 * fVar51 + fVar36 * fVar52 + 0.0;
+    local_e8[lVar13 * 4 + 3] = fVar18 * fVar50 + fVar34 * fVar51 + fVar36 * fVar52 + 0.0;
     if (iVar15 != 1) break;
     iVar15 = 0;
   }
@@ -250,8 +250,8 @@ void hkCollideCapsuleUtilCapsVsTri
   auVar25._4_4_ = -(uint)(fStack_d4 < fVar34 && local_e8[1] < fVar34);
   auVar25._8_4_ = -(uint)(fStack_d0 < fVar36 && local_e8[2] < fVar36);
   auVar25._12_4_ = -(uint)(fStack_cc < fVar38 && local_e8[3] < fVar38);
-  uVar11 = movmskps(0xffff8000,auVar25);
-  if ((uVar11 & 8) == 0 && iVar15 == 0) {
+  uVar12 = movmskps(0xffff8000,auVar25);
+  if ((uVar12 & 8) == 0 && iVar15 == 0) {
     auVar40._4_4_ = -(uint)(local_e8[1] < 0.0);
     auVar40._0_4_ = -(uint)(local_e8[0] < 0.0);
     auVar40._8_4_ = -(uint)(local_e8[2] < 0.0);
@@ -284,8 +284,8 @@ void hkCollideCapsuleUtilCapsVsTri
       auVar77._12_4_ =
            -(uint)(auVar66._12_4_ * ((float)0x40000000 - auVar66._12_4_ * auVar81._12_4_) *
                    local_e8[3] * auVar64._12_4_ + local_e8[3] < 0.0);
-      uVar11 = movmskps(0x1445b90,auVar77);
-      if ((uVar11 & 7) == 7) {
+      uVar12 = movmskps(0x1445b90,auVar77);
+      if ((uVar12 & 7) == 7) {
         *(undefined4 *)(param_8 + 0x30) = uVar3;
         *(undefined4 *)(param_8 + 0x34) = uVar4;
         *(undefined4 *)(param_8 + 0x38) = uVar5;
@@ -408,12 +408,12 @@ void hkCollideCapsuleUtilCapsVsTri
           auVar73._8_4_ = (local_e8[0] * fVar58 + auVar64._12_4_ * local_e8[3]) * (0.0 - fVar33);
           auVar73._12_4_ = (local_e8[0] * fVar59 + auVar64._12_4_ * local_e8[3]) * (0.0 - fVar54);
           if ((-0.0001 < auVar73._0_4_) && (auVar73._0_4_ < 1.0001)) {
-            uVar11 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
+            uVar12 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar46 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar47 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar48 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
-            fVar55 = (float)((uint)auVar64._12_4_ ^ uVar11) * local_c8 +
-                     (0.0 - (float)((uint)fVar55 ^ uVar11)) * fVar50;
+            fVar55 = (float)((uint)auVar64._12_4_ ^ uVar12) * local_c8 +
+                     (0.0 - (float)((uint)fVar55 ^ uVar12)) * fVar50;
             fVar56 = (float)((uint)auVar64._12_4_ ^ uVar46) * auVar63._8_4_ +
                      (0.0 - (float)((uint)fVar56 ^ uVar46)) * fVar51;
             fVar58 = (float)((uint)auVar64._12_4_ ^ uVar47) * auVar63._0_4_ +
@@ -534,12 +534,12 @@ void hkCollideCapsuleUtilCapsVsTri
           auVar75._8_4_ = (local_e8[1] * fVar33 + auVar64._12_4_ * local_e8[3]) * (0.0 - fVar58);
           auVar75._12_4_ = (local_e8[1] * fVar54 + auVar64._12_4_ * local_e8[3]) * (0.0 - fVar59);
           if ((-0.0001 < auVar75._0_4_) && (auVar75._0_4_ < 1.0001)) {
-            uVar11 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
+            uVar12 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar46 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar47 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar48 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
-            fVar55 = (float)((uint)auVar64._12_4_ ^ uVar11) * fStack_c4 +
-                     (0.0 - (float)((uint)fVar35 ^ uVar11)) * fVar50;
+            fVar55 = (float)((uint)auVar64._12_4_ ^ uVar12) * fStack_c4 +
+                     (0.0 - (float)((uint)fVar35 ^ uVar12)) * fVar50;
             fVar56 = (float)((uint)auVar64._12_4_ ^ uVar46) * fVar57 +
                      (0.0 - (float)((uint)fVar16 ^ uVar46)) * fVar51;
             fVar33 = (float)((uint)auVar64._12_4_ ^ uVar47) * fStack_a4 +
@@ -644,12 +644,12 @@ void hkCollideCapsuleUtilCapsVsTri
         if (auVar29._0_4_ < (fVar18 + fVar17) * (fVar18 + fVar17)) {
           fVar18 = (local_e8[2] * auVar64._8_4_ + local_e8[3] * auVar64._12_4_) * (0.0 - fVar57);
           if ((-0.0001 < fVar18) && (fVar18 < 1.0001)) {
-            uVar11 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
+            uVar12 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar46 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar47 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
             uVar48 = -(uint)(auVar64._12_4_ < 0.0) & 0x80000000;
-            fVar54 = (float)((uint)auVar64._12_4_ ^ uVar11) * fStack_c0 +
-                     (0.0 - (float)((uint)auVar64._8_4_ ^ uVar11)) * fVar50;
+            fVar54 = (float)((uint)auVar64._12_4_ ^ uVar12) * fStack_c0 +
+                     (0.0 - (float)((uint)auVar64._8_4_ ^ uVar12)) * fVar50;
             fVar55 = (float)((uint)auVar64._12_4_ ^ uVar46) * register0x00001248 +
                      (0.0 - (float)((uint)auVar64._8_4_ ^ uVar46)) * fVar51;
             fVar56 = (float)((uint)auVar64._12_4_ ^ uVar47) * fVar84 +
@@ -749,14 +749,14 @@ void hkCollideCapsuleUtilCapsVsTri
         return;
       }
     }
-    uVar11 = local_118[1] | local_118[0];
+    uVar12 = local_118[1] | local_118[0];
     local_108 = *(float *)(param_1 + 0x10) - *(float *)param_1;
     fStack_104 = *(float *)(param_1 + 0x14) - *(float *)(param_1 + 4);
     fStack_100 = *(float *)(param_1 + 0x18) - *(float *)(param_1 + 8);
     fStack_fc = *(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0xc);
     fStack_bc = fVar50;
     local_a8 = auVar63._0_4_;
-    if ((uVar11 & 7) == 7) {
+    if ((uVar12 & 7) == 7) {
       iVar15 = 0;
       goto LAB_011fc963;
     }
@@ -769,13 +769,13 @@ void hkCollideCapsuleUtilCapsVsTri
         fStack_f4 = *(float *)(param_3 + 0x24) - *(float *)(param_3 + 0x14);
         fStack_f0 = *(float *)(param_3 + 0x28) - *(float *)(param_3 + 0x18);
         fStack_ec = *(float *)(param_3 + 0x2c) - *(float *)(param_3 + 0x1c);
-        uVar11 = hkLineSegmentUtil::closestLineSegLineSeg
+        uVar12 = hkLineSegmentUtil::closestLineSegLineSeg
                            (param_1,(hkVector4f *)&local_108,param_3 + 0x10,(hkVector4f *)&local_f8,
                             (ClosestLineSegLineSegResult *)&local_88);
         if (param_9 != (hkpFeatureOutput *)0x0) {
           phVar1 = param_9 + (long)iVar15 * 8;
           *(undefined2 *)(phVar1 + 2) = 1;
-          if ((uVar11 & 0xc) == 0) {
+          if ((uVar12 & 0xc) == 0) {
             *phVar1 = (hkpFeatureOutput)0x2;
             *(undefined2 *)(phVar1 + 4) = 2;
           }
@@ -785,12 +785,12 @@ void hkCollideCapsuleUtilCapsVsTri
         }
         if (local_68 < (*(float *)(param_8 + 0x1c) + fVar17) * (*(float *)(param_8 + 0x1c) + fVar17)
            ) {
-          if ((uVar11 >> iVar15 & 1) == 0) {
+          if ((uVar12 >> iVar15 & 1) == 0) {
 LAB_011fc416:
             fVar18 = (float)local_78._0_4_;
             fVar34 = (float)local_78._4_4_;
             fVar36 = fStack_70;
-            if (uVar11 == 0) {
+            if (uVar12 == 0) {
               auVar19._0_4_ = fStack_f4 * local_108 - fStack_104 * local_f8;
               auVar19._4_4_ = fStack_f0 * fStack_104 - fStack_100 * fStack_f4;
               auVar19._8_4_ = local_f8 * fStack_100 - local_108 * fStack_f0;
@@ -874,16 +874,16 @@ LAB_011fc416:
             fVar38 = fVar36 + fVar34 + fVar18;
             fVar57 = fVar36 + fVar34 + fVar18;
             fVar36 = fVar36 + fVar34 + fVar18;
-            uVar11 = (uint)fVar37 & 0x80000000;
+            uVar12 = (uint)fVar37 & 0x80000000;
             uVar46 = (uint)fVar38 & 0x80000000;
             uVar47 = (uint)fVar57 & 0x80000000;
             uVar48 = (uint)fVar36 & 0x80000000;
-            fVar35 = (float)((uint)fVar35 ^ uVar11);
+            fVar35 = (float)((uint)fVar35 ^ uVar12);
             fVar16 = (float)((uint)fVar16 ^ uVar46);
             fVar33 = (float)((uint)fVar33 ^ uVar47);
             fVar36 = (float)(uVar48 ^ (uint)fVar36);
             *(float *)param_8 =
-                 (param_4 - (float)(uVar11 ^ (uint)fVar37)) * fVar35 + (float)local_88;
+                 (param_4 - (float)(uVar12 ^ (uint)fVar37)) * fVar35 + (float)local_88;
             *(float *)(param_8 + 4) =
                  (param_4 - (float)(uVar46 ^ (uint)fVar38)) * fVar16 + local_88._4_4_;
             *(float *)(param_8 + 8) =
@@ -911,21 +911,21 @@ LAB_011fc509:
             goto LAB_011fc529;
           }
         }
-        lVar12 = (long)iVar15;
+        lVar13 = (long)iVar15;
         do {
-          if ((local_118[lVar12] & 2) == 0) {
+          if ((local_118[lVar13] & 2) == 0) {
 LAB_011fc771:
             local_f8 = *(float *)param_3 - *(float *)(param_3 + 0x20);
             fStack_f4 = *(float *)(param_3 + 4) - *(float *)(param_3 + 0x24);
             fStack_f0 = *(float *)(param_3 + 8) - *(float *)(param_3 + 0x28);
             fStack_ec = *(float *)(param_3 + 0xc) - *(float *)(param_3 + 0x2c);
-            uVar11 = hkLineSegmentUtil::closestLineSegLineSeg
+            uVar12 = hkLineSegmentUtil::closestLineSegLineSeg
                                (param_1,(hkVector4f *)&local_108,param_3 + 0x20,
                                 (hkVector4f *)&local_f8,(ClosestLineSegLineSegResult *)&local_88);
             if (param_9 != (hkpFeatureOutput *)0x0) {
               phVar1 = param_9 + (long)iVar15 * 8;
               *(undefined2 *)(phVar1 + 2) = 2;
-              if ((uVar11 & 0xc) == 0) {
+              if ((uVar12 & 0xc) == 0) {
                 *phVar1 = (hkpFeatureOutput)0x2;
                 *(undefined2 *)(phVar1 + 4) = 0;
               }
@@ -935,12 +935,12 @@ LAB_011fc771:
             }
             if (local_68 <
                 (*(float *)(param_8 + 0x1c) + fVar17) * (*(float *)(param_8 + 0x1c) + fVar17)) {
-              if ((uVar11 >> iVar15 & 1) == 0) {
+              if ((uVar12 >> iVar15 & 1) == 0) {
 LAB_011fc861:
                 fVar18 = (float)local_78._0_4_;
                 fVar34 = (float)local_78._4_4_;
                 fVar36 = fStack_70;
-                if (uVar11 == 0) {
+                if (uVar12 == 0) {
                   auVar21._0_4_ = fStack_f4 * local_108 - fStack_104 * local_f8;
                   auVar21._4_4_ = fStack_f0 * fStack_104 - fStack_100 * fStack_f4;
                   auVar21._8_4_ = local_f8 * fStack_100 - local_108 * fStack_f0;
@@ -1024,16 +1024,16 @@ LAB_011fc861:
                 fVar38 = fVar36 + fVar34 + fVar18;
                 fVar57 = fVar36 + fVar34 + fVar18;
                 fVar36 = fVar36 + fVar34 + fVar18;
-                uVar11 = (uint)fVar37 & 0x80000000;
+                uVar12 = (uint)fVar37 & 0x80000000;
                 uVar46 = (uint)fVar38 & 0x80000000;
                 uVar47 = (uint)fVar57 & 0x80000000;
                 uVar48 = (uint)fVar36 & 0x80000000;
-                fVar35 = (float)((uint)fVar35 ^ uVar11);
+                fVar35 = (float)((uint)fVar35 ^ uVar12);
                 fVar16 = (float)((uint)fVar16 ^ uVar46);
                 fVar33 = (float)((uint)fVar33 ^ uVar47);
                 fVar36 = (float)(uVar48 ^ (uint)fVar36);
                 *(float *)param_8 =
-                     (param_4 - (float)(uVar11 ^ (uint)fVar37)) * fVar35 + (float)local_88;
+                     (param_4 - (float)(uVar12 ^ (uint)fVar37)) * fVar35 + (float)local_88;
                 *(float *)(param_8 + 4) =
                      (param_4 - (float)(uVar46 ^ (uint)fVar38)) * fVar16 + local_88._4_4_;
                 *(float *)(param_8 + 8) =
@@ -1054,7 +1054,7 @@ LAB_011fc861:
                 goto LAB_011fc861;
               }
 LAB_011fc568:
-              lVar12 = (long)iVar15;
+              lVar13 = (long)iVar15;
               goto LAB_011fc56b;
             }
 LAB_011fc529:
@@ -1067,19 +1067,19 @@ LAB_011fc540:
           }
           else {
 LAB_011fc56b:
-            if ((local_118[lVar12] & 4) == 0) {
+            if ((local_118[lVar13] & 4) == 0) {
 LAB_011fc575:
               local_f8 = *(float *)(param_3 + 0x10) - *(float *)param_3;
               fStack_f4 = *(float *)(param_3 + 0x14) - *(float *)(param_3 + 4);
               fStack_f0 = *(float *)(param_3 + 0x18) - *(float *)(param_3 + 8);
               fStack_ec = *(float *)(param_3 + 0x1c) - *(float *)(param_3 + 0xc);
-              uVar11 = hkLineSegmentUtil::closestLineSegLineSeg
+              uVar12 = hkLineSegmentUtil::closestLineSegLineSeg
                                  (param_1,(hkVector4f *)&local_108,param_3,(hkVector4f *)&local_f8,
                                   (ClosestLineSegLineSegResult *)&local_88);
               if (param_9 != (hkpFeatureOutput *)0x0) {
                 phVar1 = param_9 + (long)iVar15 * 8;
                 *(undefined2 *)(phVar1 + 2) = 0;
-                if ((uVar11 & 0xc) == 0) {
+                if ((uVar12 & 0xc) == 0) {
                   *phVar1 = (hkpFeatureOutput)0x2;
                   *(undefined2 *)(phVar1 + 4) = 1;
                 }
@@ -1089,14 +1089,14 @@ LAB_011fc575:
               }
               if (local_68 <
                   (*(float *)(param_8 + 0x1c) + fVar17) * (*(float *)(param_8 + 0x1c) + fVar17)) {
-                if ((uVar11 >> iVar15 & 1) != 0) {
+                if ((uVar12 >> iVar15 & 1) != 0) {
                   if (!bVar9) goto LAB_011fc549;
                   iVar15 = 1;
                 }
                 fVar18 = (float)local_78._0_4_;
                 fVar34 = (float)local_78._4_4_;
                 fVar36 = fStack_70;
-                if (uVar11 == 0) {
+                if (uVar12 == 0) {
                   auVar20._0_4_ = fStack_f4 * local_108 - fStack_104 * local_f8;
                   auVar20._4_4_ = fStack_f0 * fStack_104 - fStack_100 * fStack_f4;
                   auVar20._8_4_ = local_f8 * fStack_100 - local_108 * fStack_f0;
@@ -1183,16 +1183,16 @@ LAB_011fc575:
                 fVar38 = fVar36 + fVar34 + fVar18;
                 fVar57 = fVar36 + fVar34 + fVar18;
                 fVar36 = fVar36 + fVar34 + fVar18;
-                uVar11 = (uint)fVar37 & 0x80000000;
+                uVar12 = (uint)fVar37 & 0x80000000;
                 uVar46 = (uint)fVar38 & 0x80000000;
                 uVar47 = (uint)fVar57 & 0x80000000;
                 uVar48 = (uint)fVar36 & 0x80000000;
-                auVar43._0_4_ = (float)((uint)fVar35 ^ uVar11);
+                auVar43._0_4_ = (float)((uint)fVar35 ^ uVar12);
                 auVar43._4_4_ = (float)((uint)fVar16 ^ uVar46);
                 auVar43._8_4_ = (float)((uint)fVar33 ^ uVar47);
                 fVar36 = (float)(uVar48 ^ (uint)fVar36);
                 *(float *)param_8 =
-                     (param_4 - (float)(uVar11 ^ (uint)fVar37)) * auVar43._0_4_ + (float)local_88;
+                     (param_4 - (float)(uVar12 ^ (uint)fVar37)) * auVar43._0_4_ + (float)local_88;
                 *(float *)(param_8 + 4) =
                      (param_4 - (float)(uVar46 ^ (uint)fVar38)) * auVar43._4_4_ + local_88._4_4_;
                 *(float *)(param_8 + 8) =
@@ -1216,27 +1216,27 @@ LAB_011fc549:
             }
             iVar15 = 1;
 LAB_011fc963:
-            lVar12 = (long)iVar15;
-            uVar11 = local_118[lVar12];
-            if ((uVar11 & 7) != 7) break;
-            if ((uVar11 & 8) == 0) {
-              fVar18 = local_e8[lVar12 * 4 + 3];
+            lVar13 = (long)iVar15;
+            uVar12 = local_118[lVar13];
+            if ((uVar12 & 7) != 7) break;
+            if ((uVar12 & 8) == 0) {
+              fVar18 = local_e8[lVar13 * 4 + 3];
               auVar45._4_4_ = fVar51;
               auVar45._0_4_ = fVar50;
               auVar45._12_4_ = fVar18 - fVar17;
               auVar45._8_4_ = fVar52;
-              phVar2 = param_1 + lVar12 * 0x10;
+              phVar2 = param_1 + lVar13 * 0x10;
               fVar34 = (param_4 - fVar18) * fVar50 + *(float *)phVar2;
               fVar36 = (param_4 - fVar18) * fVar51 + *(float *)(phVar2 + 4);
               fVar37 = (param_4 - fVar18) * fVar52 + *(float *)(phVar2 + 8);
               fVar18 = (param_4 - fVar18) * fVar53 + *(float *)(phVar2 + 0xc);
             }
             else {
-              fVar18 = local_e8[lVar12 * 4 + 3];
+              fVar18 = local_e8[lVar13 * 4 + 3];
               auVar45._8_4_ = -fVar52;
               auVar45._0_8_ = CONCAT44(fVar51,fVar50) ^ 0x8000000080000000;
               auVar45._12_4_ = (0.0 - fVar18) - fVar17;
-              phVar2 = param_1 + lVar12 * 0x10;
+              phVar2 = param_1 + lVar13 * 0x10;
               fVar34 = ((0.0 - param_4) - fVar18) * fVar50 + *(float *)phVar2;
               fVar36 = ((0.0 - param_4) - fVar18) * fVar51 + *(float *)(phVar2 + 4);
               fVar37 = ((0.0 - param_4) - fVar18) * fVar52 + *(float *)(phVar2 + 8);
@@ -1248,7 +1248,7 @@ LAB_011fc963:
             *(float *)(param_8 + 8) = fVar37;
             *(float *)(param_8 + 0xc) = fVar18;
             if (param_9 != (hkpFeatureOutput *)0x0) {
-              phVar1 = param_9 + lVar12 * 8;
+              phVar1 = param_9 + lVar13 * 8;
               *phVar1 = (hkpFeatureOutput)0x3;
               *(undefined2 *)(phVar1 + 2) = 0;
               *(undefined2 *)(phVar1 + 4) = 1;
@@ -1256,7 +1256,7 @@ LAB_011fc963:
             }
           }
           bVar9 = false;
-        } while ((uVar11 & 1) != 0);
+        } while ((uVar12 & 1) != 0);
       } while( true );
     }
     auVar69._12_4_ = param_6;
@@ -1278,7 +1278,7 @@ LAB_011fc963:
     uStack_194 = uStack_164;
     uStack_190 = uStack_160;
     fStack_18c = (float)0x7f7fffee;
-    if ((uVar11 & 1) == 0) {
+    if ((uVar12 & 1) == 0) {
       local_88 = *(undefined8 *)(param_3 + 0x10);
       uStack_80 = *(undefined8 *)(param_3 + 0x18);
       _local_78 = *(undefined1 (*) [16])(param_3 + 0x20);
@@ -1290,11 +1290,11 @@ LAB_011fc963:
       uStack_194 = 0;
       uStack_190 = 0;
       fStack_18c = (float)0x7f7fffee;
-      uVar14 = hkLineSegmentUtil::capsuleCapsuleManifold
+      bVar11 = hkLineSegmentUtil::capsuleCapsuleManifold
                          (param_1,param_2,(hkVector4f *)&local_88,param_4,param_8);
       if (param_9 != (hkpFeatureOutput *)0x0) {
         *(undefined2 *)(param_9 + 2) = 1;
-        if ((uVar14 & 0xc) == 0) {
+        if ((bVar11 & 0xc) == 0) {
           *param_9 = (hkpFeatureOutput)0x2;
           *(undefined2 *)(param_9 + 4) = 2;
           *(undefined2 *)(param_9 + 10) = 1;
@@ -1333,15 +1333,15 @@ LAB_011fc963:
         fStack_18c = *(float *)(param_8 + 0x1c);
       }
     }
-    if ((uVar11 & 2) == 0) {
+    if ((uVar12 & 2) == 0) {
       local_88 = *(undefined8 *)(param_3 + 0x20);
       uStack_80 = *(undefined8 *)(param_3 + 0x28);
       _local_78 = *(undefined1 (*) [16])param_3;
-      uVar14 = hkLineSegmentUtil::capsuleCapsuleManifold
+      bVar11 = hkLineSegmentUtil::capsuleCapsuleManifold
                          (param_1,param_2,(hkVector4f *)&local_88,param_4,param_8);
       if (param_9 != (hkpFeatureOutput *)0x0) {
         *(undefined2 *)(param_9 + 2) = 2;
-        if ((uVar14 & 0xc) == 0) {
+        if ((bVar11 & 0xc) == 0) {
           *param_9 = (hkpFeatureOutput)0x2;
           *(undefined2 *)(param_9 + 4) = 0;
           *(undefined2 *)(param_9 + 10) = 2;
@@ -1380,15 +1380,15 @@ LAB_011fc963:
         fStack_18c = *(float *)(param_8 + 0x1c);
       }
     }
-    if ((uVar11 & 4) == 0) {
+    if ((uVar12 & 4) == 0) {
       local_88 = *(undefined8 *)param_3;
       uStack_80 = *(undefined8 *)(param_3 + 8);
       _local_78 = *(undefined1 (*) [16])(param_3 + 0x10);
-      uVar14 = hkLineSegmentUtil::capsuleCapsuleManifold
+      bVar11 = hkLineSegmentUtil::capsuleCapsuleManifold
                          (param_1,param_2,(hkVector4f *)&local_88,param_4,param_8);
       if (param_9 != (hkpFeatureOutput *)0x0) {
         *(undefined2 *)(param_9 + 2) = 0;
-        if ((uVar14 & 0xc) == 0) {
+        if ((bVar11 & 0xc) == 0) {
           *param_9 = (hkpFeatureOutput)0x2;
           *(undefined2 *)(param_9 + 4) = 1;
           *(undefined2 *)(param_9 + 10) = 0;

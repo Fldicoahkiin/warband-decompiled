@@ -91,7 +91,7 @@ LAB_004a6a93:
   param_2[1] = fVar1 + local_4;
   param_2 = (float *)local_18;
   local_18 = fVar4;
-  FUN_0042a180(pfVar6,&param_2,&local_18);
+  FUN_0042a180(pfVar6,(float *)&param_2,(int *)&local_18);
   pfVar6[2] = (float)param_2;
   return;
 }

@@ -1,6 +1,6 @@
 // FUN_0041e6d0  Windows 0x41e6d0
 
-float10 FUN_0041e6d0(short *param_1,short *param_2)
+float10 __thiscall FUN_0041e6d0(int param_1,short *param_2,short *param_3)
 
 {
   short sVar1;
@@ -14,12 +14,12 @@ float10 FUN_0041e6d0(short *param_1,short *param_2)
   if (cVar2 == '\0') {
     return (float10)0;
   }
-  iVar3 = FUN_0040f1b0(&local_10);
-  *param_1 = *(short *)(iVar3 + 8);
-  iVar3 = FUN_0040f1b0(&local_10);
+  iVar3 = FUN_0040f1b0(*(undefined4 **)(param_1 + 0xc64));
+  *param_2 = *(short *)(iVar3 + 8);
+  iVar3 = FUN_0040f1b0(*(undefined4 **)(param_1 + 0xc64));
   sVar1 = *(short *)(iVar3 + 10);
-  *param_2 = sVar1;
-  local_10 = (float)(int)*param_1;
+  *param_3 = sVar1;
+  local_10 = (float)(int)*param_2;
   local_c = (float)(int)sVar1;
   fVar4 = (float10)FUN_0041e5a0(&local_10);
   return fVar4;

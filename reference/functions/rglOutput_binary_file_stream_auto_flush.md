@@ -2,7 +2,7 @@
 
 **English** · [简体中文](rglOutput_binary_file_stream_auto_flush.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-20 functions, of which 2 were found on macOS and 4 on Windows.
+20 functions, of which 2 were found on macOS and 3 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -13,7 +13,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `operator<<(char const*)` | [`0xecf770`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__char_const.c) 217 | [`0x10093dd8c`](../../mac/engine/rglOutput_binary_file_stream_auto_flush/operator__char_const.c) 179 |  |
 | `operator<<(float const&)` | [`0xecf470`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__float_const.c) 85 |  |  |
 | `operator<<(int const&)` | [`0xecf6d0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__int_const.c) 85 |  |  |
-| `operator<<(long long const&)` | [`0xecf5c0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 170 |  | [`0x541d50`](../../windows/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 58 ? |
+| `operator<<(long long const&)` | [`0xecf5c0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__long_long_const.c) 170 |  |  |
 | `operator<<(rglIO_Stream const&)` | [`0xece4e0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglIO_Stream_const.c) 4 |  |  |
 | `operator<<(rglStream_manip const&)` | [`0xece4d0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglStream_manip_const.c) 4 |  |  |
 | `operator<<(rglString const&)` | [`0xed00e0`](../../linux/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 256 | [`0x10093dcc8`](../../mac/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 196 | [`0x541c80`](../../windows/engine/rglOutput_binary_file_stream_auto_flush/operator__rglString_const.c) 206 |

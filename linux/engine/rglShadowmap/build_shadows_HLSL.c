@@ -156,7 +156,7 @@ LAB_00f12f0e:
           iVar7 = 0;
           do {
             *(uint *)(this + 0x23c) = (-(uint)(iVar7 == 0) & 0x300) + 1;
-            rglScene::render_in_passes(*(rglRender_context **)(this + 0x340),(int)this_00,iVar7);
+            rglScene::render_in_passes(*(rglScene **)(this + 0x340),this_00,iVar7,4);
             cVar3 = rglConfig::use_ondemand_textures((rglConfig *)rgl_config);
             if (cVar3 != '\0') {
               local_39 = true;

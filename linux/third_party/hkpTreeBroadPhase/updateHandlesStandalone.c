@@ -30,7 +30,13 @@ hkpTreeBroadPhase::updateHandlesStandalone
   ushort uVar13;
   float fVar14;
   float *pfVar15;
+  long extraout_RAX;
+  long extraout_RAX_00;
+  long extraout_RAX_01;
   long *plVar16;
+  long extraout_RAX_02;
+  long extraout_RAX_03;
+  long extraout_RAX_04;
   hkAabb *phVar17;
   undefined4 *puVar18;
   byte bVar19;
@@ -251,7 +257,8 @@ LAB_012f2801:
         lVar24 = *(long *)(phVar2 + 0x18);
         local_98 = auVar6;
         if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
-          lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          lVar24 = extraout_RAX;
         }
         else {
           *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;
@@ -296,7 +303,8 @@ LAB_012f2801:
         lVar24 = *(long *)(phVar2 + 0x18);
         local_98 = auVar7;
         if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
-          lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          lVar24 = extraout_RAX_00;
         }
         else {
           *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;
@@ -341,7 +349,8 @@ LAB_012f2801:
         lVar24 = *(long *)(phVar2 + 0x18);
         local_98 = auVar8;
         if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
-          lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+          lVar24 = extraout_RAX_01;
         }
         else {
           *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;
@@ -401,7 +410,8 @@ LAB_012f2801:
       local_58 = auVar28;
       local_48 = auVar27;
       if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
-        lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        lVar24 = extraout_RAX_02;
       }
       else {
         *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;
@@ -448,7 +458,8 @@ LAB_012f2801:
       if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
         local_58 = auVar28;
         local_48 = auVar27;
-        lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        lVar24 = extraout_RAX_03;
       }
       else {
         *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;
@@ -497,7 +508,8 @@ LAB_012f2801:
       if ((*(int *)(phVar2 + 0x10) < 0x80) || (*(ulong *)(phVar2 + 0x20) < lVar24 + 0x80U)) {
         local_58 = auVar28;
         local_48 = auVar27;
-        lVar24 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+        lVar24 = extraout_RAX_04;
       }
       else {
         *(ulong *)(phVar2 + 0x18) = lVar24 + 0x80U;

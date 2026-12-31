@@ -8,6 +8,7 @@ void Agent::handle_combat_actions_ranged(float *param_1)
   byte bVar1;
   ulong uVar2;
   long lVar3;
+  rglSkeleton *this;
   code *pcVar4;
   undefined4 uVar5;
   Item_kind IVar6;
@@ -22,10 +23,10 @@ void Agent::handle_combat_actions_ranged(float *param_1)
   rglString *prVar15;
   long *plVar16;
   long lVar17;
-  Item_kind *this;
+  Item_kind *this_00;
   long *plVar18;
   int iVar19;
-  Agent *this_00;
+  Agent *this_01;
   undefined8 *puVar20;
   float *pfVar21;
   float *pfVar22;
@@ -36,7 +37,7 @@ void Agent::handle_combat_actions_ranged(float *param_1)
   float fVar26;
   float local_2f0;
   int local_2e4;
-  rglMatrix_frame local_2d8 [71];
+  undefined8 local_2d8 [8];
   bool local_291;
   int local_290;
   int local_28c;
@@ -48,12 +49,12 @@ void Agent::handle_combat_actions_ranged(float *param_1)
   long local_40;
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  this_00 = (Agent *)param_1;
+  this_01 = (Agent *)param_1;
   local_278 = get_weapon_item((Agent *)param_1,0);
-  this = (Item_kind *)((long)(int)local_278 * 0xd28 + item_kinds);
+  this_00 = (Item_kind *)((long)(int)local_278 * 0xd28 + item_kinds);
   local_288[0] = 0;
-  get_ammo_info(this_00,-1,&local_290,&local_28c,local_288);
-  get_reload_action((Agent *)param_1,this);
+  get_ammo_info(this_01,-1,&local_290,&local_28c,local_288);
+  get_reload_action((Agent *)param_1,this_00);
   local_27c = 0.0;
   local_280 = 0;
   get_attack_action((Agent *)param_1,(int *)&local_280,(int *)&local_27c,(int *)(param_1 + 0x2425),
@@ -69,7 +70,7 @@ void Agent::handle_combat_actions_ranged(float *param_1)
     }
     lVar11 = lVar11 + 1;
   } while (lVar11 != 4);
-  IVar6 = this[0xcb0];
+  IVar6 = this_00[0xcb0];
   if (IVar6 == (Item_kind)0x9) {
     if (((int)param_1[0x2439] < 0) || (param_1[0x2439] != param_1[0x20a])) {
       uVar10 = Item::max_ammo((Item *)&local_278);
@@ -392,7 +393,7 @@ LAB_010b147c:
         param_1[0x2525] = (float)((uint)fVar25 & 0xffffe1ff);
         goto LAB_010b084d;
       }
-      uVar2 = *(ulong *)(this + 0xcb0);
+      uVar2 = *(ulong *)(this_00 + 0xcb0);
       uVar10 = (uint)uVar2 & 0xff;
       bVar24 = uVar10 - 0x10 < 2;
       if (bVar24 || uVar10 == 9) {
@@ -541,7 +542,7 @@ LAB_010b10b7:
     if (fVar26 != 7.00649e-45) {
       if (fVar26 == 2.8026e-45) {
         if (((((int)param_1[0x20a] - 0xbdU & 0xfffffffb) == 0) ||
-            (((uint)param_1[0x20a] & 0xfffffffb) == 0xbb)) && (this[0xcb0] == (Item_kind)0xa)) {
+            (((uint)param_1[0x20a] & 0xfffffffb) == 0xbb)) && (this_00[0xcb0] == (Item_kind)0xa)) {
           if (0.25 < param_1[0x211]) {
             shoot_missile((Agent *)param_1);
             if (basic_game._32304_4_ != 1) {
@@ -563,13 +564,14 @@ LAB_010b10b7:
         fVar26 = param_1[0x48];
         if ((int)fVar26 < 0) {
           if ((((module_ini_options._392_4_ != 0) || (param_1[0x20a] != 2.57839e-43)) &&
-              (((byte)this[0xcb5] & 0x40) == 0)) || (((uint)fVar25 & 0xf) == 0)) goto LAB_010b1348;
+              (((byte)this_00[0xcb5] & 0x40) == 0)) || (((uint)fVar25 & 0xf) == 0))
+          goto LAB_010b1348;
 LAB_010b1c8c:
           fVar25 = param_1[0x211];
           if ((fVar25 < 0.8) && (param_1[0xaa] != 1.4013e-45)) goto LAB_010b1410;
         }
         else {
-          if (((byte)this[0xcb6] & 0x10) != 0) {
+          if (((byte)this_00[0xcb6] & 0x10) != 0) {
             lVar14 = (ulong)((uint)fVar26 & 0xf) * 0x94c0 +
                      *(long *)(*(long *)(cur_mission + 0x28) + (ulong)((uint)fVar26 >> 4) * 8);
             fVar25 = *(float *)(lVar14 + 0x2f4);
@@ -630,8 +632,8 @@ LAB_010b1410:
       local_2f0 = param_1[0x2525];
       if ((((uint)local_2f0 & 0x1e00) != 0) ||
          ((param_1[0x211] <= 0.99 &&
-          (((((byte)this[0xcb0] - 9 & 0xfffffff7) != 0 &&
-            ((module_ini_options._624_4_ == 0 || (this[0xcb0] != (Item_kind)0x10)))) ||
+          (((((byte)this_00[0xcb0] - 9 & 0xfffffff7) != 0 &&
+            ((module_ini_options._624_4_ == 0 || (this_00[0xcb0] != (Item_kind)0x10)))) ||
            (param_1[0x211] <= 0.2)))))) goto LAB_010b14f2;
       if (module_ini_options._388_4_ == 0) goto LAB_010b17b8;
       bVar24 = true;
@@ -777,17 +779,17 @@ LAB_010b17c6:
                   ((Network_manager *)&network_manager,(MPL_event *)local_268,&DAT_031274cc);
         Network_player::add_event_to_send((Network_player *)&DAT_03117f78,(MPL_event *)local_268);
       }
-      if (((((byte)this[0xcb0] - 0x10 < 2) || (this[0xcb0] == (Item_kind)0x9)) &&
+      if (((((byte)this_00[0xcb0] - 0x10 < 2) || (this_00[0xcb0] == (Item_kind)0x9)) &&
           (-1 < (int)param_1[0x280])) &&
          (lVar14 = (long)(int)param_1[0x280] + 0x134, -1 < (int)param_1[lVar14 * 2 + 1])) {
         Item::increase_spent_ammo((Item *)(param_1 + lVar14 * 2 + 1),1);
       }
       local_27c = 1.4013e-45;
       set_action_channel((Agent *)param_1,(int *)&local_27c,(int *)(param_1 + 0x2426));
-      if (this[0xcb0] == (Item_kind)0xa) {
+      if (this_00[0xcb0] == (Item_kind)0xa) {
         param_1[0x2427] = 2.8026e-45;
 LAB_010b1e62:
-        uVar10 = (uint)*(undefined8 *)(this + 0xcb8) & 0xff000;
+        uVar10 = (uint)*(undefined8 *)(this_00 + 0xcb8) & 0xff000;
         if (uVar10 == 0x40000) {
           if (param_1[3] == *(float *)(cur_mission + 0xd0)) {
             local_280 = 0x27;
@@ -839,7 +841,7 @@ LAB_010b1ecc:
           if (param_1[3] == *(float *)(cur_mission + 0xd0)) {
             *(long *)(cur_mission + 0x4a8) = (&rgl_cur_msec)[*(int *)(cur_mission + 0x4a0)] + 50000;
           }
-          IVar6 = this[0xcb0];
+          IVar6 = this_00[0xcb0];
 LAB_010b1f32:
           param_1[0x2427] = 0.0;
           if (IVar6 != (Item_kind)0x8) goto LAB_010b1841;
@@ -853,10 +855,10 @@ LAB_010b1f32:
           }
           goto LAB_010b1ecc;
         }
-        IVar6 = this[0xcb0];
+        IVar6 = this_00[0xcb0];
         if (IVar6 == (Item_kind)0x8) {
           consume_ammo((Agent *)param_1,1);
-          IVar6 = this[0xcb0];
+          IVar6 = this_00[0xcb0];
           goto LAB_010b1f32;
         }
         param_1[0x2427] = 0.0;
@@ -875,9 +877,9 @@ LAB_010b1841:
         if (IVar6 == (Item_kind)0xa) goto LAB_010b1e62;
       }
 LAB_010b1853:
-      if (0 < *(int *)(this + 0xd10)) {
-        pfVar22 = *(float **)(this + 0xd18);
-        pfVar21 = pfVar22 + ((ulong)(*(int *)(this + 0xd10) - 1) * 3 + 3) * 0x10;
+      if (0 < *(int *)(this_00 + 0xd10)) {
+        pfVar22 = *(float **)(this_00 + 0xd18);
+        pfVar21 = pfVar22 + ((ulong)(*(int *)(this_00 + 0xd10) - 1) * 3 + 3) * 0x10;
         do {
           fVar25 = *pfVar22;
           fVar26 = floorf(fVar25);
@@ -898,77 +900,24 @@ LAB_010b1853:
               lVar11 = -1;
             }
             *(undefined8 *)(lVar14 + 0x197d8) = *(undefined8 *)(param_1 + lVar11 * 2 + 0x21c);
-            Item_kind::get_bone_no_to_attach(this);
-            if ((*(rglSkeleton **)(*(long *)(param_1 + 0x28e) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-              rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(param_1 + 0x28e) + 0x338));
+            iVar9 = Item_kind::get_bone_no_to_attach(this_00);
+            this = *(rglSkeleton **)(*(long *)(param_1 + 0x28e) + 0x338);
+            if (this[0x8c] == (rglSkeleton)0x0) {
+              rglSkeleton::setup_frames(this);
             }
-            rglMatrix_frame::transform_to_parent(local_2d8);
-            basic_game[0xd00] = local_2d8[0];
-            basic_game[0xd01] = local_2d8[1];
-            basic_game[0xd02] = local_2d8[2];
-            basic_game[0xd03] = local_2d8[3];
-            basic_game[0xd04] = local_2d8[4];
-            basic_game[0xd05] = local_2d8[5];
-            basic_game[0xd06] = local_2d8[6];
-            basic_game[0xd07] = local_2d8[7];
-            basic_game[0xd08] = local_2d8[8];
-            basic_game[0xd09] = local_2d8[9];
-            basic_game[0xd0a] = local_2d8[10];
-            basic_game[0xd0b] = local_2d8[0xb];
-            basic_game[0xd0c] = local_2d8[0xc];
-            basic_game[0xd0d] = local_2d8[0xd];
-            basic_game[0xd0e] = local_2d8[0xe];
-            basic_game[0xd0f] = local_2d8[0xf];
-            basic_game[0xd10] = local_2d8[0x10];
-            basic_game[0xd11] = local_2d8[0x11];
-            basic_game[0xd12] = local_2d8[0x12];
-            basic_game[0xd13] = local_2d8[0x13];
-            basic_game[0xd14] = local_2d8[0x14];
-            basic_game[0xd15] = local_2d8[0x15];
-            basic_game[0xd16] = local_2d8[0x16];
-            basic_game[0xd17] = local_2d8[0x17];
-            basic_game[0xd18] = local_2d8[0x18];
-            basic_game[0xd19] = local_2d8[0x19];
-            basic_game[0xd1a] = local_2d8[0x1a];
-            basic_game[0xd1b] = local_2d8[0x1b];
-            basic_game[0xd1c] = local_2d8[0x1c];
-            basic_game[0xd1d] = local_2d8[0x1d];
-            basic_game[0xd1e] = local_2d8[0x1e];
-            basic_game[0xd1f] = local_2d8[0x1f];
-            basic_game[0xd20] = local_2d8[0x20];
-            basic_game[0xd21] = local_2d8[0x21];
-            basic_game[0xd22] = local_2d8[0x22];
-            basic_game[0xd23] = local_2d8[0x23];
-            basic_game[0xd24] = local_2d8[0x24];
-            basic_game[0xd25] = local_2d8[0x25];
-            basic_game[0xd26] = local_2d8[0x26];
-            basic_game[0xd27] = local_2d8[0x27];
-            basic_game[0xd28] = local_2d8[0x28];
-            basic_game[0xd29] = local_2d8[0x29];
-            basic_game[0xd2a] = local_2d8[0x2a];
-            basic_game[0xd2b] = local_2d8[0x2b];
-            basic_game[0xd2c] = local_2d8[0x2c];
-            basic_game[0xd2d] = local_2d8[0x2d];
-            basic_game[0xd2e] = local_2d8[0x2e];
-            basic_game[0xd2f] = local_2d8[0x2f];
-            basic_game[0xd30] = local_2d8[0x30];
-            basic_game[0xd31] = local_2d8[0x31];
-            basic_game[0xd32] = local_2d8[0x32];
-            basic_game[0xd33] = local_2d8[0x33];
-            basic_game[0xd34] = local_2d8[0x34];
-            basic_game[0xd35] = local_2d8[0x35];
-            basic_game[0xd36] = local_2d8[0x36];
-            basic_game[0xd37] = local_2d8[0x37];
-            basic_game[0xd38] = local_2d8[0x38];
-            basic_game[0xd39] = local_2d8[0x39];
-            basic_game[0xd3a] = local_2d8[0x3a];
-            basic_game[0xd3b] = local_2d8[0x3b];
-            basic_game[0xd3c] = local_2d8[0x3c];
-            basic_game[0xd3d] = local_2d8[0x3d];
-            basic_game[0xd3e] = local_2d8[0x3e];
-            basic_game[0xd3f] = local_2d8[0x3f];
+            rglMatrix_frame::transform_to_parent
+                      (local_2d8,(rglMatrix_frame *)(param_1 + 0x32),
+                       (rglMatrix_frame *)(*(long *)(this + 8) + 0x88 + (long)iVar9 * 0x248));
+            basic_game._3328_8_ = local_2d8[0];
+            basic_game._3336_8_ = local_2d8[1];
+            basic_game._3344_8_ = local_2d8[2];
+            basic_game._3352_8_ = local_2d8[3];
+            basic_game._3360_8_ = local_2d8[4];
+            basic_game._3368_8_ = local_2d8[5];
+            basic_game._3376_8_ = local_2d8[6];
+            basic_game._3384_8_ = local_2d8[7];
             basic_game._1984_8_ = SEXT48((int)param_1[3]);
-            Simple_trigger_list::tick((Simple_trigger_list *)(this + 0xd10),-0x33);
+            Simple_trigger_list::tick((Simple_trigger_list *)(this_00 + 0xd10),-0x33);
             break;
           }
           pfVar22 = pfVar22 + 0x30;
@@ -988,8 +937,8 @@ LAB_010b21b5:
     }
     else {
       if ((param_1[0x211] <= 0.9) &&
-         (((((byte)this[0xcb0] - 9 & 0xfffffff7) != 0 &&
-           ((module_ini_options._624_4_ == 0 || (this[0xcb0] != (Item_kind)0x10)))) ||
+         (((((byte)this_00[0xcb0] - 9 & 0xfffffff7) != 0 &&
+           ((module_ini_options._624_4_ == 0 || (this_00[0xcb0] != (Item_kind)0x10)))) ||
           (param_1[0x211] <= 0.15)))) {
         Network_random_synch::next
                   ((Network_random_synch *)(&DAT_031274c8 + (long)(int)param_1[0xf] * 0x40f2));

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Party.zh-CN.md) · [All classes](README.md) · [Reference](../README.md) · [Data of the class](../classes/Party.md)
 
-45 functions, of which 21 were found on macOS and 38 on Windows.
+45 functions, of which 20 were found on macOS and 38 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -36,10 +36,10 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `process_ai_path()` | [`0xe6cad0`](../../linux/game/Party/process_ai_path.c) 17 |  |  |
 | `raise_stack_to_non_prisoner(int)` | [`0xe77580`](../../linux/game/Party/raise_stack_to_non_prisoner.c) 171 | [`0x100912eaa`](../../mac/game/Party/raise_stack_to_non_prisoner.c) 212 | [`0x5434f0`](../../windows/game/Party/raise_stack_to_non_prisoner.c) 143 |
 | `remove_stack(int, int (*) [32][32])` | [`0xe78af0`](../../linux/game/Party/remove_stack.c) 390 | [`0x10090f634`](../../mac/game/Party/remove_stack.c) 427 | [`0x54ec30`](../../windows/game/Party/remove_stack.c) 241 |
-| `replace_stacks_with_shifting_down(int, int)` | [`0xe6c780`](../../linux/game/Party/replace_stacks_with_shifting_down.c) 169 | [`0x100912afe`](../../mac/game/Party/replace_stacks_with_shifting_down.c) 331 ? | [`0x55a080`](../../windows/game/Party/replace_stacks_with_shifting_down.c) 107 |
+| `replace_stacks_with_shifting_down(int, int)` | [`0xe6c780`](../../linux/game/Party/replace_stacks_with_shifting_down.c) 169 |  | [`0x55a080`](../../windows/game/Party/replace_stacks_with_shifting_down.c) 107 |
 | `seeing_range()` | [`0xe6ce90`](../../linux/game/Party/seeing_range.c) 130 | [`0x10090fd98`](../../mac/game/Party/seeing_range.c) 147 | [`0x55c0a0`](../../windows/game/Party/seeing_range.c) 67 |
 | `set_move_mode_formation(int const&)` | [`0xe6cfd0`](../../linux/game/Party/set_move_mode_formation.c) 341 |  | [`0x55b0e0`](../../windows/game/Party/set_move_mode_formation.c) 470 |
-| `set_move_mode_hold()` | [`0xe6c980`](../../linux/game/Party/set_move_mode_hold.c) 31 |  | [`0x559910`](../../windows/game/Party/set_move_mode_hold.c) 21 ? |
+| `set_move_mode_hold()` | [`0xe6c980`](../../linux/game/Party/set_move_mode_hold.c) 31 |  | [`0x559910`](../../windows/game/Party/set_move_mode_hold.c) 21 |
 | `set_move_mode_party(int const&)` | [`0xe6dec0`](../../linux/game/Party/set_move_mode_party.c) 378 | [`0x1009107ae`](../../mac/game/Party/set_move_mode_party.c) 317 | [`0x55af50`](../../windows/game/Party/set_move_mode_party.c) 393 |
 | `set_move_mode_point(rglVec2 const&)` | [`0xe6c9e0`](../../linux/game/Party/set_move_mode_point.2.c) 230 | [`0x100910750`](../../mac/game/Party/set_move_mode_point.c) 93 | [`0x55aef0`](../../windows/game/Party/set_move_mode_point.2.c) 94 |
 | `set_move_mode_point(rglVec2 const&, rglQuad*)` | [`0xe6c9a0`](../../linux/game/Party/set_move_mode_point.c) 60 |  | [`0x559930`](../../windows/game/Party/set_move_mode_point.c) 74 |
@@ -51,5 +51,5 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `troop_get_upgrade_xp(int) const` | [`0xe6c490`](../../linux/game/Party/troop_get_upgrade_xp.c) 133 | [`0x10090ffca`](../../mac/game/Party/troop_get_upgrade_xp.c) 126 | [`0x559c50`](../../windows/game/Party/troop_get_upgrade_xp.c) 114 |
 | `update_behavior()` | [`0xe6e050`](../../linux/game/Party/update_behavior.c) 397 | [`0x1009105a0`](../../mac/game/Party/update_behavior.c) 394 | [`0x55c3f0`](../../windows/game/Party/update_behavior.c) 313 |
 | `update_speed_multiplier()` | [`0xe6cf20`](../../linux/game/Party/update_speed_multiplier.c) 68 |  | [`0x55a270`](../../windows/game/Party/update_speed_multiplier.c) 62 |
-| `~Party()` | [`0xe766b0`](../../linux/game/Party/destroy_Party.c) 165 | [`0x100912714`](../../mac/game/Party/destroy_Party.c) 231 |  |
-| `~Party()` | [`0xe76c20`](../../linux/game/Party/destroy_Party.2.c) 173 |  | [`0x46c600`](../../windows/game/Party/destroy_Party.c) 104 ? |
+| `~Party()` | [`0xe766b0`](../../linux/game/Party/destroy_Party.c) 165 | [`0x100912714`](../../mac/game/Party/destroy_Party.c) 231 | [`0x46c340`](../../windows/game/Party/destroy_Party.c) 224 ? |
+| `~Party()` | [`0xe76c20`](../../linux/game/Party/destroy_Party.2.c) 173 |  |  |

@@ -14,6 +14,7 @@ void __thiscall Character_window::update_skill_desc(Character_window *this)
   bool bVar7;
   uint uVar8;
   uint uVar9;
+  rglString *this_00;
   char *pcVar10;
   rglString *prVar11;
   undefined8 uVar12;
@@ -68,28 +69,36 @@ void __thiscall Character_window::update_skill_desc(Character_window *this)
     lVar14 = lVar15 * 0x1e0;
     rglString::rglString(local_d88,"_desc");
                     /* try { // try from 00f00bb1 to 00f00bb5 has its CatchHandler @ 00f0180c */
-    rglString::operator+((rglString *)&local_ce8,(rglString *)(skills + lVar14 + 0x130));
+    rglString::operator+(&local_ce8,(rglString *)(skills + lVar14 + 0x130),local_d88);
                     /* try { // try from 00f00bc3 to 00f00bc7 has its CatchHandler @ 00f01998 */
-    Language_Manager::get_data_text((Language_Manager *)&language_manager,(rglString *)&local_ce8);
+    prVar11 = (rglString *)
+              Language_Manager::get_data_text
+                        ((Language_Manager *)&language_manager,(rglString *)&local_ce8);
     rglString::~rglString((rglString *)&local_ce8);
     rglString::~rglString(local_d88);
+    if (prVar11 == (rglString *)0x0) {
+      prVar11 = (rglString *)(skills + lVar14);
+    }
     rglString::rglString(local_d88,": ");
                     /* try { // try from 00f00c06 to 00f00c2b has its CatchHandler @ 00f01993 */
-    prVar11 = (rglString *)
+    this_00 = (rglString *)
               Language_Manager::get_data_text
                         ((Language_Manager *)&language_manager,
                          (rglString *)(skills + lVar14 + 0x130));
-    if (prVar11 == (rglString *)0x0) {
-      prVar11 = (rglString *)(skills + lVar15 * 0x1e0 + 0x98);
+    if (this_00 == (rglString *)0x0) {
+      this_00 = (rglString *)(skills + lVar15 * 0x1e0 + 0x98);
     }
-    rglString::operator+((rglString *)&local_ce8,prVar11);
+    rglString::operator+(&local_ce8,this_00,local_d88);
                     /* try { // try from 00f00c3c to 00f00c40 has its CatchHandler @ 00f01905 */
-    rglString::operator+(local_1a08,(rglString *)&local_ce8);
+    rglString::operator+(local_1a08,(rglString *)&local_ce8,prVar11);
     rglString::~rglString((rglString *)&local_ce8);
     rglString::~rglString(local_d88);
     uVar8 = module_ini_options._184_4_;
-    if ((local_1a0c != 2) && (uVar8 = 0, local_1a0c == 1)) {
-      uVar8 = module_ini_options._180_4_;
+    if (local_1a0c != 2) {
+      uVar8 = 0;
+      if (local_1a0c == 1) {
+        uVar8 = module_ini_options._180_4_;
+      }
     }
                     /* try { // try from 00f00c7e to 00f00cc1 has its CatchHandler @ 00f0190d */
     pcVar10 = (char *)rglString::char_p(local_1a08);

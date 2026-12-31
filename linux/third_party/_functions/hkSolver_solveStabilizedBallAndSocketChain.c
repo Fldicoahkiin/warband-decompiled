@@ -29,8 +29,12 @@ void hkSolver_solveStabilizedBallAndSocketChain
   uint uVar19;
   int iVar20;
   hkpVelocityAccumulatorOffset *phVar21;
+  hkVector4f *extraout_RAX;
   hkp1Lin2AngJacobian *phVar22;
+  hkpConstraintChainMatrixTriple *extraout_RAX_00;
   ulong uVar23;
+  void *extraout_RAX_01;
+  hkp1Lin2AngJacobian *extraout_RAX_02;
   long lVar24;
   long lVar25;
   uint uVar26;
@@ -169,7 +173,8 @@ void hkSolver_solveStabilizedBallAndSocketChain
     local_68 = *(hkp1Lin2AngJacobian **)(phVar34 + 0x18);
     if ((*(int *)(phVar34 + 0x10) < (int)uVar29) ||
        (*(hkp1Lin2AngJacobian **)(phVar34 + 0x20) < local_68 + (int)uVar29)) {
-      local_68 = (hkp1Lin2AngJacobian *)hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+      hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+      local_68 = extraout_RAX_02;
     }
     else {
       *(hkp1Lin2AngJacobian **)(phVar34 + 0x18) = local_68 + (int)uVar29;
@@ -192,7 +197,8 @@ void hkSolver_solveStabilizedBallAndSocketChain
   local_70 = uVar29;
   if ((*(int *)(phVar34 + 0x10) < (int)uVar19) ||
      (*(hkVector4f **)(phVar34 + 0x20) < local_b8 + (int)uVar19)) {
-    local_b8 = (hkVector4f *)hkLifoAllocator::allocateFromNewSlab(phVar34,uVar19);
+    hkLifoAllocator::allocateFromNewSlab(phVar34,uVar19);
+    local_b8 = extraout_RAX;
   }
   else {
     *(hkVector4f **)(phVar34 + 0x18) = local_b8 + (int)uVar19;
@@ -644,8 +650,8 @@ void hkSolver_solveStabilizedBallAndSocketChain
     local_40 = uVar26;
     if ((*(int *)(phVar34 + 0x10) < (int)uVar29) ||
        (*(hkpConstraintChainMatrixTriple **)(phVar34 + 0x20) < local_48 + (int)uVar29)) {
-      local_48 = (hkpConstraintChainMatrixTriple *)
-                 hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+      hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+      local_48 = extraout_RAX_00;
     }
     else {
       *(hkpConstraintChainMatrixTriple **)(phVar34 + 0x18) = local_48 + (int)uVar29;
@@ -666,7 +672,8 @@ void hkSolver_solveStabilizedBallAndSocketChain
   local_248 = *(void **)(phVar34 + 0x18);
   if ((*(int *)(phVar34 + 0x10) < (int)uVar29) ||
      (uVar23 = (long)local_248 + (long)(int)uVar29, *(ulong *)(phVar34 + 0x20) < uVar23)) {
-    local_248 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+    hkLifoAllocator::allocateFromNewSlab(phVar34,uVar29);
+    local_248 = extraout_RAX_01;
   }
   else {
     *(ulong *)(phVar34 + 0x18) = uVar23;

@@ -84,7 +84,7 @@ long * FUN_100955acd(float param_1,float param_2,float param_3,long *param_4,und
   }
   fVar1 = *(float *)(plVar5 + 0x5a);
   FUN_100ab16ee(&local_200,"medium_button");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar7 = FUN_1008d7db0(uVar7);
   if (local_1f8 != local_1e8) {
     _free(local_1f8);
@@ -92,7 +92,7 @@ long * FUN_100955acd(float param_1,float param_2,float param_3,long *param_4,und
   FUN_1008dcd7a(fVar1 * 23.148148,uVar7);
   (**(code **)(*plVar5 + 0x130))(plVar5,4,uVar7);
   FUN_100ab16ee(&local_200,"medium_button_down");
-  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar7 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar7 = FUN_1008d7db0(uVar7);
   if (local_1f8 != local_1e8) {
     _free(local_1f8);

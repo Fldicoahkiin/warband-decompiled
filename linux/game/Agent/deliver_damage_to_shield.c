@@ -7,7 +7,8 @@ Agent::deliver_damage_to_shield(Agent *this,int param_1,rglVec3 *param_2,rglVec3
 
 {
   Item *this_00;
-  hkpEntity *this_01;
+  rglSkeleton *this_01;
+  hkpEntity *this_02;
   char cVar1;
   uint uVar2;
   long lVar3;
@@ -17,8 +18,7 @@ Agent::deliver_damage_to_shield(Agent *this,int param_1,rglVec3 *param_2,rglVec3
   int iVar7;
   long lVar8;
   long in_FS_OFFSET;
-  undefined4 uVar9;
-  float fVar10;
+  float fVar9;
   uint local_158;
   bool local_13d;
   int local_13c;
@@ -99,17 +99,17 @@ LAB_010cd36c:
   }
   iVar6 = (uVar2 >> 8 & 0xf) + basic_game._2048_4_;
   if (iVar6 < 0) {
-    fVar10 = 1.0;
+    fVar9 = 1.0;
   }
   else {
     if ((int)skills._12940_4_ < iVar6) {
       iVar6 = skills._12940_4_;
     }
-    fVar10 = 1.0 - (float)iVar6 * 0.08;
+    fVar9 = 1.0 - (float)iVar6 * 0.08;
   }
-  if ((0.0 < (float)(int)(fVar10 * (float)iVar7)) && (this[0x92b1] == (Agent)0x0)) {
+  if ((0.0 < (float)(int)(fVar9 * (float)iVar7)) && (this[0x92b1] == (Agent)0x0)) {
     uVar2 = *(uint *)(this + lVar8 * 8 + 0x9a4 + 4);
-    local_158 = (uVar2 & 0xffff) - (int)(fVar10 * (float)iVar7);
+    local_158 = (uVar2 & 0xffff) - (int)(fVar9 * (float)iVar7);
     if ((int)local_158 < 0) {
       local_158 = 0;
     }
@@ -129,10 +129,13 @@ LAB_010cd36c:
       local_13c = 0x5e;
       local_13d = true;
       make_sound(this,&local_13d,&local_13c,(int *)local_138,(float *)&local_128);
-      if ((*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-        rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338));
+      this_01 = *(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338);
+      if (this_01[0x8c] == (rglSkeleton)0x0) {
+        rglSkeleton::setup_frames(this_01);
       }
-      rglMatrix_frame::transform_to_parent(local_118);
+      rglMatrix_frame::transform_to_parent
+                (local_118,(rglMatrix_frame *)(this + 200),
+                 (rglMatrix_frame *)(*(long *)(this_01 + 8) + 0x1be8));
       local_128 = CONCAT44(local_128._4_4_,(float)(int)module_ini_options._340_4_);
       if (-1 < *(int *)(this + lVar8 * 8 + 0x9a4)) {
         local_158 = (uint)(byte)this[lVar8 * 8 + 0x9ab];
@@ -145,14 +148,14 @@ LAB_010cd36c:
       lVar8 = *(long *)((ulong)(uVar2 & 0xf) * 0x2b8 +
                         *(long *)(*(long *)(cur_mission + 0xd9b0) + (ulong)(uVar2 >> 4) * 8) + 0x268
                        );
-      if ((lVar8 != 0) && (this_01 = *(hkpEntity **)(lVar8 + 0x150), this_01 != (hkpEntity *)0x0)) {
-        get_hk_vec((rglVec3 *)&local_128);
+      if ((lVar8 != 0) && (this_02 = *(hkpEntity **)(lVar8 + 0x150), this_02 != (hkpEntity *)0x0)) {
+        get_hk_vec((Item *)&local_128,param_2);
         local_d0 = CONCAT44(local_d0._4_4_,*(float *)(param_3 + 8) * 10.0);
         local_d8 = CONCAT44(*(float *)(param_3 + 4) * 10.0,*(float *)param_3 * 10.0);
-        get_hk_vec((rglVec3 *)local_138);
-        hkpEntity::activate(this_01);
+        get_hk_vec(local_138,(rglVec3 *)&local_d8);
+        hkpEntity::activate(this_02);
         hkpKeyframedRigidMotion::applyPointImpulse
-                  ((hkVector4f *)(this_01 + 0x150),(hkVector4f *)local_138);
+                  ((hkVector4f *)(this_02 + 0x150),(hkVector4f *)local_138);
       }
       if ((((basic_game._32304_4_ == 0) &&
            ((*(byte *)((long)*(int *)(cur_mission + 0xc858) * 0x208 + mission_templates + 0x130) & 2
@@ -239,8 +242,8 @@ LAB_010cd36c:
       *(undefined4 *)(this + lVar8 * 8 + 0x9a4) = 0xffffffff;
       *(undefined4 *)(this + lVar8 * 8 + 0x9a8) = 0;
       this[lVar8 + 0x9f4] = (Agent)0x0;
-      uVar9 = calculate_encumberance(this);
-      *(undefined4 *)(this + 0xa30) = uVar9;
+      fVar9 = calculate_encumberance(this);
+      *(float *)(this + 0xa30) = fVar9;
     }
   }
 LAB_010cd2a0:

@@ -11,7 +11,7 @@ void FUN_100ab4410(long param_1)
   undefined1 *local_150;
   int local_144;
   undefined1 local_140 [128];
-  undefined1 local_c0 [8];
+  undefined4 local_c0 [2];
   undefined1 *local_b8;
   int local_ac;
   undefined1 local_a8 [128];
@@ -83,9 +83,9 @@ LAB_100ab4500:
   }
   else {
     FUN_100ab1754(DAT_101465128,param_1);
-    DAT_101465128 = DAT_101465128 + 0x98;
+    DAT_101465128 = DAT_101465128 + 0x26;
   }
-  DAT_101465138 = (int)((ulong)(DAT_101465128 - DAT_101465120) >> 3) * 0x286bca1b + -1;
+  DAT_101465138 = (int)((ulong)((long)DAT_101465128 - DAT_101465120) >> 3) * 0x286bca1b + -1;
 LAB_100ab45dd:
   if (local_b8 != local_a8) {
     _free(local_b8);

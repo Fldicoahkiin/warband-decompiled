@@ -2,13 +2,14 @@
 
 /* hkgpConvexHullImpl::getSpan(hkVector4f const&, hkSimdFloat32&, hkSimdFloat32&) const */
 
-void __thiscall
+float __thiscall
 hkgpConvexHullImpl::getSpan
           (hkgpConvexHullImpl *this,hkVector4f *param_1,hkSimdFloat32 *param_2,
           hkSimdFloat32 *param_3)
 
 {
   hkArrayBase *phVar1;
+  float fVar2;
   uint local_68;
   uint uStack_64;
   uint uStack_60;
@@ -61,10 +62,11 @@ hkgpConvexHullImpl::getSpan
   local_48._0_4_ = *(float *)param_1 * (float)local_48;
   local_48._4_4_ = *(float *)(param_1 + 4) * local_48._4_4_;
   fStack_40 = *(float *)(param_1 + 8) * fStack_40;
-  *(float *)param_2 = fStack_40 + local_48._4_4_ + (float)local_48;
+  fVar2 = fStack_40 + local_48._4_4_ + (float)local_48;
+  *(float *)param_2 = fVar2;
   *(float *)(param_2 + 4) = fStack_40 + local_48._4_4_ + (float)local_48;
   *(float *)(param_2 + 8) = fStack_40 + local_48._4_4_ + (float)local_48;
   *(float *)(param_2 + 0xc) = fStack_40 + local_48._4_4_ + (float)local_48;
-  return;
+  return *(float *)param_3 - fVar2;
 }
 

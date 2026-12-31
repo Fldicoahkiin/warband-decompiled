@@ -18,7 +18,7 @@ void __fastcall FUN_005db870(int param_1)
   undefined1 local_90 [144];
   
   *(bool *)(param_1 + 0xcc4) = *(int *)(DAT_00dd9b30 + 0x18) == 5;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   FUN_00452e60("load_save");
   uVar2 = FUN_005beb10(local_120,1);
   *(undefined4 *)(param_1 + 0xbf0) = uVar2;

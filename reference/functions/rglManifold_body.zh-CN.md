@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglManifold_body.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 18 个函数，其中 1 个在 macOS 版、11 个在 Windows 版中找到对应。
+共 18 个函数，其中 1 个在 macOS 版、10 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -16,11 +16,11 @@
 | `copy() const` | [`0xe45ae0`](../../linux/engine/rglManifold_body/copy.c) 887 |  |  |
 | `create_composite_body() const` | [`0xe04c70`](../../linux/engine/rglManifold_body/create_composite_body.c) 835 |  |  |
 | `display(rglRender_context*)` | [`0xe435b0`](../../linux/engine/rglManifold_body/display.c) 2 |  |  |
-| `operator=(rglManifold_body const&)` | [`0xe46e60`](../../linux/engine/rglManifold_body/operator.c) 116 |  | [`0x415e50`](../../windows/engine/rglManifold_body/operator.c) 52 ? |
-| `read(rglIO_Stream&)` | [`0xe47640`](../../linux/engine/rglManifold_body/read.c) 694 |  |  |
+| `operator=(rglManifold_body const&)` | [`0xe46e60`](../../linux/engine/rglManifold_body/operator.c) 116 |  |  |
+| `read(rglIO_Stream&)` | [`0xe47640`](../../linux/engine/rglManifold_body/read.c) 694 |  | [`0x416180`](../../windows/engine/rglManifold_body/read.c) 331 ? |
 | `scale_body(rglVec3 const&)` | [`0xe45fc0`](../../linux/engine/rglManifold_body/scale_body.c) 140 |  | [`0x415040`](../../windows/engine/rglManifold_body/scale_body.c) 78 ? |
 | `set_flags(int const&, bool const&)` | [`0xe450c0`](../../linux/engine/rglManifold_body/set_flags.c) 130 |  | [`0x415210`](../../windows/engine/rglManifold_body/set_flags.c) 118 |
-| `set_frame(rglMatrix_frame const&)` | [`0xe45e60`](../../linux/engine/rglManifold_body/set_frame.c) 350 |  | [`0x415090`](../../windows/engine/rglManifold_body/set_frame.c) 191 |
+| `set_frame(rglMatrix_frame const&)` | [`0xe45e60`](../../linux/engine/rglManifold_body/set_frame.c) 350 |  |  |
 | `skip_reading(rglIO_Stream&)` | [`0xe59820`](../../linux/engine/rglManifold_body/skip_reading.c) 190 |  |  |
 | `type_name()` | [`0xe435a0`](../../linux/engine/rglManifold_body/type_name.c) 6 | [`0x100a5b33e`](../../mac/engine/rglManifold_body/type_name.c) 13 | [`0x414c90`](../../windows/engine/rglManifold_body/type_name.c) 6 |
 | `write(rglIO_Stream&) const` | [`0xe45950`](../../linux/engine/rglManifold_body/write.c) 386 |  | [`0x414d40`](../../windows/engine/rglManifold_body/write.c) 272 |

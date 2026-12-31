@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 param_3,float *param_4)
+void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 *param_3,float *param_4)
 
 {
   int *piVar1;
@@ -10,18 +10,19 @@ void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 param_3,float *p
   int iVar3;
   uint uVar4;
   undefined4 uVar5;
-  int iVar6;
-  float10 fVar7;
-  undefined **ppuVar8;
+  undefined4 uVar6;
+  int iVar7;
+  float10 fVar8;
+  undefined **ppuVar9;
   int local_11c;
   float local_118;
   undefined1 local_111;
   undefined *local_110;
   float local_10c;
   float local_108;
-  undefined1 local_100 [16];
+  undefined4 local_100 [4];
   undefined1 auStack_f0 [144];
-  undefined1 local_60 [16];
+  undefined4 local_60 [4];
   undefined1 local_50 [76];
   
   iVar3 = *(int *)(param_1 + 0x834);
@@ -87,35 +88,35 @@ void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 param_3,float *p
   }
   local_118 = 1.26117e-44;
   uVar4 = FUN_004ceaf0(&local_118,piVar1,&local_11c,local_50,param_1 + 8,&local_110);
-  iVar6 = *(int *)(*(int *)(*(int *)(DAT_008b829c + 0xc778) + (uVar4 >> 4) * 4) + 0x254 +
+  iVar7 = *(int *)(*(int *)(*(int *)(DAT_008b829c + 0xc778) + (uVar4 >> 4) * 4) + 0x254 +
                   (uVar4 & 0xf) * 0x298);
-  if ((iVar6 != 0) && (*(int *)(iVar6 + 0x124) != 0)) {
+  if ((iVar7 != 0) && (*(int *)(iVar7 + 0x124) != 0)) {
     local_110 = (undefined *)(*param_4 * 10.0);
     local_10c = param_4[1] * 10.0;
     local_108 = param_4[2] * 10.0;
     uVar5 = FUN_004265c0(local_60,param_3);
-    uVar5 = FUN_004265c0(local_100,&local_110,uVar5);
-    FUN_0049f290(uVar5);
+    uVar6 = FUN_004265c0(local_100,&local_110);
+    FUN_0049f290(uVar6,uVar5);
   }
   if (((((DAT_00dd8048 == 0) && (cVar2 = FUN_004a1f10(), cVar2 != '\0')) && (-1 < iVar3)) &&
       ((*(int *)(param_1 + 8) == *(int *)(DAT_008b829c + 0x94) && (iVar3 < 10)))) &&
      (*(char *)(iVar3 + 0x824 + param_1) != '\0')) {
-    iVar6 = *(int *)(param_1 + 0x7d4 + iVar3 * 8);
+    iVar7 = *(int *)(param_1 + 0x7d4 + iVar3 * 8);
     piVar1 = (int *)(param_1 + 0x7d4 + iVar3 * 8);
-    if ((-1 < iVar6) && (*(char *)(iVar6 * 0xc38 + 0xbd0 + DAT_008b8554) == '\a')) {
+    if ((-1 < iVar7) && (*(char *)(iVar7 * 0xc38 + 0xbd0 + DAT_008b8554) == '\a')) {
       if (*(char *)((int)piVar1 + 7) == '\x01') {
-        fVar7 = (float10)FUN_004043b0();
-        if (fVar7 < (float10)0.20000000298023224) {
+        fVar8 = (float10)FUN_004043b0();
+        if (fVar8 < (float10)0.20000000298023224) {
           local_110 = &DAT_00ddbbbb;
           FUN_00452e60("ui_shield_broken");
-          ppuVar8 = &local_110;
+          ppuVar9 = &local_110;
           uVar5 = FUN_0045b0b0(auStack_f0);
-          FUN_004a1f30(uVar5,ppuVar8);
+          FUN_004a1f30(uVar5,ppuVar9);
           FUN_00452ed0();
-          iVar6 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
-          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar6 * 8)) &&
+          iVar7 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
+          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar7 * 8)) &&
              (*(int *)(param_1 + 0x7d8 + iVar3 * 8) ==
-              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar6 * 8))) {
+              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar7 * 8))) {
             FUN_004e17b0(0xffffffff);
             FUN_004a1d90(piVar1,&local_110);
           }
@@ -123,18 +124,18 @@ void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 param_3,float *p
       }
       else {
         if (*(char *)((int)piVar1 + 7) == '\x05') {
-          fVar7 = (float10)FUN_004043b0();
-          if ((float10)0.20000000298023224 <= fVar7) goto LAB_004d129b;
+          fVar8 = (float10)FUN_004043b0();
+          if ((float10)0.20000000298023224 <= fVar8) goto LAB_004d129b;
           local_110 = &DAT_00ddbbbb;
           FUN_00452e60("ui_shield_cracked");
-          ppuVar8 = &local_110;
+          ppuVar9 = &local_110;
           uVar5 = FUN_0045b0b0(auStack_f0);
-          FUN_004a1f30(uVar5,ppuVar8);
+          FUN_004a1f30(uVar5,ppuVar9);
           FUN_00452ed0();
-          iVar6 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
-          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar6 * 8)) &&
+          iVar7 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
+          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar7 * 8)) &&
              (*(int *)(param_1 + 0x7d8 + iVar3 * 8) ==
-              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar6 * 8))) {
+              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar7 * 8))) {
             local_10c = (float)piVar1[1];
             local_110 = (undefined *)*piVar1;
             FUN_004e1760(1);
@@ -143,18 +144,18 @@ void __thiscall FUN_004d0d20(int param_1,int param_2,undefined4 param_3,float *p
           uVar5 = 1;
         }
         else {
-          fVar7 = (float10)FUN_004043b0();
-          if ((float10)0.20000000298023224 <= fVar7) goto LAB_004d129b;
+          fVar8 = (float10)FUN_004043b0();
+          if ((float10)0.20000000298023224 <= fVar8) goto LAB_004d129b;
           local_110 = &DAT_00ddbbbb;
           FUN_00452e60("ui_shield_deformed");
-          ppuVar8 = &local_110;
+          ppuVar9 = &local_110;
           uVar5 = FUN_0045b0b0(auStack_f0);
-          FUN_004a1f30(uVar5,ppuVar8);
+          FUN_004a1f30(uVar5,ppuVar9);
           FUN_00452ed0();
-          iVar6 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
-          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar6 * 8)) &&
+          iVar7 = *(int *)(DAT_008b82a0 + 0x6e0) * 0x1f9 + iVar3;
+          if ((*piVar1 == *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf68 + iVar7 * 8)) &&
              (*(int *)(param_1 + 0x7d8 + iVar3 * 8) ==
-              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar6 * 8))) {
+              *(int *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0xf6c + iVar7 * 8))) {
             local_10c = (float)piVar1[1];
             local_110 = (undefined *)*piVar1;
             FUN_004e1760(5);
@@ -170,8 +171,8 @@ LAB_004d129b:
   *(undefined4 *)(param_1 + 0x7d4 + iVar3 * 8) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x7d8 + iVar3 * 8) = 0;
   *(undefined1 *)(iVar3 + 0x824 + param_1) = 0;
-  fVar7 = (float10)FUN_004a2d10();
-  *(float *)(param_1 + 0x860) = (float)fVar7;
+  fVar8 = (float10)FUN_004a2d10();
+  *(float *)(param_1 + 0x860) = (float)fVar8;
   return;
 }
 

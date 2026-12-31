@@ -1,6 +1,7 @@
 // hkcdTriangleUtil::isDegenerate(hkVector4f const&, hkVector4f const&, hkVector4f const&, hkSimdFloat32 const&)  Windows 0x683e60
 
-void FUN_00683e60(undefined1 *param_1,float *param_2,float *param_3,float *param_4,float param_5)
+undefined1 *
+FUN_00683e60(undefined1 *param_1,float *param_2,float *param_3,float *param_4,float param_5)
 
 {
   float fVar1;
@@ -33,10 +34,10 @@ void FUN_00683e60(undefined1 *param_1,float *param_2,float *param_3,float *param
     if ((fVar4 * fVar4 + fVar5 * fVar5 + fVar6 * fVar6) *
         (fVar3 * fVar3 + fVar1 * fVar1 + fVar2 * fVar2) - fVar7 * fVar7 != 0.0) {
       *param_1 = 0;
-      return;
+      return param_1;
     }
   }
   *param_1 = 1;
-  return;
+  return param_1;
 }
 

@@ -15,6 +15,7 @@ undefined4 __thiscall FUN_00430b50(int param_1,uint *param_2,undefined1 *param_3
   uint uVar5;
   int iVar6;
   int iVar7;
+  undefined4 unaff_EDI;
   uint uVar8;
   int *piVar9;
   int *piVar10;
@@ -32,7 +33,7 @@ undefined4 __thiscall FUN_00430b50(int param_1,uint *param_2,undefined1 *param_3
   uStack_30._0_3_ = (uint3)(ushort)uStack_30;
   local_2c = param_1;
   if (*(int *)(param_1 + 0x180274) == 0) {
-    uVar1 = FUN_00623e32(&DAT_01060000);
+    uVar1 = FUN_00623e32();
     *(undefined4 *)(param_1 + 0x180274) = uVar1;
   }
   do {
@@ -245,7 +246,7 @@ LAB_00431063:
       if ((local_28 == -0xc143e) || (local_28 == -0xc143f)) {
         DAT_0086bbe0 = DAT_0086bbe0 + 1;
         if (100 < DAT_0086bbe0) {
-          FUN_00455da0("Unable lock graphics buffer!");
+          FUN_00455da0("Unable lock graphics buffer!",(char)unaff_EDI);
         }
         pcVar3 = "HERR_BUFFER_LOCK_FAILED!\n";
         if (iVar6 != -0xc143e) {

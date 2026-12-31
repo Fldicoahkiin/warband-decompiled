@@ -5,6 +5,7 @@ void FUN_01360ed0(long *param_1)
 {
   hkLifoAllocator *phVar1;
   uint uVar2;
+  undefined1 (*extraout_RAX) [16];
   undefined1 (*pauVar3) [16];
   undefined8 *in_FS_OFFSET;
   
@@ -12,7 +13,8 @@ void FUN_01360ed0(long *param_1)
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   pauVar3 = *(undefined1 (**) [16])(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(undefined1 (**) [16])(phVar1 + 0x20) < pauVar3 + 8)) {
-    pauVar3 = (undefined1 (*) [16])hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+    pauVar3 = extraout_RAX;
   }
   else {
     *(undefined1 (**) [16])(phVar1 + 0x18) = pauVar3 + 8;

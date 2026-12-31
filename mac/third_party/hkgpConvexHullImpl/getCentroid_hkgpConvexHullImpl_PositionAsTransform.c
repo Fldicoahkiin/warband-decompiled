@@ -1,6 +1,6 @@
 // hkVector4f const& hkgpConvexHullImpl::getCentroid<hkgpConvexHullImpl::PositionAsTransform>() const  macOS 0x100005200
 
-void FUN_100005200(long param_1)
+float * FUN_100005200(long param_1)
 
 {
   float *pfVar1;
@@ -45,6 +45,6 @@ void FUN_100005200(long param_1)
     }
     *(undefined4 *)(param_1 + 0xac) = 0;
   }
-  return;
+  return pfVar1;
 }
 

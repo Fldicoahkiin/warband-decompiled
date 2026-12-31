@@ -11,6 +11,8 @@ void hkpWorldOperationUtil::updateEntityBP(hkpWorld *param_1,hkpEntity *param_2)
   long lVar4;
   hkLifoAllocator *phVar5;
   undefined4 uVar6;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_00;
   hkpCollidableCollidableFilter *phVar7;
   uint uVar8;
   uint uVar9;
@@ -81,8 +83,8 @@ void hkpWorldOperationUtil::updateEntityBP(hkpWorld *param_1,hkpEntity *param_2)
       local_58 = *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18);
       if ((*(int *)(phVar5 + 0x10) < (int)uVar8) ||
          (*(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x20) < local_58 + (int)uVar8)) {
-        local_58 = (hkpTypedBroadPhaseHandlePair *)
-                   hkLifoAllocator::allocateFromNewSlab(phVar5,uVar8);
+        hkLifoAllocator::allocateFromNewSlab(phVar5,uVar8);
+        local_58 = extraout_RAX;
       }
       else {
         *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18) = local_58 + (int)uVar8;
@@ -102,8 +104,8 @@ void hkpWorldOperationUtil::updateEntityBP(hkpWorld *param_1,hkpEntity *param_2)
         local_38 = *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18);
         if ((*(int *)(phVar5 + 0x10) < (int)uVar8) ||
            (*(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x20) < local_38 + (int)uVar8)) {
-          local_38 = (hkpTypedBroadPhaseHandlePair *)
-                     hkLifoAllocator::allocateFromNewSlab(phVar5,uVar8);
+          hkLifoAllocator::allocateFromNewSlab(phVar5,uVar8);
+          local_38 = extraout_RAX_00;
         }
         else {
           *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18) = local_38 + (int)uVar8;

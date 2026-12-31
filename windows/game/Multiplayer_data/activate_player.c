@@ -5,7 +5,7 @@
 
 void __thiscall
 FUN_0047b340(int param_1,undefined4 *param_2,int param_3,int *param_4,undefined4 *param_5,
-            undefined4 *param_6,undefined4 param_7,undefined4 *param_8,undefined4 *param_9,
+            undefined4 *param_6,undefined4 *param_7,undefined4 *param_8,undefined4 *param_9,
             undefined4 *param_10,undefined4 param_11,undefined4 param_12)
 
 {
@@ -37,8 +37,8 @@ FUN_0047b340(int param_1,undefined4 *param_2,int param_3,int *param_4,undefined4
   *(undefined8 *)(param_1 + 0x40) = 0xc08f400000000000;
   *(undefined4 *)(param_1 + 0x3c) = uVar1;
   *(undefined1 *)(param_1 + 0x48) = 0;
-  FUN_00452fb0(param_7);
-  FUN_00452fb0(param_1 + 0xf074);
+  FUN_00452fb0((undefined4 *)(param_1 + 0xf074),param_7);
+  FUN_00452fb0((void *)(param_1 + 0xf104),(undefined4 *)(param_1 + 0xf074));
   FUN_004535a0();
   *(undefined4 *)(param_1 + 0xf194) = *param_8;
   *(undefined4 *)(param_1 + 0xf198) = *param_9;

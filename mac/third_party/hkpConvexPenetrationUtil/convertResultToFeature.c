@@ -1,6 +1,6 @@
 // hkpConvexPenetrationUtil::convertResultToFeature(hkcdWingedEdge&, hkcdWingedEdge::Triangle*, hkpGskOut&)  macOS 0x100745f90
 
-void FUN_100745f90(long param_1,undefined8 param_2,uint *param_3,uint *param_4)
+void FUN_100745f90(long param_1,long param_2,float *param_3,float *param_4)
 
 {
   undefined8 *puVar1;
@@ -48,7 +48,7 @@ void FUN_100745f90(long param_1,undefined8 param_2,uint *param_3,uint *param_4)
     lVar2 = *(long *)(param_1 + 0x80);
     FUN_1007a5b40(&DAT_100b47010,lVar2,lVar2 + 0x10,lVar2 + 0x20,&local_48);
     if ((0.0 <= local_44 && 0.0 <= local_48) && 0.0 <= local_40) break;
-    param_3 = (uint *)FUN_10000e250(param_2,param_3);
+    param_3 = (float *)FUN_10000e250(param_2,param_3);
     iVar19 = iVar19 + 1;
   } while (iVar19 < 10);
   lVar2 = *(long *)(param_3 + 4);
@@ -89,15 +89,15 @@ void FUN_100745f90(long param_1,undefined8 param_2,uint *param_3,uint *param_4)
   fVar15 = pfVar5[9];
   fVar16 = pfVar5[10];
   fVar17 = pfVar5[0xb];
-  param_4[4] = (uint)(local_40 * pfVar5[8] + local_44 * pfVar5[4] + *pfVar5 * local_48);
-  param_4[5] = (uint)(local_40 * fVar15 + local_44 * fVar12 + fVar9 * local_48);
-  param_4[6] = (uint)(local_40 * fVar16 + local_44 * fVar13 + fVar10 * local_48);
-  param_4[7] = (uint)(local_40 * fVar17 + local_44 * fVar14 + fVar11 * local_48);
-  param_4[8] = param_3[0x1c] ^ 0x80000000;
-  *param_4 = *param_3 ^ 0x80000000;
-  param_4[1] = param_3[1] ^ 0x80000000;
-  param_4[2] = param_3[2] ^ 0x80000000;
-  param_4[3] = param_3[3] ^ 0x80000000;
+  param_4[4] = local_40 * pfVar5[8] + local_44 * pfVar5[4] + *pfVar5 * local_48;
+  param_4[5] = local_40 * fVar15 + local_44 * fVar12 + fVar9 * local_48;
+  param_4[6] = local_40 * fVar16 + local_44 * fVar13 + fVar10 * local_48;
+  param_4[7] = local_40 * fVar17 + local_44 * fVar14 + fVar11 * local_48;
+  param_4[8] = -param_3[0x1c];
+  *param_4 = -*param_3;
+  param_4[1] = -param_3[1];
+  param_4[2] = -param_3[2];
+  param_4[3] = -param_3[3];
   return;
 }
 

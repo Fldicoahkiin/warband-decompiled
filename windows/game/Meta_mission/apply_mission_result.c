@@ -84,7 +84,7 @@ void __thiscall FUN_005af970(int *param_1,uint param_2)
       uVar4 = *(uint *)(iVar3 + 0x6cc);
       iVar1 = iVar3;
       if (*(uint *)(iVar3 + 0x140c4) <= uVar4) {
-        FUN_00455da0("Hash vector failed at index %d",uVar4);
+        FUN_00455da0("Hash vector failed at index %d",(char)uVar4);
         iVar1 = DAT_008b82a0;
       }
       uVar4 = FUN_004a1f70(uVar4);
@@ -92,7 +92,7 @@ void __thiscall FUN_005af970(int *param_1,uint param_2)
                   (uVar4 & 0xf) * 0x5d28) <= local_24) break;
       iVar3 = iVar1;
       if (*(uint *)(iVar1 + 0x140c4) <= *(uint *)(iVar1 + 0x6cc)) {
-        FUN_00455da0("Hash vector failed at index %d",*(uint *)(iVar1 + 0x6cc));
+        FUN_00455da0("Hash vector failed at index %d",(char)*(uint *)(iVar1 + 0x6cc));
         iVar3 = DAT_008b82a0;
       }
       local_24 = local_24 + 1;

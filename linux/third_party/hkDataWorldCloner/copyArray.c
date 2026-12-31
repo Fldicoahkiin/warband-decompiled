@@ -218,7 +218,7 @@ LAB_0135f1d0:
           *(uint *)(local_58 + 1) =
                *(uint *)(local_58 + 1) + 1 & 0xffff | *(uint *)(local_58 + 1) & 0xffff0000;
         }
-        copyObject((hkDataObject *)&local_48);
+        copyObject(&local_48,this,(hkDataObject *)&local_58);
         (**(code **)(**(long **)param_1 + 0xb8))(*(long **)param_1,iVar3,local_48);
         if (local_48 != (long *)0x0) {
           piVar1 = (int *)((long)local_48 + 0xc);

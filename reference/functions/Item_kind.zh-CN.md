@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Item_kind.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md) · [这个类的数据](../classes/Item_kind.zh-CN.md)
 
-共 13 个函数，其中 8 个在 macOS 版、10 个在 Windows 版中找到对应。
+共 13 个函数，其中 6 个在 macOS 版、11 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -14,10 +14,10 @@
 | `get_meshes_for_modifier_(int)` | [`0xe86700`](../../linux/game/Item_kind/get_meshes_for_modifier.c) 486 |  | [`0x4e1850`](../../windows/game/Item_kind/get_meshes_for_modifier.c) 308 |
 | `get_meta_mesh_for_modifier(int)` | [`0xe85a60`](../../linux/game/Item_kind/get_meta_mesh_for_modifier.c) 152 | [`0x1008dd46a`](../../mac/game/Item_kind/get_meta_mesh_for_modifier.c) 166 | [`0x4e1020`](../../windows/game/Item_kind/get_meta_mesh_for_modifier.c) 198 |
 | `get_plural_name() const` | [`0x1056c90`](../../linux/game/Item_kind/get_plural_name.c) 153 | [`0x100ae7e9a`](../../mac/game/Item_kind/get_plural_name.c) 232 | [`0x5426e0`](../../windows/game/Item_kind/get_plural_name.c) 99 |
-| `get_relevant_char_property(int&, int&)` | [`0xe85970`](../../linux/game/Item_kind/get_relevant_char_property.c) 97 | [`0x1009480d4`](../../mac/game/Item_kind/get_relevant_char_property.c) 149 ? | [`0x4e1120`](../../windows/game/Item_kind/get_relevant_char_property.c) 142 |
+| `get_relevant_char_property(int&, int&)` | [`0xe85970`](../../linux/game/Item_kind/get_relevant_char_property.c) 97 |  | [`0x4e1120`](../../windows/game/Item_kind/get_relevant_char_property.c) 142 |
 | `get_weapon_frame() const` | [`0x10d5e20`](../../linux/game/Item_kind/get_weapon_frame.c) 440 | [`0x100a76f1e`](../../mac/game/Item_kind/get_weapon_frame.c) 366 | [`0x4a0140`](../../windows/game/Item_kind/get_weapon_frame.c) 629 |
 | `has_meta_mesh_for_modifier(int)` | [`0xe85a00`](../../linux/game/Item_kind/has_meta_mesh_for_modifier.c) 91 |  |  |
-| `is_auto_refilled() const` | [`0xe86240`](../../linux/game/Item_kind/is_auto_refilled.c) 46 | [`0x1009b85be`](../../mac/game/Item_kind/is_auto_refilled.c) 241 ? |  |
+| `is_auto_refilled() const` | [`0xe86240`](../../linux/game/Item_kind/is_auto_refilled.c) 46 |  |  |
 | `Item_kind()` | [`0xede9a0`](../../linux/game/Item_kind/Item_kind.c) 363 | [`0x1009dfdb0`](../../mac/game/Item_kind/Item_kind.c) 374 | [`0x5ac9d0`](../../windows/game/Item_kind/Item_kind.c) 256 |
 | `read(rglIO_Stream&, int)` | [`0xe85b80`](../../linux/game/Item_kind/read.c) 1,605 |  | [`0x4e14f0`](../../windows/game/Item_kind/read.c) 614 |
-| `~Item_kind()` | [`0xedeb80`](../../linux/game/Item_kind/destroy_Item_kind.c) 576 |  |  |
+| `~Item_kind()` | [`0xedeb80`](../../linux/game/Item_kind/destroy_Item_kind.c) 576 |  | [`0x596010`](../../windows/game/Item_kind/destroy_Item_kind.c) 249 ? |

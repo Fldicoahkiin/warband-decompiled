@@ -6,8 +6,7 @@ int __thiscall FUN_0048a210(uint *param_1,int param_2,int param_3,uint param_4)
   uint uVar1;
   uint uVar2;
   undefined4 *puVar3;
-  uint auStack_10 [2];
-  undefined1 auStack_8 [8];
+  uint auStack_10 [4];
   
   param_3 = ((int)(param_2 - param_1[2]) >> 2) * 0x20 + param_3;
   if (param_4 != 0) {
@@ -32,7 +31,7 @@ int __thiscall FUN_0048a210(uint *param_1,int param_2,int param_3,uint param_4)
     }
     auStack_10[1] = 0;
     auStack_10[0] = uVar1;
-    puVar3 = (undefined4 *)FUN_0047ad50(auStack_8,param_3);
+    puVar3 = (undefined4 *)FUN_0047ad50(auStack_10,auStack_10 + 2,param_3);
     FUN_00489290(auStack_10,*puVar3,puVar3[1],uVar1,0,uVar1,0);
   }
   return param_3;

@@ -2,7 +2,7 @@
 
 /* hkcdSimdTree::checkIntegrity() const */
 
-void hkcdSimdTree::checkIntegrity(void)
+void __thiscall hkcdSimdTree::checkIntegrity(hkcdSimdTree *this)
 
 {
   code *pcVar1;
@@ -28,7 +28,6 @@ void hkcdSimdTree::checkIntegrity(void)
   long lVar20;
   undefined1 (*pauVar21) [16];
   uint uVar22;
-  long in_RDI;
   undefined1 *puVar23;
   long in_FS_OFFSET;
   undefined1 auVar24 [16];
@@ -95,7 +94,7 @@ void hkcdSimdTree::checkIntegrity(void)
   long local_40;
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  pfVar18 = *(float **)(in_RDI + 8);
+  pfVar18 = *(float **)(this + 8);
   auVar34._4_4_ = -(uint)(pfVar18[1] <= pfVar18[5]);
   auVar34._0_4_ = -(uint)(*pfVar18 <= pfVar18[4]);
   auVar34._8_4_ = -(uint)(pfVar18[2] <= pfVar18[6]);
@@ -125,7 +124,7 @@ void hkcdSimdTree::checkIntegrity(void)
     hkErrStream::~hkErrStream((hkErrStream *)&local_358);
   }
   local_390 = &local_358;
-  iVar15 = *(int *)(in_RDI + 0x10);
+  iVar15 = *(int *)(this + 0x10);
   local_358 = local_348;
   local_34c = 0x80000040;
   local_348[0] = 1;
@@ -183,7 +182,7 @@ LAB_01169da4:
     iVar15 = local_358[lVar13 + -1];
     lVar13 = (long)iVar15;
     uVar14 = lVar13 * 0x10;
-    pfVar18 = (float *)(lVar13 * 0x70 + *(long *)(in_RDI + 8));
+    pfVar18 = (float *)(lVar13 * 0x70 + *(long *)(this + 8));
     *(undefined1 *)(local_388 + lVar13) = 1;
     fVar70 = pfVar18[4];
     fVar71 = pfVar18[5];
@@ -308,7 +307,7 @@ LAB_01169e50:
       fVar70 = pfVar18[uVar19 + 0x18];
       if ((fVar70 != 0.0) && (((uint)fVar70 & 1) == 0)) {
         uVar22 = (uint)fVar70 >> 1;
-        if (*(uint *)(in_RDI + 0x10) <= uVar22) {
+        if (*(uint *)(this + 0x10) <= uVar22) {
           hkErrStream::hkErrStream(local_378,local_248,0x200);
           hkOstream::operator<<((hkOstream *)local_378,"Node index out-of-range.");
           iVar15 = hkErrorFwd::messageError
@@ -321,7 +320,7 @@ LAB_01169e50:
           }
           hkErrStream::~hkErrStream(local_378);
         }
-        pauVar21 = (undefined1 (*) [16])((long)(int)uVar22 * 0x70 + *(long *)(in_RDI + 8));
+        pauVar21 = (undefined1 (*) [16])((long)(int)uVar22 * 0x70 + *(long *)(this + 8));
         lVar13 = (long)((1 << ((byte)(uVar19 & 0xffffffff) & 0x1f)) << 2) * 4;
         uVar8 = *(uint *)(&DAT_0144b120 + lVar13);
         uVar9 = *(uint *)(&UNK_0144b124 + lVar13);
@@ -438,7 +437,7 @@ LAB_01169e50:
       uVar19 = uVar19 + 1;
     } while (uVar19 != 4);
   } while (local_350 != 0);
-  iVar15 = *(int *)(in_RDI + 0x10);
+  iVar15 = *(int *)(this + 0x10);
   lVar20 = 0;
   lVar13 = 0;
   if (0 < iVar15) {
@@ -446,7 +445,7 @@ LAB_0116a321:
     do {
       iVar7 = (int)lVar13;
       if (*(char *)(local_388 + lVar13) != '\0') {
-        pfVar18 = (float *)(*(long *)(in_RDI + 8) + lVar20);
+        pfVar18 = (float *)(*(long *)(this + 8) + lVar20);
         auVar46._0_4_ = -(uint)(0 < (int)pfVar18[0x18]);
         auVar46._4_4_ = -(uint)(0 < (int)pfVar18[0x19]);
         auVar46._8_4_ = -(uint)(0 < (int)pfVar18[0x1a]);
@@ -486,7 +485,7 @@ LAB_0116a321:
           return;
         }
         hkErrStream::~hkErrStream(local_378);
-        iVar15 = *(int *)(in_RDI + 0x10);
+        iVar15 = *(int *)(this + 0x10);
       }
       lVar20 = lVar20 + 0x70;
       lVar13 = lVar13 + 1;

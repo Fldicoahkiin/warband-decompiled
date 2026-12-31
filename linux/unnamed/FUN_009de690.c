@@ -1,6 +1,6 @@
 // FUN_009de690  Linux 0x9de690
 
-void FUN_009de690(undefined4 param_1,undefined4 param_2,rglScene *param_3)
+undefined4 * FUN_009de690(undefined4 param_1,undefined4 param_2,rglScene *param_3)
 
 {
   float fVar1;
@@ -56,6 +56,6 @@ void FUN_009de690(undefined4 param_1,undefined4 param_2,rglScene *param_3)
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
+  return puVar16;
 }
 

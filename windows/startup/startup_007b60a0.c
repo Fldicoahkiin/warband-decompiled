@@ -5,7 +5,7 @@
 void FUN_007b60a0(void)
 
 {
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)&DAT_00a6f0f0);
   _DAT_00a6f360 = 0;
   FUN_004dcb90();
   _atexit(FUN_007bd600);

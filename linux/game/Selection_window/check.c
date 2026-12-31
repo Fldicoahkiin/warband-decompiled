@@ -2,24 +2,23 @@
 
 /* Selection_window::check(float) */
 
-void Selection_window::check(float param_1)
+void __thiscall Selection_window::check(Selection_window *this,float param_1)
 
 {
   uint uVar1;
   long *plVar2;
   byte bVar3;
   int iVar4;
-  long *plVar5;
-  long in_RDI;
+  Selection_window *pSVar5;
   int iVar6;
   float extraout_XMM0_Da;
   
-  if (0 < *(int *)(in_RDI + 0x19c)) {
-    plVar5 = (long *)(in_RDI + 0x168);
+  if (0 < *(int *)(this + 0x19c)) {
+    pSVar5 = this + 0x168;
     iVar4 = 0;
     iVar6 = -1;
     do {
-      plVar2 = (long *)*plVar5;
+      plVar2 = *(long **)pSVar5;
       if (plVar2 != (long *)0x0) {
         if (*(code **)(*plVar2 + 0xb8) == rglWidget_base::get_event) {
           uVar1 = *(uint *)(plVar2 + 0x1b);
@@ -35,10 +34,10 @@ void Selection_window::check(float param_1)
         }
       }
       iVar4 = iVar4 + 1;
-      plVar5 = plVar5 + 1;
-    } while (iVar4 < *(int *)(in_RDI + 0x19c));
+      pSVar5 = pSVar5 + 8;
+    } while (iVar4 < *(int *)(this + 0x19c));
     if (iVar6 != -1) {
-      *(int *)(in_RDI + 0x198) = iVar6;
+      *(int *)(this + 0x198) = iVar6;
       Game_screen::pop_active_window((Game_screen *)&game_screen);
       return;
     }

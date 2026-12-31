@@ -1,6 +1,6 @@
 // FUN_006b70a0  Windows 0x6b70a0
 
-void __fastcall FUN_006b70a0(undefined4 *param_1)
+undefined4 * __fastcall FUN_006b70a0(undefined4 *param_1)
 
 {
   *param_1 = hkpPointToPlaneConstraintData::vftable;
@@ -47,6 +47,6 @@ void __fastcall FUN_006b70a0(undefined4 *param_1)
   param_1[0x25] = 0;
   param_1[0x24] = 0;
   *(undefined1 *)((int)param_1 + 0xa2) = 0;
-  return;
+  return param_1;
 }
 

@@ -11,6 +11,9 @@ void hkpVehicleManager::stepVehicleArray(hkArray *param_1,hkStepInfo *param_2)
   long lVar2;
   undefined8 *puVar3;
   undefined8 uVar4;
+  CollisionDetectionWheelOutput *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
   uint uVar5;
   uint uVar6;
   hkLifoAllocator *phVar7;
@@ -42,8 +45,9 @@ void hkpVehicleManager::stepVehicleArray(hkArray *param_1,hkStepInfo *param_2)
   local_a8 = *(CollisionDetectionWheelOutput **)(phVar7 + 0x18);
   if ((*(int *)(phVar7 + 0x10) < 0xc00) ||
      (*(CollisionDetectionWheelOutput **)(phVar7 + 0x20) < local_a8 + 0xc00)) {
-    local_a8 = (CollisionDetectionWheelOutput *)hkLifoAllocator::allocateFromNewSlab(phVar7,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar7,0xc00);
     phVar7 = *(hkLifoAllocator **)*in_FS_OFFSET;
+    local_a8 = extraout_RAX;
   }
   else {
     *(CollisionDetectionWheelOutput **)(phVar7 + 0x18) = local_a8 + 0xc00;
@@ -56,8 +60,9 @@ void hkpVehicleManager::stepVehicleArray(hkArray *param_1,hkStepInfo *param_2)
   local_6c = 0x80000000;
   local_b8 = local_a8;
   if ((*(int *)(phVar7 + 0x10) < 0x80) || (*(ulong *)(phVar7 + 0x20) < (long)local_68 + 0x80U)) {
-    local_68 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar7,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar7,0x80);
     phVar7 = *(hkLifoAllocator **)*in_FS_OFFSET;
+    local_68 = extraout_RAX_00;
   }
   else {
     *(ulong *)(phVar7 + 0x18) = (long)local_68 + 0x80U;
@@ -70,7 +75,8 @@ void hkpVehicleManager::stepVehicleArray(hkArray *param_1,hkStepInfo *param_2)
   local_4c = 0x80000000;
   local_78 = local_68;
   if ((*(int *)(phVar7 + 0x10) < 0x80) || (*(ulong *)(phVar7 + 0x20) < (long)local_48 + 0x80U)) {
-    local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar7,0x80);
+    hkLifoAllocator::allocateFromNewSlab(phVar7,0x80);
+    local_48 = extraout_RAX_01;
   }
   else {
     *(ulong *)(phVar7 + 0x18) = (long)local_48 + 0x80U;
@@ -114,7 +120,7 @@ void hkpVehicleManager::stepVehicleArray(hkArray *param_1,hkStepInfo *param_2)
                   ((hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,&local_58,uVar6,4);
       }
       local_50 = uVar9;
-      hkpVehicleInstance::updateBeforeCollisionDetection();
+      hkpVehicleInstance::updateBeforeCollisionDetection(this);
       lVar2 = *(long *)*in_FS_OFFSET;
       puVar3 = *(undefined8 **)(lVar2 + 8);
       if (puVar3 < *(undefined8 **)(lVar2 + 0x18)) {

@@ -5,7 +5,7 @@ FUN_00578950(int param_1,int param_2,undefined4 param_3,undefined4 param_4,int p
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined4 *puVar2;
   FILE *_File;
   char *pcVar3;
   char in_stack_00000094;
@@ -13,16 +13,16 @@ FUN_00578950(int param_1,int param_2,undefined4 param_3,undefined4 param_4,int p
   
   if (3 < param_5 - param_2) {
     FUN_004536e0(&param_2);
-    uVar2 = FUN_00571720(local_90);
-    FUN_00452fb0(uVar2);
+    puVar2 = (undefined4 *)FUN_00571720(local_90);
+    FUN_00452fb0(&param_2,puVar2);
     FUN_00452ed0();
   }
-  cVar1 = FUN_00453140(param_1 + 0x29e20);
+  cVar1 = FUN_00453140((void *)(param_1 + 0x29e20));
   if (cVar1 != '\0') {
     FUN_00452ed0();
     return 0;
   }
-  FUN_00452fb0(&param_2);
+  FUN_00452fb0((void *)(param_1 + 0x29e20),&param_2);
   cVar1 = FUN_00453050(&DAT_007c0b30);
   *(bool *)(param_1 + 0x29eb0) = cVar1 != '\0';
   if (in_stack_00000094 != '\0') {

@@ -222,10 +222,13 @@ LAB_010b6620:
         Item_kind::get_holster_frame
                   (pIVar28,(rglMatrix_frame *)&local_f8,(int *)&local_1d4,(int *)&local_1c0);
       }
-      if ((*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-        rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338));
+      prVar22 = *(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338);
+      if (prVar22[0x8c] == (rglSkeleton)0x0) {
+        rglSkeleton::setup_frames(prVar22);
       }
-      rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_b8);
+      rglMatrix_frame::transform_to_parent
+                (&local_b8,(rglMatrix_frame *)(this + 200),
+                 (rglMatrix_frame *)(*(long *)(prVar22 + 8) + 0x88 + (long)(int)local_1d4 * 0x248));
       local_48 = CONCAT44(local_c4 * local_a4 + local_c8 * local_b8._4_4_ + local_c0 * local_94 +
                           local_84,local_c4 * local_a8 + local_c8 * (float)local_b8 +
                                    local_c0 * local_98 + local_88);
@@ -388,11 +391,17 @@ LAB_010b7341:
                 Item_kind::get_holster_frame
                           (pIVar28,(rglMatrix_frame *)&local_f8,&local_1d8,(int *)&local_1c0);
               }
-              if ((*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-                rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338));
+              prVar22 = *(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338);
+              if (prVar22[0x8c] == (rglSkeleton)0x0) {
+                rglSkeleton::setup_frames(prVar22);
               }
-              rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_b8);
-              rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_78);
+              rglMatrix_frame::transform_to_parent
+                        (&local_b8,(rglMatrix_frame *)(this + 200),
+                         (rglMatrix_frame *)
+                         (*(long *)(prVar22 + 8) + 0x88 + (long)local_1d8 * 0x248));
+              rglMatrix_frame::transform_to_parent
+                        ((rglMat3 *)&local_78,(rglMatrix_frame *)&local_b8,
+                         (rglMatrix_frame *)&local_f8);
               rglMat3::ortogonalize((rglMat3 *)&local_78);
               local_1a8 = local_48;
               local_1a0 = local_40;

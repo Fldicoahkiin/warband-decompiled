@@ -6,21 +6,19 @@
    hkpBodyVelocity&) */
 
 void hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback
-               (hkContactPoint *param_1,hkpSimpleConstraintInfoInitInput *param_2,
-               hkpBodyVelocity *param_3,hkpSimpleConstraintInfoInitInput *param_4,
-               hkpBodyVelocity *param_5)
+               (void *result,hkContactPoint *param_2,hkpSimpleConstraintInfoInitInput *param_3,
+               hkpBodyVelocity *param_4,hkpSimpleConstraintInfoInitInput *param_5,
+               hkpBodyVelocity *param_6)
 
 {
-  undefined8 *in_R9;
-  
   _DAT_0487ce40 = *(undefined8 *)param_4;
   uRam000000000487ce48 = *(undefined8 *)(param_4 + 8);
   _DAT_0487ce50 = *(undefined8 *)(param_4 + 0x10);
   uRam000000000487ce58 = *(undefined8 *)(param_4 + 0x18);
-  _DAT_0487ce60 = *in_R9;
-  uRam000000000487ce68 = in_R9[1];
-  _DAT_0487ce70 = in_R9[2];
-  uRam000000000487ce78 = in_R9[3];
+  _DAT_0487ce60 = *(undefined8 *)param_6;
+  uRam000000000487ce68 = *(undefined8 *)(param_6 + 8);
+  _DAT_0487ce70 = *(undefined8 *)(param_6 + 0x10);
+  uRam000000000487ce78 = *(undefined8 *)(param_6 + 0x18);
   return;
 }
 

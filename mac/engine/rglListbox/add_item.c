@@ -1,6 +1,6 @@
 // rglListbox::add_item(rglString const&)  macOS 0x1009c5f54
 
-void FUN_1009c5f54(long *param_1,undefined8 param_2)
+void FUN_1009c5f54(long *param_1,long param_2)
 
 {
   long lVar1;
@@ -24,12 +24,12 @@ void FUN_1009c5f54(long *param_1,undefined8 param_2)
     local_2024 = fVar2;
     (**(code **)(*param_1 + 0x100))(param_1);
   }
-  if (param_1[0x7c] == param_1[0x7d]) {
+  if ((undefined4 *)param_1[0x7c] == (undefined4 *)param_1[0x7d]) {
     FUN_1008eacfa(param_1 + 0x7b,param_2);
     lVar1 = param_1[0x7c];
   }
   else {
-    FUN_100ab1754(param_1[0x7c],param_2);
+    FUN_100ab1754((undefined4 *)param_1[0x7c],param_2);
     lVar1 = param_1[0x7c] + 0x98;
     param_1[0x7c] = lVar1;
   }

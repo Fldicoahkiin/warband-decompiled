@@ -31,7 +31,7 @@ void FUN_1009fc1c4(long param_1)
   FUN_1008d7392(*(undefined8 *)(param_1 + 0x140));
   if (DAT_10384bff0 == 0) {
     FUN_100ab16ee(local_d0,"track");
-    DAT_10384bff0 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+    DAT_10384bff0 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
     if (local_c8 != local_b8) {
       _free(local_c8);
     }

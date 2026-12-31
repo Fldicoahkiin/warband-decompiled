@@ -39,7 +39,7 @@ undefined4 __fastcall FUN_005109b0(int param_1)
     } while (piVar4 != (int *)0x0);
     if (iVar8 == 1) {
       piVar4 = *(int **)(param_1 + 0x40);
-      iVar5 = FUN_00410750();
+      iVar5 = FUN_00410750((int *)(param_1 + 0x2c));
       iVar8 = piVar11[1];
       iVar7 = piVar11[2];
       local_38[3] = *(float *)(iVar8 + 4) + *(float *)(iVar7 + 4);
@@ -51,7 +51,7 @@ undefined4 __fastcall FUN_005109b0(int param_1)
       *(float *)(iVar5 + 8) = local_38[1];
       local_38[2] = local_24 * 0.5;
       *(float *)(iVar5 + 0xc) = local_38[2];
-      iVar8 = FUN_004107d0();
+      iVar8 = FUN_004107d0((int *)(param_1 + 0x3c));
       *(int *)(iVar8 + 4) = piVar11[1];
       *(int *)(iVar8 + 8) = iVar5;
       *(undefined1 *)(iVar8 + 0x18) = 1;
@@ -225,7 +225,7 @@ LAB_00510d04:
                 piVar11[piVar11[5] + 3] = (int)piVar12;
                 piVar11[5] = piVar11[5] + 1;
               }
-              iVar7 = FUN_004107d0();
+              iVar7 = FUN_004107d0((int *)(param_1 + 0x3c));
               iVar14 = piVar12[1];
               if (iVar14 != 0) {
                 if (*(int **)(iVar14 + 0xc) == piVar12) {

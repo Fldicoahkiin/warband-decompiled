@@ -11,6 +11,7 @@ void FUN_00764e00(undefined4 param_1,int param_2,undefined4 *param_3,int *param_
   uint uVar5;
   undefined4 *puVar6;
   int iVar7;
+  LPVOID this;
   int iVar8;
   float10 fVar9;
   undefined4 *local_14;
@@ -112,8 +113,8 @@ LAB_00764ff9:
   }
   uVar5 = local_4;
   if (-1 < (int)local_4) {
-    TlsGetValue(DAT_02dad240);
-    FUN_00645b20(local_c,uVar5 * 4,0x18);
+    this = TlsGetValue(DAT_02dad240);
+    FUN_00645b20(this,local_c,uVar5 * 4,0x18);
   }
   return;
 }

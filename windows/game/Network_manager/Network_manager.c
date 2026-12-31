@@ -19,7 +19,7 @@ undefined4 * __fastcall FUN_004848e0(undefined4 *param_1)
   param_1[0xd] = 0x7d;
   FUN_0048dc20();
   FUN_0048a300();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x38a);
   param_1[0x28] = 0;
   *(undefined1 *)(param_1 + 0x16) = 0;
   param_1[0x23] = 0;

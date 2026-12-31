@@ -15,13 +15,15 @@ void __thiscall FUN_0058aa40(int param_1,uint param_2)
   float10 fVar8;
   undefined4 uVar9;
   float afStack_138 [2];
-  undefined4 uStack_130;
+  float fStack_130;
   undefined4 uStack_12c;
   undefined4 uStack_128;
   undefined4 uStack_124;
+  undefined4 local_120 [36];
+  undefined4 local_90 [36];
   
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(local_90);
+  FUN_00452e40(local_120);
   bVar1 = true;
   if (*(int *)(param_1 + 0x41c) == 0) {
     if (param_2 == DAT_00861f9c) {
@@ -47,13 +49,13 @@ LAB_0058aaa5:
   _DAT_00870bdc = 0;
   if (-1 < *(int *)(param_1 + 0x41c)) {
     if (*(uint *)(DAT_008b82a0 + 0x140c4) <= param_2) {
-      FUN_00455da0("Hash vector failed at index %d",param_2);
+      FUN_00455da0("Hash vector failed at index %d",(char)param_2);
     }
     iVar7 = DAT_008b82a0;
     uVar2 = FUN_004a1f70(param_2);
     iVar3 = (uVar2 & 0xf) * 0x5d28;
     iVar4 = *(int *)(*(int *)(iVar4 + 0x140b8) + ((int)uVar2 >> 4) * 4);
-    uStack_130 = *(undefined4 *)(iVar4 + 0x130 + iVar3);
+    fStack_130 = *(float *)(iVar4 + 0x130 + iVar3);
     iVar3 = iVar4 + 0x130 + iVar3;
     uStack_12c = *(undefined4 *)(iVar3 + 4);
     uStack_128 = *(undefined4 *)(iVar3 + 8);
@@ -95,7 +97,7 @@ LAB_0058aaa5:
       } while (iVar4 < *(int *)(DAT_008b82a0 + 0x144bc));
     }
     if (bVar1) {
-      FUN_0053eef0(afStack_138,&uStack_130);
+      FUN_0053eef0(*(void **)(param_1 + 0x140),afStack_138,&fStack_130);
       FUN_00459ec0(afStack_138);
     }
   }

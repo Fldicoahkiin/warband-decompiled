@@ -141,7 +141,7 @@ LAB_0108c9ba:
           fVar15 = fVar15 * fVar14 + 0.0;
         }
       }
-      fVar14 = (float)get_weapon_speed(this,0,false);
+      fVar14 = get_weapon_speed(this,0,false);
       fVar14 = 1.25 / fVar14;
       auVar20 = ZEXT812(0x3e99999a);
       fVar23 = (fVar21 - fVar17 * 0.5) * 0.01;

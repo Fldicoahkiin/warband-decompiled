@@ -1,6 +1,6 @@
 // hkpMoppDefaultAssembler::preCalcScale(hkpMoppTreeNode*, hkpMoppAssemblerNodeInfo const&, hkpMoppAssemblerNodeInfo&)  Windows 0x72b3b0
 
-int __thiscall FUN_0072b3b0(int param_1,int param_2,undefined4 param_3,int *param_4)
+int __thiscall FUN_0072b3b0(int param_1,int param_2,int param_3,int *param_4)
 
 {
   byte bVar1;
@@ -32,7 +32,7 @@ int __thiscall FUN_0072b3b0(int param_1,int param_2,undefined4 param_3,int *para
       *(undefined1 *)(param_2 + 0x3a) = 1;
     }
     if (*(char *)(param_2 + 0x3a) == '\x01') {
-      FUN_0072b2c0(param_3,param_4,local_64);
+      FUN_0072b2c0(param_3,(int)param_4,local_64);
     }
     fVar6 = *(float *)(param_2 + 0x70);
     local_7c = (float *)0xffffffff;
@@ -55,7 +55,7 @@ int __thiscall FUN_0072b3b0(int param_1,int param_2,undefined4 param_3,int *para
         FUN_0072d2c0(iVar7,(int)local_68 + 0x30);
         local_50 = *param_4 + 1;
         local_4c = 0;
-        FUN_0072d360();
+        FUN_0072d360((int)&local_50);
         uVar4 = FUN_0072b3b0(iVar7,param_4,&local_50);
         *(undefined4 *)((int)local_78 + (int)local_84) = uVar4;
         fVar6 = local_70;

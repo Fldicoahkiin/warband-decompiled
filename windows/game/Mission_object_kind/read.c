@@ -22,12 +22,13 @@ void __thiscall FUN_00579d50(int param_1,int *param_2)
   float fStack_378;
   undefined4 uStack_374;
   undefined1 auStack_370 [4];
-  undefined1 auStack_36c [8];
+  undefined4 auStack_36c [2];
   int iStack_364;
   undefined1 auStack_2e4 [4];
-  undefined1 auStack_2e0 [8];
+  undefined1 auStack_2e0 [4];
+  undefined4 uStack_2dc;
   int iStack_2d8;
-  undefined1 auStack_254 [64];
+  undefined4 auStack_254 [16];
   char acStack_214 [532];
   
   (**(code **)(*param_2 + 0x54))(param_1);
@@ -37,8 +38,8 @@ void __thiscall FUN_00579d50(int param_1,int *param_2)
   if (*piVar3 == 0) {
     *piVar3 = 100;
   }
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(auStack_36c);
+  FUN_00452e40(&uStack_2dc);
   (**(code **)(*param_2 + 0x54))(auStack_36c);
   fStack_3a0 = 10000.0;
   fStack_39c = 10000.0;

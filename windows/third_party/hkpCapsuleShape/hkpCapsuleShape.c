@@ -1,24 +1,24 @@
 // hkpCapsuleShape::hkpCapsuleShape(hkVector4f const&, hkVector4f const&, float)  Windows 0x66b5c0
 
-void __thiscall
-FUN_0066b5c0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+void * __thiscall
+FUN_0066b5c0(void *this,undefined4 *param_1,undefined4 *param_2,undefined4 param_3)
 
 {
-  param_1[4] = param_4;
-  param_1[2] = 0;
-  param_1[3] = 5;
-  *param_1 = hkpCapsuleShape::vftable;
-  *(undefined2 *)((int)param_1 + 6) = 1;
-  param_1[8] = *param_2;
-  param_1[9] = param_2[1];
-  param_1[10] = param_2[2];
-  param_1[0xb] = param_2[3];
-  param_1[0xc] = *param_3;
-  param_1[0xd] = param_3[1];
-  param_1[0xe] = param_3[2];
-  param_1[0xf] = param_3[3];
-  param_1[0xb] = param_4;
-  param_1[0xf] = param_4;
-  return;
+  *(undefined4 *)((int)this + 0x10) = param_3;
+  *(undefined4 *)((int)this + 8) = 0;
+  *(undefined4 *)((int)this + 0xc) = 5;
+  *(undefined ***)this = hkpCapsuleShape::vftable;
+  *(undefined2 *)((int)this + 6) = 1;
+  *(undefined4 *)((int)this + 0x20) = *param_1;
+  *(undefined4 *)((int)this + 0x24) = param_1[1];
+  *(undefined4 *)((int)this + 0x28) = param_1[2];
+  *(undefined4 *)((int)this + 0x2c) = param_1[3];
+  *(undefined4 *)((int)this + 0x30) = *param_2;
+  *(undefined4 *)((int)this + 0x34) = param_2[1];
+  *(undefined4 *)((int)this + 0x38) = param_2[2];
+  *(undefined4 *)((int)this + 0x3c) = param_2[3];
+  *(undefined4 *)((int)this + 0x2c) = param_3;
+  *(undefined4 *)((int)this + 0x3c) = param_3;
+  return this;
 }
 

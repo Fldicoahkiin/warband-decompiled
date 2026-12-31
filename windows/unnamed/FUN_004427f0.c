@@ -5,8 +5,8 @@ void __thiscall FUN_004427f0(int param_1,int param_2)
 {
   int iVar1;
   undefined4 uVar2;
+  void *this;
   int iVar3;
-  int iVar4;
   
   iVar1 = param_2;
   if (DAT_008613dd != '\0') {
@@ -16,15 +16,15 @@ void __thiscall FUN_004427f0(int param_1,int param_2)
   }
   *(undefined4 *)(param_1 + 0xa8) = *(undefined4 *)(param_2 + 0xa8);
   *(undefined4 *)(param_1 + 0xac) = *(undefined4 *)(param_2 + 0xac);
-  iVar3 = param_1 + 0xb0;
-  iVar4 = param_2 - param_1;
+  this = (void *)(param_1 + 0xb0);
+  iVar3 = param_2 - param_1;
   param_2 = 3;
   do {
-    FUN_00452fb0(iVar3 + iVar4);
-    iVar3 = iVar3 + 0x90;
+    FUN_00452fb0(this,(undefined4 *)((int)this + iVar3));
+    this = (void *)((int)this + 0x90);
     param_2 = param_2 + -1;
   } while (param_2 != 0);
-  FUN_00452fb0(iVar1 + 0x260);
+  FUN_00452fb0((void *)(param_1 + 0x260),(undefined4 *)(iVar1 + 0x260));
   *(undefined4 *)(param_1 + 0x340) = *(undefined4 *)(iVar1 + 0x340);
   *(undefined4 *)(param_1 + 0x2f0) = *(undefined4 *)(iVar1 + 0x2f0);
   *(undefined4 *)(param_1 + 0x2f4) = *(undefined4 *)(iVar1 + 0x2f4);
@@ -48,7 +48,7 @@ void __thiscall FUN_004427f0(int param_1,int param_2)
   *(undefined4 *)(param_1 + 0x33c) = *(undefined4 *)(iVar1 + 0x33c);
   *(undefined1 *)(param_1 + 0x34c) = 0;
   if ((DAT_008b8270 != 0) && ((*(uint *)(param_1 + 0xa0) & 0x20000000) != 0)) {
-    uVar2 = FUN_00441fb0(param_1 + 0x260);
+    uVar2 = FUN_00441fb0((void *)(param_1 + 0x260));
     *(undefined4 *)(param_1 + 0x348) = uVar2;
   }
   FUN_0043c150();

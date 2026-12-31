@@ -3,14 +3,14 @@
 /* WARNING: Removing unreachable block (ram,0x004757a0) */
 /* WARNING: Removing unreachable block (ram,0x004757e2) */
 
-void __thiscall FUN_00475720(int param_1,undefined4 param_2)
+void __thiscall FUN_00475720(int param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
   undefined4 local_204;
   undefined1 local_200 [512];
   
-  FUN_00452fb0(param_2);
+  FUN_00452fb0((void *)(param_1 + 0xc),param_2);
   uVar1 = FUN_00452f30();
   FUN_00404380(local_200,0x200,"%s.sco",uVar1);
   local_204 = 0x200;

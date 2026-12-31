@@ -2,16 +2,11 @@
 
 /* Conversation_manager::get_sentence_option_text(int) */
 
-undefined8 Conversation_manager::get_sentence_option_text(int param_1)
+void * Conversation_manager::get_sentence_option_text
+                 (void *result,Conversation_manager *this,int param_3)
 
 {
-  int in_EDX;
-  long in_RSI;
-  undefined4 in_register_0000003c;
-  
-  rglString::rglString
-            ((rglString *)CONCAT44(in_register_0000003c,param_1),
-             (rglString *)(in_RSI + 0x40 + (long)in_EDX * 0xa8));
-  return CONCAT44(in_register_0000003c,param_1);
+  rglString::rglString(result,(rglString *)(this + (long)param_3 * 0xa8 + 0x40));
+  return result;
 }
 

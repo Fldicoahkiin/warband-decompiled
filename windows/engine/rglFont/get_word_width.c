@@ -9,6 +9,7 @@ float10 FUN_0041b350(int param_1,int param_2,int *param_3,int *param_4)
   int iVar4;
   float10 fVar5;
   float local_98;
+  undefined4 local_90 [36];
   
   local_98 = 0.0;
   iVar4 = *param_3;
@@ -30,7 +31,7 @@ float10 FUN_0041b350(int param_1,int param_2,int *param_3,int *param_4)
               ) && (((*(int *)(param_1 + 8 + iVar4 * 4) == 0x6d &&
                      (*(int *)(param_1 + 0xc + iVar4 * 4) == 0x67)) &&
                     (*(int *)(param_1 + 0x10 + iVar4 * 4) == 0x3d)))) {
-            FUN_00452e40();
+            FUN_00452e40(local_90);
             if (iVar3 < *param_4) {
               do {
                 if (param_2 <= iVar3) goto LAB_0041b41e;

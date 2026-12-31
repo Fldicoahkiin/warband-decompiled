@@ -179,7 +179,8 @@ LAB_00f7034e:
 LAB_00f703d2:
   rglString::rglString((rglString *)&local_388,"_quests");
                     /* try { // try from 00f703fc to 00f70400 has its CatchHandler @ 00f70ccc */
-  rglString::operator+((rglString *)&local_2e8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+
+            (&local_2e8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_388);
                     /* try { // try from 00f70406 to 00f7040a has its CatchHandler @ 00f70cd6 */
   prVar7 = ::operator_new(0x3d0);
                     /* try { // try from 00f70419 to 00f7041d has its CatchHandler @ 00f70cd1 */

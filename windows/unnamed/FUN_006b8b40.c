@@ -10,6 +10,7 @@ void __thiscall FUN_006b8b40(int param_1,undefined4 *param_2,undefined4 *param_3
   int iVar5;
   uint uVar6;
   int iVar7;
+  LPVOID this;
   int iVar8;
   undefined4 *puVar9;
   int iVar10;
@@ -39,7 +40,7 @@ void __thiscall FUN_006b8b40(int param_1,undefined4 *param_2,undefined4 *param_3
   uint local_98;
   int local_94 [36];
   
-  FUN_00788680(param_2,param_3,param_2[0x13],8);
+  FUN_00788680((int)param_2,param_3,(float)param_2[0x13],8);
   iVar4 = param_2[0x12];
   local_98 = 0x80000020;
   puVar9 = param_2;
@@ -107,8 +108,8 @@ void __thiscall FUN_006b8b40(int param_1,undefined4 *param_2,undefined4 *param_3
                *(undefined4 *)(param_1 + 0x2c),local_a0,iVar10,local_134,param_2,param_3);
   uVar6 = local_98;
   if (-1 < (int)local_98) {
-    TlsGetValue(DAT_02dad240);
-    FUN_00645b20(local_a0,uVar6 * 4,0x18);
+    this = TlsGetValue(DAT_02dad240);
+    FUN_00645b20(this,local_a0,uVar6 * 4,0x18);
   }
   return;
 }

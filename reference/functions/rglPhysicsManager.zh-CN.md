@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglPhysicsManager.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 34 个函数，其中 10 个在 macOS 版、27 个在 Windows 版中找到对应。
+共 34 个函数，其中 11 个在 macOS 版、27 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -21,7 +21,7 @@
 | `end_havok()` | [`0xe5dd70`](../../linux/engine/rglPhysicsManager/end_havok.c) 108 |  | [`0x4298b0`](../../windows/engine/rglPhysicsManager/end_havok.c) 87 |
 | `end_physics_world(bool)` | [`0xe5cd50`](../../linux/engine/rglPhysicsManager/end_physics_world.c) 324 | [`0x100a6a320`](../../mac/engine/rglPhysicsManager/end_physics_world.c) 320 | [`0x4295d0`](../../windows/engine/rglPhysicsManager/end_physics_world.c) 407 |
 | `end_world(int)` | [`0xe5cc30`](../../linux/engine/rglPhysicsManager/end_world.c) 276 | [`0x100a6a460`](../../mac/engine/rglPhysicsManager/end_world.c) 299 | [`0x427880`](../../windows/engine/rglPhysicsManager/end_world.c) 289 |
-| `find_entity_with_data(rglBody_part const*)` | [`0xe5dc90`](../../linux/engine/rglPhysicsManager/find_entity_with_data.c) 41 |  | [`0x4276a0`](../../windows/engine/rglPhysicsManager/find_entity_with_data.c) 41 |
+| `find_entity_with_data(rglBody_part const*)` | [`0xe5dc90`](../../linux/engine/rglPhysicsManager/find_entity_with_data.c) 41 | [`0x100900b9c`](../../mac/engine/rglPhysicsManager/find_entity_with_data.c) 75 ? | [`0x4276a0`](../../windows/engine/rglPhysicsManager/find_entity_with_data.c) 41 |
 | `get_body_shape(rglBody_part*, rglMatrix_frame const&)` | [`0xe60050`](../../linux/engine/rglPhysicsManager/get_body_shape.c) 2,229 | [`0x100a6b784`](../../mac/engine/rglPhysicsManager/get_body_shape.c) 2,137 | [`0x428780`](../../windows/engine/rglPhysicsManager/get_body_shape.c) 2,170 |
 | `get_havok_body_shapes(std::vector<hkpShape*, std::allocator<hkpShape*>>*, rglBody_part const*)` | [`0xe5f850`](../../linux/engine/rglPhysicsManager/get_havok_body_shapes.c) 1,358 | [`0x100a6b0f0`](../../mac/engine/rglPhysicsManager/get_havok_body_shapes.c) 1,104 | [`0x428320`](../../windows/engine/rglPhysicsManager/get_havok_body_shapes.c) 1,090 |
 | `get_ragdoll_bone_global_frame(hkpRigidBody*)` | [`0xe5d160`](../../linux/engine/rglPhysicsManager/get_ragdoll_bone_global_frame.c) 139 |  | [`0x426850`](../../windows/engine/rglPhysicsManager/get_ragdoll_bone_global_frame.c) 27 |
@@ -40,5 +40,5 @@
 | `set_entity_filter_with_body_flags(hkpEntity*, int)` | [`0xe5dc10`](../../linux/engine/rglPhysicsManager/set_entity_filter_with_body_flags.c) 114 | [`0x100a6afea`](../../mac/engine/rglPhysicsManager/set_entity_filter_with_body_flags.c) 122 | [`0x4268b0`](../../windows/engine/rglPhysicsManager/set_entity_filter_with_body_flags.c) 129 |
 | `simulate_physics(float const&, bool const&)` | [`0xe5d4d0`](../../linux/engine/rglPhysicsManager/simulate_physics.c) 333 |  | [`0x427210`](../../windows/engine/rglPhysicsManager/simulate_physics.c) 293 |
 | `start_havok()` | [`0xe5dcd0`](../../linux/engine/rglPhysicsManager/start_havok.c) 153 |  | [`0x4276d0`](../../windows/engine/rglPhysicsManager/start_havok.c) 191 |
-| `tree_collision_add_face(int, float const*)` | [`0xe5fe30`](../../linux/engine/rglPhysicsManager/tree_collision_add_face.c) 520 |  | [`0x428060`](../../windows/engine/rglPhysicsManager/tree_collision_add_face.c) 376 ? |
+| `tree_collision_add_face(int, float const*)` | [`0xe5fe30`](../../linux/engine/rglPhysicsManager/tree_collision_add_face.c) 520 |  | [`0x428060`](../../windows/engine/rglPhysicsManager/tree_collision_add_face.c) 376 |
 | `~rglPhysicsManager()` | [`0xe5d1f0`](../../linux/engine/rglPhysicsManager/destroy_rglPhysicsManager.c) 191 |  |  |

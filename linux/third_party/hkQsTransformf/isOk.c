@@ -23,7 +23,7 @@ bool __thiscall hkQsTransformf::isOk(hkQsTransformf *this,float param_1)
   auVar2._8_4_ = -(uint)!NAN(*(float *)(this + 0x28));
   auVar2._12_4_ = -(uint)!NAN(*(float *)(this + 0x2c));
   uVar4 = movmskps(unaff_EBX,auVar2);
-  iVar3 = hkQuaternionf::isOk(param_1);
+  iVar3 = hkQuaternionf::isOk((hkQuaternionf *)(this + 0x10),param_1);
   if (((uVar4 & 7) == 7) && ((uVar5 & 7) == 7)) {
     return iVar3 != 0;
   }

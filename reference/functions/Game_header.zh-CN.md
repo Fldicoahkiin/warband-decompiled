@@ -9,4 +9,4 @@
 | 函数 | Linux | macOS | Windows |
 |---|---:|---:|---:|
 | `Game_header()` | [`0xeecab0`](../../linux/game/Game_header/Game_header.c) 33 |  |  |
-| `load(rglIO_Stream&)` | [`0xee6620`](../../linux/game/Game_header/load.c) 157 |  | [`0x57cbc0`](../../windows/game/Game_header/load.c) 127 |
+| `load(rglIO_Stream&)` | [`0xee6620`](../../linux/game/Game_header/load.c) 157 |  | [`0x57cbc0`](../../windows/game/Game_header/load.c) 127 ? |

@@ -1,6 +1,6 @@
 // FUN_006b5320  Windows 0x6b5320
 
-void __fastcall FUN_006b5320(undefined4 *param_1)
+undefined4 * __fastcall FUN_006b5320(undefined4 *param_1)
 
 {
   param_1[2] = 0;
@@ -26,6 +26,6 @@ void __fastcall FUN_006b5320(undefined4 *param_1)
   param_1[0x18] = 0;
   param_1[0x1c] = 0;
   param_1[0x1d] = 0x3f800000;
-  return;
+  return param_1;
 }
 

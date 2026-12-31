@@ -450,7 +450,8 @@ LAB_0102685e:
               local_12f8.tv_sec = CONCAT71(local_12f8.tv_sec._1_7_,0x3a);
               iVar9 = rglString::search_char((rglString *)local_998,(char *)&local_12f8,0);
               local_12c8.tv_sec = CONCAT44(local_12c8.tv_sec._4_4_,iVar9 + 1);
-              rglString::get_substring((int *)local_c18,(int *)local_998);
+              rglString::get_substring
+                        (local_c18,(rglString *)local_998,(int *)&local_12c8,(int *)&local_12b8);
                     /* try { // try from 01024d5d to 01024d61 has its CatchHandler @ 01025361 */
               pcVar15 = (char *)rglString::char_p(local_c18);
               sscanf(pcVar15,"%d",(int *)&local_12a8);
@@ -461,7 +462,8 @@ LAB_0102685e:
               uVar11 = rglString::search_char((rglString *)local_998,(char *)&local_12c8,0);
               local_12a8.tv_sec = CONCAT44(local_12a8.tv_sec._4_4_,uVar11);
               local_12b8.tv_sec = (ulong)local_12b8.tv_sec._4_4_ << 0x20;
-              rglString::get_substring((int *)local_b78,(int *)local_998);
+              rglString::get_substring
+                        (local_b78,(rglString *)local_998,(int *)&local_12b8,(int *)&local_12a8);
                     /* try { // try from 01024ddf to 01024de3 has its CatchHandler @ 0102534e */
               rglString::operator=((rglString *)local_998,local_b78);
               rglString::~rglString(local_b78);
@@ -689,7 +691,9 @@ LAB_01024a4e:
     else {
       local_1278 = (void *)((ulong)local_1278 & 0xffffffff00000000);
                     /* try { // try from 01024a14 to 01024a18 has its CatchHandler @ 0102544b */
-      rglString::get_substring((int *)local_d58,(int *)(basic_game + 0x7f70));
+      rglString::get_substring
+                (local_d58,(rglString *)(basic_game + 0x7f70),(int *)&local_1278,(int *)&local_12b8)
+      ;
                     /* try { // try from 01024a24 to 01024a28 has its CatchHandler @ 01025431 */
       rglString::operator=(local_a38,local_d58);
       rglString::~rglString(local_d58);
@@ -697,7 +701,9 @@ LAB_01024a4e:
       local_1278 = (void *)CONCAT44(local_1278._4_4_,basic_game._32644_4_);
       local_1298.tv_sec = CONCAT44(local_1298.tv_sec._4_4_,(int)local_12b8.tv_sec + 1);
                     /* try { // try from 010253fc to 01025400 has its CatchHandler @ 0102546c */
-      rglString::get_substring((int *)local_cb8,(int *)(basic_game + 0x7f70));
+      rglString::get_substring
+                (local_cb8,(rglString *)(basic_game + 0x7f70),(int *)&local_1298,(int *)&local_1278)
+      ;
                     /* try { // try from 01025409 to 0102540d has its CatchHandler @ 01025452 */
       pcVar15 = (char *)rglString::char_p(local_cb8);
       lVar22 = strtol(pcVar15,(char **)0x0,10);
@@ -888,7 +894,7 @@ LAB_010258d2:
               local_12c8.tv_sec = CONCAT71(local_12c8.tv_sec._1_7_,0x3a);
               iVar10 = rglString::search_char(local_a38,(char *)&local_12c8,0);
               local_12a8.tv_sec = CONCAT44(local_12a8.tv_sec._4_4_,iVar10 + 1);
-              rglString::get_substring((int *)local_e98,(int *)local_a38);
+              rglString::get_substring(local_e98,local_a38,(int *)&local_12a8,(int *)&local_1298);
                     /* try { // try from 010256dc to 010256e0 has its CatchHandler @ 010259c7 */
               pcVar15 = (char *)rglString::char_p(local_e98);
               sscanf(pcVar15,"%d",(int *)&local_1278);
@@ -899,7 +905,7 @@ LAB_010258d2:
               uVar11 = rglString::search_char(local_a38,(char *)&local_12a8,0);
               local_1278 = (void *)CONCAT44(local_1278._4_4_,uVar11);
               local_1298.tv_sec = (ulong)local_1298.tv_sec._4_4_ << 0x20;
-              rglString::get_substring((int *)local_df8,(int *)local_a38);
+              rglString::get_substring(local_df8,local_a38,(int *)&local_1298,(int *)&local_1278);
                     /* try { // try from 0102576d to 01025771 has its CatchHandler @ 010259b5 */
               rglString::operator=(local_a38,local_df8);
               rglString::~rglString(local_df8);

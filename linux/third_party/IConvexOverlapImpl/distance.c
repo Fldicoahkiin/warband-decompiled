@@ -3,14 +3,14 @@
 /* IConvexOverlapImpl::distance(hkgpMesh::IConvexOverlap::IConvexShape const*,
    hkgpMesh::IConvexOverlap::IConvexShape const*, bool) const */
 
-void __thiscall
+float __thiscall
 IConvexOverlapImpl::distance
           (IConvexOverlapImpl *this,IConvexShape *param_1,IConvexShape *param_2,bool param_3)
 
 {
   int iVar1;
   long in_FS_OFFSET;
-  undefined4 local_188 [12];
+  float local_188 [12];
   undefined8 local_158;
   undefined8 uStack_150;
   undefined8 local_148;
@@ -51,12 +51,12 @@ IConvexOverlapImpl::distance
                      (GetClosestPointInput *)&local_158,(ShapeInterface *)&local_28,
                      (GetClosestPointOutput *)local_188);
   if (4 < iVar1) {
-    local_188[0] = 0xff7fffee;
+    local_188[0] = -3.40282e+38;
   }
   if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(local_188[0]);
+    __stack_chk_fail();
   }
-  return;
+  return local_188[0];
 }
 

@@ -2,7 +2,7 @@
 
 /* Combat_message::generate_message_string() */
 
-void Combat_message::generate_message_string(void)
+void * Combat_message::generate_message_string(void *result,Combat_message *this)
 
 {
   char cVar1;
@@ -12,8 +12,6 @@ void Combat_message::generate_message_string(void)
   undefined8 uVar5;
   uint uVar6;
   long lVar7;
-  Combat_message *in_RSI;
-  rglString *in_RDI;
   rglString *prVar8;
   long lVar9;
   uint uVar10;
@@ -29,10 +27,10 @@ void Combat_message::generate_message_string(void)
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   local_848[0] = '\0';
-  if (*(int *)(in_RSI + 8) == 0) {
+  if (*(int *)(this + 8) == 0) {
     local_448[0] = '\0';
     local_8ec = 0;
-    append_listening_classes_to_string(in_RSI,local_448,&local_8ec);
+    append_listening_classes_to_string(this,local_448,&local_8ec);
     if (local_448[0] == '\0') goto LAB_0107ab86;
     rglString::rglString(local_8e8,"ui_str_hear_me");
     uVar6 = 0;
@@ -70,9 +68,9 @@ LAB_0107aed0:
     rglString::~rglString(local_8e8);
   }
   else {
-    if (*(int *)(in_RSI + 8) != 1) goto LAB_0107ab86;
-    if (*(uint *)(in_RSI + 0xc) < 0x1b) {
-      switch(*(undefined4 *)(in_RSI + 0xc)) {
+    if (*(int *)(this + 8) != 1) goto LAB_0107ab86;
+    if (*(uint *)(this + 0xc) < 0x1b) {
+      switch(*(undefined4 *)(this + 0xc)) {
       case 0:
         rglString::rglString(local_8e8,"ui_hold_this_position_e_");
         if (local_8d4 == 0) {
@@ -1078,24 +1076,24 @@ LAB_0107cb62:
     }
     local_448[0] = '\0';
     local_8ec = 1;
-    append_listening_classes_to_string(in_RSI,local_448,&local_8ec);
+    append_listening_classes_to_string(this,local_448,&local_8ec);
     if (local_448[0] == '\0') goto LAB_0107ab86;
     rgl_snprintf(local_848,0x200,local_648,local_448);
   }
   if (basic_game._32304_4_ != 0) {
-    if (-1 < *(int *)in_RSI) {
-      pcVar4 = (char *)rglString::char_p((rglString *)
-                                         (&DAT_03127130 + (long)*(int *)in_RSI * 0x103c8));
+    if (-1 < *(int *)this) {
+      pcVar4 = (char *)rglString::char_p((rglString *)(&DAT_03127130 + (long)*(int *)this * 0x103c8)
+                                        );
       rgl_snprintf(local_248,0x200,"[%s]: %s",pcVar4,local_848);
       __strcpy_chk(local_848,local_248,0x200);
     }
   }
 LAB_0107ab86:
-  rglString::rglString(in_RDI,local_848);
+  rglString::rglString(result,local_848);
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
+  return result;
 }
 

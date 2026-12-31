@@ -2,12 +2,16 @@
 
 /* hkSimdInt<512>::setUnsignedMul(hkSimdInt<512> const&, hkSimdInt<512> const&) */
 
-void __thiscall
+float __thiscall
 hkSimdInt<512>::setUnsignedMul(hkSimdInt<512> *this,hkSimdInt *param_1,hkSimdInt *param_2)
 
 {
-  ulong local_288;
-  ulong uStack_280;
+  float fVar1;
+  undefined8 local_298;
+  uint uStack_290;
+  uint uStack_28c;
+  undefined8 local_288;
+  undefined8 uStack_280;
   ulong local_278;
   ulong uStack_270;
   undefined8 local_268;
@@ -59,8 +63,8 @@ hkSimdInt<512>::setUnsignedMul(hkSimdInt<512> *this,hkSimdInt *param_1,hkSimdInt
   undefined8 local_f8;
   undefined8 local_f0;
   hkSimdInt<512> local_e8 [64];
-  ulong local_a8;
-  ulong uStack_a0;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
   ulong local_98;
   ulong uStack_90;
   undefined8 local_88;
@@ -146,13 +150,20 @@ hkSimdInt<512>::setUnsignedMul(hkSimdInt<512> *this,hkSimdInt *param_1,hkSimdInt
   local_30 = local_f0;
   hkSimdInt<256>::setShiftRight<0>((hkSimdInt<256> *)&local_288,(hkSimdInt *)&local_48);
   *(undefined8 *)(this + 0x20) = local_88;
+  local_298._0_4_ = (uint)local_288;
+  local_298._4_4_ = (uint)((ulong)local_288 >> 0x20);
+  uStack_290 = (uint)uStack_280;
+  uStack_28c = (uint)((ulong)uStack_280 >> 0x20);
+  fVar1 = (float)((uint)local_298 | (uint)local_a8);
+  local_298 = CONCAT44(local_298._4_4_ | local_a8._4_4_,fVar1);
   *(ulong *)(this + 0x10) = local_278 | local_98;
-  *(ulong *)this = local_288 | local_a8;
+  uStack_a0 = CONCAT44(uStack_28c | uStack_a0._4_4_,uStack_290 | (uint)uStack_a0);
+  *(undefined8 *)this = local_298;
   *(ulong *)(this + 0x18) = uStack_270 | uStack_90;
-  *(ulong *)(this + 8) = uStack_280 | uStack_a0;
+  *(undefined8 *)(this + 8) = uStack_a0;
   *(undefined8 *)(this + 0x28) = uStack_80;
   *(undefined8 *)(this + 0x30) = local_78;
   *(undefined8 *)(this + 0x38) = uStack_70;
-  return;
+  return fVar1;
 }
 

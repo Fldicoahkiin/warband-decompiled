@@ -12,13 +12,13 @@ void FUN_005af670(int param_1,int param_2,int *param_3)
   undefined1 local_a4 [4];
   undefined1 local_a0 [4];
   int local_9c;
-  undefined1 local_90 [12];
+  undefined4 local_90 [3];
   int local_84;
   
   if (*(int *)(param_2 + 8) - *(int *)(param_2 + 4) >> 2 != 0) {
     FUN_0041b100(local_a4,*(int *)(param_2 + 4),*(int *)(param_2 + 8));
   }
-  FUN_00452e40();
+  FUN_00452e40(local_90);
   if (*(int *)(param_1 + 0x1ac) == 2) {
     FUN_004fd1a0(param_1 + 0x1b4,param_1 + 0x1b0);
     uVar6 = 0;

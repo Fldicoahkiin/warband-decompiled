@@ -31,7 +31,7 @@ undefined8 FUN_1008dd98e(long *param_1)
   local_d8 = local_c8;
   if (DAT_1038398b8 < DAT_1038398c0) {
     *DAT_1038398b8 = 2;
-    FUN_100ab1754(puVar1 + 2,local_e0);
+    FUN_100ab1754(puVar1 + 2,(long)local_e0);
     puVar1[0x2c] = local_38;
     *(undefined8 *)(puVar1 + 0x2a) = local_40;
     *(undefined8 *)(puVar1 + 0x28) = local_48;

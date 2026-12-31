@@ -160,7 +160,7 @@ Presentation_container::add_text_object_aux
     (**(code **)(**(long **)(this + 0x38) + 0x1e8))(*(long **)(this + 0x38),prVar5);
     rglString::rglString(local_178,"_s");
                     /* try { // try from 01060ad4 to 01060ad8 has its CatchHandler @ 01061504 */
-    rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x38) + 0x318));
+    rglString::operator+(&local_d8,(rglString *)(*(long *)(this + 0x38) + 0x318),local_178);
                     /* try { // try from 01060ade to 01060ae2 has its CatchHandler @ 01061595 */
     this_06 = ::operator_new(0x848);
                     /* try { // try from 01060ae9 to 01060aed has its CatchHandler @ 0106159a */
@@ -300,7 +300,7 @@ Presentation_container::add_text_object_aux
     *(rglWidget_base **)(this_06 + 0x820) = prVar5;
     rglString::rglString(local_178,"_t_c");
                     /* try { // try from 01061085 to 01061089 has its CatchHandler @ 010615d7 */
-    rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x38) + 0x318));
+    rglString::operator+(&local_d8,(rglString *)(*(long *)(this + 0x38) + 0x318),local_178);
                     /* try { // try from 0106108f to 01061093 has its CatchHandler @ 010615dc */
     prVar5 = ::operator_new(0x3d0);
                     /* try { // try from 0106109a to 0106109e has its CatchHandler @ 010615de */

@@ -4,17 +4,18 @@ void __fastcall FUN_00580bd0(int param_1)
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  char *pcVar2;
   int iVar3;
   int iVar4;
+  char unaff_DI;
   int iVar5;
   undefined1 local_90 [144];
   
   if (0x80 < *(int *)(DAT_008b82a0 + 0x14154)) {
     FUN_00452e60("ui_too_many_quests");
     FUN_0045b0b0(local_90);
-    uVar2 = FUN_00452f30();
-    FUN_00455da0(uVar2);
+    pcVar2 = (char *)FUN_00452f30();
+    FUN_00455da0(pcVar2,unaff_DI);
     FUN_00452ed0();
   }
   iVar5 = 0;

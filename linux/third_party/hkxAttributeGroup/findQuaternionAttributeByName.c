@@ -2,11 +2,13 @@
 
 /* hkxAttributeGroup::findQuaternionAttributeByName(char const*) const */
 
-void __thiscall
+undefined8 __thiscall
 hkxAttributeGroup::findQuaternionAttributeByName(hkxAttributeGroup *this,char *param_1)
 
 {
-  findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedQuaternionClass);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedQuaternionClass);
+  return uVar1;
 }
 

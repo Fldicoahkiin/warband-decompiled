@@ -374,7 +374,7 @@ LAB_00eb2886:
   *(ulong *)(param_1 + 0x1a) = local_50;
   if (lVar14 == *(long *)(in_FS_OFFSET + 0x28)) {
 LAB_00eb2e25:
-    update_entity_frame();
+    update_entity_frame((Missile *)param_1);
     return;
   }
 LAB_00eb2e5a:

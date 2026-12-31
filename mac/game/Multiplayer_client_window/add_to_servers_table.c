@@ -24,10 +24,10 @@ void FUN_10095385e(long param_1)
   ulong uVar18;
   long lVar19;
   ulong local_2b8;
-  undefined1 local_298 [8];
+  undefined4 local_298 [2];
   undefined1 *local_290;
   undefined1 local_280 [128];
-  undefined1 local_200 [8];
+  undefined4 local_200 [2];
   undefined1 *local_1f8;
   undefined1 local_1e8 [128];
   undefined1 local_168 [8];
@@ -40,13 +40,13 @@ void FUN_10095385e(long param_1)
   long local_38;
   
   local_38 = *(long *)PTR____stack_chk_guard_100c10798;
-  FUN_100ab1754(local_200,&DAT_103839528);
+  FUN_100ab1754(local_200,0x103839528);
   cVar6 = FUN_1008efea5(local_200);
   if (local_1f8 != local_1e8) {
     _free(local_1f8);
   }
   if (cVar6 != '\0') {
-    FUN_100ab1754(local_298,&DAT_103839528);
+    FUN_100ab1754(local_298,0x103839528);
     FUN_1008eff30(&local_d0,local_298);
     FUN_100ab1816(&DAT_103839528,&local_d0);
     if (local_c8 != local_b8) {
@@ -276,7 +276,7 @@ LAB_100953bba:
      0 < (int)((ulong)(*(long *)(lVar19 + 0x1778) - *(long *)(lVar19 + 6000)) >> 3))) {
     uVar14 = 0;
     do {
-      FUN_100ab1754(&local_d0,
+      FUN_100ab1754((undefined4 *)&local_d0,
                     **(long **)(*(long *)(*(long *)(lVar19 + 6000) + uVar14 * 8) + 0x3b0) + 0x318);
       cVar6 = FUN_100ab18fe(param_1 + 0x1c0,&local_d0);
       if (cVar6 == '\0') {

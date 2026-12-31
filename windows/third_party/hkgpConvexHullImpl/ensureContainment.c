@@ -1,6 +1,6 @@
 // hkgpConvexHullImpl::ensureContainment(hkArray<hkVector4f, hkContainerHeapAllocator> const&)  Windows 0x76df30
 
-void __thiscall FUN_0076df30(int param_1,int param_2)
+void __thiscall FUN_0076df30(void *param_1,int param_2)
 
 {
   int *piVar1;
@@ -9,11 +9,13 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
   float fVar4;
   bool bVar5;
   int *piVar6;
-  float *pfVar7;
-  int iVar8;
+  void *pvVar7;
+  float *pfVar8;
+  LPVOID this;
   int iVar9;
-  float *pfVar10;
-  float10 fVar11;
+  int iVar10;
+  float *pfVar11;
+  float10 fVar12;
   float local_f0;
   float local_ec;
   float local_e8;
@@ -25,7 +27,7 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
   float local_cc;
   float local_c8;
   undefined4 local_c4;
-  int local_b8;
+  void *local_b8;
   int local_b4;
   float local_b0;
   float local_ac;
@@ -47,23 +49,23 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
   float local_54;
   float local_50 [19];
   
-  local_d5 = *(char *)(param_1 + 0x195);
-  local_d6 = *(char *)(param_1 + 0x194);
-  iVar9 = *(int *)(param_2 + 4) + 0x40;
-  pfVar7 = (float *)&DAT_02db2290;
-  pfVar10 = local_90;
-  for (iVar8 = 0x10; iVar8 != 0; iVar8 = iVar8 + -1) {
-    *pfVar10 = *pfVar7;
-    pfVar7 = pfVar7 + 1;
-    pfVar10 = pfVar10 + 1;
+  local_d5 = *(char *)((int)param_1 + 0x195);
+  local_d6 = *(char *)((int)param_1 + 0x194);
+  iVar10 = *(int *)(param_2 + 4) + 0x40;
+  pfVar8 = (float *)&DAT_02db2290;
+  pfVar11 = local_90;
+  for (iVar9 = 0x10; iVar9 != 0; iVar9 = iVar9 + -1) {
+    *pfVar11 = *pfVar8;
+    pfVar8 = pfVar8 + 1;
+    pfVar11 = pfVar11 + 1;
   }
   local_b4 = 0;
   bVar5 = false;
   local_b8 = param_1;
-  if (0 < iVar9) {
+  if (0 < iVar10) {
     do {
-      fVar11 = (float10)FUN_007657c0(param_2,local_90,&local_f0);
-      local_94 = (float)fVar11;
+      fVar12 = (float10)FUN_007657c0(param_2,local_90,&local_f0);
+      local_94 = (float)fVar12;
       if (local_94 <= 0.0001) {
         if (!bVar5) {
           return;
@@ -78,13 +80,13 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
       local_c8 = DAT_02dad258;
       local_a4 = -local_e4;
       local_c4 = DAT_02dad25c;
-      FUN_007650f0(local_90,&local_b0,&local_d0);
-      pfVar7 = local_90;
-      pfVar10 = local_50;
-      for (iVar8 = 0x10; iVar8 != 0; iVar8 = iVar8 + -1) {
-        *pfVar10 = *pfVar7;
-        pfVar7 = pfVar7 + 1;
-        pfVar10 = pfVar10 + 1;
+      FUN_007650f0(local_b8,local_90,&local_b0,(float *)&local_d0);
+      pfVar8 = local_90;
+      pfVar11 = local_50;
+      for (iVar9 = 0x10; iVar9 != 0; iVar9 = iVar9 + -1) {
+        *pfVar11 = *pfVar8;
+        pfVar8 = pfVar8 + 1;
+        pfVar11 = pfVar11 + 1;
       }
       fVar4 = local_c8 * local_e8 + local_f0 * (float)local_d0 + local_cc * local_ec;
       local_d4 = -(fVar4 + local_e4);
@@ -94,16 +96,16 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
       FUN_007b1d30(local_50);
       local_b4 = local_b4 + 1;
       bVar5 = true;
-    } while (local_b4 < iVar9);
-    iVar8 = local_b8;
-    uVar2 = *(uint *)(local_b8 + 0x18);
+    } while (local_b4 < iVar10);
+    pvVar7 = local_b8;
+    uVar2 = *(uint *)((int)local_b8 + 0x18);
     local_d0 = (int *)0x0;
     local_cc = 0.0;
     local_c8 = -0.0;
     if (0 < (int)uVar2) {
       FUN_00645390(&local_d0,((int)uVar2 < 0) - 1 & uVar2,0x10);
     }
-    puVar3 = *(undefined4 **)(iVar8 + 0x14);
+    puVar3 = *(undefined4 **)((int)pvVar7 + 0x14);
     piVar6 = local_d0;
     while (puVar3 != (undefined4 *)0x0) {
       *piVar6 = puVar3[4];
@@ -114,26 +116,26 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
       piVar6[3] = *piVar1;
       piVar6 = piVar6 + 4;
     }
-    iVar8 = 0;
+    iVar9 = 0;
     if (0 < (int)uVar2) {
-      iVar9 = 0;
+      iVar10 = 0;
       do {
-        local_b0 = *(float *)((int)local_d0 + iVar9);
-        pfVar7 = (float *)((int)local_d0 + iVar9);
-        local_ac = pfVar7[1];
-        local_a8 = pfVar7[2];
-        local_a4 = pfVar7[3];
-        iVar8 = iVar8 + 1;
+        local_b0 = *(float *)((int)local_d0 + iVar10);
+        pfVar8 = (float *)((int)local_d0 + iVar10);
+        local_ac = pfVar8[1];
+        local_a8 = pfVar8[2];
+        local_a4 = pfVar8[3];
+        iVar9 = iVar9 + 1;
         local_f0 = local_60 + local_b0 * local_90[0] + local_ac * local_80 + local_a8 * local_70;
         local_ec = local_5c + local_6c * local_a8 + local_7c * local_ac + local_b0 * local_90[1];
         local_e8 = local_58 + local_68 * local_a8 + local_78 * local_ac + local_b0 * local_90[2];
         local_e4 = local_54 + local_a8 * local_64 + local_ac * local_74 + local_b0 * local_90[3];
-        *pfVar7 = local_f0;
-        pfVar7[1] = local_ec;
-        pfVar7[2] = local_e8;
-        pfVar7[3] = local_e4;
-        iVar9 = iVar9 + 0x10;
-      } while (iVar8 < (int)uVar2);
+        *pfVar8 = local_f0;
+        pfVar8[1] = local_ec;
+        pfVar8[2] = local_e8;
+        pfVar8[3] = local_e4;
+        iVar10 = iVar10 + 0x10;
+      } while (iVar9 < (int)uVar2);
     }
     local_cc = (float)uVar2;
     FUN_0076caa0(local_d0,uVar2,0,0);
@@ -145,8 +147,8 @@ void __thiscall FUN_0076df30(int param_1,int param_2)
     }
     fVar4 = local_c8;
     if (-1 < (int)local_c8) {
-      TlsGetValue(DAT_02dad240);
-      FUN_00645b20(local_d0,(int)fVar4 << 4,0x18);
+      this = TlsGetValue(DAT_02dad240);
+      FUN_00645b20(this,local_d0,(int)fVar4 << 4,0x18);
     }
   }
   return;

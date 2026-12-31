@@ -73,9 +73,9 @@ LAB_0048dd8b:
               } while (uVar9 < (uint)((*(int *)(&DAT_00de9094 + iVar3) -
                                       *(int *)(&DAT_00de9090 + iVar3)) / 0x228));
             }
-            iVar8 = *(int *)(&DAT_00de9094 + iVar3);
-            if (*(int *)(&DAT_00de9090 + iVar3) != iVar8) {
-              uVar4 = FUN_00474980(iVar8,iVar8,*(int *)(&DAT_00de9090 + iVar3));
+            puVar5 = *(undefined4 **)(&DAT_00de9094 + iVar3);
+            if (*(undefined4 **)(&DAT_00de9090 + iVar3) != puVar5) {
+              uVar4 = FUN_00474980(puVar5,puVar5,*(undefined4 **)(&DAT_00de9090 + iVar3));
               *(undefined4 *)(&DAT_00de9094 + iVar3) = uVar4;
             }
             if (*piVar7 != 0) {

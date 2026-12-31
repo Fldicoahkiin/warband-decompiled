@@ -277,7 +277,7 @@ LAB_10089afbb:
             lVar29 = *plStack_c0;
             local_c8 = (long *)FUN_1008bc7d0(local_c8,local_b88,local_a88,4,local_1060);
             lVar6 = *local_c8;
-            FUN_100804800(&local_98,local_c8[2],plStack_c0[2]);
+            FUN_100804800((float *)&local_98,(float *)local_c8[2],(float *)plStack_c0[2]);
             *(uint *)(pbVar38 + 8) = uVar34;
             *(uint *)(pbVar38 + 4) = uVar32;
             if ((int)plStack_b0[5] == 0) {
@@ -821,7 +821,7 @@ switchD_10089b516_caseD_a:
   local_1068[0] = 0;
   plStack_c0 = (long *)FUN_1008bc7d0(plStack_c0,local_b08,local_7c8,4,local_1068);
   local_c8 = (long *)FUN_1008bc7d0(local_c8,local_b88,local_a88,4,local_1068);
-  FUN_100804800(&local_98,local_c8[2],plStack_c0[2]);
+  FUN_100804800((float *)&local_98,(float *)local_c8[2],(float *)plStack_c0[2]);
   bVar20 = bVar20 & 0xf7;
   bVar43 = false;
   bVar40 = false;

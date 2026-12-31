@@ -35,7 +35,7 @@ Statement_block::run_aux(int param_1,int param_2,int *param_3,longlong *param_4,
   uint local_b04;
   undefined8 local_b00;
   rglString local_af8 [160];
-  Try_stack local_a58 [1024];
+  longlong local_a58 [128];
   Try_stack local_658 [4];
   uint auStack_654 [259];
   char local_248 [520];
@@ -80,7 +80,7 @@ LAB_01054c13:
       if (uVar15 == 3) {
         uVar4 = 1;
         bVar1 = true;
-        do_end_try(this,(longlong *)local_a58,local_658,&local_b08);
+        do_end_try(this,local_a58,local_658,&local_b08);
       }
       else if (uVar15 == 4) {
         if (auStack_654[0xff] < 0x80) {
@@ -106,8 +106,7 @@ LAB_01054c13:
       else {
         if (uVar15 == 6) {
           local_b00 = CONCAT44(local_b00._4_4_,1);
-          uVar15 = Operation::evaluate_param
-                             (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+          uVar15 = Operation::evaluate_param(pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
           local_b00 = (long)(int)uVar15;
           pOVar13 = (Operation *)(*(long *)this + (long)local_b08 * 0x98);
           iVar11 = local_b08;
@@ -115,8 +114,7 @@ LAB_01054c13:
         }
         if (uVar15 == 7) {
           local_b00 = CONCAT44(local_b00._4_4_,2);
-          iVar11 = Operation::evaluate_param
-                             (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+          iVar11 = Operation::evaluate_param(pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
           uVar15 = iVar11 - 1;
 LAB_010553a6:
           local_b00 = (long)(int)uVar15;
@@ -143,13 +141,13 @@ LAB_01055240:
           if (1 < iVar3) {
             local_b00._0_4_ = 1;
             iVar11 = Operation::evaluate_param
-                               (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+                               (pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
             if ((0 < iVar11) && (cVar2 = FUN_01029b40(iVar11), cVar2 != '\0')) {
               local_b00 = CONCAT44(local_b00._4_4_,2);
               lVar12 = (long)iVar11 * 0x40;
               lVar6 = Operation::evaluate_param
-                                ((Operation *)(*(long *)this + (long)local_b08 * 0x98),
-                                 (longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+                                ((Operation *)(*(long *)this + (long)local_b08 * 0x98),local_a58,
+                                 (int *)&local_b00,(int *)&local_b04);
               uVar9 = *(uint *)(cur_mission + 8);
 LAB_010552f0:
               if ((int)uVar15 < (int)uVar9) {
@@ -188,12 +186,11 @@ LAB_010552f0:
             if (1 < *(int *)(pOVar13 + 8)) {
               local_b00._0_4_ = 1;
               iVar11 = Operation::evaluate_param
-                                 (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04)
-              ;
+                                 (pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
               local_b00 = CONCAT44(local_b00._4_4_,2);
               iVar3 = Operation::evaluate_param
-                                ((Operation *)(*(long *)this + (long)local_b08 * 0x98),
-                                 (longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+                                ((Operation *)(*(long *)this + (long)local_b08 * 0x98),local_a58,
+                                 (int *)&local_b00,(int *)&local_b04);
               uVar15 = *(uint *)(cur_mission + 0xd990);
               if ((int)uVar15 < 1) {
                 local_b00 = 0;
@@ -226,8 +223,7 @@ LAB_01055773:
             if (1 < *(int *)(pOVar13 + 8)) {
               local_b00 = CONCAT44(local_b00._4_4_,1);
               iVar11 = Operation::evaluate_param
-                                 (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04)
-              ;
+                                 (pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
               uVar15 = 0;
               for (puVar8 = &multiplayer_data;
                   ((uVar15 == 0 && (iVar11 != 0)) || (((int)uVar15 < 0xfa && (puVar8[0x56] != 2))));
@@ -254,8 +250,8 @@ LAB_01054ce0:
           auStack_654[(long)(int)auStack_654[0xff] * 2] = uVar15;
           auStack_654[0xff] = auStack_654[0xff] + 1;
         }
-        Operation::set_param(pOVar13,(longlong *)local_a58,&local_b00);
-        cVar2 = check_loop_condition((longlong *)this,local_a58);
+        Operation::set_param(pOVar13,local_a58,&local_b00);
+        cVar2 = check_loop_condition(this,local_a58,local_658);
         if (cVar2 == '\0') {
           local_b08 = *(int *)(*(long *)this + (long)local_b08 * 0x98 + 0x90);
         }
@@ -270,8 +266,7 @@ LAB_01054ce0:
       if (current_opcode < 0x1e) {
         if (current_opcode == 1) {
           local_b00 = (ulong)local_b00._4_4_ << 0x20;
-          iVar11 = Operation::evaluate_param
-                             (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+          iVar11 = Operation::evaluate_param(pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
           if (((-1 < iVar11) && (iVar11 < DAT_040f3da8)) && ((int)param_3 < 0x100)) {
             lVar12 = (long)local_b08;
             local_b00._0_4_ = 1;
@@ -281,8 +276,7 @@ LAB_01054ce0:
               do {
                 iVar3 = (int)local_b00;
                 uVar5 = Operation::evaluate_param
-                                  (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04
-                                  );
+                                  (pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
                 *(undefined8 *)(local_af8 + (long)(iVar3 + -1) * 8) = uVar5;
                 local_b00._0_4_ = (int)local_b00 + 1;
                 lVar12 = (long)local_b08;
@@ -318,8 +312,7 @@ LAB_01054ce0:
           cVar2 = FUN_01029bb0(0,param_4);
           if (cVar2 != '\0') {
             Operation::set_param
-                      ((Operation *)(*(long *)this + (long)local_b08 * 0x98),(longlong *)local_a58,
-                       plVar14);
+                      ((Operation *)(*(long *)this + (long)local_b08 * 0x98),local_a58,plVar14);
           }
         }
         else if (current_opcode == 0x16) {
@@ -328,14 +321,12 @@ LAB_01054ce0:
             plVar10 = plVar14 + 1;
 LAB_01055062:
             Operation::set_param
-                      ((Operation *)(*(long *)this + (long)local_b08 * 0x98),(longlong *)local_a58,
-                       plVar10);
+                      ((Operation *)(*(long *)this + (long)local_b08 * 0x98),local_a58,plVar10);
           }
         }
         else if (current_opcode == 0x17) {
           local_b00 = CONCAT44(local_b00._4_4_,1);
-          iVar11 = Operation::evaluate_param
-                             (pOVar13,(longlong *)local_a58,(int *)&local_b00,(int *)&local_b04);
+          iVar11 = Operation::evaluate_param(pOVar13,local_a58,(int *)&local_b00,(int *)&local_b04);
           cVar2 = FUN_01029bb0(iVar11 + -1,param_4);
           if (cVar2 != '\0') {
             plVar10 = plVar14 + (iVar11 + -1);
@@ -345,7 +336,7 @@ LAB_01055062:
       }
       else {
         local_b04 = 0;
-        uVar4 = Operation::run(pOVar13,(longlong *)local_a58,local_b1c,(int *)&local_b04);
+        uVar4 = Operation::run(pOVar13,local_a58,local_b1c,(int *)&local_b04);
         if (0 < (int)local_b04) {
           uVar5 = rglString::char_p((rglString *)(this + 0x10));
           __snprintf_chk(local_248,0x200,1,0x200,"At %s.",uVar5);

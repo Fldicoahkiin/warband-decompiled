@@ -33,7 +33,7 @@ uint __thiscall FUN_00445860(int param_1,int *param_2,int param_3,int param_4)
   *(undefined4 *)((int)param_2 + 0x1d0) = *(undefined4 *)(param_1 + 0x7c);
   *(undefined4 *)((int)param_2 + 0x1d4) = *(undefined4 *)(param_1 + 0x80);
   *(undefined4 *)((int)param_2 + 0x1d8) = *(undefined4 *)(param_1 + 0x84);
-  FUN_00417b70();
+  FUN_00417b70((char *)((int)param_2 + 0x78));
   uVar6 = FUN_0042f7f0(param_2);
   piVar10 = *(int **)(param_1 + 0xa0);
   local_28[0] = 0;

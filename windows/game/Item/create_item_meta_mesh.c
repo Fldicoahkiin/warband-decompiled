@@ -23,7 +23,7 @@ int __thiscall FUN_004e1990(int *param_1,float param_2,int param_3)
   float local_e0;
   float local_dc;
   float local_d8;
-  undefined1 local_d0 [48];
+  undefined4 local_d0 [12];
   undefined1 local_a0 [16];
   undefined1 local_90 [144];
   
@@ -97,12 +97,12 @@ LAB_004e19e9:
   FUN_00414630(local_d0);
   if (uVar4 == 0xd) {
     local_110 = -1.5707964;
-    FUN_00423c90(&local_110);
+    FUN_00423c90(local_d0,&local_110);
     local_110 = 3.1415927;
   }
   else if (uVar4 == 1) {
     local_110 = -1.5707964;
-    FUN_00423c90(&local_110);
+    FUN_00423c90(local_d0,&local_110);
     local_110 = 1.5707964;
   }
   else if (((uVar4 == 2) || (uVar4 == 3)) || (uVar4 == 4)) {
@@ -111,11 +111,11 @@ LAB_004e19e9:
   else {
     if (uVar4 == 0xe) {
       local_110 = -1.5707964;
-      FUN_00423c90(&local_110);
+      FUN_00423c90(local_d0,&local_110);
       local_110 = 2.670354;
-      FUN_00423f10(&local_110);
+      FUN_00423f10(local_d0,&local_110);
       local_110 = -0.31415927;
-      FUN_00423c90(&local_110);
+      FUN_00423c90(local_d0,&local_110);
       goto LAB_004e1d4d;
     }
     if (uVar4 == 7) {
@@ -126,14 +126,14 @@ LAB_004e19e9:
         local_110 = -0.47123894;
         FUN_00423dd0(&local_110);
         local_110 = 0.62831855;
-        FUN_00423c90(&local_110);
+        FUN_00423c90(local_d0,&local_110);
         goto LAB_004e1d4d;
       }
       if (uVar4 == 9) {
         local_110 = 1.5707964;
         FUN_00423dd0(&local_110);
         local_110 = -2.3561945;
-        FUN_00423c90(&local_110);
+        FUN_00423c90(local_d0,&local_110);
         goto LAB_004e1d4d;
       }
       if ((uVar4 == 0x11) || (uVar4 == 0x10)) goto LAB_004e1d4d;
@@ -145,19 +145,19 @@ LAB_004e19e9:
           if (uVar4 != 0xb) {
             if (uVar4 != 0x14) goto LAB_004e1d4d;
             local_110 = -0.62831855;
-            FUN_00423c90(&local_110);
+            FUN_00423c90(local_d0,&local_110);
             local_110 = -0.47123894;
             goto LAB_004e1d40;
           }
           local_110 = -1.2566371;
-          FUN_00423c90(&local_110);
+          FUN_00423c90(local_d0,&local_110);
         }
         local_110 = 0.7853982;
       }
     }
   }
 LAB_004e1d40:
-  FUN_00423f10(&local_110);
+  FUN_00423f10(local_d0,&local_110);
 LAB_004e1d4d:
   if (0 < *(int *)(iVar1 + 0x98)) {
     piVar5 = (int *)(iVar1 + 0x4c);

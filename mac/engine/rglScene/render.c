@@ -32,10 +32,11 @@ void FUN_100a4648a(long param_1,long param_2,undefined4 param_3)
   float fVar26;
   float fVar27;
   float fVar28;
+  two_doubles tVar29;
   undefined4 local_c8;
   float fStack_c4;
   float local_c0;
-  float fStack_bc;
+  undefined4 uStack_bc;
   undefined8 local_b8;
   undefined4 local_b0;
   undefined8 local_a8;
@@ -44,7 +45,7 @@ void FUN_100a4648a(long param_1,long param_2,undefined4 param_3)
   undefined4 local_90;
   void *local_88;
   undefined1 local_80 [8];
-  undefined8 local_78;
+  double local_78;
   undefined8 uStack_70;
   undefined4 local_5c;
   long local_58;
@@ -195,7 +196,7 @@ LAB_100a46535:
       }
       plVar15 = plVar15 + 1;
     } while (plVar15 < plVar21);
-    local_78 = param_1 + 0x3c0;
+    local_78 = (double)(param_1 + 0x3c0);
     do {
       plVar21 = (long *)*plVar19;
       if ((char)plVar21[0x2e] != '\0') {
@@ -321,8 +322,6 @@ LAB_100a46931:
       local_48 = *(undefined8 *)(lVar17 + 0x1ac);
       uVar13 = *(undefined4 *)(lVar17 + 0x1bc);
       fVar23 = *(float *)(lVar17 + 0x1b8);
-      fVar24 = -(float)uVar18;
-      fVar25 = -(float)(uVar18 >> 0x20);
       *(undefined8 *)(lVar9 + 0x180) = *(undefined8 *)(lVar17 + 0x180);
       *(uint *)(lVar9 + 0x188) = uVar12 ^ 0x80000000;
       *(undefined4 *)(lVar9 + 0x18c) = uVar16;
@@ -359,12 +358,13 @@ LAB_100a46931:
         plVar19 = *(long **)(param_1 + 0xe0);
         if (plVar19 < *(long **)(param_1 + 0xe8)) {
           do {
-            local_78 = FUN_1008e15d6(*plVar19 + 0x68,*plVar19 + 0xf4);
-            local_c8 = (undefined4)local_78;
-            fStack_c4 = (float)((ulong)local_78 >> 0x20);
+            tVar29 = FUN_1008e15d6((undefined8 *)(*plVar19 + 0x68),(float *)(*plVar19 + 0xf4));
+            local_78 = tVar29.low;
+            local_c8 = tVar29.low._0_4_;
+            fStack_c4 = tVar29.low._4_4_;
+            local_c0 = tVar29.high._0_4_;
+            uStack_bc = tVar29.high._4_4_;
             lVar9 = *(long *)(lVar17 + 0x68);
-            local_c0 = fVar24;
-            fStack_bc = fVar25;
             uStack_70 = extraout_XMM0_Qb;
             pfVar11 = (float *)(**(code **)(*(long *)*plVar19 + 0x30))();
             lVar14 = (long)*(int *)(lVar9 + 0xbc);
@@ -374,16 +374,14 @@ LAB_100a46eed:
               lVar9 = *(long *)(lVar17 + 0x68);
               fVar23 = (float)((ulong)*(undefined8 *)(lVar9 + 0x1f0) >> 0x20) *
                        (float)((ulong)plVar21[0x1f] >> 0x20);
-              local_78 = CONCAT44(fVar23,(fVar23 + *(float *)((long)plVar21 + 0xf4) *
-                                                   *(float *)(lVar9 + 0x1ec) +
-                                                   (float)*(undefined8 *)(lVar9 + 0x1f0) *
-                                                   (float)plVar21[0x1f]) - *(float *)(lVar9 + 0x1f8)
-                                 );
+              local_78 = (double)CONCAT44(fVar23,(fVar23 + *(float *)((long)plVar21 + 0xf4) *
+                                                           *(float *)(lVar9 + 0x1ec) +
+                                                           (float)*(undefined8 *)(lVar9 + 0x1f0) *
+                                                           (float)plVar21[0x1f]) -
+                                                 *(float *)(lVar9 + 0x1f8));
               uStack_70 = 0;
               pfVar11 = (float *)(**(code **)(*plVar21 + 0x30))();
-              fVar24 = (float)local_78;
-              fVar25 = local_78._4_4_;
-              if (-*pfVar11 < (float)local_78) {
+              if (-*pfVar11 < local_78._0_4_) {
                 (**(code **)(*(long *)*plVar19 + 0x58))
                           ((long *)*plVar19,*(undefined8 *)(lVar17 + 0x68),local_80);
               }
@@ -394,7 +392,7 @@ LAB_100a46eed:
               do {
                 fVar23 = (float)((ulong)*puVar20 >> 0x20) *
                          (local_c0 - (float)((ulong)puVar20[-2] >> 0x20)) +
-                         ((float)local_78 - *(float *)((long)puVar20 + -0x14)) *
+                         (local_78._0_4_ - *(float *)((long)puVar20 + -0x14)) *
                          *(float *)((long)puVar20 + -4) +
                          (float)*puVar20 * (fStack_c4 - (float)puVar20[-2]);
                 if (fVar23 < -*pfVar11) break;
@@ -402,8 +400,6 @@ LAB_100a46eed:
                 bVar2 = lVar9 < lVar14;
                 lVar9 = lVar9 + 1;
               } while (bVar2);
-              fVar24 = fStack_c4;
-              fVar25 = local_c0;
               if (-*pfVar11 <= fVar23) goto LAB_100a46eed;
             }
             plVar19 = plVar19 + 1;

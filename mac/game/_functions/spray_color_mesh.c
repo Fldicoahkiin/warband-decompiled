@@ -51,7 +51,7 @@ void FUN_100aa8b1e(float param_1,long param_2,float *param_3)
   float fVar46;
   float fVar47;
   float fVar48;
-  undefined1 auVar49 [12];
+  two_doubles tVar49;
   long alStack_138 [32];
   long local_38;
   
@@ -183,12 +183,13 @@ LAB_100aa8d94:
                         lVar17 = *(long *)(lVar38 + 0x1e8);
                         if ((*(int *)(*(long *)(*(long *)(lVar29 + 0x150) + 0x168) + 0xac) < 0) &&
                            (*(long *)(lVar29 + 0x388) != 0)) {
-                          auVar49 = FUN_1008dcf8a(*(long *)(lVar29 + 0x388) +
-                                                  (long)*(char *)(*(long *)(lVar16 + 0x1d0) + lVar35
-                                                                 ) * 0x40,lVar17 + uVar18 * 0x18);
-                          fVar42 = auVar49._0_4_ + 0.0;
-                          fVar45 = auVar49._4_4_ + 0.0;
-                          fVar43 = auVar49._8_4_ + 0.0;
+                          tVar49 = FUN_1008dcf8a((undefined8 *)
+                                                 (*(long *)(lVar29 + 0x388) +
+                                                 (long)*(char *)(*(long *)(lVar16 + 0x1d0) + lVar35)
+                                                 * 0x40),(float *)(lVar17 + uVar18 * 0x18));
+                          fVar42 = tVar49.low._0_4_ + 0.0;
+                          fVar45 = tVar49.low._4_4_ + 0.0;
+                          fVar43 = tVar49.high._0_4_ + 0.0;
                         }
                         else {
                           fVar42 = *(float *)(lVar17 + 0xc + uVar18 * 0x18);

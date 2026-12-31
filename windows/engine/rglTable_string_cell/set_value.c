@@ -4,7 +4,7 @@ void __thiscall FUN_00595e10(int *param_1,undefined4 param_2)
 
 {
   bool bVar1;
-  undefined4 uVar2;
+  undefined4 *puVar2;
   float10 fVar3;
   float afStack_12c [3];
   undefined1 local_120 [12];
@@ -26,8 +26,8 @@ void __thiscall FUN_00595e10(int *param_1,undefined4 param_2)
       if (iStack_114 < 5) break;
       afStack_12c[0] = (float)(iStack_114 + -4);
       afStack_12c[1] = 0.0;
-      uVar2 = FUN_00453c40(auStack_90,afStack_12c + 1,afStack_12c);
-      FUN_00452fb0(uVar2);
+      puVar2 = (undefined4 *)FUN_00453c40(auStack_90,afStack_12c + 1,afStack_12c);
+      FUN_00452fb0(local_120,puVar2);
       FUN_00452ed0();
       FUN_00452e60(&DAT_00819940);
       FUN_00453740(auStack_90);

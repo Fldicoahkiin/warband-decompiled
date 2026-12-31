@@ -1,6 +1,6 @@
 // TurkceEkler::sonUnlu(rglString const&)  macOS 0x100a048f8
 
-void FUN_100a048f8(undefined8 param_1,long param_2)
+void FUN_100a048f8(undefined4 *param_1,long param_2)
 
 {
   char cVar1;
@@ -33,7 +33,7 @@ void FUN_100a048f8(undefined8 param_1,long param_2)
   }
   else {
 LAB_100a04950:
-    FUN_100ab1754(param_1,local_c0);
+    FUN_100ab1754(param_1,(long)local_c0);
   }
   if (local_b8 != local_a8) {
     _free(local_b8);

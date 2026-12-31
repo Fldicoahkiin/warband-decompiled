@@ -3,26 +3,25 @@
 void __thiscall FUN_00415f90(int *param_1,int *param_2)
 
 {
-  uint *puVar1;
+  int *piVar1;
   char cVar2;
   int iVar3;
   undefined4 *puVar4;
   undefined4 uVar5;
   int iVar6;
   int *unaff_retaddr;
-  undefined1 auStack_8e [138];
+  undefined4 local_90;
   undefined4 uStack_4;
   
-  FUN_00452e40();
-  puVar1 = (uint *)(param_1 + 0x12);
-  (**(code **)(*param_2 + 0x4c))(puVar1);
-  iVar3 = FUN_00623e32(-(uint)((int)((ulonglong)*puVar1 * 4 >> 0x20) != 0) |
-                       (uint)((ulonglong)*puVar1 * 4));
+  FUN_00452e40(&local_90);
+  piVar1 = param_1 + 0x12;
+  (**(code **)(*param_2 + 0x4c))(piVar1);
+  iVar3 = FUN_00623e32();
   iVar6 = 0;
   param_1[0x11] = iVar3;
-  if (0 < (int)*puVar1) {
+  if (0 < *piVar1) {
     do {
-      (**(code **)(*unaff_retaddr + 0x54))(auStack_8e + -6);
+      (**(code **)(*unaff_retaddr + 0x54))((int)register0x00000010 + -0x94);
       cVar2 = FUN_00453050("sphere");
       if (cVar2 == '\0') {
         cVar2 = FUN_00453050("capsule");
@@ -31,8 +30,8 @@ void __thiscall FUN_00415f90(int *param_1,int *param_2)
           if (cVar2 == '\0') {
             cVar2 = FUN_00453050("manifold");
             if (cVar2 == '\0') {
-              uVar5 = FUN_00452f30();
-              FUN_00455da0("unrecognized body  %s \n",uVar5);
+              cVar2 = FUN_00452f30();
+              FUN_00455da0("unrecognized body  %s \n",cVar2);
             }
             else {
               iVar3 = FUN_00624936(0x74);
@@ -86,7 +85,7 @@ void __thiscall FUN_00415f90(int *param_1,int *param_2)
       iVar3 = iVar6 * 4;
       iVar6 = iVar6 + 1;
       *(int **)(*(int *)(param_1[0x11] + iVar3) + 0x20) = param_1;
-    } while (iVar6 < (int)*puVar1);
+    } while (iVar6 < *piVar1);
   }
   (**(code **)(*param_1 + 0x38))();
   FUN_00452ed0();

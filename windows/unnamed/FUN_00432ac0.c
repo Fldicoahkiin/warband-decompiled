@@ -1,6 +1,6 @@
 // FUN_00432ac0  Windows 0x432ac0
 
-void FUN_00432ac0(undefined4 *param_1)
+undefined4 * FUN_00432ac0(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -11,7 +11,7 @@ void FUN_00432ac0(undefined4 *param_1)
   undefined4 local_a4;
   undefined4 local_94;
   undefined4 local_84;
-  undefined1 local_80 [64];
+  undefined4 local_80 [16];
   undefined1 local_40 [64];
   
   uVar1 = FUN_004146c0(local_80);
@@ -27,11 +27,12 @@ void FUN_00432ac0(undefined4 *param_1)
   local_94 = 0;
   local_84 = 0x3f800000;
   puVar2 = local_c0;
+  puVar4 = param_1;
   for (iVar3 = 0x10; iVar3 != 0; iVar3 = iVar3 + -1) {
-    *param_1 = *puVar2;
+    *puVar4 = *puVar2;
     puVar2 = puVar2 + 1;
-    param_1 = param_1 + 1;
+    puVar4 = puVar4 + 1;
   }
-  return;
+  return param_1;
 }
 

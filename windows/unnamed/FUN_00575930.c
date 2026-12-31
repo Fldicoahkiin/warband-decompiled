@@ -4,7 +4,8 @@ void FUN_00575930(void)
 
 {
   char cVar1;
-  int iVar2;
+  undefined4 *puVar2;
+  undefined *this;
   int iVar3;
   int iVar4;
   undefined1 local_19;
@@ -13,7 +14,7 @@ void FUN_00575930(void)
   int local_10;
   undefined *local_c;
   int local_8;
-  int local_4;
+  undefined4 *local_4;
   
   FUN_0046b610(1);
   if (0 < DAT_00dd1078) {
@@ -24,16 +25,18 @@ void FUN_00575930(void)
       iVar4 = 0;
       local_18 = 0;
       local_19 = 0x7c;
-      iVar2 = FUN_00454720(&local_19,&local_18);
+      puVar2 = (undefined4 *)FUN_00454720(&local_19,&local_18);
       local_14 = 0;
-      local_4 = iVar2;
+      local_4 = puVar2;
       if (0 < local_18) {
+        this = &DAT_00dd3570;
         do {
           cVar1 = FUN_00453660(&local_8);
           if (cVar1 == '\0') {
             if (iVar4 < 0x80) {
-              FUN_00452fb0(iVar2);
+              FUN_00452fb0(this,puVar2);
               iVar4 = iVar4 + 1;
+              this = this + 0x90;
             }
           }
           else if (iVar3 < 0x80) {
@@ -42,17 +45,17 @@ void FUN_00575930(void)
             iVar3 = iVar3 + 1;
           }
           local_14 = local_14 + 1;
-          iVar2 = iVar2 + 0x90;
+          puVar2 = puVar2 + 0x24;
         } while (local_14 < local_18);
       }
       FUN_00488650(0x30,iVar3,iVar4);
-      if (local_4 != 0) {
-        iVar3 = *(int *)(local_4 + -4);
-        iVar2 = local_4 + -4;
+      if (local_4 != (undefined4 *)0x0) {
+        iVar3 = local_4[-1];
+        puVar2 = local_4 + -1;
         while (iVar3 = iVar3 + -1, -1 < iVar3) {
           FUN_00452ed0();
         }
-        FUN_00625b52(iVar2);
+        FUN_00625b52(puVar2);
       }
       local_10 = local_10 + 1;
       local_c = local_c + 0x90;

@@ -2,10 +2,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_005407d0(void)
+undefined4 FUN_005407d0(void)
 
 {
-  FUN_00624870();
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = FUN_00624870();
+  return uVar1;
 }
 

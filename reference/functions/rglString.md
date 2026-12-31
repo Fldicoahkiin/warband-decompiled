@@ -2,20 +2,20 @@
 
 **English** · [简体中文](rglString.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-69 functions, of which 28 were found on macOS and 44 on Windows.
+69 functions, of which 27 were found on macOS and 44 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
 | Function | Linux | macOS | Windows |
 |---|---:|---:|---:|
-| `append(char)` | [`0xdebf70`](../../linux/engine/rglString/append.2.c) 63 | [`0x100ab15ea`](../../mac/engine/rglString/append.2.c) 137 ? | [`0x453220`](../../windows/engine/rglString/append.c) 44 |
+| `append(char)` | [`0xdebf70`](../../linux/engine/rglString/append.2.c) 63 | [`0x100ab15ea`](../../mac/engine/rglString/append.2.c) 137 | [`0x453220`](../../windows/engine/rglString/append.c) 44 |
 | `append(float const&)` | [`0xdec120`](../../linux/engine/rglString/append.5.c) 146 |  |  |
 | `append(int const&)` | [`0xdebfb0`](../../linux/engine/rglString/append.3.c) 141 | [`0x100ab1980`](../../mac/engine/rglString/append.4.c) 143 | [`0x453780`](../../windows/engine/rglString/append.3.c) 133 |
 | `append(long long const&)` | [`0xdec1c0`](../../linux/engine/rglString/append.6.c) 136 | [`0x100ab1a10`](../../mac/engine/rglString/append.5.c) 147 | [`0x4538a0`](../../windows/engine/rglString/append.4.c) 139 |
 | `append(rglString const&)` | [`0xdebec0`](../../linux/engine/rglString/append.c) 87 | [`0x100ab192e`](../../mac/engine/rglString/append.3.c) 81 | [`0x453740`](../../windows/engine/rglString/append.2.c) 60 |
 | `append(unsigned int const&)` | [`0xdec090`](../../linux/engine/rglString/append.4.c) 135 |  |  |
 | `append(unsigned long long const&)` | [`0xdec250`](../../linux/engine/rglString/append.7.c) 136 | [`0x100955734`](../../mac/engine/rglString/append.c) 178 | [`0x453930`](../../windows/engine/rglString/append.5.c) 139 |
-| `begins_with(rglString const&) const` | [`0xdebdd0`](../../linux/engine/rglString/begins_with.c) 66 |  | [`0x4531c0`](../../windows/engine/rglString/begins_with.c) 59 ? |
+| `begins_with(rglString const&) const` | [`0xdebdd0`](../../linux/engine/rglString/begins_with.c) 66 |  |  |
 | `buffer_p() const` | [`0xdebb10`](../../linux/engine/rglString/buffer_p.c) 21 |  | [`0x453b70`](../../windows/engine/rglString/buffer_p.c) 68 ? |
 | `capitalize_initial()` | [`0xdec820`](../../linux/engine/rglString/capitalize_initial.c) 29 |  | [`0x4535d0`](../../windows/engine/rglString/capitalize_initial.c) 26 |
 | `char_p() const` | [`0xdebb00`](../../linux/engine/rglString/char_p.c) 16 |  | [`0x452f30`](../../windows/engine/rglString/char_p.c) 12 ? |
@@ -39,7 +39,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `insert(int, rglString const&)` | [`0xdec9c0`](../../linux/engine/rglString/insert.c) 214 | [`0x100ab1d6a`](../../mac/engine/rglString/insert.c) 151 | [`0x4545b0`](../../windows/engine/rglString/insert.c) 179 ? |
 | `move_cursor_to_next_char(char const&)` | [`0xdec890`](../../linux/engine/rglString/move_cursor_to_next_char.c) 55 |  |  |
 | `next_token(char*, int&)` | [`0xdec3d0`](../../linux/engine/rglString/next_token.c) 318 | [`0x100ab1af8`](../../mac/engine/rglString/next_token.c) 241 | [`0x4539c0`](../../windows/engine/rglString/next_token.c) 422 |
-| `next_token_str(rglString&)` | [`0xdec530`](../../linux/engine/rglString/next_token_str.c) 281 | [`0x100ab1bea`](../../mac/engine/rglString/next_token_str.c) 299 |  |
+| `next_token_str(rglString&)` | [`0xdec530`](../../linux/engine/rglString/next_token_str.c) 281 | [`0x100ab1bea`](../../mac/engine/rglString/next_token_str.c) 299 | [`0x571e10`](../../windows/engine/rglString/next_token_str.c) 269 ? |
 | `operator!=(char const*) const` | [`0xdebc70`](../../linux/engine/rglString/operator.7.c) 17 | [`0x100ab18ca`](../../mac/engine/rglString/operator.5.c) 51 | [`0x453120`](../../windows/engine/rglString/operator.7.c) 22 |
 | `operator+(int const&) const` | [`0xdec040`](../../linux/engine/rglString/operator.11.c) 70 | [`0x10095583c`](../../mac/engine/rglString/operator.2.c) 56 | [`0x454540`](../../windows/engine/rglString/operator.9.c) 108 |
 | `operator+(rglString const&) const` | [`0xdebf20`](../../linux/engine/rglString/operator.10.c) 70 |  | [`0x4544a0`](../../windows/engine/rglString/operator.8.c) 149 ? |
@@ -53,7 +53,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `operator>=(rglString const&) const` | [`0xdebd90`](../../linux/engine/rglString/operator.9.c) 52 |  |  |
 | `operator[](unsigned int)` | [`0xdebb30`](../../linux/engine/rglString/operator.c) 21 |  | [`0x452f50`](../../windows/engine/rglString/operator.c) 46 |
 | `operator[](unsigned int) const` | [`0xdebb50`](../../linux/engine/rglString/operator.2.c) 21 | [`0x10090957a`](../../mac/engine/rglString/operator.c) 74 ? | [`0x452f80`](../../windows/engine/rglString/operator.2.c) 46 |
-| `push_back(void const*, unsigned int)` | [`0xdec6c0`](../../linux/engine/rglString/push_back.c) 83 | [`0x100931666`](../../mac/engine/rglString/push_back.c) 69 ? | [`0x4534f0`](../../windows/engine/rglString/push_back.c) 57 |
+| `push_back(void const*, unsigned int)` | [`0xdec6c0`](../../linux/engine/rglString/push_back.c) 83 |  | [`0x4534f0`](../../windows/engine/rglString/push_back.c) 57 |
 | `read_file(_IO_FILE*, unsigned int)` | [`0xdebab0`](../../linux/engine/rglString/read_file.c) 76 | [`0x100ab17ce`](../../mac/engine/rglString/read_file.c) 72 | [`0x452ef0`](../../windows/engine/rglString/read_file.c) 52 |
 | `remove(int const&, int const&)` | [`0xdecee0`](../../linux/engine/rglString/remove.c) 205 | [`0x100ab2162`](../../mac/engine/rglString/remove.c) 131 | [`0x453cc0`](../../windows/engine/rglString/remove.c) 126 ? |
 | `remove_capped_parts() const` | [`0xdecfb0`](../../linux/engine/rglString/remove_capped_parts.c) 502 | [`0x100ab21e6`](../../mac/engine/rglString/remove_capped_parts.c) 443 | [`0x453d40`](../../windows/engine/rglString/remove_capped_parts.c) 371 |
@@ -65,7 +65,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `reset_cursor()` | [`0xdec350`](../../linux/engine/rglString/reset_cursor.c) 7 |  | [`0x4532a0`](../../windows/engine/rglString/reset_cursor.c) 7 ? |
 | `rgl_find_last_of(char) const` | [`0xded7f0`](../../linux/engine/rglString/rgl_find_last_of.c) 36 |  |  |
 | `rgl_find_last_of(rglString const&) const` | [`0xded820`](../../linux/engine/rglString/rgl_find_last_of.2.c) 115 |  |  |
-| `rglString()` | [`0xdeb9a0`](../../linux/engine/rglString/rglString.c) 33 |  | [`0x452e40`](../../windows/engine/rglString/rglString.c) 32 |
+| `rglString()` | [`0xdeb9a0`](../../linux/engine/rglString/rglString.c) 33 |  | [`0x452e40`](../../windows/engine/rglString/rglString.c) 32 ? |
 | `rglString(char const*)` | [`0xdeb9d0`](../../linux/engine/rglString/rglString.2.c) 90 | [`0x100ab16ee`](../../mac/engine/rglString/rglString.c) 101 | [`0x452e60`](../../windows/engine/rglString/rglString.2.c) 94 |
 | `rglString(rglString const&)` | [`0xdeba30`](../../linux/engine/rglString/rglString.3.c) 81 | [`0x100ab1754`](../../mac/engine/rglString/rglString.2.c) 94 |  |
 | `same_as(rglString const&) const` | [`0xdebc90`](../../linux/engine/rglString/same_as.c) 59 | [`0x100ab18fe`](../../mac/engine/rglString/same_as.c) 48 | [`0x453140`](../../windows/engine/rglString/same_as.c) 113 |

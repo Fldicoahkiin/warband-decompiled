@@ -1,19 +1,19 @@
 // Inventory_window::create_character_image(rglImage_button_widget*&, rglWidget_base*&, rglString const&, rglString const&, int, int)  macOS 0x1009cbd32
 
-void FUN_1009cbd32(long param_1,long *param_2,long *param_3,undefined8 param_4,undefined8 param_5)
+void FUN_1009cbd32(long param_1,long *param_2,long *param_3,long param_4,long param_5)
 
 {
   code *pcVar1;
   undefined8 *puVar2;
   undefined8 uVar3;
   long *plVar4;
-  undefined1 local_200 [8];
+  undefined4 local_200 [2];
   undefined1 *local_1f8;
   undefined1 local_1e8 [128];
   int local_168 [2];
   undefined1 *local_160;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   undefined1 *local_c8;
   undefined1 local_b8 [128];
   long local_38;
@@ -36,7 +36,7 @@ void FUN_1009cbd32(long param_1,long *param_2,long *param_3,undefined8 param_4,u
     plVar4 = (long *)*param_3;
     pcVar1 = *(code **)(*plVar4 + 0x120);
     FUN_100ab16ee(local_168,"character_window_shadow");
-    uVar3 = FUN_100a5d7b0(&DAT_10384ba20,local_168);
+    uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_168);
     uVar3 = FUN_1008d7db0(uVar3);
     (*pcVar1)(plVar4,0,uVar3);
     if (local_160 != local_150) {

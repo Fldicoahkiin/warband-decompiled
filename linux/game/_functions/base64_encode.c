@@ -2,18 +2,16 @@
 
 /* base64_encode(unsigned char const*, unsigned int) */
 
-uchar * base64_encode(uchar *param_1,uint param_2)
+void * base64_encode(void *result,uchar *param_2,uint param_3)
 
 {
   byte bVar1;
   int iVar2;
-  uint in_EDX;
   uint uVar3;
   ulong uVar4;
   byte *pbVar5;
   byte *pbVar6;
   long lVar7;
-  undefined4 in_register_00000034;
   long in_FS_OFFSET;
   byte local_48 [16];
   byte local_38;
@@ -22,9 +20,9 @@ uchar * base64_encode(uchar *param_1,uint param_2)
   
   uVar4 = 0;
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  rglString::rglString((rglString *)param_1);
-  pbVar6 = (byte *)CONCAT44(in_register_00000034,param_2);
-  while (uVar3 = (uint)uVar4, pbVar6 != (byte *)CONCAT44(in_register_00000034,param_2) + in_EDX) {
+  rglString::rglString(result);
+  pbVar6 = param_2;
+  while (uVar3 = (uint)uVar4, pbVar6 != param_2 + param_3) {
     iVar2 = uVar3 + 1;
     local_48[uVar4] = *pbVar6;
     if (iVar2 == 3) {
@@ -36,7 +34,7 @@ uchar * base64_encode(uchar *param_1,uint param_2)
       local_38 = bVar1;
       while( true ) {
                     /* try { // try from 00ebc991 to 00ebca4c has its CatchHandler @ 00ebca75 */
-        rglString::append((rglString *)param_1,*(char *)(DAT_044de580 + (ulong)bVar1));
+        rglString::append(result,*(char *)(DAT_044de580 + (ulong)bVar1));
         pbVar5 = pbVar5 + 1;
         if (pbVar5 == local_37 + 3) break;
         bVar1 = *pbVar5;
@@ -57,13 +55,13 @@ uchar * base64_encode(uchar *param_1,uint param_2)
     lVar7 = 0;
     local_38 = local_48[0];
     while( true ) {
-      rglString::append((rglString *)param_1,*(char *)(DAT_044de580 + (ulong)local_48[0]));
+      rglString::append(result,*(char *)(DAT_044de580 + (ulong)local_48[0]));
       if ((int)uVar3 < (int)(lVar7 + 1)) break;
       local_48[0] = local_37[lVar7];
       lVar7 = lVar7 + 1;
     }
     while (uVar3 != 3) {
-      rglString::append((rglString *)param_1,'=');
+      rglString::append(result,'=');
       uVar3 = (int)uVar4 + 1;
       uVar4 = (ulong)uVar3;
     }
@@ -72,6 +70,6 @@ uchar * base64_encode(uchar *param_1,uint param_2)
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return param_1;
+  return result;
 }
 

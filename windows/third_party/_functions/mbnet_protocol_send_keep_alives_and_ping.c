@@ -13,6 +13,7 @@ undefined4 FUN_00497ef0(undefined4 *param_1)
   double local_c18;
   int local_c10;
   undefined4 local_c0c;
+  undefined1 local_c08 [1512];
   undefined4 local_620;
   uint local_61c;
   undefined1 local_608 [1540];
@@ -49,15 +50,15 @@ LAB_00498018:
                 local_c10 = (uint)((local_61c & 7) != 0) + ((int)local_61c >> 3);
                 iVar2 = FUN_00498ac0(*param_1,&DAT_00dd9e48 + iVar1 * 0x4084,&local_c10);
                 if (iVar2 < 0) {
-                  FUN_0046d390();
-                  FUN_0046d390();
+                  FUN_0046d390((int)local_c08);
+                  FUN_0046d390((int)local_608);
                   return 0xffffffff;
                 }
                 *(int *)(&DAT_00de9194 + iVar3) = *(int *)(&DAT_00de9194 + iVar3) + local_c10;
                 *(double *)(&DAT_00de9110 + iVar3) = local_c18;
                 _DAT_0087c554 = _DAT_0087c554 + local_c10;
-                FUN_0046d390();
-                FUN_0046d390();
+                FUN_0046d390((int)local_c08);
+                FUN_0046d390((int)local_608);
               }
             }
           }

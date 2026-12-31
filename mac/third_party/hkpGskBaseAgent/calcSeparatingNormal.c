@@ -15,11 +15,11 @@ void FUN_1008cd4f0(long *param_1,long *param_2,undefined8 param_3,float *param_4
   float local_84;
   float local_80;
   float local_7c;
-  undefined1 local_78 [72];
+  float local_78 [18];
   
   lVar2 = *param_1;
   lVar3 = *param_2;
-  FUN_100804800(local_78,param_1[2],param_2[2]);
+  FUN_100804800(local_78,(float *)param_1[2],(float *)param_2[2]);
   FUN_1007850e0(param_3,lVar2,lVar3,local_78,&local_88);
   pfVar4 = (float *)param_1[2];
   fVar5 = *pfVar4;

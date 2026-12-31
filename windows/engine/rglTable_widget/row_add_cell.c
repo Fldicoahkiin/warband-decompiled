@@ -1,27 +1,32 @@
 // rglTable_widget::row_add_cell(rglTable_row*)  Windows 0x59afe0
 
-undefined4 * __thiscall FUN_0059afe0(undefined4 *param_1,undefined4 param_2)
+undefined4 * __thiscall FUN_0059afe0(undefined4 *param_1,undefined4 *param_2)
 
 {
   int iVar1;
+  undefined4 *puVar2;
   
   FUN_004593b0();
   *param_1 = rglContainer_widget::vftable;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0xb4);
   param_1[0xd9] = 0;
   param_1[0xda] = 0;
   param_1[0xdb] = 0;
-  FUN_00452fb0(param_2);
+  FUN_00452fb0(param_1 + 0xb4,param_2);
   param_1[0xdc] = 0;
   *param_1 = rglTable_widget::vftable;
+  puVar2 = param_1 + 0xe0;
   iVar1 = 0xf;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar2);
+    puVar2 = puVar2 + 0x24;
     iVar1 = iVar1 + -1;
   } while (-1 < iVar1);
+  puVar2 = param_1 + 800;
   iVar1 = 0xf;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar2);
+    puVar2 = puVar2 + 0x24;
     iVar1 = iVar1 + -1;
   } while (-1 < iVar1);
   param_1[0x585] = 0;

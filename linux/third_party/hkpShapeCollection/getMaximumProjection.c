@@ -2,7 +2,7 @@
 
 /* hkpShapeCollection::getMaximumProjection(hkVector4f const&) const */
 
-void hkpShapeCollection::getMaximumProjection(hkVector4f *param_1)
+float hkpShapeCollection::getMaximumProjection(hkVector4f *param_1)
 
 {
   hkVector4f *phVar1;
@@ -46,8 +46,8 @@ void hkpShapeCollection::getMaximumProjection(hkVector4f *param_1)
   }
   if (local_30 != in_FS_OFFSET[5]) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(local_23c);
+    __stack_chk_fail();
   }
-  return;
+  return local_23c;
 }
 

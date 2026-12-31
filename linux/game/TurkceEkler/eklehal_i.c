@@ -15,7 +15,7 @@ TurkceEkler * __thiscall TurkceEkler::eklehal_i(TurkceEkler *this,rglString *par
                     /* try { // try from 00eac6d8 to 00eac6dc has its CatchHandler @ 00eac74a */
   kaynastirma(local_b8,param_1,(rglString *)aTStack_158);
                     /* try { // try from 00eac6eb to 00eac6ef has its CatchHandler @ 00eac72a */
-  rglString::operator+((rglString *)this,(rglString *)local_b8);
+  rglString::operator+(this,(rglString *)local_b8,(rglString *)aTStack_158);
   rglString::~rglString((rglString *)local_b8);
   rglString::~rglString((rglString *)aTStack_158);
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {

@@ -26,7 +26,7 @@ undefined8 * FUN_1009d1370(void)
   }
   pcVar2 = (code *)ppuVar4[0x24];
   FUN_100ab16ee(local_c0,"inv_slot");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,local_c0);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_c0);
   uVar5 = FUN_1008d7db0(uVar5);
   (*pcVar2)(puVar3,0,uVar5);
   if (local_b8 != local_a8) {

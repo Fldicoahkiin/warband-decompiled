@@ -6,7 +6,7 @@ undefined * FUN_1009b8990(long param_1,char *param_2)
 
 {
   char *pcVar1;
-  undefined1 local_160 [8];
+  undefined4 local_160 [2];
   undefined1 *local_158;
   undefined1 local_148 [128];
   undefined1 local_c8 [8];

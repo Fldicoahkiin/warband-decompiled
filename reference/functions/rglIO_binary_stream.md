@@ -2,7 +2,7 @@
 
 **English** · [简体中文](rglIO_binary_stream.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-25 functions, of which 0 were found on macOS and 12 on Windows.
+25 functions, of which 0 were found on macOS and 11 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -31,5 +31,5 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `operator>>(unsigned int&)` | [`0xe44520`](../../linux/engine/rglIO_binary_stream/operator.2.c) 30 |  |  |
 | `operator>>(unsigned long long&)` | [`0xe445c0`](../../linux/engine/rglIO_binary_stream/operator.7.c) 32 |  | [`0x43b820`](../../windows/engine/rglIO_binary_stream/operator.2.c) 31 |
 | `seek_forward(int)` | [`0xe43190`](../../linux/engine/rglIO_binary_stream/seek_forward.c) 7 |  | [`0x43b7e0`](../../windows/engine/rglIO_binary_stream/seek_forward.c) 50 ? |
-| `seek_forward_string()` | [`0xe431a0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.c) 75 |  | [`0x43b7c0`](../../windows/engine/rglIO_binary_stream/seek_forward_string.c) 31 ? |
+| `seek_forward_string()` | [`0xe431a0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.c) 75 |  |  |
 | `seek_forward_string(int)` | [`0xe431f0`](../../linux/engine/rglIO_binary_stream/seek_forward_string.2.c) 105 |  |  |

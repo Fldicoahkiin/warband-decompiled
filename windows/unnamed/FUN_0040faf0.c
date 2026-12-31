@@ -21,11 +21,11 @@ undefined4 * __fastcall FUN_0040faf0(undefined4 *param_1)
   param_1[0x14] = 0;
   param_1[0x16] = 0;
   param_1[0x15] = &DAT_00dd8004;
-  param_1[0x1f] = 0x3f800000;
+  param_1[0x1f] = 1.0;
   param_1[0x20] = 0x3f800000;
   *param_1 = 0;
   param_1[0x21] = 0x3f800000;
-  FUN_0040f340();
+  FUN_0040f340((float *)(param_1 + 0x1f));
   param_1[0x17] = 0;
   param_1[0x18] = 0;
   param_1[0x22] = 1;

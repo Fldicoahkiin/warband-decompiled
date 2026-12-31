@@ -28,7 +28,7 @@ int FUN_006f4e50(int *param_1,int param_2,float *param_3,float *param_4,int *par
   float fStack_1c0;
   float fStack_1bc;
   float *local_1b8;
-  float local_1b4;
+  void *local_1b4;
   float local_1b0 [4];
   int *local_1a0;
   float local_19c;
@@ -135,12 +135,13 @@ LAB_006f51e2:
           else {
             piVar9 = *(int **)((int)local_150 + local_1d8 + -8);
             iVar15 = *(int *)*piVar9;
-            TlsGetValue(DAT_02dad240);
-            local_1b4 = (float)FUN_00645ab0(0x40,0x28);
+            pvVar12 = TlsGetValue(DAT_02dad240);
+            local_1b4 = (void *)FUN_00645ab0(pvVar12,0x40,0x28);
             *(undefined2 *)((int)local_1b4 + 4) = 0x40;
             fVar1 = *(float *)(iVar15 + 0x10);
             fVar17 = (float10)FUN_0067ca70();
-            iVar15 = FUN_0066b5c0(iVar15 + 0x20,iVar15 + 0x30,
+            iVar15 = FUN_0066b5c0(local_1b4,(undefined4 *)(iVar15 + 0x20),
+                                  (undefined4 *)(iVar15 + 0x30),
                                   (float)(fVar17 + (float10)fVar1 + (float10)0.0020000000949949026))
             ;
             if (piVar16 != (int *)0x0) {
@@ -163,8 +164,8 @@ LAB_006f51e2:
         piVar7 = (int *)*local_1a0;
         local_20 = (float)piVar9[4];
         local_1c = (float)piVar7[4];
-        local_1b4 = local_20 + local_18 + local_1c;
-        local_14 = local_1b4 * local_1b4;
+        local_1b4 = (void *)(local_20 + local_18 + local_1c);
+        local_14 = (float)local_1b4 * (float)local_1b4;
         local_30 = *param_4;
         local_2c = param_4[1];
         local_28 = param_4[2];
@@ -179,7 +180,7 @@ LAB_006f51e2:
           local_1d0 = pfVar14[3];
           local_1b8 = (float *)pfVar14[5];
           fStack_1bc = pfVar14[4];
-          local_1b4 = pfVar14[6];
+          local_1b4 = (void *)pfVar14[6];
           local_1b0[0] = pfVar14[7];
           local_198[0] = pfVar14[9];
           local_19c = pfVar14[8];
@@ -201,7 +202,8 @@ LAB_006f51e2:
             ;
             pfVar14[-1] = local_198[0] * fVar4 + fVar1 * fVar3 + (float)local_1b8 * fStack_1c0 +
                           fStack_188;
-            *pfVar14 = fVar4 * local_198[1] + fVar3 * fVar8 + local_1b4 * fStack_1c0 + fStack_184;
+            *pfVar14 = fVar4 * local_198[1] + fVar3 * fVar8 + (float)local_1b4 * fStack_1c0 +
+                       fStack_184;
             pfVar14[1] = 0.0;
             pfVar14 = pfVar14 + -4;
           } while (-1 < iVar15);
@@ -228,17 +230,18 @@ LAB_006f51e2:
           local_1b0[3] = pfVar14[0xf];
           pfVar14 = (float *)(auStack_13c + uVar13 * 0x10 + iVar15 * 0x10 + 8);
           do {
-            local_1b4 = pfVar14[-2];
+            local_1b4 = (void *)pfVar14[-2];
             iVar15 = iVar15 + -1;
             local_1a0 = (int *)pfVar14[-1];
             fVar1 = *pfVar14;
             pfVar14[-2] = local_1b0[0] +
                           fVar1 * local_1d0 +
-                          local_1b4 * fStack_180 + (float)local_1a0 * local_198[2];
+                          (float)local_1b4 * fStack_180 + (float)local_1a0 * local_198[2];
             pfVar14[-1] = local_1cc * fVar1 +
-                          fStack_17c * local_1b4 + local_198[3] * (float)local_1a0 + local_1b0[1];
-            *pfVar14 = fVar1 * local_1c8 + local_1b4 * fStack_178 + fStack_188 * (float)local_1a0 +
-                       local_1b0[2];
+                          fStack_17c * (float)local_1b4 + local_198[3] * (float)local_1a0 +
+                          local_1b0[1];
+            *pfVar14 = fVar1 * local_1c8 +
+                       (float)local_1b4 * fStack_178 + fStack_188 * (float)local_1a0 + local_1b0[2];
             pfVar14[1] = 0.0;
             pfVar14 = pfVar14 + -4;
           } while (-1 < iVar15);
@@ -296,14 +299,15 @@ LAB_006f51e2:
       else {
         piVar9 = *(int **)((int)local_150 + local_1d8 + -8);
         iVar15 = *(int *)*piVar9;
-        TlsGetValue(DAT_02dad240);
-        local_1b4 = (float)FUN_00645ab0(0x40,0x28);
+        pvVar12 = TlsGetValue(DAT_02dad240);
+        local_1b4 = (void *)FUN_00645ab0(pvVar12,0x40,0x28);
         *(undefined2 *)((int)local_1b4 + 4) = 0x40;
         local_1a0 = *(int **)(iVar15 + 0x10);
         fVar17 = (float10)FUN_0067ca70();
         local_1a0 = (int *)(float)(fVar17 + (float10)(float)local_1a0 +
                                   (float10)0.0020000000949949026);
-        iVar15 = FUN_0066b5c0(iVar15 + 0x20,iVar15 + 0x30,local_1a0);
+        iVar15 = FUN_0066b5c0(local_1b4,(undefined4 *)(iVar15 + 0x20),(undefined4 *)(iVar15 + 0x30),
+                              local_1a0);
         if (piVar16 != (int *)0x0) {
           iVar6 = *(int *)(*piVar9 + 8);
           piVar16[3] = *piVar9;
@@ -362,7 +366,7 @@ LAB_006f5882:
     iVar6 = *(int *)((int)local_198 + iVar15);
     if (iVar6 != 0) {
       piVar16 = *(int **)((int)local_150 + iVar15 + -8);
-      FUN_00644830();
+      FUN_00644830(*(undefined4 **)*piVar16);
       *piVar16 = iVar6;
     }
     iVar15 = iVar15 + 4;

@@ -20,7 +20,7 @@ void __thiscall FUN_0060d7c0(int param_1,undefined4 param_2)
   undefined1 local_9a [2];
   int local_98;
   int iStack_94;
-  undefined1 auStack_90 [144];
+  undefined4 auStack_90 [36];
   
   if ((DAT_02dabe84 & 1) == 0) {
     DAT_02dabe84 = DAT_02dabe84 | 1;
@@ -284,7 +284,7 @@ void __thiscall FUN_0060d7c0(int param_1,undefined4 param_2)
   if ((*(int *)(param_1 + 0x14) == 0) &&
      (cVar6 = (**(code **)(**(int **)(param_1 + 0x5d8) + 0x58))(0x10000), cVar6 != '\0')) {
     FUN_004536e0(*(int *)(param_1 + 0x5d8) + 0x1f8);
-    FUN_00452fb0(auStack_90);
+    FUN_00452fb0((void *)(*(int *)(DAT_008b82a0 + 0x140f0) + 4),auStack_90);
     FUN_00452ed0();
     FUN_00488650(0x1c,0,0);
   }

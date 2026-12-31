@@ -27,8 +27,7 @@ int __thiscall Agent::consume_ammo(Agent *this,int param_1)
   uint uVar20;
   long lVar21;
   long in_FS_OFFSET;
-  undefined4 uVar22;
-  float fVar23;
+  float fVar22;
   int local_60;
   int local_58;
   int local_54;
@@ -85,10 +84,10 @@ LAB_010afd90:
             iVar10 = 0;
             if (iVar8 != 0) {
               if (pAVar14[3] == (Agent)0x2a) {
-                fVar23 = floorf((float)iVar8 * 0.13);
-                iVar10 = (int)fVar23 + 1;
-                if ((float)iVar8 * 0.13 - fVar23 <= 0.5) {
-                  iVar10 = (int)fVar23;
+                fVar22 = floorf((float)iVar8 * 0.13);
+                iVar10 = (int)fVar22 + 1;
+                if ((float)iVar8 * 0.13 - fVar22 <= 0.5) {
+                  iVar10 = (int)fVar22;
                 }
                 if (iVar10 < 1) {
                   iVar10 = 1;
@@ -122,10 +121,10 @@ LAB_010b04f4:
                     }
                     else {
                       if (uVar20 >> 0x18 == 0x2a) {
-                        fVar23 = floorf((float)(int)uVar7 * 0.13);
-                        iVar10 = (int)fVar23;
-                        if (0.5 < (float)(int)uVar7 * 0.13 - fVar23) {
-                          iVar10 = (int)fVar23 + 1;
+                        fVar22 = floorf((float)(int)uVar7 * 0.13);
+                        iVar10 = (int)fVar22;
+                        if (0.5 < (float)(int)uVar7 * 0.13 - fVar22) {
+                          iVar10 = (int)fVar22 + 1;
                         }
                         if (iVar10 < 1) {
                           iVar10 = 1;
@@ -141,10 +140,10 @@ LAB_010b04f4:
                       }
                       uVar20 = uVar20 & 0xffffff00 | uVar6;
                       if (uVar20 >> 0x18 == 0x2a) {
-                        fVar23 = floorf((float)(int)uVar7 * 0.13);
-                        iVar10 = (int)fVar23;
-                        if (0.5 < (float)(int)uVar7 * 0.13 - fVar23) {
-                          iVar10 = (int)fVar23 + 1;
+                        fVar22 = floorf((float)(int)uVar7 * 0.13);
+                        iVar10 = (int)fVar22;
+                        if (0.5 < (float)(int)uVar7 * 0.13 - fVar22) {
+                          iVar10 = (int)fVar22 + 1;
                         }
                         if (iVar10 < 1) {
                           iVar10 = 1;
@@ -238,10 +237,10 @@ LAB_010b0340:
                         uVar6 = 0;
                         if (uVar7 != 0) {
                           if (*(char *)(lVar1 + 0x100f) == '*') {
-                            fVar23 = floorf((float)(int)uVar7 * 0.13);
-                            iVar8 = (int)fVar23;
-                            if (0.5 < (float)(int)uVar7 * 0.13 - fVar23) {
-                              iVar8 = (int)fVar23 + 1;
+                            fVar22 = floorf((float)(int)uVar7 * 0.13);
+                            iVar8 = (int)fVar22;
+                            if (0.5 < (float)(int)uVar7 * 0.13 - fVar22) {
+                              iVar8 = (int)fVar22 + 1;
                             }
                             if (iVar8 < 1) {
                               iVar8 = 1;
@@ -260,10 +259,10 @@ LAB_010b0340:
                         iVar8 = 0;
                         if (iVar10 != 0) {
                           if (uVar6 >> 0x18 == 0x2a) {
-                            fVar23 = floorf((float)iVar10 * 0.13);
-                            iVar8 = (int)fVar23 + 1;
-                            if ((float)iVar10 * 0.13 - fVar23 <= 0.5) {
-                              iVar8 = (int)fVar23;
+                            fVar22 = floorf((float)iVar10 * 0.13);
+                            iVar8 = (int)fVar22 + 1;
+                            if ((float)iVar10 * 0.13 - fVar22 <= 0.5) {
+                              iVar8 = (int)fVar22;
                             }
                             if (iVar8 < 1) {
                               iVar8 = 1;
@@ -291,10 +290,10 @@ LAB_010b0340:
                     uVar11 = 0;
                     if (uVar15 != 0) {
                       if (pAVar14[3] == (Agent)0x2a) {
-                        fVar23 = floorf((float)(int)uVar15 * 0.13);
-                        iVar8 = (int)fVar23;
-                        if (0.5 < (float)(int)uVar15 * 0.13 - fVar23) {
-                          iVar8 = (int)fVar23 + 1;
+                        fVar22 = floorf((float)(int)uVar15 * 0.13);
+                        iVar8 = (int)fVar22;
+                        if (0.5 < (float)(int)uVar15 * 0.13 - fVar22) {
+                          iVar8 = (int)fVar22 + 1;
                         }
                         if (iVar8 < 1) {
                           iVar8 = 1;
@@ -314,10 +313,10 @@ LAB_010b0340:
                      (iVar10 = *(int *)((long)(int)uVar6 * 0xd28 + item_kinds + 0xcf4), iVar10 != 0)
                      ) {
                     if (uVar11 >> 0x18 == 0x2a) {
-                      fVar23 = floorf((float)iVar10 * 0.13);
-                      iVar8 = (int)fVar23 + 1;
-                      if ((float)iVar10 * 0.13 - fVar23 <= 0.5) {
-                        iVar8 = (int)fVar23;
+                      fVar22 = floorf((float)iVar10 * 0.13);
+                      iVar8 = (int)fVar22 + 1;
+                      if ((float)iVar10 * 0.13 - fVar22 <= 0.5) {
+                        iVar8 = (int)fVar22;
                       }
                       if (iVar8 < 1) {
                         iVar8 = 1;
@@ -348,10 +347,10 @@ LAB_010afe3a:
                     uVar6 = 0;
                     if (uVar11 != 0) {
                       if (pAVar14[3] == (Agent)0x2a) {
-                        fVar23 = floorf((float)(int)uVar11 * 0.13);
-                        iVar8 = (int)fVar23;
-                        if (0.5 < (float)(int)uVar11 * 0.13 - fVar23) {
-                          iVar8 = (int)fVar23 + 1;
+                        fVar22 = floorf((float)(int)uVar11 * 0.13);
+                        iVar8 = (int)fVar22;
+                        if (0.5 < (float)(int)uVar11 * 0.13 - fVar22) {
+                          iVar8 = (int)fVar22 + 1;
                         }
                         if (iVar8 < 1) {
                           iVar8 = 1;
@@ -389,8 +388,8 @@ LAB_010afc70:
         local_60 = local_60 + 1;
         pAVar14 = pAVar14 + 8;
       } while ((local_60 < 4) && (!bVar4));
-      uVar22 = calculate_encumberance(this);
-      *(undefined4 *)(this + 0xa30) = uVar22;
+      fVar22 = calculate_encumberance(this);
+      *(float *)(this + 0xa30) = fVar22;
       if ((-1 < (int)uVar20) &&
          ((*(char *)((long)(int)uVar20 * 0xd28 + item_kinds + 0xcb0) == '\n' &&
           (get_ammo_info(this,-1,&local_58,&local_54,local_50), local_58 < 1)))) {

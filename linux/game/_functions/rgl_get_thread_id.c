@@ -3,10 +3,12 @@
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* rgl_get_thread_id() */
 
-void rgl_get_thread_id(void)
+undefined4 rgl_get_thread_id(void)
 
 {
-  pthread_self();
-  return;
+  pthread_t pVar1;
+  
+  pVar1 = pthread_self();
+  return (int)pVar1;
 }
 

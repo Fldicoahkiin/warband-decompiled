@@ -20,13 +20,13 @@ void FUN_01194800(hkVariant *param_1,hkVariant *param_2,long *param_3)
   ulong *puVar13;
   long *plVar14;
   undefined8 *puVar15;
-  char *pcVar16;
+  undefined8 uVar16;
   char *pcVar17;
-  long *plVar18;
-  void *pvVar19;
+  char *pcVar18;
+  long *plVar19;
+  void *pvVar20;
   hkClass *this_01;
-  hkClass *phVar20;
-  undefined8 uVar21;
+  hkClass *phVar21;
   long lVar22;
   char *pcVar23;
   char *pcVar24;
@@ -110,22 +110,22 @@ void FUN_01194800(hkVariant *param_1,hkVariant *param_2,long *param_3)
         hkClassMemberAccessor::hkClassMemberAccessor
                   (ahStack_138,(hkVariant *)&lStack_158,"memberPath");
         puVar15 = (undefined8 *)hkClassMemberAccessor::getAddress(ahStack_138);
-        iVar6 = hkString::strLen((char *)*puVar15);
+        uVar16 = hkString::strLen((char *)*puVar15);
         puVar15 = (undefined8 *)hkClassMemberAccessor::getAddress(ahStack_138);
-        hkStringBuf::hkStringBuf((hkStringBuf *)&pcStack_d8,(char *)*puVar15,iVar6);
-        pcVar16 = (char *)hkClass::getName((hkClass *)plVar11[1]);
-        iVar6 = hkString::strCmp(pcVar16,"hkbBlenderGenerator");
+        hkStringBuf::hkStringBuf((hkStringBuf *)&pcStack_d8,(char *)*puVar15,(int)uVar16);
+        pcVar17 = (char *)hkClass::getName((hkClass *)plVar11[1]);
+        iVar6 = hkString::strCmp(pcVar17,"hkbBlenderGenerator");
         if (iVar6 == 0) {
 LAB_01194a82:
           hkStringBuf::replace((hkStringBuf *)&pcStack_d8,"boneWeights","boneWeights/boneWeights",0)
           ;
         }
         else {
-          pcVar16 = (char *)hkClass::getName((hkClass *)plVar11[1]);
-          iVar6 = hkString::strCmp(pcVar16,"hkbPoweredRagdollControlsModifier");
+          pcVar17 = (char *)hkClass::getName((hkClass *)plVar11[1]);
+          iVar6 = hkString::strCmp(pcVar17,"hkbPoweredRagdollControlsModifier");
           if (iVar6 == 0) goto LAB_01194a82;
-          pcVar16 = (char *)hkClass::getName((hkClass *)plVar11[1]);
-          iVar6 = hkString::strCmp(pcVar16,"hkbRigidBodyRagdollModifier");
+          pcVar17 = (char *)hkClass::getName((hkClass *)plVar11[1]);
+          iVar6 = hkString::strCmp(pcVar17,"hkbRigidBodyRagdollModifier");
           if (iVar6 == 0) {
 LAB_0119503c:
             hkStringBuf::replace
@@ -133,11 +133,11 @@ LAB_0119503c:
                        "keyframedBonesList/boneIndices",0);
           }
           else {
-            pcVar16 = (char *)hkClass::getName((hkClass *)plVar11[1]);
-            iVar6 = hkString::strCmp(pcVar16,"hkbKeyframeBonesModifier");
+            pcVar17 = (char *)hkClass::getName((hkClass *)plVar11[1]);
+            iVar6 = hkString::strCmp(pcVar17,"hkbKeyframeBonesModifier");
             if (iVar6 == 0) goto LAB_0119503c;
-            pcVar16 = (char *)hkClass::getName((hkClass *)plVar11[1]);
-            iVar6 = hkString::strCmp(pcVar16,"hkbJigglerModifier");
+            pcVar17 = (char *)hkClass::getName((hkClass *)plVar11[1]);
+            iVar6 = hkString::strCmp(pcVar17,"hkbJigglerModifier");
             if (iVar6 == 0) {
               hkStringBuf::replace
                         ((hkStringBuf *)&pcStack_d8,"boneIndices","boneIndices/boneIndices",0);
@@ -149,69 +149,69 @@ LAB_0119503c:
           phStack_1e0 = (hkClass *)0x0;
           pcStack_1e8 = (char *)0x0;
           plStack_1f0 = (long *)0x0;
-          phVar20 = phStack_140;
+          phVar21 = phStack_140;
           this_01 = phStack_140;
-          pcVar16 = pcStack_d8;
+          pcVar17 = pcStack_d8;
 joined_r0x01194ae6:
           do {
-            if (phVar20 != (hkClass *)0x0) {
-              pcVar17 = (char *)hkClass::getName(phVar20);
-              iVar6 = hkString::strCmp("hkbBindable",pcVar17);
+            if (phVar21 != (hkClass *)0x0) {
+              pcVar18 = (char *)hkClass::getName(phVar21);
+              iVar6 = hkString::strCmp("hkbBindable",pcVar18);
               if (iVar6 != 0) {
-                phVar20 = (hkClass *)hkClass::getParent(phVar20);
+                phVar21 = (hkClass *)hkClass::getParent(phVar21);
                 goto joined_r0x01194ae6;
               }
               plStack_1f0 = plStack_1f8;
-              pcStack_1e8 = pcVar16;
+              pcStack_1e8 = pcVar17;
               phStack_1e0 = this_01;
             }
-            cVar3 = *pcVar16;
+            cVar3 = *pcVar17;
             if ((cVar3 == '\0') || (cVar3 == '/')) {
               iVar6 = 0;
-              pcVar17 = pcVar16;
+              pcVar18 = pcVar17;
 LAB_01194f05:
               iStack_1d0 = 0;
             }
             else {
               pcVar23 = (char *)0x0;
-              pcVar24 = pcVar16;
+              pcVar24 = pcVar17;
               while( true ) {
-                pcVar17 = pcVar24 + 1;
+                pcVar18 = pcVar24 + 1;
                 bVar26 = cVar3 == ':';
                 cVar3 = pcVar24[1];
                 if (bVar26) {
                   pcVar23 = pcVar24;
                 }
                 if ((cVar3 == '/') || (cVar3 == '\0')) break;
-                pcVar24 = pcVar17;
+                pcVar24 = pcVar18;
               }
               if (pcVar23 == (char *)0x0) {
-                iVar6 = (int)pcVar17 - (int)pcVar16;
+                iVar6 = (int)pcVar18 - (int)pcVar17;
                 goto LAB_01194f05;
               }
-              iVar6 = (int)pcVar23 - (int)pcVar16;
+              iVar6 = (int)pcVar23 - (int)pcVar17;
               iStack_1d0 = hkString::atoi(pcVar23 + 1,0);
               cVar3 = pcVar24[1];
             }
-            pcVar17 = pcVar17 + 1;
+            pcVar18 = pcVar18 + 1;
             if (cVar3 == '\0') {
-              pcVar17 = (char *)0x0;
+              pcVar18 = (char *)0x0;
             }
             iVar7 = hkClass::getNumMembers(this_01);
             if (0 < iVar7) {
               iVar25 = 0;
               do {
                 phVar12 = (hkClassMember *)hkClass::getMember(this_01,iVar25);
-                iVar8 = hkString::strNcmp(pcVar16,*(char **)phVar12,iVar6);
+                iVar8 = hkString::strNcmp(pcVar17,*(char **)phVar12,iVar6);
                 if ((iVar8 == 0) && (*(char *)(*(long *)phVar12 + (long)iVar6) == '\0')) {
                   plStack_1f8 = (long *)((long)plStack_1f8 + (ulong)*(ushort *)(phVar12 + 0x1e));
                   if (phVar12[0x18] == (hkClassMember)0x16) {
                     if (phVar12[0x19] == (hkClassMember)0x14) {
-                      if (pcVar17 == (char *)0x0) goto LAB_01194c2f;
+                      if (pcVar18 == (char *)0x0) goto LAB_01194c2f;
                       plStack_1f8 = *(long **)(*plStack_1f8 + (long)iStack_1d0 * 8);
-                      phVar20 = (hkClass *)hkClassMember::getStructClass(phVar12);
-                      this_01 = phVar20;
-                      pcVar16 = pcVar17;
+                      phVar21 = (hkClass *)hkClassMember::getStructClass(phVar12);
+                      this_01 = phVar21;
+                      pcVar17 = pcVar18;
                       goto joined_r0x01194ae6;
                     }
                     if (phVar12[0x19] != (hkClassMember)0x19) goto LAB_01194c2f;
@@ -228,11 +228,11 @@ LAB_01194f05:
                                             (long)((iVar7 / iVar6) * iStack_1d0));
                     }
                     if (phVar12[0x18] == (hkClassMember)0x14) {
-                      if (pcVar17 == (char *)0x0) goto LAB_01194c2f;
+                      if (pcVar18 == (char *)0x0) goto LAB_01194c2f;
                       plStack_1f8 = (long *)*plStack_1f8;
-                      phVar20 = (hkClass *)hkClassMember::getStructClass(phVar12);
-                      this_01 = phVar20;
-                      pcVar16 = pcVar17;
+                      phVar21 = (hkClass *)hkClassMember::getStructClass(phVar12);
+                      this_01 = phVar21;
+                      pcVar17 = pcVar18;
                       goto joined_r0x01194ae6;
                     }
                     if (phVar12[0x18] != (hkClassMember)0x19) goto LAB_01194c2f;
@@ -243,9 +243,9 @@ LAB_01194f05:
                 iVar25 = iVar25 + 1;
               } while (iVar25 != iVar7);
             }
-            phVar20 = this_01;
-            pcVar16 = pcVar17;
-            if (pcVar17 == (char *)0x0) goto LAB_01194c2f;
+            phVar21 = this_01;
+            pcVar17 = pcVar18;
+            if (pcVar18 == (char *)0x0) goto LAB_01194c2f;
           } while( true );
         }
         pcStack_1e8 = (char *)0x0;
@@ -266,14 +266,14 @@ LAB_01194c2f:
           plStack_148 = plStack_1f0;
           hkClassMemberAccessor::hkClassMemberAccessor
                     (ahStack_128,(hkVariant *)&plStack_148,"variableBindingSet");
-          plVar18 = (long *)hkClassMemberAccessor::asPointer(ahStack_128,0);
+          plVar19 = (long *)hkClassMemberAccessor::asPointer(ahStack_128,0);
           plVar14 = hkCompat_hk610r1_hk650b1::Context::s_context;
-          if (*plVar18 == 0) {
+          if (*plVar19 == 0) {
             phVar12 = (hkClassMember *)hkClass::getMemberByName(phStack_140,"variableBindingSet");
-            phVar20 = (hkClass *)hkClassMember::getClass(phVar12);
-            iVar6 = hkClass::getObjectSize(phVar20);
-            pvVar19 = (void *)(**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))();
-            hkString::memSet(pvVar19,0,iVar6);
+            phVar21 = (hkClass *)hkClassMember::getClass(phVar12);
+            iVar6 = hkClass::getObjectSize(phVar21);
+            pvVar20 = (void *)(**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))();
+            hkString::memSet(pvVar20,0,iVar6);
             uVar1 = *(uint *)(plVar14 + 1);
             if (uVar1 == (*(uint *)((long)plVar14 + 0xc) & 0x3fffffff)) {
               hkArrayUtil::_reserveMore
@@ -281,22 +281,22 @@ LAB_01194c2f:
               uVar1 = *(uint *)(plVar14 + 1);
             }
             puVar15 = (undefined8 *)((long)(int)uVar1 * 0x10 + *plVar14);
-            *puVar15 = pvVar19;
-            puVar15[1] = phVar20;
+            *puVar15 = pvVar20;
+            puVar15[1] = phVar21;
             *(int *)(plVar14 + 1) = (int)plVar14[1] + 1;
-            (**(code **)(*(long *)plVar14[3] + 0x30))((long *)plVar14[3],pvVar19,iVar6,7);
+            (**(code **)(*(long *)plVar14[3] + 0x30))((long *)plVar14[3],pvVar20,iVar6,7);
             pcVar2 = *(code **)(*(long *)plVar14[3] + 0x48);
-            uVar21 = hkClass::getName(phVar20);
-            (*pcVar2)(plVar14[3],pvVar19,uVar21);
+            uVar16 = hkClass::getName(phVar21);
+            (*pcVar2)(plVar14[3],pvVar20,uVar16);
             hkClassMemberAccessor::hkClassMemberAccessor
                       (ahStack_e8,(hkVariant *)&plStack_148,"variableBindingSet");
             puVar15 = (undefined8 *)hkClassMemberAccessor::asPointer(ahStack_e8,0);
-            *puVar15 = pvVar19;
+            *puVar15 = pvVar20;
             pcVar2 = *(code **)(*param_3 + 0x38);
-            uVar21 = hkClassMemberAccessor::getAddress(ahStack_e8);
-            (*pcVar2)(param_3,pvVar19,uVar21);
-            pvStack_f8 = pvVar19;
-            phStack_f0 = phVar20;
+            uVar16 = hkClassMemberAccessor::getAddress(ahStack_e8);
+            (*pcVar2)(param_3,pvVar20,uVar16);
+            pvStack_f8 = pvVar20;
+            phStack_f0 = phVar21;
             hkClassMemberAccessor::hkClassMemberAccessor
                       (ahStack_e8,(hkVariant *)&pvStack_f8,"bindings");
             uVar1 = *(uint *)(plVar9 + 1);
@@ -307,10 +307,10 @@ LAB_01194c2f:
               phVar12 = (hkClassMember *)hkClassMemberAccessor::getClassMember(ahStack_e8);
               iVar6 = hkClassMember::getArrayMemberSize(phVar12);
               iVar6 = uVar1 * iVar6;
-              uVar21 = (**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
+              uVar16 = (**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
                                  (*(long **)(*(long *)*in_FS_OFFSET + 0x58),iVar6);
-              *puVar15 = uVar21;
-              (**(code **)(*param_3 + 0x30))(param_3,uVar21,iVar6,7);
+              *puVar15 = uVar16;
+              (**(code **)(*param_3 + 0x30))(param_3,uVar16,iVar6,7);
               hkString::memSet((void *)*puVar15,0,iVar6);
             }
             lVar22 = hkClassMemberAccessor::getAddress(ahStack_e8);
@@ -322,23 +322,24 @@ LAB_01194c2f:
           uStack_118 = *puVar15;
           hkClassMemberAccessor::hkClassMemberAccessor
                     (ahStack_108,(hkVariant *)&uStack_118,"bindings");
-          plVar18 = (long *)hkClassMemberAccessor::getAddress(ahStack_108);
-          hkString::memCpy((void *)((long)(iVar5 * (int)plVar18[1]) + *plVar18),
+          plVar19 = (long *)hkClassMemberAccessor::getAddress(ahStack_108);
+          hkString::memCpy((void *)((long)(iVar5 * (int)plVar19[1]) + *plVar19),
                            (void *)(lStack_1c8 + *plVar10),iVar5);
-          pvStack_f8 = (void *)((long)(iVar5 * (int)plVar18[1]) + *plVar18);
+          pvStack_f8 = (void *)((long)(iVar5 * (int)plVar19[1]) + *plVar19);
           phVar12 = (hkClassMember *)hkClassMemberAccessor::getClassMember(ahStack_108);
           phStack_f0 = (hkClass *)hkClassMember::getClass(phVar12);
           hkClassMemberAccessor::hkClassMemberAccessor
                     (ahStack_e8,(hkVariant *)&pvStack_f8,"memberPath");
-          iVar6 = hkString::strLen(pcStack_1e8);
+          uVar16 = hkString::strLen(pcStack_1e8);
+          iVar6 = (int)uVar16;
           hkClassMemberAccessor::getAddress(ahStack_e8);
           plVar14 = hkCompat_hk610r1_hk650b1::Context::s_context;
-          pvVar19 = (void *)(**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
+          pvVar20 = (void *)(**(code **)(**(long **)(*(long *)*in_FS_OFFSET + 0x58) + 0x10))
                                       (*(long **)(*(long *)*in_FS_OFFSET + 0x58),iVar6 + 1);
-          (**(code **)(*(long *)plVar14[3] + 0x30))((long *)plVar14[3],pvVar19,iVar6 + 1,7);
-          hkString::memCpy(pvVar19,pcStack_1e8,iVar6);
-          *(undefined1 *)((long)pvVar19 + (long)iVar6) = 0;
-          *(int *)(plVar18 + 1) = (int)plVar18[1] + 1;
+          (**(code **)(*(long *)plVar14[3] + 0x30))((long *)plVar14[3],pvVar20,iVar6 + 1,7);
+          hkString::memCpy(pvVar20,pcStack_1e8,iVar6);
+          *(undefined1 *)((long)pvVar20 + (long)iVar6) = 0;
+          *(int *)(plVar19 + 1) = (int)plVar19[1] + 1;
         }
         uStack_d0 = 0;
         if (-1 < (int)uStack_cc) {

@@ -2,7 +2,7 @@
 
 /* hkpGsk::checkTriangleBoundaries(hkVector4f const&, hkVector4f*, hkpGsk::SupportTypes) */
 
-void __thiscall
+uint __thiscall
 hkpGsk::checkTriangleBoundaries(hkpGsk *this,float *param_1,float *param_2,int param_4)
 
 {
@@ -114,9 +114,9 @@ hkpGsk::checkTriangleBoundaries(hkpGsk *this,float *param_1,float *param_2,int p
       uVar1 = *(undefined4 *)(this + 0x184);
       *(undefined4 *)(this + 0x184) = *(undefined4 *)(this + 0x180);
       *(undefined4 *)(this + 0x180) = uVar1;
-      return;
+      return 7;
     }
   }
-  return;
+  return uVar13 & 7;
 }
 

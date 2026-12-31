@@ -1,6 +1,6 @@
-// rglTab_widget::~rglTab_widget()  macOS 0x100a1c7f4
+// rglTab_widget::~rglTab_widget()  macOS 0x100a1c82e
 
-void FUN_100a1c7f4(undefined8 *param_1)
+void FUN_100a1c82e(undefined8 *param_1)
 
 {
   void *pvVar1;
@@ -12,6 +12,7 @@ void FUN_100a1c7f4(undefined8 *param_1)
     operator_delete(pvVar1);
   }
   FUN_100936370(param_1);
+  operator_delete(param_1);
   return;
 }
 

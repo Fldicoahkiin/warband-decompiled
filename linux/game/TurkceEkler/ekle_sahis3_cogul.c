@@ -47,15 +47,15 @@ TurkceEkler * __thiscall TurkceEkler::ekle_sahis3_cogul(TurkceEkler *this,rglStr
                     /* try { // try from 00ead357 to 00ead35b has its CatchHandler @ 00ead521 */
   rglString::rglString(local_3d8,"r");
                     /* try { // try from 00ead36f to 00ead373 has its CatchHandler @ 00ead51c */
-  rglString::operator+(local_478,local_658);
+  rglString::operator+(local_478,local_658,(rglString *)aTStack_6f8);
                     /* try { // try from 00ead38c to 00ead390 has its CatchHandler @ 00ead517 */
-  rglString::operator+(local_338,local_478);
+  rglString::operator+(local_338,local_478,local_3d8);
                     /* try { // try from 00ead3a9 to 00ead3ad has its CatchHandler @ 00ead512 */
-  rglString::operator+(local_1f8,local_338);
+  rglString::operator+(local_1f8,local_338,local_298);
                     /* try { // try from 00ead3c6 to 00ead3ca has its CatchHandler @ 00ead50d */
-  rglString::operator+(local_158,local_1f8);
+  rglString::operator+(local_158,local_1f8,local_5b8);
                     /* try { // try from 00ead3de to 00ead3e2 has its CatchHandler @ 00ead485 */
-  rglString::operator+((rglString *)this,local_158);
+  rglString::operator+(this,local_158,local_b8);
   rglString::~rglString(local_158);
   rglString::~rglString(local_1f8);
   rglString::~rglString(local_338);

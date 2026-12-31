@@ -17,6 +17,7 @@ ulong rglSound_manager::init_audio_device(uint param_1)
   long lVar7;
   long in_FS_OFFSET;
   int local_2e4;
+  FMOD_SPEAKERMODE local_2e0 [4];
   uint local_2dc;
   rglString local_2d8 [160];
   char local_238 [520];
@@ -25,18 +26,15 @@ ulong rglSound_manager::init_audio_device(uint param_1)
   lVar7 = CONCAT44(in_register_0000003c,param_1);
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   FMOD_System_Create(lVar7 + 0x1018);
-  FMOD::System::setHardwareChannels((int)*(undefined8 *)(lVar7 + 0x1018));
-  FMOD::System::getNumDrivers(*(int **)(lVar7 + 0x1018));
+  FMOD::System::setHardwareChannels(*(void **)(lVar7 + 0x1018),0);
+  FMOD::System::getNumDrivers(*(void **)(lVar7 + 0x1018),&local_2e4);
   if (local_2e4 != 0) {
-    FMOD::System::getDriverCaps
-              ((int)*(undefined8 *)(lVar7 + 0x1018),(uint *)0x0,(int *)&local_2dc,
-               (FMOD_SPEAKERMODE *)0x0);
+    FMOD::System::getDriverCaps(*(void **)(lVar7 + 0x1018),0,&local_2dc,(int *)0x0,local_2e0);
     FMOD::System::setSpeakerMode(*(undefined8 *)(lVar7 + 0x1018));
     if ((local_2dc & 2) != 0) {
-      FMOD::System::setDSPBufferSize((uint)*(undefined8 *)(lVar7 + 0x1018),0x400);
+      FMOD::System::setDSPBufferSize(*(void **)(lVar7 + 0x1018),0x400,10);
     }
-    FMOD::System::getDriverInfo
-              ((int)*(undefined8 *)(lVar7 + 0x1018),(char *)0x0,(int)local_238,(FMOD_GUID *)0x100);
+    FMOD::System::getDriverInfo(*(void **)(lVar7 + 0x1018),0,local_238,0x100,(FMOD_GUID *)0x0);
     pcVar3 = strstr(local_238,"SigmaTel");
     if (pcVar3 != (char *)0x0) {
       FMOD::System::setSoftwareFormat(*(undefined8 *)(lVar7 + 0x1018),48000,5,0,0,1);
@@ -45,10 +43,10 @@ ulong rglSound_manager::init_audio_device(uint param_1)
   if (rgl_config._328_4_ != 0) {
     FMOD::System::setOutput(*(undefined8 *)(lVar7 + 0x1018),7);
   }
-  iVar2 = FMOD::System::init((int)*(undefined8 *)(lVar7 + 0x1018),100,(void *)0x2);
+  iVar2 = FMOD::System::init(*(void **)(lVar7 + 0x1018),100,2,(void *)0x0);
   if (iVar2 == 0x38) {
     FMOD::System::setSpeakerMode(*(undefined8 *)(lVar7 + 0x1018),2);
-    iVar2 = FMOD::System::init((int)*(undefined8 *)(lVar7 + 0x1018),100,(void *)0x2);
+    iVar2 = FMOD::System::init(*(void **)(lVar7 + 0x1018),100,2,(void *)0x0);
   }
   if (iVar2 != 0) {
     rglString::rglString
@@ -77,7 +75,7 @@ ulong rglSound_manager::init_audio_device(uint param_1)
       }
     }
     FMOD::System::setOutput(*(undefined8 *)(lVar7 + 0x1018),0);
-    iVar2 = FMOD::System::init((int)*(undefined8 *)(lVar7 + 0x1018),100,(void *)0x2);
+    iVar2 = FMOD::System::init(*(void **)(lVar7 + 0x1018),100,2,(void *)0x0);
     if (iVar2 != 0) {
       rgl_config._328_4_ = 1;
       rglString::rglString
@@ -132,7 +130,7 @@ ulong rglSound_manager::init_audio_device(uint param_1)
         plVar4 = (long *)(**(code **)(rgl_log + 0x30))(&rgl_log,&local_2dc);
         (**(code **)(*plVar4 + 0x20))(plVar4,"\n");
         FMOD::System::setOutput(*(undefined8 *)(lVar7 + 0x1018),local_2dc);
-        iVar2 = FMOD::System::init((int)*(undefined8 *)(lVar7 + 0x1018),100,(void *)0x2);
+        iVar2 = FMOD::System::init(*(void **)(lVar7 + 0x1018),100,2,(void *)0x0);
         local_2dc = local_2dc + 1;
         uVar6 = CONCAT71((int7)((ulong)extraout_RDX >> 8),0x1b < (int)local_2dc || iVar2 == 0);
       } while (0x1b >= (int)local_2dc && iVar2 != 0);
@@ -165,7 +163,7 @@ ulong rglSound_manager::init_audio_device(uint param_1)
           plVar4 = (long *)(**(code **)(rgl_log + 0x30))(&rgl_log,&local_2dc);
           (**(code **)(*plVar4 + 0x20))(plVar4,"\n");
           FMOD::System::setOutput(*(undefined8 *)(lVar7 + 0x1018),local_2dc);
-          iVar2 = FMOD::System::init((int)*(undefined8 *)(lVar7 + 0x1018),0x20,(void *)0x0);
+          iVar2 = FMOD::System::init(*(void **)(lVar7 + 0x1018),0x20,0,(void *)0x0);
           local_2dc = local_2dc + 1;
           uVar6 = CONCAT71((int7)((ulong)extraout_RDX_00 >> 8),iVar2 == 0);
         } while (((int)local_2dc < 0x1c) && (iVar2 != 0));

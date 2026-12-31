@@ -38,7 +38,8 @@ FUN_0057da30(int param_1,int param_2,int param_3,uint param_4,uint param_5,uint 
       }
     }
     else if ((param_4 != param_5) && (param_4 != param_8)) {
-      FUN_00410ae0(&local_10,*(int *)(param_1 + 0x14) + 0x74 + iVar2);
+      FUN_00410ae0((void *)(*(int *)(param_1 + 0x14) + 0x74 + param_2),&local_10,
+                   (float *)(*(int *)(param_1 + 0x14) + 0x74 + iVar2));
       fVar4 = (float10)FUN_0040f310();
       return (float10)(float)fVar4;
     }

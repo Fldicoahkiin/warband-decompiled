@@ -13,8 +13,9 @@ hkpVehicleCastBatchingManager::stepVehiclesSynchronously
   int iVar2;
   undefined4 uVar3;
   ulong uVar4;
-  void *pvVar5;
+  void *extraout_RAX;
   hkSemaphore *this_00;
+  void *pvVar5;
   hkLifoAllocator *phVar6;
   uint uVar7;
   undefined8 *in_FS_OFFSET;
@@ -26,8 +27,9 @@ hkpVehicleCastBatchingManager::stepVehiclesSynchronously
   pvVar5 = *(void **)(phVar6 + 0x18);
   if ((*(int *)(phVar6 + 0x10) < (int)uVar7) ||
      (uVar4 = (long)(int)uVar7 + (long)pvVar5, *(ulong *)(phVar6 + 0x20) < uVar4)) {
-    pvVar5 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,uVar7);
+    hkLifoAllocator::allocateFromNewSlab(phVar6,uVar7);
     phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
+    pvVar5 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = uVar4;

@@ -2,18 +2,17 @@
 
 /* TEMPNAMEPLACEHOLDERVALUE(TiXmlString const&, char const*) */
 
-TiXmlString * operator+(TiXmlString *param_1,char *param_2)
+void * operator+(void *result,TiXmlString *param_2,char *param_3)
 
 {
   size_t sVar1;
-  char *in_RDX;
   
-  *(undefined8 **)param_1 = &TiXmlString::nullrep_;
-  sVar1 = strlen(in_RDX);
+  *(undefined8 **)result = &TiXmlString::nullrep_;
+  sVar1 = strlen(param_3);
                     /* try { // try from 010e7142 to 010e7167 has its CatchHandler @ 010e7176 */
-  TiXmlString::reserve(param_1,sVar1 + **(long **)param_2);
-  TiXmlString::append(param_1,(char *)(*(ulong **)param_2 + 2),**(ulong **)param_2);
-  TiXmlString::append(param_1,in_RDX,sVar1);
-  return param_1;
+  TiXmlString::reserve(result,sVar1 + **(long **)param_2);
+  TiXmlString::append(result,(char *)(*(ulong **)param_2 + 2),**(ulong **)param_2);
+  TiXmlString::append(result,param_3,sVar1);
+  return result;
 }
 

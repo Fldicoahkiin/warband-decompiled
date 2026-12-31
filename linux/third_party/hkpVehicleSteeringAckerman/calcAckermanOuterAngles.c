@@ -3,7 +3,7 @@
 /* hkpVehicleSteeringAckerman::calcAckermanOuterAngles(hkpVehicleInstance const*,
    hkpVehicleSteering::SteeringAnglesOutput&) */
 
-void __thiscall
+long __thiscall
 hkpVehicleSteeringAckerman::calcAckermanOuterAngles
           (hkpVehicleSteeringAckerman *this,hkpVehicleInstance *param_1,
           SteeringAnglesOutput *param_2)
@@ -94,6 +94,6 @@ hkpVehicleSteeringAckerman::calcAckermanOuterAngles
       lVar12 = lVar12 + 0xe0;
     } while (iVar3 + 1 < *(int *)(this + 0x20));
   }
-  return;
+  return lVar10;
 }
 

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](rglWidget_base.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 63 个函数，其中 61 个在 macOS 版、55 个在 Windows 版中找到对应。
+共 63 个函数，其中 61 个在 macOS 版、56 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -40,16 +40,16 @@
 | `set_mesh_repeat_x(rglWidget_mesh_kind, rglMesh*, rglVec2 const&, rglVec2 const&)` | [`0xdd9d60`](../../linux/engine/rglWidget_base/set_mesh_repeat_x.c) 161 | [`0x10092b27c`](../../mac/engine/rglWidget_base/set_mesh_repeat_x.c) 83 | [`0x458ba0`](../../windows/engine/rglWidget_base/set_mesh_repeat_x.c) 78 |
 | `set_mesh_with_begin_mid_end_horizontal(rglWidget_mesh_kind const&, rglString const&, rglString const&, rglString const&, rglVec2 const&, rglVec2 const&)` | [`0xde8040`](../../linux/engine/rglWidget_base/set_mesh_with_begin_mid_end_horizontal.c) 960 | [`0x10092b5cc`](../../mac/engine/rglWidget_base/set_mesh_with_begin_mid_end_horizontal.c) 759 | [`0x4608d0`](../../windows/engine/rglWidget_base/set_mesh_with_begin_mid_end_horizontal.c) 654 |
 | `set_mesh_with_begin_mid_end_vertical(rglWidget_mesh_kind, rglString const&, rglString const&, rglString const&, rglVec2 const&, rglVec2 const&)` | [`0xde8410`](../../linux/engine/rglWidget_base/set_mesh_with_begin_mid_end_vertical.c) 972 | [`0x10092b2d0`](../../mac/engine/rglWidget_base/set_mesh_with_begin_mid_end_vertical.c) 764 | [`0x460630`](../../windows/engine/rglWidget_base/set_mesh_with_begin_mid_end_vertical.c) 660 |
-| `set_position(rglVec2 const&)` | [`0xdce4e0`](../../linux/engine/rglWidget_base/set_position.c) 77 |  |  |
-| `set_raw_mesh(rglWidget_mesh_kind, rglMesh*)` | [`0xdd7e10`](../../linux/engine/rglWidget_base/set_raw_mesh.c) 48 | [`0x10092b244`](../../mac/engine/rglWidget_base/set_raw_mesh.c) 56 | [`0x458b60`](../../windows/engine/rglWidget_base/set_raw_mesh.c) 59 |
+| `set_position(rglVec2 const&)` | [`0xdce4e0`](../../linux/engine/rglWidget_base/set_position.c) 77 |  | [`0x456bf0`](../../windows/engine/rglWidget_base/set_position.c) 85 ? |
+| `set_raw_mesh(rglWidget_mesh_kind, rglMesh*)` | [`0xdd7e10`](../../linux/engine/rglWidget_base/set_raw_mesh.c) 48 | [`0x10092b244`](../../mac/engine/rglWidget_base/set_raw_mesh.c) 56 | [`0x458b60`](../../windows/engine/rglWidget_base/set_raw_mesh.c) 59 ? |
 | `set_size(rglVec2 const&)` | [`0xdcbba0`](../../linux/engine/rglWidget_base/set_size.c) 42 | [`0x100a1a1ae`](../../mac/engine/rglWidget_base/set_size.c) 47 | [`0x456c50`](../../windows/engine/rglWidget_base/set_size.c) 47 |
 | `set_size_min(rglVec2 const&)` | [`0xdcbbe0`](../../linux/engine/rglWidget_base/set_size_min.c) 42 | [`0x100a1a1de`](../../mac/engine/rglWidget_base/set_size_min.c) 47 | [`0x456c80`](../../windows/engine/rglWidget_base/set_size_min.c) 47 |
 | `set_task(unsigned int)` | [`0xdd7d30`](../../linux/engine/rglWidget_base/set_task.c) 7 | [`0x10092b060`](../../mac/engine/rglWidget_base/set_task.c) 12 ? | [`0x458960`](../../windows/engine/rglWidget_base/set_task.c) 13 ? |
 | `set_task_condition(unsigned int)` | [`0xdd7d20`](../../linux/engine/rglWidget_base/set_task_condition.c) 7 | [`0x10092b054`](../../mac/engine/rglWidget_base/set_task_condition.c) 12 ? | [`0x458950`](../../windows/engine/rglWidget_base/set_task_condition.c) 13 ? |
 | `set_text(rglString const&)` | [`0xdcd410`](../../linux/engine/rglWidget_base/set_text.c) 570 | [`0x100a1a416`](../../mac/engine/rglWidget_base/set_text.c) 513 | [`0x458ca0`](../../windows/engine/rglWidget_base/set_text.c) 343 |
 | `set_text_color(unsigned int const&)` | [`0xdd7e40`](../../linux/engine/rglWidget_base/set_text_color.c) 9 | [`0x10092c300`](../../mac/engine/rglWidget_base/set_text_color.c) 14 ? | [`0x458bf0`](../../windows/engine/rglWidget_base/set_text_color.c) 15 ? |
-| `set_text_flags(unsigned int const&)` | [`0xdd7d90`](../../linux/engine/rglWidget_base/set_text_flags.c) 63 | [`0x10092b190`](../../mac/engine/rglWidget_base/set_text_flags.c) 22 ? |  |
-| `set_text_font(rglFont*)` | [`0xdd7e60`](../../linux/engine/rglWidget_base/set_text_font.c) 62 | [`0x10092c31c`](../../mac/engine/rglWidget_base/set_text_font.c) 21 ? | [`0x458c10`](../../windows/engine/rglWidget_base/set_text_font.c) 33 ? |
+| `set_text_flags(unsigned int const&)` | [`0xdd7d90`](../../linux/engine/rglWidget_base/set_text_flags.c) 63 | [`0x10092b190`](../../mac/engine/rglWidget_base/set_text_flags.c) 22 ? | [`0x458a90`](../../windows/engine/rglWidget_base/set_text_flags.c) 35 ? |
+| `set_text_font(rglFont*)` | [`0xdd7e60`](../../linux/engine/rglWidget_base/set_text_font.c) 62 | [`0x10092c31c`](../../mac/engine/rglWidget_base/set_text_font.c) 21 ? |  |
 | `set_text_is_password(bool const&)` | [`0xdd7b20`](../../linux/engine/rglWidget_base/set_text_is_password.c) 10 | [`0x10092a2d8`](../../mac/engine/rglWidget_base/set_text_is_password.c) 14 ? | [`0x457da0`](../../windows/engine/rglWidget_base/set_text_is_password.c) 15 ? |
 | `set_text_position(rglVec2 const&)` | [`0xdd7d70`](../../linux/engine/rglWidget_base/set_text_position.c) 30 | [`0x10092b16c`](../../mac/engine/rglWidget_base/set_text_position.c) 35 | [`0x458a60`](../../windows/engine/rglWidget_base/set_text_position.c) 43 |
 | `set_text_size(rglVec2 const&)` | [`0xdd9450`](../../linux/engine/rglWidget_base/set_text_size.c) 301 | [`0x10092b084`](../../mac/engine/rglWidget_base/set_text_size.c) 232 | [`0x458980`](../../windows/engine/rglWidget_base/set_text_size.c) 223 |

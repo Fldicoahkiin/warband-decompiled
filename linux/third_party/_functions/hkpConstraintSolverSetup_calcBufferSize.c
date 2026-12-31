@@ -2,10 +2,10 @@
 
 /* hkpConstraintSolverSetup_calcBufferSize(hkpSimulationIsland const&) */
 
-ulong hkpConstraintSolverSetup_calcBufferSize(hkpSimulationIsland *param_1)
+undefined4 hkpConstraintSolverSetup_calcBufferSize(hkpSimulationIsland *param_1)
 
 {
-  ulong uVar1;
+  undefined4 uVar1;
   hkpBuildJacobianTaskHeader local_d8 [16];
   undefined8 local_c8;
   undefined4 local_c0;
@@ -41,7 +41,6 @@ ulong hkpConstraintSolverSetup_calcBufferSize(hkpSimulationIsland *param_1)
   if (-1 < local_44) {
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_50,local_44 << 3);
-    uVar1 = uVar1 & 0xffffffff;
   }
   return uVar1;
 }

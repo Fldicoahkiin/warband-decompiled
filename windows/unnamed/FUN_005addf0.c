@@ -81,15 +81,16 @@ void __thiscall FUN_005addf0(int param_1,char param_2)
     if (local_24c < *(FILE **)(param_1 + 0x140c4)) {
       do {
         pFVar2 = local_24c;
+        cVar1 = (char)local_24c;
         if (*(FILE **)(param_1 + 0x140c4) <= local_24c) {
-          FUN_00455da0("Hash vector failed at index %d",local_24c);
+          FUN_00455da0("Hash vector failed at index %d",cVar1);
         }
         uVar6 = FUN_004a1f70(pFVar2);
         if ((*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar6 >> 4) * 4) + 0x210 +
                      (uVar6 & 0xf) * 0x5d28) < 1) && (pFVar2 != *(FILE **)(param_1 + 0x6cc))) {
           if (param_2 == '\0') {
             if (*(FILE **)(param_1 + 0x140c4) <= pFVar2) {
-              FUN_00455da0("Hash vector failed at index %d",pFVar2);
+              FUN_00455da0("Hash vector failed at index %d",cVar1);
             }
             uVar6 = FUN_004a1f70(pFVar2);
             iVar15 = (uVar6 & 0xf) * 0x5d28 +
@@ -104,7 +105,7 @@ void __thiscall FUN_005addf0(int param_1,char param_2)
               iVar14 = iVar15 + 0xa0;
             }
             if (*(FILE **)(param_1 + 0x140c4) <= pFVar2) {
-              FUN_00455da0("Hash vector failed at index %d",pFVar2);
+              FUN_00455da0("Hash vector failed at index %d",cVar1);
             }
             uVar6 = FUN_004a1f70(pFVar2);
             FUN_005ac8d0(local_248,
@@ -113,11 +114,11 @@ void __thiscall FUN_005addf0(int param_1,char param_2)
           }
           else {
             if (*(FILE **)(param_1 + 0x140c4) <= pFVar2) {
-              FUN_00455da0("Hash vector failed at index %d",pFVar2);
+              FUN_00455da0("Hash vector failed at index %d",cVar1);
             }
             FUN_004a1f70(pFVar2);
             if (*(FILE **)(param_1 + 0x140c4) <= pFVar2) {
-              FUN_00455da0("Hash vector failed at index %d",pFVar2);
+              FUN_00455da0("Hash vector failed at index %d",cVar1);
             }
             uVar6 = FUN_004a1f70(pFVar2);
             iVar15 = *(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar6 >> 4) * 4);

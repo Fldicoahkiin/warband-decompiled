@@ -28,7 +28,8 @@ undefined4 FUN_00498120(undefined4 *param_1,char *param_2)
   uint local_e3c;
   int local_e38;
   double local_e30;
-  undefined1 local_e28 [2064];
+  undefined1 local_e28 [552];
+  undefined1 local_c00 [1512];
   undefined4 local_618;
   uint local_614;
   undefined8 local_608;
@@ -123,8 +124,8 @@ LAB_004983df:
                            *(int *)(&DAT_00de9194 + local_144c[0] * 0x10210) + local_1438;
                       *(undefined8 *)(&DAT_00de9110 + local_144c[0] * 0x10210) = local_608;
                     }
-                    FUN_0046d390();
-                    FUN_0046d390();
+                    FUN_0046d390((int)local_c00);
+                    FUN_0046d390((int)local_600);
                   }
                 }
               }

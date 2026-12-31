@@ -10,10 +10,8 @@ undefined1 hkgpMesh::checkOverlap(IConvexShape *param_1,float param_2,bool param
   undefined7 in_register_00000031;
   undefined8 local_a8;
   undefined8 uStack_a0;
-  undefined4 local_98;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
+  undefined8 local_98;
+  undefined8 uStack_90;
   undefined8 local_88;
   undefined4 local_80;
   undefined4 local_7c;
@@ -31,10 +29,8 @@ undefined1 hkgpMesh::checkOverlap(IConvexShape *param_1,float param_2,bool param
   undefined4 local_30;
   undefined8 local_28;
   undefined8 uStack_20;
-  undefined4 local_18;
-  undefined4 uStack_14;
-  undefined4 uStack_10;
-  undefined4 uStack_c;
+  undefined8 local_18;
+  undefined8 uStack_10;
   
   local_50 = (long *)CONCAT71(in_register_00000031,param_3);
   local_58 = *(undefined8 *)(param_1 + 0x40);
@@ -51,9 +47,7 @@ undefined1 hkgpMesh::checkOverlap(IConvexShape *param_1,float param_2,bool param
   uStack_20 = uStack_a0;
   local_30 = 1;
   local_18 = local_98;
-  uStack_14 = uStack_94;
   uStack_10 = uStack_90;
-  uStack_c = uStack_8c;
   local_88 = 0;
   local_80 = 0;
   local_7c = 0x80000000;

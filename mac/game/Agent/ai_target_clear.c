@@ -33,7 +33,7 @@ char FUN_100a72d84(long param_1,uint param_2,uint *param_3)
   
   *param_3 = 0xffffffff;
   if (*(int *)(param_1 + 0x120) != -1) {
-    fVar12 = (float)FUN_100a73383(param_1 + 0x14);
+    fVar12 = FUN_100a73383();
     iVar10 = *(int *)(param_1 + 0x9074);
     if ((long)iVar10 < 0) {
       return '\x03';

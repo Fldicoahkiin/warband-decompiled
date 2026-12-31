@@ -21,7 +21,7 @@
    hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,
    hkContainerHeapAllocator>, -1, 4, 15, false>::Vertex*) */
 
-void __thiscall
+long __thiscall
 hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>
 ::newTriangleNoRoot(hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,_1,4,15,false>
                     *this,Vertex *param_1,Vertex *param_2,Vertex *param_3)
@@ -41,6 +41,6 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
     *(ushort *)(lVar1 + 0x40) = *(ushort *)(lVar1 + 0x40) & 0x1f;
     *(undefined2 *)(lVar1 + 0x42) = 0;
   }
-  return;
+  return lVar1;
 }
 

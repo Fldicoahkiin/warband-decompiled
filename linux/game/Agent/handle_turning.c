@@ -2,9 +2,10 @@
 
 /* Agent::handle_turning(float const&) */
 
-void __thiscall Agent::handle_turning(Agent *this,float *param_1)
+float __thiscall Agent::handle_turning(Agent *this,float *param_1)
 
 {
+  float fVar1;
   long in_FS_OFFSET;
   float __x;
   float local_20;
@@ -13,6 +14,8 @@ void __thiscall Agent::handle_turning(Agent *this,float *param_1)
   long local_10;
   
   local_10 = *(long *)(in_FS_OFFSET + 0x28);
+  fVar1 = *(float *)(this + 0x24);
+  __x = fVar1;
   if ((((*(int *)(this + 0x34) - 4U < 2) || (*(int *)(this + 0x7f8) == 0x8d)) ||
       (*(int *)(this + 0x7fc) == 0x8d)) ||
      (((float)((&rgl_cur_msec)[*(int *)(this + 0x140)] - *(long *)(this + 0x148)) / 100000.0 < 0.0
@@ -52,15 +55,17 @@ void __thiscall Agent::handle_turning(Agent *this,float *param_1)
 LAB_0108f220:
       local_14 = *(float *)(this + 0x9474);
       set_movement_dirf_restricted(this,&local_14,param_1);
+      __x = *(float *)(this + 0x24);
       goto LAB_0108f150;
     }
   }
   match_move_dir_with_look_dir(this,*param_1);
+  __x = *(float *)(this + 0x24);
 LAB_0108f150:
   if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
+  return __x - fVar1;
 }
 

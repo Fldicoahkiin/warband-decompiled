@@ -13,7 +13,7 @@ void __thiscall FUN_0044afe0(int *param_1,undefined4 param_2)
   int iVar8;
   uint uVar9;
   int *piVar10;
-  undefined1 uStack_51;
+  byte bStack_51;
   float fStack_50;
   float fStack_4c;
   float fStack_48;
@@ -40,7 +40,7 @@ void __thiscall FUN_0044afe0(int *param_1,undefined4 param_2)
         }
         fStack_4c = 1.0 / (float)param_1[0x51];
         fStack_48 = 1.0 / (float)param_1[0x52];
-        FUN_00446cc0(&fStack_50);
+        FUN_00446cc0(aiStack_40,&fStack_50);
         piVar5 = aiStack_40;
       }
       (**(code **)(*(int *)param_1[0x26] + 0x20))(piVar5);
@@ -91,9 +91,9 @@ void __thiscall FUN_0044afe0(int *param_1,undefined4 param_2)
   else {
     bVar2 = true;
   }
-  if (((*(char *)((int)param_1 + 0x129) != '\0') && (param_1[0x49] != 0)) &&
+  if (((*(char *)((int)param_1 + 0x129) != '\0') && ((void *)param_1[0x49] != (void *)0x0)) &&
      ((bVar2 && (DAT_00a6f3a8 != 0)))) {
-    pcVar7 = (char *)FUN_006a37d0(&uStack_51);
+    pcVar7 = (char *)FUN_006a37d0((void *)param_1[0x49],&bStack_51);
     *(bool *)(param_1 + 0x4a) = *pcVar7 != '\0';
   }
   cVar3 = (**(code **)(*param_1 + 0x44))();

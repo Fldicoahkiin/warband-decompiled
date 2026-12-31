@@ -74,7 +74,7 @@ void FUN_10094a8ca(long param_1)
   }
   pcVar4 = *(code **)(*plVar6 + 0x120);
   FUN_100ab16ee(&local_d0,"mp_ui_bg");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar8 = FUN_1008d7db0(uVar8);
   (*pcVar4)(plVar6,0,uVar8);
   if (local_c8 != local_b8) {
@@ -287,7 +287,7 @@ void FUN_10094a8ca(long param_1)
   plVar9 = *(long **)(param_1 + 0x368);
   pcVar4 = *(code **)(*plVar9 + 0x120);
   FUN_100ab16ee(&local_d0,"ui_server_filter_button");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar8 = FUN_1008d7db0(uVar8);
   (*pcVar4)(plVar9,0,uVar8);
   if (local_c8 != local_b8) {
@@ -353,7 +353,7 @@ void FUN_10094a8ca(long param_1)
     _free(local_c8);
   }
   FUN_100ab16ee(&local_d0,"ui_server_filter_panel");
-  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar8 = FUN_1008d7db0(uVar8);
   if (local_c8 != local_b8) {
     _free(local_c8);

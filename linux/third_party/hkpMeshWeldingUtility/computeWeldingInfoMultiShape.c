@@ -608,9 +608,9 @@ LAB_014046a0:
                                                         ((float)0x40400000 -
                                                         auVar41._12_4_ * fVar31 * fVar31))) *
                                            (fStack_90c * fVar49 - fStack_90c * fVar49);
-                              fVar59 = (float)calcAngleForEdge((hkVector4f *)&local_918,
-                                                               (hkVector4f *)&local_8d8,
-                                                               (hkVector4f *)&local_8e8);
+                              fVar59 = calcAngleForEdge((hkVector4f *)&local_918,
+                                                        (hkVector4f *)&local_8d8,
+                                                        (hkVector4f *)&local_8e8);
                               iVar8 = 0;
                               phVar27 = phVar1;
                               do {

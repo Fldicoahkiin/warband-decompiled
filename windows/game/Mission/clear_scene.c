@@ -19,7 +19,7 @@ void __fastcall FUN_00477f10(int param_1)
   undefined1 local_5;
   int local_4;
   
-  uVar2 = FUN_00474f90();
+  uVar2 = FUN_00474f90((int *)(param_1 + 0x44));
   if ((int)uVar2 < *(int *)(param_1 + 0x44)) {
     do {
       iVar7 = (uVar2 & 0xf) * 0x2108;
@@ -29,14 +29,15 @@ void __fastcall FUN_00477f10(int param_1)
         FUN_00446040(*(undefined4 *)(iVar8 + 8));
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x60) + iVar4) + 0x201c + iVar7) = 0;
       }
-      FUN_004773e0(uVar2);
+      FUN_004773e0((int *)(param_1 + 0x44),uVar2);
+      iVar8 = *(int *)(param_1 + 0x44);
       uVar2 = uVar2 + 1;
-      if ((int)uVar2 < *(int *)(param_1 + 0x44)) {
+      if ((int)uVar2 < iVar8) {
         do {
           if (*(int *)(*(int *)(*(int *)(param_1 + 0x60) + (uVar2 >> 4) * 4) + 4 +
                       (uVar2 & 0xf) * 0x2108) != 0) break;
           uVar2 = uVar2 + 1;
-        } while ((int)uVar2 < *(int *)(param_1 + 0x44));
+        } while ((int)uVar2 < iVar8);
       }
     } while ((int)uVar2 < *(int *)(param_1 + 0x44));
   }

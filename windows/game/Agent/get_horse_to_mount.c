@@ -9,7 +9,7 @@ uint __fastcall FUN_004aed10(int param_1)
   int iVar4;
   int iVar5;
   int iVar6;
-  float10 fVar7;
+  float fVar7;
   undefined4 local_30;
   float local_2c;
   uint local_28;
@@ -26,7 +26,7 @@ uint __fastcall FUN_004aed10(int param_1)
   local_2c = 0.0;
   piVar1 = (int *)(DAT_008b829c + 4);
   local_28 = 0xffffffff;
-  uVar3 = FUN_0040f7b0();
+  uVar3 = FUN_0040f7b0(piVar1);
   if ((int)uVar3 < *piVar1) {
     do {
       iVar6 = (uVar3 & 0xf) * 0x6200 + *(int *)(*(int *)(iVar4 + 0x20) + (uVar3 >> 4) * 4);
@@ -39,15 +39,15 @@ uint __fastcall FUN_004aed10(int param_1)
           local_10 = *(float *)(iVar6 + 0x40) - *(float *)(param_1 + 0x40);
           local_c = *(float *)(iVar6 + 0x44) - *(float *)(param_1 + 0x44);
           local_8 = *(float *)(iVar6 + 0x48) - *(float *)(param_1 + 0x48);
-          fVar7 = (float10)FUN_0040f340();
+          fVar7 = FUN_0040f340(&local_10);
           local_20 = *(float *)(param_1 + 0x61b8);
           local_1c = *(float *)(param_1 + 0x61bc);
           local_18 = *(undefined4 *)(param_1 + 0x61c0);
           local_14 = *(undefined4 *)(param_1 + 0x61c4);
           local_24 = local_1c * local_c + local_10 * local_20;
           fVar2 = 1.0;
-          if (1.0 <= (float)fVar7) {
-            fVar2 = 1.0 / (float)fVar7;
+          if (1.0 <= fVar7) {
+            fVar2 = 1.0 / fVar7;
           }
           fVar2 = (local_24 + 1.0) * (local_24 + 1.0) * fVar2;
           if (local_2c < fVar2) {

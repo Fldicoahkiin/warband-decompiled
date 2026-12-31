@@ -1,7 +1,7 @@
 // FUN_0054ca90  Windows 0x54ca90
 
-void __thiscall
-FUN_0054ca90(int param_1,undefined4 *param_2,char param_3,undefined4 *param_4,undefined4 param_5)
+undefined4 * __thiscall
+FUN_0054ca90(void *this,undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -20,7 +20,7 @@ FUN_0054ca90(int param_1,undefined4 *param_2,char param_3,undefined4 *param_4,un
   undefined4 local_8;
   undefined4 local_4;
   
-  if (0x5d1745b < *(uint *)(param_1 + 8)) {
+  if (0x5d1745b < *(uint *)((int)this + 8)) {
     local_2c = 0xf;
     local_30 = 0;
     local_40 = 0;
@@ -35,24 +35,24 @@ FUN_0054ca90(int param_1,undefined4 *param_2,char param_3,undefined4 *param_4,un
                     /* WARNING: Subroutine does not return */
     __CxxThrowException_8(local_28,&DAT_00856b78);
   }
-  piVar5 = (int *)FUN_00408ab0(*(undefined4 *)(param_1 + 4),param_4,*(undefined4 *)(param_1 + 4),
-                               param_5,0);
-  *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + 1;
-  if (param_4 == *(undefined4 **)(param_1 + 4)) {
-    (*(undefined4 **)(param_1 + 4))[1] = piVar5;
-    **(undefined4 **)(param_1 + 4) = piVar5;
-    *(int **)(*(int *)(param_1 + 4) + 8) = piVar5;
+  piVar5 = (int *)FUN_00408ab0(*(undefined4 *)((int)this + 4),param_3,*(undefined4 *)((int)this + 4)
+                               ,param_4,0);
+  *(int *)((int)this + 8) = *(int *)((int)this + 8) + 1;
+  if (param_3 == *(undefined4 **)((int)this + 4)) {
+    (*(undefined4 **)((int)this + 4))[1] = piVar5;
+    **(undefined4 **)((int)this + 4) = piVar5;
+    *(int **)(*(int *)((int)this + 4) + 8) = piVar5;
   }
-  else if (param_3 == '\0') {
-    param_4[2] = piVar5;
-    if (param_4 == *(undefined4 **)(*(int *)(param_1 + 4) + 8)) {
-      *(int **)(*(int *)(param_1 + 4) + 8) = piVar5;
+  else if (param_2 == '\0') {
+    param_3[2] = piVar5;
+    if (param_3 == *(undefined4 **)(*(int *)((int)this + 4) + 8)) {
+      *(int **)(*(int *)((int)this + 4) + 8) = piVar5;
     }
   }
   else {
-    *param_4 = piVar5;
-    if (param_4 == (undefined4 *)**(int **)(param_1 + 4)) {
-      **(int **)(param_1 + 4) = (int)piVar5;
+    *param_3 = piVar5;
+    if (param_3 == (undefined4 *)**(int **)((int)this + 4)) {
+      **(int **)((int)this + 4) = (int)piVar5;
     }
   }
   cVar1 = *(char *)(piVar5[1] + 0x38);
@@ -101,8 +101,8 @@ FUN_0054ca90(int param_1,undefined4 *param_2,char param_3,undefined4 *param_4,un
           *(int *)(*piVar2 + 4) = iVar4;
         }
         piVar2[1] = *(int *)(iVar4 + 4);
-        if (iVar4 == *(int *)(*(int *)(param_1 + 4) + 4)) {
-          *(int **)(*(int *)(param_1 + 4) + 4) = piVar2;
+        if (iVar4 == *(int *)(*(int *)((int)this + 4) + 4)) {
+          *(int **)(*(int *)((int)this + 4) + 4) = piVar2;
         }
         else {
           piVar3 = *(int **)(iVar4 + 4);
@@ -119,8 +119,8 @@ FUN_0054ca90(int param_1,undefined4 *param_2,char param_3,undefined4 *param_4,un
     }
     cVar1 = *(char *)(piVar7[1] + 0x38);
   }
-  *(undefined1 *)(*(int *)(*(int *)(param_1 + 4) + 4) + 0x38) = 1;
-  *param_2 = piVar5;
-  return;
+  *(undefined1 *)(*(int *)(*(int *)((int)this + 4) + 4) + 0x38) = 1;
+  *param_1 = piVar5;
+  return param_1;
 }
 

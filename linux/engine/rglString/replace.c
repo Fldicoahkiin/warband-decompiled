@@ -2,47 +2,36 @@
 
 /* rglString::replace(char const&, rglString const&) */
 
-char * rglString::replace(char *param_1,rglString *param_2)
+void * rglString::replace(void *result,rglString *this,char *param_3,rglString *param_4)
 
 {
   char *pcVar1;
-  rglString *in_RCX;
-  char *in_RDX;
   int iVar2;
   long lVar3;
   
-  *(char **)(param_1 + 8) = param_1 + 0x18;
-  param_1[0x14] = '\0';
-  param_1[0x15] = '\0';
-  param_1[0x16] = '\0';
-  param_1[0x17] = '\0';
-  param_1[0x18] = '\0';
-  iVar2 = *(int *)(param_2 + 0x14);
-  param_1[0x10] = -0x80;
-  param_1[0x11] = '\0';
-  param_1[0x12] = '\0';
-  param_1[0x13] = '\0';
-  param_1[0] = '\0';
-  param_1[1] = '\0';
-  param_1[2] = '\0';
-  param_1[3] = '\0';
+  *(long *)((long)result + 8) = (long)result + 0x18;
+  *(undefined4 *)((long)result + 0x14) = 0;
+  *(undefined1 *)((long)result + 0x18) = 0;
+  iVar2 = *(int *)(this + 0x14);
+  *(undefined4 *)((long)result + 0x10) = 0x80;
+  *(undefined4 *)result = 0;
   if (0 < iVar2) {
     lVar3 = 0;
     iVar2 = 0;
     do {
-      while (pcVar1 = (char *)(*(long *)(param_2 + 8) + lVar3), *pcVar1 == *in_RDX) {
+      while (pcVar1 = (char *)(*(long *)(this + 8) + lVar3), *pcVar1 == *param_3) {
         iVar2 = iVar2 + 1;
-        append((rglString *)param_1,in_RCX);
+        append(result,param_4);
         lVar3 = lVar3 + 1;
-        if (*(int *)(param_2 + 0x14) <= iVar2) {
-          return param_1;
+        if (*(int *)(this + 0x14) <= iVar2) {
+          return result;
         }
       }
       iVar2 = iVar2 + 1;
       lVar3 = lVar3 + 1;
-      append((rglString *)param_1,*pcVar1);
-    } while (iVar2 < *(int *)(param_2 + 0x14));
+      append(result,*pcVar1);
+    } while (iVar2 < *(int *)(this + 0x14));
   }
-  return param_1;
+  return result;
 }
 

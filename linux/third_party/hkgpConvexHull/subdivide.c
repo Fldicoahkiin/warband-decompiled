@@ -16,7 +16,7 @@ hkgpConvexHull::subdivide(hkgpConvexHull *this,int param_1,hkArray *param_2,floa
   int local_60;
   hkgpConvexHull *local_58;
   hkgpConvexHull *local_50;
-  undefined8 local_48;
+  float local_48 [6];
   
   *(undefined4 *)(param_2 + 8) = 0;
   uVar3 = clone(this);
@@ -39,9 +39,8 @@ hkgpConvexHull::subdivide(hkgpConvexHull *this,int param_1,hkArray *param_2,floa
         while( true ) {
           this_00 = *(hkgpConvexHull **)(*(long *)param_2 + lVar5 * 8);
           buildMassProperties(this_00);
-          uVar3 = getMajorPlane(this_00);
-          local_48 = uVar3;
-          iVar1 = splitByPlane(this_00,(hkVector4f *)&local_48,&local_58,&local_50,param_3);
+          local_48[0] = getMajorPlane(this_00);
+          iVar1 = splitByPlane(this_00,(hkVector4f *)local_48,&local_58,&local_50,param_3);
           if (iVar1 == 3) break;
 LAB_013bfc20:
           lVar5 = lVar5 + 1;

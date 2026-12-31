@@ -6,19 +6,19 @@ void FUN_00555f60(undefined4 param_1,undefined4 *param_2,float *param_3,float *p
 {
   float fVar1;
   float fVar2;
-  int iVar3;
+  void *this;
+  undefined4 uVar3;
   undefined4 uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined4 *puVar7;
-  float10 fVar8;
+  int iVar5;
+  undefined4 *puVar6;
+  float10 fVar7;
   float local_10;
   float local_c;
   float local_8;
   float local_4;
   
-  iVar3 = FUN_0044b400(9);
-  uVar4 = FUN_00555be0(param_1);
+  this = (void *)FUN_0044b400(9);
+  uVar3 = FUN_00555be0(param_1);
   fVar1 = *param_3;
   if ((((NAN(fVar1) || 0.99999 < fVar1 == (fVar1 == 0.99999)) || (1.00001 <= *param_3)) ||
       (param_3[1] < 0.99999)) ||
@@ -31,15 +31,15 @@ void FUN_00555f60(undefined4 param_1,undefined4 *param_2,float *param_3,float *p
     local_c = (float)*(byte *)((int)param_5 + 1) / 255.0;
     local_8 = (float)(*param_5 & 0xff) / 255.0;
     if (DAT_008b8270 != 0) {
-      fVar8 = (float10)FUN_006271c0();
-      local_10 = (float)fVar8;
-      fVar8 = (float10)FUN_006271c0();
-      local_c = (float)fVar8;
-      fVar8 = (float10)FUN_006271c0();
-      local_8 = (float)fVar8;
+      fVar7 = (float10)FUN_006271c0();
+      local_10 = (float)fVar7;
+      fVar7 = (float10)FUN_006271c0();
+      local_c = (float)fVar7;
+      fVar7 = (float10)FUN_006271c0();
+      local_8 = (float)fVar7;
     }
-    uVar5 = FUN_0041ea90(&local_10);
-    FUN_0045e470(uVar5);
+    uVar4 = FUN_0041ea90(&local_10);
+    FUN_0045e470(uVar4);
   }
   if (*param_4 < 0.99) {
     fVar1 = 0.0;
@@ -52,12 +52,12 @@ void FUN_00555f60(undefined4 param_1,undefined4 *param_2,float *param_3,float *p
     }
     FUN_00552d90(fVar1);
   }
-  FUN_0050d4b0(uVar4);
-  puVar7 = (undefined4 *)(iVar3 + 0x58);
-  for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-    *puVar7 = *param_2;
+  FUN_0050d4b0(this,uVar3);
+  puVar6 = (undefined4 *)((int)this + 0x58);
+  for (iVar5 = 0x10; iVar5 != 0; iVar5 = iVar5 + -1) {
+    *puVar6 = *param_2;
     param_2 = param_2 + 1;
-    puVar7 = puVar7 + 1;
+    puVar6 = puVar6 + 1;
   }
   return;
 }

@@ -67,7 +67,8 @@ hkgpCgoInternal::processVertex
   *(undefined8 *)param_3 = uVar3;
   *(undefined8 *)(param_3 + 8) = uVar4;
   if ((this[0x4c] != (hkgpCgoInternal)0x0) &&
-     (uVar5 = checkInside((hkArray *)this,(hkVector4f *)(param_1 + 0x10)), (char)uVar5 == '\0')) {
+     (uVar5 = checkInside(this,(hkgpCgoInternal *)(param_1 + 0x10),(hkArray *)param_2,
+                          (hkVector4f *)param_3), (char)uVar5 == '\0')) {
     return uVar5;
   }
   if ((this[0x2d] == (hkgpCgoInternal)0x0) && (in_XMM6 = ZEXT816(0), fVar17 != 0.0)) {

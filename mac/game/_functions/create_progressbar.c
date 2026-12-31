@@ -54,14 +54,14 @@ long * FUN_1009ba683(undefined4 param_1,undefined4 param_2,float param_3,long *p
   (**(code **)(*plVar2 + 0xf0))(plVar2);
   *(undefined4 *)(plVar2 + 99) = 0x3eee147b;
   FUN_100ab16ee(local_d0,"progressbar");
-  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
   uVar4 = FUN_1008d7db0(uVar4);
   if (local_c8 != local_b8) {
     _free(local_c8);
   }
   FUN_100901314(0x3f800000,uVar4,&local_f0,0);
   FUN_100ab16ee(local_d0,"progressbar_handle");
-  lVar5 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+  lVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
   plVar2[100] = lVar5;
   if (local_c8 != local_b8) {
     _free(local_c8);

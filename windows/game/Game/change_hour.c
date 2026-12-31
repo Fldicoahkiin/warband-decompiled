@@ -7,6 +7,7 @@ void __fastcall FUN_00591d10(int param_1)
   undefined4 uVar2;
   uint uVar3;
   int iVar4;
+  char cVar5;
   float local_c;
   int local_8;
   int iStack_4;
@@ -15,17 +16,18 @@ void __fastcall FUN_00591d10(int param_1)
   if ((uint)local_c < (uint)*(float *)(param_1 + 0x140c4)) {
     do {
       fVar1 = local_c;
+      cVar5 = SUB41(local_c,0);
       if (local_c == *(float *)(param_1 + 0x6cc)) {
 LAB_00591d86:
         if ((uint)*(float *)(param_1 + 0x140c4) <= (uint)fVar1) {
-          FUN_00455da0("Hash vector failed at index %d",fVar1);
+          FUN_00455da0("Hash vector failed at index %d",cVar5);
         }
         FUN_004a1f70(fVar1);
         FUN_0055b5a0();
       }
       else {
         if ((uint)*(float *)(param_1 + 0x140c4) <= (uint)local_c) {
-          FUN_00455da0("Hash vector failed at index %d",local_c);
+          FUN_00455da0("Hash vector failed at index %d",cVar5);
         }
         uVar3 = FUN_004a1f70(fVar1);
         if ((*(uint *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) + 0x238 +

@@ -15,7 +15,7 @@ void __thiscall hkpExtendedMeshShape::ShapesSubpart::afterReflectNew(ShapesSubpa
   auVar1._8_4_ = -(uint)(ABS(*(float *)(this + 0x48)) <= 0.001);
   auVar1._12_4_ = -(uint)(ABS(*(float *)(this + 0x4c)) <= 0.001);
   uVar2 = movmskps(in_EAX,auVar1);
-  fVar3 = (float)hkQuaternionf::getAngleSr((hkQuaternionf *)(this + 0x30));
+  fVar3 = hkQuaternionf::getAngleSr((hkQuaternionf *)(this + 0x30));
   *(uint *)(this + 0x4c) = (uVar2 & 7) != 7 | 0x3f000000 | (uint)(0.001 <= fVar3) * 2;
   return;
 }

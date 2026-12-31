@@ -23,7 +23,7 @@ uint FUN_00592f70(void)
   if ((((*(uint *)(*(int *)(DAT_008b82a0 + 0x140f0) + 0x248 + iVar4 * 0xfc8) & 0x10) != 0) ||
       (DAT_02d55334 == 0xffffffff)) || (0 < DAT_00dd8174)) {
     piVar1 = (int *)(DAT_008b829c + 4);
-    local_4 = FUN_0040f7b0();
+    local_4 = FUN_0040f7b0(piVar1);
     if ((int)local_4 < *piVar1) {
       iVar2 = *(int *)(iVar2 + 0x20);
       do {

@@ -5,10 +5,11 @@
    
    Library: Visual Studio 2008 Release */
 
-void ___ansicp(LCID param_1)
+undefined4 ___ansicp(LCID param_1)
 
 {
   int iVar1;
+  undefined4 uVar2;
   CHAR local_10 [6];
   undefined1 local_a;
   undefined4 local_8;
@@ -19,7 +20,7 @@ void ___ansicp(LCID param_1)
   if (iVar1 != 0) {
     _atol(local_10);
   }
-  __security_check_cookie(local_8 ^ (uint)(local_10 + 0xc));
-  return;
+  uVar2 = __security_check_cookie(local_8 ^ (uint)(local_10 + 0xc));
+  return uVar2;
 }
 

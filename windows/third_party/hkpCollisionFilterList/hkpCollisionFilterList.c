@@ -4,12 +4,13 @@ undefined4 * __thiscall FUN_00680d00(undefined4 *param_1,int *param_2)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  undefined4 *puVar3;
-  int iVar4;
+  LPVOID pvVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
   int iVar5;
+  int iVar6;
   
-  FUN_0067bd90();
+  FUN_0067bd90(param_1);
   *param_1 = hkpCollisionFilterList::vftable;
   param_1[2] = hkpCollisionFilterList::vftable;
   param_1[3] = hkpCollisionFilterList::vftable;
@@ -22,31 +23,31 @@ undefined4 * __thiscall FUN_00680d00(undefined4 *param_1,int *param_2)
   uVar1 = param_1[0xe];
   if ((int)(uVar1 & 0x3fffffff) < param_2[1]) {
     if (-1 < (int)uVar1) {
-      TlsGetValue(DAT_02dad240);
-      FUN_00645b20(param_1[0xc],uVar1 * 4,0x18);
+      pvVar2 = TlsGetValue(DAT_02dad240);
+      FUN_00645b20(pvVar2,(undefined4 *)param_1[0xc],uVar1 * 4,0x18);
     }
-    TlsGetValue(DAT_02dad240);
-    uVar2 = FUN_00645ab0(param_2[1] * 4,0x18);
-    param_1[0xc] = uVar2;
+    pvVar2 = TlsGetValue(DAT_02dad240);
+    uVar3 = FUN_00645ab0(pvVar2,param_2[1] * 4,0x18);
+    param_1[0xc] = uVar3;
     param_1[0xe] = param_1[0xe] & 0x40000000 | param_2[1];
   }
-  iVar4 = param_2[1];
-  puVar3 = (undefined4 *)param_1[0xc];
-  param_1[0xd] = iVar4;
-  if (0 < iVar4) {
-    iVar5 = *param_2 - (int)puVar3;
+  iVar5 = param_2[1];
+  puVar4 = (undefined4 *)param_1[0xc];
+  param_1[0xd] = iVar5;
+  if (0 < iVar5) {
+    iVar6 = *param_2 - (int)puVar4;
     do {
-      *puVar3 = *(undefined4 *)(iVar5 + (int)puVar3);
-      puVar3 = puVar3 + 1;
-      iVar4 = iVar4 + -1;
-    } while (iVar4 != 0);
+      *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
+      puVar4 = puVar4 + 1;
+      iVar5 = iVar5 + -1;
+    } while (iVar5 != 0);
   }
-  iVar4 = 0;
+  iVar5 = 0;
   if (0 < (int)param_1[0xd]) {
     do {
-      FUN_00644790();
-      iVar4 = iVar4 + 1;
-    } while (iVar4 < (int)param_1[0xd]);
+      FUN_00644790(*(int *)(param_1[0xc] + iVar5 * 4));
+      iVar5 = iVar5 + 1;
+    } while (iVar5 < (int)param_1[0xd]);
   }
   return param_1;
 }

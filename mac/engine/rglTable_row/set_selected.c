@@ -28,7 +28,7 @@ void FUN_100a1d520(long param_1,uint param_2)
         bVar2 = true;
         if (plVar1[0x3c] == 0) {
           FUN_100ab16ee(&local_d0,"white_plane");
-          uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+          uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
           uVar5 = FUN_1008d7db0(uVar5);
           if (local_c8 != local_b8) {
             _free(local_c8);

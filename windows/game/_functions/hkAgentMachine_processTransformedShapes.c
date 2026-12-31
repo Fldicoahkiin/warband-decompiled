@@ -1,6 +1,6 @@
 // _hkAgentMachine_processTransformedShapes  Windows 0x719070
 
-void FUN_00719070(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined1 *param_5)
+int * FUN_00719070(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined1 *param_5)
 
 {
   float fVar1;
@@ -91,11 +91,11 @@ void FUN_00719070(int *param_1,int *param_2,int param_3,undefined4 param_4,undef
       param_2[1] = 0;
       param_1 = param_2;
       local_58 = *param_2;
-      param_2 = param_2 + 4;
       pfVar16 = pfVar16 + 0x2c;
       *param_5 = 8;
+      param_2 = param_2 + 4;
     } while (*(int *)(local_58 + 0xc) == 0xf);
   }
-  return;
+  return param_1;
 }
 

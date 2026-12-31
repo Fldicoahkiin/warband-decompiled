@@ -4,11 +4,8 @@ void FUN_100919a94(undefined8 param_1,undefined8 param_2,undefined8 *param_3,flo
 
 {
   float fVar1;
-  undefined8 uVar2;
-  float fVar3;
-  undefined4 uVar4;
+  two_doubles tVar2;
   
-  uVar4 = (undefined4)((ulong)param_2 >> 0x20);
   param_3[1] = 0x8ffffffff;
   param_3[2] = 0x5f5e100ffffffff;
   param_3[3] = 0xfa0a1f0005f5e100;
@@ -25,12 +22,10 @@ void FUN_100919a94(undefined8 param_1,undefined8 param_2,undefined8 *param_3,flo
   param_3[0xd] = param_2;
   fVar1 = *param_4;
   *(float *)(param_3 + 0xe) = fVar1;
-  fVar3 = (float)param_2 - fVar1;
   param_3[6] = CONCAT44((float)((ulong)param_1 >> 0x20) - fVar1,(float)param_1 - fVar1);
-  param_3[7] = CONCAT44(uVar4,fVar3);
-  uVar2 = FUN_10090c450();
-  param_3[8] = uVar2;
-  param_3[9] = CONCAT44(uVar4,fVar3);
+  param_3[7] = CONCAT44((int)((ulong)param_2 >> 0x20),(float)param_2 - fVar1);
+  tVar2 = FUN_10090c450((long)param_3);
+  *(two_doubles *)(param_3 + 8) = tVar2;
   return;
 }
 

@@ -17,6 +17,7 @@ void hkGeometryProcessing::fixTJunctions(hkGeometry *param_1,float param_2)
   float *pfVar10;
   ulong **ppuVar11;
   long lVar12;
+  void *extraout_RAX;
   void *pvVar13;
   uint *puVar14;
   undefined1 (*pauVar15) [16];
@@ -767,7 +768,8 @@ joined_r0x013b352b:
         local_118 = uVar24;
         if ((*(int *)(phVar3 + 0x10) < 0x100) ||
            (*(ulong *)(phVar3 + 0x20) < (long)pvVar13 + 0x100U)) {
-          pvVar13 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+          hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+          pvVar13 = extraout_RAX;
         }
         else {
           *(ulong *)(phVar3 + 0x18) = (long)pvVar13 + 0x100U;

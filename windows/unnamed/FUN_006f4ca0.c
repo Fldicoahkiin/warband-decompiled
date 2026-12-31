@@ -6,13 +6,14 @@ float10 FUN_006f4ca0(int param_1,undefined4 param_2,int param_3)
   float fVar1;
   int *piVar2;
   int iVar3;
+  LPVOID this;
   int iVar4;
   int *piVar5;
   float10 fVar6;
   int local_ec;
   int local_e8 [2];
   undefined4 **local_e0 [2];
-  int local_d8;
+  void *local_d8;
   uint local_d4 [2];
   undefined1 local_cc [12];
   undefined1 local_c0 [12];
@@ -49,12 +50,12 @@ float10 FUN_006f4ca0(int param_1,undefined4 param_2,int param_3)
     else {
       piVar2 = *(int **)((int)local_e0 + local_ec);
       iVar4 = *(int *)*piVar2;
-      TlsGetValue(DAT_02dad240);
-      local_d8 = FUN_00645ab0(0x40,0x28);
-      *(undefined2 *)(local_d8 + 4) = 0x40;
+      this = TlsGetValue(DAT_02dad240);
+      local_d8 = (void *)FUN_00645ab0(this,0x40,0x28);
+      *(undefined2 *)((int)local_d8 + 4) = 0x40;
       fVar1 = *(float *)(iVar4 + 0x10);
       fVar6 = (float10)FUN_0067ca70();
-      iVar4 = FUN_0066b5c0(iVar4 + 0x20,iVar4 + 0x30,
+      iVar4 = FUN_0066b5c0(local_d8,(undefined4 *)(iVar4 + 0x20),(undefined4 *)(iVar4 + 0x30),
                            (float)(fVar6 + (float10)fVar1 + (float10)0.0020000000949949026));
       if (piVar5 != (int *)0x0) {
         iVar3 = *(int *)(*piVar2 + 8);
@@ -76,7 +77,7 @@ float10 FUN_006f4ca0(int param_1,undefined4 param_2,int param_3)
     iVar3 = *(int *)((int)local_e8 + iVar4);
     if (iVar3 != 0) {
       piVar5 = *(int **)((int)local_e0 + iVar4);
-      FUN_00644830();
+      FUN_00644830(*(undefined4 **)*piVar5);
       *piVar5 = iVar3;
     }
     iVar4 = iVar4 + 4;

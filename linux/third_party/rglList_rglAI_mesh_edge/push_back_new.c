@@ -2,7 +2,7 @@
 
 /* rglList<rglAI_mesh_edge>::push_back_new() */
 
-void __thiscall rglList<rglAI_mesh_edge>::push_back_new(rglList<rglAI_mesh_edge> *this)
+undefined8 * __thiscall rglList<rglAI_mesh_edge>::push_back_new(rglList<rglAI_mesh_edge> *this)
 
 {
   int iVar1;
@@ -87,11 +87,11 @@ void __thiscall rglList<rglAI_mesh_edge>::push_back_new(rglList<rglAI_mesh_edge>
     *(undefined8 **)this = puVar4;
     *(undefined8 **)(this + 8) = puVar4;
     *(int *)(this + 0x18) = *(int *)(this + 0x18) + 1;
-    return;
+    return puVar4;
   }
   **(undefined8 **)(this + 8) = puVar4;
   *(undefined8 **)(this + 8) = puVar4;
   *(int *)(this + 0x18) = *(int *)(this + 0x18) + 1;
-  return;
+  return puVar4;
 }
 

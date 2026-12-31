@@ -5,8 +5,8 @@
 void FUN_007b5ee0(void)
 
 {
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)&DAT_0086166c);
+  FUN_00452e40((undefined4 *)&DAT_0086170c);
   DAT_00861700 = 0;
   _DAT_00861704 = 0;
   PTR_vftable_00861668 = (undefined *)rglIO_text_stream::vftable;

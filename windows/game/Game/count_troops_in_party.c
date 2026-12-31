@@ -6,6 +6,7 @@ int __thiscall FUN_005473c0(int param_1,int param_2,uint param_3,char param_4)
   uint uVar1;
   int iVar2;
   int iVar3;
+  char cVar4;
   int local_4;
   
   iVar3 = 0;
@@ -13,8 +14,9 @@ int __thiscall FUN_005473c0(int param_1,int param_2,uint param_3,char param_4)
   local_4 = 0;
 LAB_005473d7:
   do {
+    cVar4 = (char)param_3;
     if (*(uint *)(param_1 + 0x140c4) <= param_3) {
-      FUN_00455da0("Hash vector failed at index %d",param_3);
+      FUN_00455da0("Hash vector failed at index %d",cVar4);
     }
     uVar1 = FUN_004a1f70(param_3);
     if (*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar1 >> 4) * 4) + 0x250 +
@@ -22,7 +24,7 @@ LAB_005473d7:
       return iVar2;
     }
     if (*(uint *)(param_1 + 0x140c4) <= param_3) {
-      FUN_00455da0("Hash vector failed at index %d",param_3);
+      FUN_00455da0("Hash vector failed at index %d",cVar4);
     }
     uVar1 = FUN_004a1f70(param_3);
     if (param_2 ==
@@ -30,7 +32,7 @@ LAB_005473d7:
                          (uVar1 & 0xf) * 0x5d28) + 4 + iVar3)) {
       if (param_4 == '\0') {
         if (*(uint *)(param_1 + 0x140c4) <= param_3) {
-          FUN_00455da0("Hash vector failed at index %d",param_3);
+          FUN_00455da0("Hash vector failed at index %d",cVar4);
         }
         uVar1 = FUN_004a1f70(param_3);
         if ((*(byte *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar1 >> 4) * 4) +
@@ -39,7 +41,7 @@ LAB_005473d7:
       }
       else {
         if (*(uint *)(param_1 + 0x140c4) <= param_3) {
-          FUN_00455da0("Hash vector failed at index %d",param_3);
+          FUN_00455da0("Hash vector failed at index %d",cVar4);
         }
         uVar1 = FUN_004a1f70(param_3);
         if ((*(byte *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar1 >> 4) * 4) +
@@ -50,7 +52,7 @@ LAB_005473d7:
         }
       }
       if (*(uint *)(param_1 + 0x140c4) <= param_3) {
-        FUN_00455da0("Hash vector failed at index %d",param_3);
+        FUN_00455da0("Hash vector failed at index %d",cVar4);
       }
       uVar1 = FUN_004a1f70(param_3);
       iVar2 = iVar2 + *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar1 >> 4) * 4

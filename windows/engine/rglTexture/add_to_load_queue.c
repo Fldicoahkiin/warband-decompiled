@@ -9,7 +9,7 @@ void __fastcall FUN_00455580(int param_1)
   uint uVar3;
   char *pcVar4;
   undefined1 *local_5d4;
-  undefined1 local_5d0 [144];
+  undefined4 local_5d0 [36];
   CHAR local_540 [1024];
   _WIN32_FIND_DATAA local_140;
   
@@ -43,8 +43,8 @@ LAB_00455644:
   }
   else {
     FUN_00452e60(local_540);
-    FUN_00452e40();
-    FUN_00452fb0(local_5d0);
+    FUN_00452e40((undefined4 *)(puVar2 + 4));
+    FUN_00452fb0(puVar2 + 4,local_5d0);
     *(undefined4 *)(puVar2 + 0x94) = 0;
     *(undefined4 *)(puVar2 + 0x98) = 0;
     *puVar2 = 0;

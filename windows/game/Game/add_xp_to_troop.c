@@ -184,13 +184,13 @@ void __thiscall FUN_004acd60(int param_1,int param_2,int param_3)
       iVar5 = param_1;
       while( true ) {
         if (*(uint *)(param_1 + 0x140c4) <= *(uint *)(iVar5 + 0x6cc)) {
-          FUN_00455da0("Hash vector failed at index %d",*(uint *)(iVar5 + 0x6cc));
+          FUN_00455da0("Hash vector failed at index %d",(char)*(uint *)(iVar5 + 0x6cc));
         }
         uVar3 = FUN_004a1f70();
         if (*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) + 0x250 +
                     (uVar3 & 0xf) * 0x5d28) <= (int)local_30c) break;
         if (*(uint *)(param_1 + 0x140c4) <= *(uint *)(local_308 + 0x6cc)) {
-          FUN_00455da0("Hash vector failed at index %d",*(uint *)(local_308 + 0x6cc));
+          FUN_00455da0("Hash vector failed at index %d",(char)*(uint *)(local_308 + 0x6cc));
         }
         uVar3 = FUN_004a1f70();
         if (*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x140b8) + ((int)uVar3 >> 4) * 4) + 0x244

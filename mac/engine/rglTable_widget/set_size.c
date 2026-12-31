@@ -159,7 +159,7 @@ void FUN_100a1d6e4(long *param_1,undefined8 *param_2)
       _free((undefined4 *)CONCAT44(uStack_c4,local_c8));
     }
     FUN_100ab16ee(&local_d0,"white_plane");
-    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
     plVar6 = (long *)FUN_1008d7db0(uVar4);
     if ((undefined4 *)CONCAT44(uStack_c4,local_c8) != local_b8) {
       _free((undefined4 *)CONCAT44(uStack_c4,local_c8));
@@ -280,7 +280,7 @@ void FUN_100a1d6e4(long *param_1,undefined8 *param_2)
       param_1[0x40] = 0;
     }
     FUN_100ab16ee(&local_d0,"white_plane");
-    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+    uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
     uVar4 = FUN_1008d7db0(uVar4);
     if ((undefined4 *)CONCAT44(uStack_c4,local_c8) != local_b8) {
       _free((undefined4 *)CONCAT44(uStack_c4,local_c8));

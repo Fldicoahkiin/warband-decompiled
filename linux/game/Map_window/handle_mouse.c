@@ -578,7 +578,7 @@ LAB_00f54f3f:
               uStack_20560 = *(undefined8 *)(pfVar29 + 2);
               uStack_20568 = *(undefined8 *)pfVar29;
               fStack_20558 = fVar33 * 0.01 + 0.03;
-              rglBody_part::refresh_min_max();
+              rglBody_part::refresh_min_max((rglBody_part *)&ppuStack_205c8);
               iVar9 = rgl_intersect_bodies
                                 ((rglBody_part *)&ppuStack_205c8,(rglBody_part *)&ppuStack_20548,0,
                                  (rglIntersection *)0x0);

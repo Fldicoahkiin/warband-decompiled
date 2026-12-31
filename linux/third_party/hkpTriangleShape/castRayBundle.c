@@ -13,10 +13,10 @@ hkpTriangleShape::castRayBundle
   undefined8 *puVar2;
   undefined8 uVar3;
   undefined1 auVar4 [16];
-  undefined4 uVar5;
-  uint uVar6;
+  undefined4 extraout_EAX;
+  uint uVar5;
   undefined8 *in_FS_OFFSET;
-  undefined4 extraout_XMM0_Da;
+  float fVar6;
   undefined4 extraout_XMM0_Db;
   undefined4 extraout_XMM0_Dc;
   undefined4 extraout_XMM0_Dd;
@@ -85,17 +85,17 @@ hkpTriangleShape::castRayBundle
   uStack_11c = 0x38d1b717;
   uStack_10c = *(undefined4 *)(param_2 + 0x100);
   uStack_114 = *(undefined4 *)(param_2 + 0x60);
-  uVar5 = hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect
+  fVar6 = hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect
                     ((hkcdRayBundle *)&local_98,(hkVector4f *)(this + 0x20),
                      (hkVector4f *)(this + 0x30),(hkVector4f *)(this + 0x40),
                      (hkSimdFloat32 *)&local_128,(hkFourTransposedPointsf *)&local_108,
                      (hkVector4f *)&local_118);
   auVar4._4_4_ = extraout_XMM0_Db;
-  auVar4._0_4_ = extraout_XMM0_Da;
+  auVar4._0_4_ = fVar6;
   auVar4._8_4_ = extraout_XMM0_Dc;
   auVar4._12_4_ = extraout_XMM0_Dd;
-  uVar6 = movmskps(uVar5,auVar4);
-  if ((uVar6 & 1) != 0) {
+  uVar5 = movmskps(extraout_EAX,auVar4);
+  if ((uVar5 & 1) != 0) {
     *(undefined4 *)param_2 = (undefined4)local_108;
     *(undefined4 *)(param_2 + 4) = (undefined4)local_f8;
     *(undefined4 *)(param_2 + 8) = (undefined4)local_e8;
@@ -103,19 +103,19 @@ hkpTriangleShape::castRayBundle
     *(undefined4 *)(param_2 + 0x10) = local_118;
     *(undefined4 *)(param_2 + (long)*(int *)(param_2 + 0x40) * 4 + 0x20) = 0xffffffff;
   }
-  if ((uVar6 & 2) != 0) {
+  if ((uVar5 & 2) != 0) {
     *(undefined4 *)(param_2 + 0x60) = uStack_114;
     *(ulong *)(param_2 + 0x50) = CONCAT44(local_f8._4_4_,local_108._4_4_);
     *(ulong *)(param_2 + 0x58) = local_e8 >> 0x20;
     *(undefined4 *)(param_2 + (long)*(int *)(param_2 + 0x90) * 4 + 0x70) = 0xffffffff;
   }
-  if ((uVar6 & 4) != 0) {
+  if ((uVar5 & 4) != 0) {
     *(undefined4 *)(param_2 + 0xb0) = uStack_110;
     *(ulong *)(param_2 + 0xa0) = CONCAT44((undefined4)uStack_f0,(undefined4)uStack_100);
     *(ulong *)(param_2 + 0xa8) = uStack_e0 & 0xffffffff;
     *(undefined4 *)(param_2 + (long)*(int *)(param_2 + 0xe0) * 4 + 0xc0) = 0xffffffff;
   }
-  if ((uVar6 & 8) != 0) {
+  if ((uVar5 & 8) != 0) {
     *(undefined4 *)(param_2 + 0x100) = uStack_10c;
     *(ulong *)(param_2 + 0xf0) = CONCAT44(uStack_f0._4_4_,uStack_100._4_4_);
     *(ulong *)(param_2 + 0xf8) = uStack_e0 >> 0x20;

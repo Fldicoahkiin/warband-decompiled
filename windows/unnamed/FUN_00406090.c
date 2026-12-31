@@ -1,16 +1,19 @@
 // FUN_00406090  Windows 0x406090
 
-void FUN_00406090(int *param_1)
+int * FUN_00406090(int *param_1)
 
 {
   char cVar1;
+  int *piVar2;
+  int *piVar3;
   
-  param_1 = (int *)*param_1;
-  cVar1 = *(char *)((int)param_1 + 0x39);
-  while (cVar1 == '\0') {
-    param_1 = (int *)*param_1;
-    cVar1 = *(char *)((int)param_1 + 0x39);
+  cVar1 = *(char *)(*param_1 + 0x39);
+  piVar2 = (int *)*param_1;
+  while (piVar3 = piVar2, cVar1 == '\0') {
+    piVar2 = (int *)*piVar3;
+    cVar1 = *(char *)((int)piVar2 + 0x39);
+    param_1 = piVar3;
   }
-  return;
+  return param_1;
 }
 

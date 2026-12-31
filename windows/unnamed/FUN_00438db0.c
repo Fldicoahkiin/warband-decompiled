@@ -6,7 +6,7 @@ void __thiscall FUN_00438db0(int param_1,int param_2)
   undefined4 *puVar1;
   int iVar2;
   undefined4 *puVar3;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   *(int *)(param_1 + 0x22c) = param_2;
   *(undefined1 *)(param_1 + 0x34) = *(undefined1 *)(param_2 + 0x34);

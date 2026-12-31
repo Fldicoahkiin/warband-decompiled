@@ -85,7 +85,7 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
       local_68._0_8_ = *(undefined8 *)(this + 0x40);
     }
     local_68._8_8_ = local_68._8_8_ & 0xffffffff00000000;
-    locateVertex((Edge *)local_58,param_2,(int)local_68);
+    locateVertex(local_58,this,(Edge *)local_68,param_3,param_4);
     if (local_58[0] == 2) {
       local_98 = local_50;
       local_90 = local_48;

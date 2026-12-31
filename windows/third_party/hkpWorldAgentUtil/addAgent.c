@@ -1,6 +1,6 @@
 // hkpWorldAgentUtil::addAgent(hkpLinkedCollidable*, hkpLinkedCollidable*, hkpProcessCollisionInput const&)  Windows 0x6d2c80
 
-void FUN_006d2c80(int *param_1,int *param_2,int *param_3)
+undefined4 FUN_006d2c80(int *param_1,int *param_2,int *param_3)
 
 {
   int *piVar1;
@@ -17,8 +17,8 @@ void FUN_006d2c80(int *param_1,int *param_2,int *param_3)
   int local_61c;
   int local_618;
   undefined1 local_614 [4];
-  undefined1 local_610 [64];
-  undefined1 local_5d0 [64];
+  int local_610 [16];
+  int local_5d0 [16];
   undefined1 local_590 [704];
   undefined1 local_2d0 [716];
   
@@ -37,10 +37,10 @@ void FUN_006d2c80(int *param_1,int *param_2,int *param_3)
   local_62c = param_2;
   piVar1 = param_1;
   if (*(int *)(*param_1 + 0xc) == 0xf) {
-    piVar1 = (int *)FUN_00719070(param_1,local_610,local_590,4,local_628);
+    piVar1 = (int *)FUN_00719070(param_1,local_610,(int)local_590,4,local_628);
   }
   if (*(int *)(*param_2 + 0xc) == 0xf) {
-    local_62c = (int *)FUN_00719070(param_2,local_5d0,local_2d0,4,local_628);
+    local_62c = (int *)FUN_00719070(param_2,local_5d0,(int)local_2d0,4,local_628);
   }
   FUN_00718ba0(piVar1,local_62c,param_3,local_614,&local_618);
   piVar4 = param_1;
@@ -52,8 +52,8 @@ void FUN_006d2c80(int *param_1,int *param_2,int *param_3)
   uVar2 = (**(code **)(**(int **)(*param_3 + 0xc +
                                  ((int)*(char *)(local_620 + 0x88) + *(char *)(local_61c + 0x88) * 8
                                  ) * 4) + 0xc))(piVar4,param_2,param_3);
-  FUN_00718c60(iStack_630 + 0x58,piVar4,piVar1,param_2,unaff_EBX,uStack_634,local_620,param_3,uVar2)
-  ;
-  return;
+  uVar2 = FUN_00718c60(iStack_630 + 0x58,piVar4,piVar1,param_2,unaff_EBX,uStack_634,local_620,
+                       param_3,uVar2);
+  return uVar2;
 }
 

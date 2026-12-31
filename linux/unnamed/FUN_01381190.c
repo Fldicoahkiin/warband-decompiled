@@ -1,6 +1,6 @@
 // FUN_01381190  Linux 0x1381190
 
-void FUN_01381190(long *param_1)
+float FUN_01381190(long *param_1)
 
 {
   byte bVar1;
@@ -9,7 +9,7 @@ void FUN_01381190(long *param_1)
   int iVar4;
   long lVar5;
   long in_FS_OFFSET;
-  undefined4 uVar6;
+  float fVar6;
   byte local_128 [264];
   long local_20;
   
@@ -34,7 +34,7 @@ LAB_01381208:
      (((9 < (byte)(local_128[0] - 0x30) && (local_128[0] != 0x2d)) &&
       ((local_128[0] != 0x2b && ((local_128[0] & 0xfd) != 0x2c)))))) {
     (**(code **)(*param_1 + 0x38))(param_1,1);
-    uVar6 = 0xbf800000;
+    fVar6 = -1.0;
   }
   else {
     pbVar3 = local_128;
@@ -61,12 +61,12 @@ LAB_013812b8:
       (**(code **)(*param_1 + 0x38))(param_1,iVar4);
       local_128[iVar4] = 0;
     }
-    uVar6 = hkString::atof((char *)local_128);
+    fVar6 = (float)hkString::atof((char *)local_128);
   }
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(uVar6);
+    __stack_chk_fail();
   }
-  return;
+  return fVar6;
 }
 

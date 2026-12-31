@@ -155,7 +155,7 @@ void FUN_100995c62(long param_1)
   }
   pcVar1 = *(code **)(*plVar7 + 0x120);
   FUN_100ab16ee(&local_d0,"character_window");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   (*pcVar1)(plVar7,0,uVar9);
   lVar27 = local_d50;
@@ -688,13 +688,13 @@ void FUN_100995c62(long param_1)
     _free(local_9b0);
   }
   FUN_100ab16ee(&local_d0,"party_button");
-  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar9 = FUN_1008d7db0(uVar9);
   if (local_c8 != local_b8) {
     _free(local_c8);
   }
   FUN_100ab16ee(&local_d0,"party_button_down");
-  uVar10 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar10 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar10 = FUN_1008d7db0(uVar10);
   if (local_c8 != local_b8) {
     _free(local_c8);
@@ -1006,7 +1006,8 @@ void FUN_100995c62(long param_1)
     local_298 = local_298 & 0xffffffff00000000;
     local_7f0 = local_7f0 & 0xffffffff00000000;
     local_d64 = 0.0;
-    FUN_100935b7e(pvVar17);
+    FUN_100935b7e((long)pvVar17,&local_168,&local_200,(undefined4 *)&local_298,
+                  (undefined4 *)&local_7f0,&local_d64);
     lVar27 = local_d50;
     *(void **)(local_d50 + 0x608) = pvVar17;
     *(undefined8 *)((long)pvVar17 + 0xa0) = 0x3e8000003e6b851f;
@@ -1060,7 +1061,7 @@ void FUN_100995c62(long param_1)
     *(undefined8 *)(lVar27 + 0x750) = 0xbdb851ecbe99999a;
     *(undefined4 *)(lVar27 + 0x758) = 0x3f333333;
     _memcpy((void *)((long)pvVar16 + 0x3d8),pvVar17,0x128);
-    plVar19 = (long *)FUN_100a45afc(*(undefined8 *)(lVar27 + 0x608),9);
+    plVar19 = (long *)FUN_100a45afc(*(long *)(lVar27 + 0x608),9);
     local_138 = 0xbdf5c28f00000000;
     local_130 = 0;
     local_168 = 0x3f7ae5a5;
@@ -1106,7 +1107,7 @@ void FUN_100995c62(long param_1)
     plVar19 = *(long **)(local_d50 + 0x8b8);
     pcVar1 = *(code **)(*plVar19 + 0x120);
     FUN_100ab16ee(&local_168,"character_window_shadow");
-    uVar9 = FUN_100a5d7b0(&DAT_10384ba20,&local_168);
+    uVar9 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_168);
     uVar9 = FUN_1008d7db0(uVar9);
     (*pcVar1)(plVar19,0,uVar9);
     if (local_160 != &local_150) {

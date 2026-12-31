@@ -13,7 +13,7 @@ void FUN_10090899e(long param_1,long *param_2,int *param_3)
   undefined8 ***pppuVar6;
   char ***pppcVar7;
   undefined8 *puVar8;
-  undefined1 local_b70 [8];
+  undefined4 local_b70 [2];
   undefined8 ***local_b68 [2];
   undefined8 **local_b58 [16];
   char local_ad8 [1024];
@@ -76,7 +76,7 @@ void FUN_10090899e(long param_1,long *param_2,int *param_3)
 LAB_100908b8e:
     _DAT_10145cb20 = 0x2e2e2f2e2e2f2e2e;
     _DAT_10145cb28 = 0x2f;
-    FUN_100ab1754(local_b70,&DAT_1014a3f90);
+    FUN_100ab1754(local_b70,0x1014a3f90);
     pppuVar6 = local_b68[0];
     if (local_b68[0] == (undefined8 ***)0x0) {
       pppuVar6 = local_b68;
@@ -93,7 +93,7 @@ LAB_100908b8e:
     if (DAT_103839498 != (undefined8 *)0x0) {
       puVar8 = DAT_103839498;
     }
-    FUN_100ab1754(local_b70,&DAT_1014a3f90);
+    FUN_100ab1754(local_b70,0x1014a3f90);
     pppuVar6 = local_b68;
     if (local_b68[0] != (undefined8 ***)0x0) {
       pppuVar6 = local_b68[0];

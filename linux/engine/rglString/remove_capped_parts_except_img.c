@@ -2,14 +2,12 @@
 
 /* rglString::remove_capped_parts_except_img() const */
 
-rglString * rglString::remove_capped_parts_except_img(void)
+void * rglString::remove_capped_parts_except_img(void *result,rglString *this)
 
 {
   byte bVar1;
   char *pcVar2;
   int iVar3;
-  long in_RSI;
-  rglString *in_RDI;
   long lVar4;
   int iVar5;
   int iVar6;
@@ -28,18 +26,18 @@ rglString * rglString::remove_capped_parts_except_img(void)
   undefined1 local_c0 [128];
   long local_40;
   
-  *(undefined4 *)(in_RDI + 0x14) = 0;
-  in_RDI[0x18] = (rglString)0x0;
-  iVar6 = *(int *)(in_RSI + 0x14);
+  *(undefined4 *)((long)result + 0x14) = 0;
+  *(undefined1 *)((long)result + 0x18) = 0;
+  iVar6 = *(int *)(this + 0x14);
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  *(rglString **)(in_RDI + 8) = in_RDI + 0x18;
-  *(undefined4 *)(in_RDI + 0x10) = 0x80;
-  *(undefined4 *)in_RDI = 0;
+  *(long *)((long)result + 8) = (long)result + 0x18;
+  *(undefined4 *)((long)result + 0x10) = 0x80;
+  *(undefined4 *)result = 0;
   if (0 < iVar6) {
     iVar8 = 0;
     do {
       lVar7 = (long)iVar8;
-      pcVar2 = (char *)(lVar7 + *(long *)(in_RSI + 8));
+      pcVar2 = (char *)(lVar7 + *(long *)(this + 8));
       iVar3 = iVar8;
       while (*pcVar2 != '<') {
         iVar3 = iVar3 + 1;
@@ -56,12 +54,12 @@ LAB_00ded257:
         if (iVar8 < iVar6) {
           do {
             iVar8 = iVar8 + 1;
-            pcVar2 = (char *)(*(long *)(in_RSI + 8) + lVar7);
+            pcVar2 = (char *)(*(long *)(this + 8) + lVar7);
             lVar7 = lVar7 + 1;
             append((rglString *)local_d8,*pcVar2);
-          } while (iVar8 < *(int *)(in_RSI + 0x14));
+          } while (iVar8 < *(int *)(this + 0x14));
         }
-        append(in_RDI,(rglString *)local_d8);
+        append(result,(rglString *)local_d8);
         if (local_d0 != local_c0) {
           free(local_d0);
         }
@@ -74,15 +72,15 @@ LAB_00ded257:
         local_160[0] = 0;
         local_178[0] = 0;
         local_170 = local_160;
-        if (iVar3 < *(int *)(in_RSI + 0x14)) {
+        if (iVar3 < *(int *)(this + 0x14)) {
           lVar4 = (long)iVar3;
           iVar6 = iVar3;
           do {
             iVar6 = iVar6 + 1;
-            append((rglString *)local_178,*(char *)(*(long *)(in_RSI + 8) + lVar4));
+            append((rglString *)local_178,*(char *)(*(long *)(this + 8) + lVar4));
             if (iVar6 == iVar3 + 4) break;
             lVar4 = lVar4 + 1;
-          } while (iVar6 < *(int *)(in_RSI + 0x14));
+          } while (iVar6 < *(int *)(this + 0x14));
           bVar1 = same_as((rglString *)local_178,(rglString *)local_d8);
           bVar1 = bVar1 ^ 1;
           if (local_170 != local_160) {
@@ -97,14 +95,14 @@ LAB_00ded257:
           free(local_d0);
         }
         if (bVar1 == 0) {
-          iVar6 = *(int *)(in_RSI + 0x14);
+          iVar6 = *(int *)(this + 0x14);
           goto LAB_00ded257;
         }
-        iVar6 = *(int *)(in_RSI + 0x14);
+        iVar6 = *(int *)(this + 0x14);
       }
       iVar5 = iVar3 + 1;
       if (iVar6 <= iVar5) goto LAB_00ded257;
-      lVar4 = *(long *)(in_RSI + 8);
+      lVar4 = *(long *)(this + 8);
       pcVar2 = (char *)(iVar5 + lVar4);
       if (*pcVar2 != '>') {
         do {
@@ -125,15 +123,15 @@ LAB_00ded257:
           append((rglString *)local_d8,*(char *)(lVar4 + lVar7));
           if (iVar8 == iVar3) break;
           lVar7 = lVar7 + 1;
-          if (*(int *)(in_RSI + 0x14) <= iVar8) break;
-          lVar4 = *(long *)(in_RSI + 8);
+          if (*(int *)(this + 0x14) <= iVar8) break;
+          lVar4 = *(long *)(this + 8);
         }
       }
-      append(in_RDI,(rglString *)local_d8);
+      append(result,(rglString *)local_d8);
       if (local_d0 != local_c0) {
         free(local_d0);
       }
-      iVar6 = *(int *)(in_RSI + 0x14);
+      iVar6 = *(int *)(this + 0x14);
       iVar8 = iVar5 + 1;
     } while (iVar8 < iVar6);
   }
@@ -141,6 +139,6 @@ LAB_00ded257:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return in_RDI;
+  return result;
 }
 

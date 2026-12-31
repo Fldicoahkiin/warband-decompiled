@@ -9,6 +9,7 @@ uint FUN_00485660(int *param_1,int *param_2,uint *param_3)
   undefined4 local_c0;
   undefined4 local_bc;
   undefined1 local_b8;
+  undefined4 local_b4 [37];
   undefined4 local_20;
   undefined4 local_1c;
   undefined4 local_18;
@@ -21,7 +22,7 @@ uint FUN_00485660(int *param_1,int *param_2,uint *param_3)
                (&DAT_00dd9df0)[iVar1 * 0x4084 + *param_2 * 4 + 0x3c77]) / 0xc0;
   if (uVar2 < *param_3) {
     do {
-      FUN_00452e40();
+      FUN_00452e40(local_b4);
       local_c0 = 0;
       local_bc = 0;
       local_b8 = 0;

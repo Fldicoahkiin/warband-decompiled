@@ -8,10 +8,10 @@ void FUN_00719320(undefined4 param_1,int *param_2,int *param_3,undefined4 param_
   int iVar3;
   float fVar4;
   byte *in_EAX;
-  undefined4 *puVar5;
+  int *piVar5;
   uint uVar6;
   uint local_7c0;
-  undefined4 *local_7bc;
+  int *local_7bc;
   undefined1 local_7b5;
   float local_7b4;
   float local_7b0;
@@ -22,8 +22,8 @@ void FUN_00719320(undefined4 param_1,int *param_2,int *param_3,undefined4 param_
   float local_79c;
   float local_798;
   float local_794;
-  undefined4 *local_790;
-  undefined4 *local_78c;
+  int *local_790;
+  int *local_78c;
   undefined4 local_788;
   int *local_784;
   undefined4 local_780;
@@ -33,29 +33,29 @@ void FUN_00719320(undefined4 param_1,int *param_2,int *param_3,undefined4 param_
   float local_71c;
   float local_718;
   float local_714;
-  undefined4 local_710;
-  undefined4 local_70c;
+  int local_710;
+  int local_70c;
   undefined1 *local_708;
-  undefined4 *local_704;
-  undefined4 local_700;
-  undefined4 local_6fc;
+  int *local_704;
+  int local_700;
+  int local_6fc;
   undefined1 *local_6f8;
-  undefined4 *local_6f4;
+  int *local_6f4;
   undefined1 local_6f0 [64];
   undefined1 local_6b0 [64];
-  undefined4 *local_670;
-  undefined4 *local_66c;
+  int *local_670;
+  int *local_66c;
   undefined4 local_668;
   int *local_664;
   undefined4 local_660;
-  undefined1 local_610 [64];
-  undefined1 local_5d0 [64];
+  int local_610 [16];
+  int local_5d0 [16];
   undefined1 local_590 [704];
   undefined1 local_2d0 [716];
   
   local_7c0 = (uint)*in_EAX;
-  local_7bc = *(undefined4 **)(in_EAX + 0x10);
-  puVar5 = *(undefined4 **)(in_EAX + 0x14);
+  local_7bc = *(int **)(in_EAX + 0x10);
+  piVar5 = *(int **)(in_EAX + 0x14);
   uVar6 = local_7c0 - 2;
   if (0xc < uVar6) {
 switchD_0071935b_caseD_3:
@@ -63,7 +63,7 @@ switchD_0071935b_caseD_3:
   }
   do {
     local_790 = local_7bc;
-    local_78c = puVar5;
+    local_78c = piVar5;
                     /* WARNING: Could not find normalized switch variable to match jumptable */
     switch((&switchD_0071935b::switchdataD_00719914)[uVar6]) {
     case 2:
@@ -71,7 +71,7 @@ switchD_0071935b_caseD_3:
       local_788 = 0;
       local_784 = param_2;
       iVar2 = local_7bc[2];
-      iVar3 = puVar5[2];
+      iVar3 = piVar5[2];
       local_7b0 = *(float *)(iVar2 + 0x40) - *(float *)(iVar2 + 0x50);
       local_7ac = *(float *)(iVar2 + 0x44) - *(float *)(iVar2 + 0x54);
       local_7a8 = *(float *)(iVar2 + 0x48) - *(float *)(iVar2 + 0x58);
@@ -99,7 +99,7 @@ switchD_0071935b_caseD_3:
       local_72c = param_1;
       local_788 = 0;
       iVar2 = local_7bc[2];
-      iVar3 = puVar5[2];
+      iVar3 = piVar5[2];
       local_7a0 = *(float *)(iVar2 + 0x40) - *(float *)(iVar2 + 0x50);
       local_79c = *(float *)(iVar2 + 0x44) - *(float *)(iVar2 + 0x54);
       local_798 = *(float *)(iVar2 + 0x48) - *(float *)(iVar2 + 0x58);
@@ -156,7 +156,7 @@ switchD_0071935b_caseD_3:
         local_6f8 = local_6b0;
         local_704 = local_790;
         local_708 = local_6f0;
-        local_6fc = local_7b4;
+        local_6fc = (int)local_7b4;
         FUN_006450c0(local_708,local_6f8);
         (**(code **)((uint)in_EAX[1] * 0x50 + 0x16d8 + *param_2))(&local_670);
       }
@@ -179,13 +179,13 @@ LAB_00719707:
       (**(code **)((uint)in_EAX[1] * 0x50 + 0x16dc + *param_2))(&local_790);
       return;
     case 6:
-      (**(code **)(**(int **)(in_EAX + 0x20) + 0x18))(local_7bc,puVar5,param_2,param_4);
+      (**(code **)(**(int **)(in_EAX + 0x20) + 0x18))(local_7bc,piVar5,param_2,param_4);
       return;
     case 10:
     case 0xc:
     case 0xe:
-      local_7bc = (undefined4 *)FUN_00719070(local_7bc,local_610,local_590,4,&local_7b5);
-      puVar5 = (undefined4 *)FUN_00719070(puVar5,local_5d0,local_2d0,4,&local_7b5);
+      local_7bc = (int *)FUN_00719070(local_7bc,local_610,(int)local_590,4,&local_7b5);
+      piVar5 = (int *)FUN_00719070(piVar5,local_5d0,(int)local_2d0,4,&local_7b5);
       local_7c0 = local_7c0 & 0xf7;
       uVar6 = local_7c0 - 2;
       if (0xc < uVar6) {

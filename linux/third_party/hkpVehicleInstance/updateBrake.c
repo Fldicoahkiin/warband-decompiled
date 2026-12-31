@@ -3,7 +3,7 @@
 /* hkpVehicleInstance::updateBrake(float, hkpVehicleDriverInput::FilteredDriverInputOutput const&,
    hkpVehicleBrake::WheelBreakingOutput&) */
 
-void __thiscall
+long __thiscall
 hkpVehicleInstance::updateBrake
           (hkpVehicleInstance *this,float param_1,FilteredDriverInputOutput *param_2,
           WheelBreakingOutput *param_3)
@@ -57,6 +57,6 @@ hkpVehicleInstance::updateBrake
     } while (iVar1 + 1 < *(int *)(param_3 + 0x98));
   }
   *(undefined4 *)(this + 0xc0) = *(undefined4 *)(param_3 + 0xc0);
-  return;
+  return lVar3;
 }
 

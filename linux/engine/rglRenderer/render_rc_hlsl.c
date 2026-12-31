@@ -424,8 +424,12 @@ LAB_00e2add9:
           }
           DAT_04490790 = (float)*(int *)(*(long *)(*(long *)(param_1 + 0x250) + 0x30) + 0xc0);
           DAT_04490750 = 1.0 / DAT_04490790;
-          rglCamera::get_projection_matrix();
-          rglCamera::get_view_matrix();
+          rglCamera::get_projection_matrix
+                    ((rglMatrix_frame *)&local_2c8,(rglCamera *)(*(long *)(param_1 + 0x250) + 0x38))
+          ;
+          rglCamera::get_view_matrix
+                    ((rglMatrix_frame *)&local_288,(rglCamera *)(*(long *)(param_1 + 0x250) + 0x38))
+          ;
           local_248 = 0.5;
           fStack_244 = 0.0;
           local_240 = 0;
@@ -438,8 +442,10 @@ LAB_00e2add9:
           local_218 = 0.5;
           fStack_214 = 0.5;
           local_210 = 0x3f80000000000000;
-          rglMatrix_frame::operator*((rglMatrix_frame *)&local_1c8,(rglMatrix_frame *)&local_288);
-          rglMatrix_frame::operator*((rglMatrix_frame *)&local_208,(rglMatrix_frame *)&local_1c8);
+          rglMatrix_frame::operator*
+                    (&local_1c8,(rglMatrix_frame *)&local_288,(rglMatrix_frame *)&local_2c8);
+          rglMatrix_frame::operator*
+                    (&local_208,(rglMatrix_frame *)&local_1c8,(rglMatrix_frame *)&local_248);
           if (DAT_04490958 == (undefined8 *)0x0) {
             DAT_04490958 = operator_new__(0x100);
           }
@@ -456,7 +462,8 @@ LAB_00e2add9:
       }
       if (*(long *)(param_1 + 0x68) != 0) {
         rglMatrix_frame::operator*
-                  ((rglMatrix_frame *)&local_1c8,(rglMatrix_frame *)(param_1 + 0x2e0));
+                  (&local_1c8,(rglMatrix_frame *)(param_1 + 0x2e0),
+                   (rglMatrix_frame *)(param_1 + 0x2a0));
         if (DAT_04490998 == (undefined8 *)0x0) {
           DAT_04490998 = operator_new__(0x100);
         }
@@ -490,7 +497,7 @@ LAB_00e29036:
   }
   bVar10 = false;
 LAB_00e29097:
-  rglCamera::get_projection_matrix();
+  rglCamera::get_projection_matrix((rglMatrix_frame *)&local_308,(rglCamera *)(param_1 + 0xb8));
   fVar28 = *(float *)(param_1 + 0x1a0);
   fVar27 = 0.0 - *(float *)(param_1 + 0x1b4);
   fVar29 = *(float *)(param_1 + 0x1a4);
@@ -540,7 +547,8 @@ LAB_00e29097:
   local_1b8 = local_2b8;
   local_1a8 = local_2a8;
   local_198 = local_298;
-  rglMatrix_frame::operator*((rglMatrix_frame *)&local_288,(rglMatrix_frame *)&local_2c8);
+  rglMatrix_frame::operator*(&local_288,(rglMatrix_frame *)&local_2c8,(rglMatrix_frame *)&local_308)
+  ;
   uVar5 = *(undefined8 *)(param_1 + 0x1b0);
   uVar15 = *(uint *)(param_1 + 0x1b8);
   fVar29 = *(float *)(param_1 + 0x1fc) * (float)rgl_selected_postfx_params._192_4_;

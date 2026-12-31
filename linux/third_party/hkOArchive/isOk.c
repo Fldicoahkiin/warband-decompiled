@@ -2,10 +2,12 @@
 
 /* hkOArchive::isOk() const */
 
-void __thiscall hkOArchive::isOk(hkOArchive *this)
+undefined1 __thiscall hkOArchive::isOk(hkOArchive *this)
 
 {
-  (**(code **)(**(long **)(this + 0x10) + 0x28))();
-  return;
+  undefined1 uVar1;
+  
+  uVar1 = (**(code **)(**(long **)(this + 0x10) + 0x28))();
+  return uVar1;
 }
 

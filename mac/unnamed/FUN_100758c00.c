@@ -54,7 +54,7 @@ void FUN_100758c00(undefined4 param_1,long param_2,long *param_3,long param_4,un
   ;
   fStack_7c = (*(float *)((long)param_5 + 0xc) - *(float *)(param_4 + 0x3c)) +
               (fStack_9c + fStack_8c) * 0.5;
-  FUN_10075a5c0(param_2 + 0x60,&local_a8,&local_88,&local_a8);
+  FUN_10075a5c0(1.0,(DefaultTreeStorage6 *)(param_2 + 0x60),&local_a8,&local_88,&local_a8);
   puVar1 = *(undefined8 **)((long)pvVar3 + 8);
   if (puVar1 < *(undefined8 **)((long)pvVar3 + 0x18)) {
     *puVar1 = "Et";

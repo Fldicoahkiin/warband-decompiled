@@ -2,10 +2,12 @@
 
 /* hkString::atoi(char const*, int) */
 
-void hkString::atoi(char *param_1,int param_2)
+undefined4 hkString::atoi(char *param_1,int param_2)
 
 {
-  strtoul(param_1,(char **)0x0,param_2);
-  return;
+  ulong uVar1;
+  
+  uVar1 = strtoul(param_1,(char **)0x0,param_2);
+  return (int)uVar1;
 }
 

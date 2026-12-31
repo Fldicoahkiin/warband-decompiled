@@ -253,7 +253,7 @@ LAB_100856d44:
                 }
                 uVar25 = ~uVar25;
                 do {
-                  uVar11 = FUN_1007fcdf0(puVar14,puVar24);
+                  uVar11 = FUN_1007fcdf0((long)puVar14,puVar24);
                   local_28c = 0;
                   iVar8 = FUN_10080ce10(uVar15,uVar11,&local_298);
                   puVar23 = extraout_RDX_07;
@@ -395,7 +395,7 @@ LAB_100856d44:
                   }
                   uVar22 = 0;
                   do {
-                    uVar11 = FUN_1007fcdf0(puVar14,puVar24);
+                    uVar11 = FUN_1007fcdf0((long)puVar14,puVar24);
                     local_2d8 = 0;
                     local_2d0 = 0;
                     local_2cc = -0x80000000;
@@ -430,7 +430,7 @@ LAB_100856d44:
                 }
                 else {
                   do {
-                    uVar11 = FUN_1007fcdf0(puVar14,puVar24);
+                    uVar11 = FUN_1007fcdf0((long)puVar14,puVar24);
                     local_2d8 = 0;
                     local_2d0 = 0;
                     local_2cc = -0x80000000;

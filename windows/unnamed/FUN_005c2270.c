@@ -164,7 +164,7 @@ LRESULT __thiscall FUN_005c2270(int param_1,HWND param_2,UINT param_3,uint param
       DAT_00861ae8 = 0x46;
       goto LAB_005c2574;
     }
-    pFVar5 = (FILE *)FUN_004dd220("rgl_config.txt",&DAT_007c154c);
+    pFVar5 = (FILE *)FUN_004dd220();
   }
   else {
     pFVar5 = (FILE *)FUN_004dd0c0("rgl_config.txt",&DAT_007c154c);

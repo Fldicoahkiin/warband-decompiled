@@ -58,9 +58,9 @@ void __fastcall FUN_004f5ed0(int param_1)
          *(undefined4 *)(*(int *)(param_1 + 0xc81c) + 0x134);
     *(undefined4 *)(*(int *)(param_1 + 0xc818) + 0x134) =
          *(undefined4 *)(*(int *)(param_1 + 0xc81c) + 0x134);
-    FUN_0050d4b0(*(undefined4 *)(param_1 + 0xc81c));
-    FUN_0050d4b0(*(undefined4 *)(param_1 + 0xc820));
-    FUN_0050d4b0(*(undefined4 *)(param_1 + 0xc818));
+    FUN_0050d4b0(*(void **)(param_1 + 0xc824),*(undefined4 *)(param_1 + 0xc81c));
+    FUN_0050d4b0(*(void **)(param_1 + 0xc824),*(undefined4 *)(param_1 + 0xc820));
+    FUN_0050d4b0(*(void **)(param_1 + 0xc824),*(undefined4 *)(param_1 + 0xc818));
     FUN_00515b00(*(undefined4 *)(param_1 + 0xc818));
     FUN_00515050(*(undefined4 *)(param_1 + 0xc820));
     FUN_00514b70(*(undefined4 *)(param_1 + 0xc81c));
@@ -82,7 +82,7 @@ void __fastcall FUN_004f5ed0(int param_1)
     uVar3 = FUN_0043d050(auStack_90);
     *(undefined4 *)(*(int *)(param_1 + 0xc828) + 0x134) = uVar3;
     FUN_00452ed0();
-    FUN_0050d4b0(*(undefined4 *)(param_1 + 0xc828));
+    FUN_0050d4b0(*(void **)(param_1 + 0xc82c),*(undefined4 *)(param_1 + 0xc828));
     uStack_b8 = 0xc47a0000;
     uStack_b4 = 0xc47a0000;
     uStack_b0 = *(undefined4 *)(param_1 + 0xc5e4);

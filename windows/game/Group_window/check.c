@@ -13,7 +13,8 @@ void __fastcall FUN_005b80d0(int param_1)
   undefined1 auStack_444 [2];
   undefined1 auStack_442 [142];
   undefined1 auStack_3b4 [144];
-  undefined1 auStack_324 [288];
+  undefined1 auStack_324 [144];
+  undefined4 auStack_294 [36];
   undefined1 auStack_204 [516];
   
   iVar6 = 0;
@@ -46,7 +47,7 @@ void __fastcall FUN_005b80d0(int param_1)
   }
   cVar1 = (**(code **)(**(int **)(param_1 + 0x168) + 0x58))(0x10000);
   if (cVar1 != '\0') {
-    FUN_00452e40();
+    FUN_00452e40(auStack_294);
     FUN_00452e60("ui_enter_new_name");
     FUN_0045b0b0(auStack_444);
     uVar2 = FUN_00452f30();

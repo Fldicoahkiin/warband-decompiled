@@ -105,7 +105,7 @@ void __thiscall Party::tick(Party *this,float param_1)
       }
       check_update_params(this);
       if (((byte)this[0x259] & 2) == 0) {
-        local_a8 = (float)FUN_00e6b6d0(this);
+        local_a8 = FUN_00e6b6d0(this);
       }
       else {
         local_a8 = *(float *)(this + 0x284) * 15.0;
@@ -128,7 +128,7 @@ void __thiscall Party::tick(Party *this,float param_1)
             lVar8 = rglHash_vector<Party>::operator[]
                               ((rglHash_vector<Party> *)(cur_game + 0x870),*(uint *)(this + 0x304));
             if ((*(byte *)(lVar8 + 0x259) & 2) == 0) {
-              fVar13 = (float)FUN_00e6b6d0(lVar8);
+              fVar13 = FUN_00e6b6d0(lVar8);
             }
             else {
               fVar13 = *(float *)(lVar8 + 0x284) * 15.0;
@@ -142,7 +142,7 @@ void __thiscall Party::tick(Party *this,float param_1)
       }
       fStack_74 = *(float *)(this + 0x354) - *(float *)(this + 0x14c);
       local_78 = *(float *)(this + 0x350) - *(float *)(this + 0x148);
-      fVar13 = (float)rglVec2::normalize((rglVec2 *)&local_78);
+      fVar13 = rglVec2::normalize((rglVec2 *)&local_78);
       local_a8 = local_a8 * param_1;
       if ((*(int *)(this + 0x5370) == 0) && (*(int *)(this + 0x5388) == 2)) {
         fVar15 = fVar13 - *(float *)(this + 0x208) * 1.2;

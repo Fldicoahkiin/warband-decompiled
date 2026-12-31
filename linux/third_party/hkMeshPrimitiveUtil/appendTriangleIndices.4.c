@@ -10,6 +10,7 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection *param_1,hkArray *
   ushort uVar2;
   hkLifoAllocator *phVar3;
   uint uVar4;
+  void *extraout_RAX;
   uint uVar5;
   undefined4 uVar6;
   int iVar7;
@@ -37,8 +38,9 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection *param_1,hkArray *
         local_38 = *(void **)(phVar3 + 0x18);
         if ((*(int *)(phVar3 + 0x10) < (int)uVar5) ||
            (*(ulong *)(phVar3 + 0x20) < (ulong)((long)(int)uVar5 + (long)local_38))) {
-          local_38 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar5);
+          hkLifoAllocator::allocateFromNewSlab(phVar3,uVar5);
           uVar6 = *(undefined4 *)(param_1 + 8);
+          local_38 = extraout_RAX;
         }
         else {
           *(long *)(phVar3 + 0x18) = (long)(int)uVar5 + (long)local_38;

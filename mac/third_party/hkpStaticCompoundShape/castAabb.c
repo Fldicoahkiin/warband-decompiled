@@ -1,7 +1,7 @@
 // hkpStaticCompoundShape::castAabb(hkpShape const*, hkTransformf const&, hkVector4f const&, hkpAabbCastCollector&, float) const  macOS 0x10075a5c0
 
-void FUN_10075a5c0(float param_1,DefaultTreeStorage6 *param_2,float *param_3,float *param_4,
-                  undefined8 param_5)
+float FUN_10075a5c0(float param_1,DefaultTreeStorage6 *param_2,float *param_3,float *param_4,
+                   undefined8 param_5)
 
 {
   undefined *puVar1;
@@ -133,8 +133,8 @@ LAB_10075a8d6:
   }
   if (*(long *)puVar1 != local_28) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(local_5c);
+    ___stack_chk_fail();
   }
-  return;
+  return local_5c;
 }
 

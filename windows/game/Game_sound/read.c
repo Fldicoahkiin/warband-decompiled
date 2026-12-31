@@ -15,7 +15,7 @@ void __thiscall FUN_004e09f0(int param_1,int *param_2)
   piVar1 = (int *)(param_1 + 0x194);
   (**(code **)(*param_2 + 0x4c))(piVar1);
   if (0x20 < *piVar1) {
-    FUN_00455da0("more than %d samples per sound.",0x20);
+    FUN_00455da0("more than %d samples per sound.",' ');
   }
   iVar4 = 0;
   if (0 < *piVar1) {

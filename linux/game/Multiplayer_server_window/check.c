@@ -3,30 +3,29 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Multiplayer_server_window::check(float) */
 
-void Multiplayer_server_window::check(float param_1)
+void __thiscall Multiplayer_server_window::check(Multiplayer_server_window *this,float param_1)
 
 {
   int iVar1;
   long *plVar2;
   long lVar3;
-  Mission *this;
+  Mission *this_00;
   long lVar4;
   char cVar5;
   long *plVar6;
   long *plVar7;
-  long in_RDI;
   long in_FS_OFFSET;
   float fVar8;
   timespec local_48;
   long local_30;
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  Presentation_container::tick((float *)(in_RDI + 0x158));
-  fVar8 = (float)((&rgl_cur_msec)[*(int *)(in_RDI + 0x178)] - *(long *)(in_RDI + 0x180)) / 100000.0;
-  if (*(float *)(in_RDI + 0x188) <= fVar8 && fVar8 != *(float *)(in_RDI + 0x188)) {
-    plVar2 = *(long **)(in_RDI + 400);
+  Presentation_container::tick((float *)(this + 0x158));
+  fVar8 = (float)((&rgl_cur_msec)[*(int *)(this + 0x178)] - *(long *)(this + 0x180)) / 100000.0;
+  if (*(float *)(this + 0x188) <= fVar8 && fVar8 != *(float *)(this + 0x188)) {
+    plVar2 = *(long **)(this + 400);
     cur_presentation_container = 0;
-    *(undefined8 *)(in_RDI + 0x160) = *(undefined8 *)(in_RDI + 0x158);
+    *(undefined8 *)(this + 0x160) = *(undefined8 *)(this + 0x158);
     if (plVar2 != (long *)0x0) {
       if (*(code **)(*plVar2 + 0x1e0) == rglContainer_widget::clear_all) {
         plVar7 = (long *)plVar2[0x76];
@@ -49,19 +48,19 @@ void Multiplayer_server_window::check(float param_1)
     lVar4 = cur_game;
     lVar3 = *(long *)(cur_game + 0x820);
     if ((lVar3 - *(long *)(cur_game + 0x818) >> 3 == 0) || (*(int *)(lVar3 + -8) != 0xf)) {
-      if (*(int *)(in_RDI + 0x1c) == 100) {
+      if (*(int *)(this + 0x1c) == 100) {
         Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,(bool *)&local_48);
       }
       else {
-        Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(in_RDI + 0x1c));
+        Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(this + 0x1c));
       }
     }
     else {
       iVar1 = *(int *)(lVar3 + -4);
-      *(int *)(in_RDI + 8) = iVar1;
+      *(int *)(this + 8) = iVar1;
       *(long *)(lVar4 + 0x820) = lVar3 + -8;
       Presentation_container::init
-                ((Presentation_container *)(in_RDI + 0x158),*(rglPopup **)(in_RDI + 0x150),iVar1,
+                ((Presentation_container *)(this + 0x158),*(rglPopup **)(this + 0x150),iVar1,
                  (vector *)0x0);
     }
   }
@@ -89,10 +88,10 @@ void Multiplayer_server_window::check(float param_1)
     Mission::start_new_party_encounter_mission
               (cur_mission,DAT_040f30d8,DAT_040f30c8,0,cur_meta_mission._28_4_,
                (int *)cur_meta_mission,cur_meta_mission._36_4_,cur_meta_mission._312_4_);
-    this = cur_mission;
+    this_00 = cur_mission;
     *(undefined4 *)(cur_mission + 0xa6d0) = cur_meta_mission._704_4_;
     cur_meta_mission._704_4_ = cur_meta_mission._704_4_ + 1;
-    Mission::setup_battle_scene(this);
+    Mission::setup_battle_scene(this_00);
     basic_game[0x78c1] = 0;
     _DAT_020b5020 = 0x3f000000;
     _DAT_020b5024 = 0x3f266666;

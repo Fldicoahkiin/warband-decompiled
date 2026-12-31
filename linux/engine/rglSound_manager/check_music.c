@@ -18,6 +18,7 @@ void __thiscall rglSound_manager::check_music(rglSound_manager *this)
   long in_FS_OFFSET;
   float fVar11;
   float fVar12;
+  bool local_2e1;
   uint local_2e0;
   uint local_2dc;
   rglString local_2d8 [160];
@@ -103,19 +104,20 @@ LAB_00e23767:
     }
     goto LAB_00e236a0;
   }
-  if (*(bool **)(this + 0x1368) == (bool *)0x0) {
+  if (*(void **)(this + 0x1368) == (void *)0x0) {
     FMOD::Sound::getOpenState
-              (*(FMOD_OPENSTATE **)(this + 0x1358),&local_2dc,(bool *)0x0,(bool *)0x0);
+              (*(void **)(this + 0x1358),(FMOD_OPENSTATE *)&local_2dc,(uint *)0x0,(bool *)0x0,
+               (bool *)0x0);
     uVar1 = local_2dc;
     if (local_2dc == 0) {
       FMOD::System::playSound
-                (*(undefined8 *)(this + 0x1018),0xffffffff,*(undefined8 *)(this + 0x1358),0,
-                 this + 0x1368);
-      if (*(long *)(this + 0x1368) != 0) {
-        FMOD::Channel::setPriority((int)*(long *)(this + 0x1368));
+                (*(undefined8 *)(this + 0x1018),0xffffffff,*(undefined8 *)(this + 0x1358));
+      if (*(void **)(this + 0x1368) != (void *)0x0) {
+        FMOD::Channel::setPriority(*(void **)(this + 0x1368),0);
         FMOD::Channel::setCallback
-                  (*(_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr
-                     **)(this + 0x1368));
+                  (*(void **)(this + 0x1368),
+                   (_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr *
+                   )0x0);
       }
       goto LAB_00e236a0;
     }
@@ -179,14 +181,14 @@ LAB_00e23827:
   }
   else {
     local_2dc = CONCAT31(local_2dc._1_3_,1);
-    FMOD::Channel::isPlaying(*(bool **)(this + 0x1368));
+    FMOD::Channel::isPlaying(*(void **)(this + 0x1368),(bool *)&local_2dc);
     if (((-1 < *(int *)(this + 0x6c)) && (*(int *)(this + 0x6c) == *(int *)(this + 0x13d0))) &&
        (0 < *(int *)(this + 0x70))) {
       *(undefined4 *)(this + 0x6c) = 0xffffffff;
     }
-    if ((char)local_2dc == '\0') {
+    if (local_2dc._0_1_ == (FMOD_OPENSTATE)0x0) {
 LAB_00e23810:
-      FMOD::Sound::release();
+      FMOD::Sound::release(*(void **)(this + 0x1358));
       *(undefined8 *)(this + 0x1358) = 0;
       goto LAB_00e23827;
     }
@@ -216,18 +218,20 @@ LAB_00e236a0:
   }
   if (*(long *)(this + 0x1370) == 0) {
     FMOD::Sound::getOpenState
-              (*(FMOD_OPENSTATE **)(this + 0x1360),&local_2dc,(bool *)0x0,(bool *)0x0);
+              (*(void **)(this + 0x1360),(FMOD_OPENSTATE *)&local_2dc,(uint *)0x0,(bool *)0x0,
+               (bool *)0x0);
     uVar1 = local_2dc;
     if (local_2dc == 0) {
       FMOD::System::playSound
                 (*(undefined8 *)(this + 0x1018),0xffffffff,*(undefined8 *)(this + 0x1360),0,
                  this + 0x1370);
       *(long *)(this + 0x13f8) = (&rgl_cur_msec)[*(int *)(this + 0x13f0)];
-      if (*(long *)(this + 0x1370) != 0) {
-        FMOD::Channel::setPriority((int)*(long *)(this + 0x1370));
+      if (*(void **)(this + 0x1370) != (void *)0x0) {
+        FMOD::Channel::setPriority(*(void **)(this + 0x1370),0);
         FMOD::Channel::setCallback
-                  (*(_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr
-                     **)(this + 0x1370));
+                  (*(void **)(this + 0x1370),
+                   (_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr *
+                   )0x0);
       }
       goto LAB_00e237cf;
     }
@@ -287,11 +291,12 @@ LAB_00e23f43:
     }
   }
   else {
-    FMOD::Sound::getLength((uint *)*(FMOD_OPENSTATE **)(this + 0x1360),(uint)&local_2e0);
-    FMOD::Channel::getPosition(*(uint **)(this + 0x1370),(uint)&local_2dc);
-    FMOD::Channel::isPlaying(*(bool **)(this + 0x1370));
-    if (local_2dc < local_2e0) goto LAB_00e237cf;
-    FMOD::Sound::release();
+    FMOD::Sound::getLength(*(void **)(this + 0x1360),&local_2e0,1);
+    FMOD::Channel::getPosition(*(void **)(this + 0x1370),&local_2dc,1);
+    local_2e1 = true;
+    FMOD::Channel::isPlaying(*(void **)(this + 0x1370),&local_2e1);
+    if ((local_2e1 != false) && (local_2dc < local_2e0)) goto LAB_00e237cf;
+    FMOD::Sound::release(*(void **)(this + 0x1360));
     *(undefined8 *)(this + 0x1360) = 0;
   }
   this[0x13b9] = (rglSound_manager)0x0;

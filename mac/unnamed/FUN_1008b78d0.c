@@ -9,7 +9,7 @@ undefined8 * FUN_1008b78d0(undefined8 *param_1,undefined8 *param_2,undefined8 *p
   void *pvVar4;
   undefined8 *puVar5;
   undefined *puVar6;
-  undefined1 local_68 [64];
+  float local_68 [16];
   
   if (param_4 == 0) {
     pvVar4 = _pthread_getspecific(DAT_103b88b88);
@@ -41,7 +41,7 @@ undefined8 * FUN_1008b78d0(undefined8 *param_1,undefined8 *param_2,undefined8 *p
         *(undefined2 *)(puVar5 + 0x12) = 1;
         uVar1 = *param_1;
         uVar2 = *param_2;
-        FUN_100804800(local_68,param_1[2],param_2[2]);
+        FUN_100804800(local_68,(float *)param_1[2],(float *)param_2[2]);
         FUN_1007690a0(puVar5 + 3,uVar1,uVar2,local_68);
         *(undefined4 *)((long)puVar5 + 0x3c) = 0xbf800000;
         *(undefined4 *)((long)puVar5 + 0x24) = 0xbf800000;

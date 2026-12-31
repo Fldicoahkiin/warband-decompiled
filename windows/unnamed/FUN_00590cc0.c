@@ -16,7 +16,7 @@ void __fastcall FUN_00590cc0(int param_1)
     pcVar4 = SendMessageA_exref;
     SendMessageA(hWnd,0x184,0,0);
     iVar2 = DAT_008b829c;
-    local_84 = FUN_00475010();
+    local_84 = FUN_00475010((int *)(DAT_008b829c + 0xc75c));
     if (local_84 < *(int *)(iVar2 + 0xc75c)) {
       while( true ) {
         iVar2 = local_84;

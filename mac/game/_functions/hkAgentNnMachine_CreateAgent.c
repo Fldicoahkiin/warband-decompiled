@@ -19,7 +19,7 @@ byte * FUN_1008bc080(ushort *param_1,long param_2,long param_3,long param_4,long
   undefined8 local_98;
   long *local_90;
   undefined8 local_88;
-  undefined1 local_78 [64];
+  float local_78 [16];
   long local_38;
   
   local_38 = *(long *)PTR____stack_chk_guard_100c10798;
@@ -73,7 +73,7 @@ byte * FUN_1008bc080(ushort *param_1,long param_2,long param_3,long param_4,long
   local_90 = param_8;
   local_a8 = param_3;
   local_a0 = param_5;
-  FUN_100804800(local_78,*(undefined8 *)(param_3 + 0x10),*(undefined8 *)(param_5 + 0x10));
+  FUN_100804800(local_78,*(float **)(param_3 + 0x10),*(float **)(param_5 + 0x10));
   bVar1 = *(byte *)((long)*(char *)(param_4 + 0x2a) + 0x26b0 +
                    (long)*(char *)(param_2 + 0x2a) * 10 + *param_8);
   pbVar10[0x10] = bVar1;

@@ -1,6 +1,6 @@
 // MyAgentPointCollector::addCdPoint(hkpCdPoint const&)  Windows 0x4a4c60
 
-void __thiscall FUN_004a4c60(int param_1,int param_2)
+void __thiscall FUN_004a4c60(int param_1,undefined4 *param_2)
 
 {
   int *piVar1;
@@ -26,7 +26,7 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
   float local_18;
   undefined4 local_14;
   
-  piVar1 = *(int **)(param_2 + 0x24);
+  piVar1 = (int *)param_2[9];
   piVar3 = piVar1;
   for (piVar9 = (int *)piVar1[3]; piVar9 != (int *)0x0; piVar9 = (int *)piVar9[3]) {
     piVar3 = piVar9;
@@ -41,7 +41,7 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
     if (((*(int *)(*(int *)(param_1 + 0x1a4) + 0x28) == 0) && (piVar3 != (int *)0x0)) &&
        ((piVar3[2] & 0x80000U) != 0)) {
       bVar8 = true;
-      if ((0.2 <= *(float *)(param_2 + 0x18)) && (*(float *)(param_2 + 0x18) < 0.8)) {
+      if ((0.2 <= (float)param_2[6]) && ((float)param_2[6] < 0.8)) {
         return;
       }
     }
@@ -57,10 +57,10 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
     iVar4 = *piVar1;
     local_2c = pfVar10[1] - *(float *)(iVar2 + 0x44);
     local_28 = pfVar10[2] - *(float *)(iVar2 + 0x48);
-    local_20 = *(float *)(param_2 + 0x10);
-    local_1c = *(float *)(param_2 + 0x14);
-    local_18 = *(float *)(param_2 + 0x18);
-    local_14 = *(undefined4 *)(param_2 + 0x1c);
+    local_20 = (float)param_2[4];
+    local_1c = (float)param_2[5];
+    local_18 = (float)param_2[6];
+    local_14 = param_2[7];
     if (*(int *)(iVar4 + 0xc) == 3) {
       iVar2 = *(int *)(param_1 + 0x1a4);
       if (((-0.1 <= (float)((float10)CONCAT44(((&DAT_008b84cc)[*(int *)(iVar2 + 0x6068) * 2] -
@@ -71,8 +71,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
                                               (&DAT_008b84c8)[*(int *)(iVar2 + 0x6068) * 2] -
                                               *(uint *)(iVar2 + 0x6070)) / (float10)100000.0)) ||
           ((ABS(local_30) <= 0.05 && (ABS(local_2c) <= 0.05)))) ||
-         (((*(float *)(param_2 + 0x18) <= 0.45 || (0.75 <= local_28)) &&
-          ((((*(char *)(param_1 + 0x1a1) != '\0' || (*(float *)(param_2 + 0x18) <= 0.22)) ||
+         ((((float)param_2[6] <= 0.45 || (0.75 <= local_28)) &&
+          ((((*(char *)(param_1 + 0x1a1) != '\0' || ((float)param_2[6] <= 0.22)) ||
             (0.75 <= local_28)) || (local_28 <= 0.5)))))) {
         local_30 = *(float *)(iVar4 + 0x20) - *(float *)(iVar4 + 0x40);
         local_2c = *(float *)(iVar4 + 0x24) - *(float *)(iVar4 + 0x44);
@@ -92,8 +92,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
           fStack_38 = fStack_38 * fStack_34;
           fStack_34 = fStack_34 * 0.0;
           FUN_00646270(piVar1[2],&local_40);
-          if (0.0 <= local_1c * *(float *)(param_2 + 0x14) + *(float *)(param_2 + 0x10) * local_20 +
-                     local_18 * *(float *)(param_2 + 0x18)) {
+          if (0.0 <= local_1c * (float)param_2[5] + (float)param_2[4] * local_20 +
+                     local_18 * (float)param_2[6]) {
             if ((!bVar8) || (local_18 < 0.1)) {
               FUN_0066f280(param_2);
               return;
@@ -107,9 +107,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
       }
     }
     else if ((*(int *)(iVar4 + 0xc) != 10) &&
-            (0.0 <= *(float *)(param_2 + 0x18) * local_18 +
-                    local_1c * *(float *)(param_2 + 0x14) + *(float *)(param_2 + 0x10) * local_20))
-    {
+            (0.0 <= (float)param_2[6] * local_18 +
+                    local_1c * (float)param_2[5] + (float)param_2[4] * local_20)) {
       FUN_0066f280(param_2);
       return;
     }
@@ -120,8 +119,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
     local_18 = 0.0;
     local_14 = 0;
     FUN_00646270(piVar1[2],&local_20);
-    if (0.5 <= *(float *)(param_2 + 0x18) * local_28 +
-               *(float *)(param_2 + 0x10) * local_30 + *(float *)(param_2 + 0x14) * local_2c) {
+    if (0.5 <= (float)param_2[6] * local_28 +
+               (float)param_2[4] * local_30 + (float)param_2[5] * local_2c) {
       FUN_0066f280(param_2);
       return;
     }
@@ -132,8 +131,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
     local_18 = 0.0;
     local_14 = 0;
     FUN_00646270(piVar1[2],&local_20);
-    if (0.5 <= *(float *)(param_2 + 0x18) * local_28 +
-               *(float *)(param_2 + 0x10) * local_30 + *(float *)(param_2 + 0x14) * local_2c) {
+    if (0.5 <= (float)param_2[6] * local_28 +
+               (float)param_2[4] * local_30 + (float)param_2[5] * local_2c) {
       FUN_0066f280(param_2);
       return;
     }
@@ -144,8 +143,8 @@ void __thiscall FUN_004a4c60(int param_1,int param_2)
     local_18 = 0.0;
     local_14 = 0;
     FUN_00646270(piVar1[2],&local_20);
-    if (0.5 <= *(float *)(param_2 + 0x18) * local_28 +
-               *(float *)(param_2 + 0x10) * local_30 + *(float *)(param_2 + 0x14) * local_2c) {
+    if (0.5 <= (float)param_2[6] * local_28 +
+               (float)param_2[4] * local_30 + (float)param_2[5] * local_2c) {
       FUN_0066f280(param_2);
       return;
     }

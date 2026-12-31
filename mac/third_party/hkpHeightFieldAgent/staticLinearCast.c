@@ -94,7 +94,7 @@ void FUN_1008923e0(undefined8 *param_1,undefined8 *param_2,long param_3,undefine
   }
   plVar15 = (long *)*param_1;
   plVar16 = (long *)*param_2;
-  FUN_100804800(&local_118,param_2[2],param_1[2]);
+  FUN_100804800(&local_118,(float *)param_2[2],(float *)param_1[2]);
   iVar19 = (**(code **)(*plVar15 + 0x68))(plVar15);
   pvVar20 = _pthread_getspecific(DAT_103b88b88);
   uVar23 = iVar19 * 0x10 + 0x7fU & 0xffffff80;

@@ -1,6 +1,6 @@
 // Basic_game::process_text(rglString const&, bool const&)  Windows 0x4de1b0
 
-undefined4 FUN_004de1b0(undefined4 param_1,int param_2,char *param_3)
+undefined4 * FUN_004de1b0(undefined4 *param_1,int param_2,char *param_3)
 
 {
   bool bVar1;
@@ -10,13 +10,13 @@ undefined4 FUN_004de1b0(undefined4 param_1,int param_2,char *param_3)
   int iVar5;
   int iVar6;
   undefined1 local_1b5 [5];
-  undefined1 local_1b0 [144];
+  undefined4 local_1b0 [36];
   undefined1 local_120 [144];
   undefined1 local_90 [144];
   
   iVar6 = 0;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1);
+  FUN_00452e40(local_1b0);
   if (0 < *(int *)(param_2 + 0xc)) {
     do {
       pcVar2 = (char *)FUN_00452f80(iVar6);

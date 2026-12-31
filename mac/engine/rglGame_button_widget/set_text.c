@@ -37,7 +37,7 @@ void FUN_10095b9b8(long *param_1,undefined8 param_2)
   local_2c = local_24 * -0.3 + local_28 * 0.5;
   local_30 = 0.0;
   (**(code **)(*param_1 + 0x108))(param_1,&local_30);
-  FUN_100a1a416(param_1,param_2);
+  FUN_100a1a416(param_1);
   return;
 }
 

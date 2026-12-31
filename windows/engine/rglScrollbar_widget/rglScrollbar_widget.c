@@ -5,12 +5,12 @@ undefined4 * __fastcall FUN_0045a140(undefined4 *param_1)
 {
   FUN_004593b0();
   *param_1 = rglScrollbar_widget::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0xb5);
+  FUN_00452e40(param_1 + 0xd9);
+  FUN_00452e40(param_1 + 0xfd);
+  FUN_00452e40(param_1 + 0x121);
+  FUN_00452e40(param_1 + 0x145);
+  FUN_00452e40(param_1 + 0x169);
   param_1[0xb4] = 0;
   param_1[0x18d] = 0;
   param_1[0x18e] = 0x3dcccccd;

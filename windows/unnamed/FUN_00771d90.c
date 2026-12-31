@@ -1,6 +1,6 @@
 // FUN_00771d90  Windows 0x771d90
 
-void __fastcall FUN_00771d90(float *param_1,float *param_2,float *param_3,float param_4)
+float * __fastcall FUN_00771d90(float *param_1,float *param_2,float *param_3,float param_4)
 
 {
   float fVar1;
@@ -55,6 +55,6 @@ void __fastcall FUN_00771d90(float *param_1,float *param_2,float *param_3,float 
   unaff_ESI[3] = fVar3 + fVar15 * (fVar17 * 0.0 + fVar16 * 0.0 + fVar13 * 0.0 + 0.0);
   fVar19 = (float10)FUN_00623ff0();
   unaff_ESI[3] = (float)fVar19 + param_4;
-  return;
+  return unaff_ESI;
 }
 

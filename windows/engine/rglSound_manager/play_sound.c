@@ -1,21 +1,23 @@
 // rglSound_manager::play_sound(rglString const&, rglSound_properties const&)  Windows 0x450df0
 
-void __thiscall FUN_00450df0(int param_1,undefined1 param_2,undefined4 *param_3)
+void __thiscall FUN_00450df0(int param_1,Sound *param_2,undefined4 *param_3)
 
 {
   int *piVar1;
-  uint uVar2;
+  char *pcVar2;
   int iVar3;
   float unaff_EBX;
   int iVar4;
-  int unaff_EBP;
+  float unaff_EBP;
   undefined4 *puVar5;
   undefined4 *puVar6;
-  float *unaff_retaddr;
-  FMOD_CREATESOUNDEXINFO *pFVar7;
-  Sound **ppSVar8;
+  void *unaff_retaddr;
+  uint uVar7;
+  FMOD_CREATESOUNDEXINFO *pFVar8;
+  Sound **ppSVar9;
   float local_10;
-  float local_c [2];
+  float local_c;
+  int local_8;
   undefined4 *local_4;
   
   FUN_0046b610(1);
@@ -31,13 +33,16 @@ void __thiscall FUN_00450df0(int param_1,undefined1 param_2,undefined4 *param_3)
           puVar5 = puVar5 + 1;
           puVar6 = puVar6 + 1;
         }
-        ppSVar8 = (Sound **)0x0;
-        pFVar7 = (FMOD_CREATESOUNDEXINFO *)0x10080;
-        uVar2 = FUN_00452f30(0x10080,0,&param_2);
-        FMOD::System::createStream(*(char **)(param_1 + 0xe58),uVar2,pFVar7,ppSVar8);
-        *(float **)(param_1 + 0xe6c + iVar4 * 4) = unaff_retaddr;
-        FMOD::Sound::getDefaults(unaff_retaddr,local_c,&local_10,(int *)(local_c + -2));
-        FMOD::Sound::setDefaults((float)local_4,local_10,unaff_EBX,unaff_EBP);
+        ppSVar9 = &param_2;
+        pFVar8 = (FMOD_CREATESOUNDEXINFO *)0x0;
+        uVar7 = 0x10080;
+        pcVar2 = (char *)FUN_00452f30();
+        FMOD::System::createStream(*(void **)(param_1 + 0xe58),pcVar2,uVar7,pFVar8,ppSVar9);
+        *(void **)(param_1 + 0xe6c + iVar4 * 4) = unaff_retaddr;
+        FMOD::Sound::getDefaults
+                  (unaff_retaddr,&local_c,&local_10,(float *)((int)register0x00000010 + -0x14),
+                   &local_8);
+        FMOD::Sound::setDefaults(local_4,local_10,unaff_EBX,unaff_EBP,0xff);
         if ((undefined4 *)*local_4 != (undefined4 *)0x0) {
           *(undefined4 *)*local_4 = 0xffffffff;
         }

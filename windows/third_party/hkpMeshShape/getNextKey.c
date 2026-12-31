@@ -29,7 +29,8 @@ uint __thiscall FUN_006714f0(int *param_1,uint param_2)
     }
     uVar4 = uVar3 << (0x20U - (char)param_1[8] & 0x1f) | local_21c;
     iVar1 = (**(code **)(*param_1 + 0x14))(uVar4,local_210);
-    pcVar2 = (char *)FUN_00683e60(&uStack_215,iVar1 + 0x20,iVar1 + 0x30,iVar1 + 0x40,_DAT_00867490);
+    pcVar2 = (char *)FUN_00683e60(&uStack_215,(float *)(iVar1 + 0x20),(float *)(iVar1 + 0x30),
+                                  (float *)(iVar1 + 0x40),_DAT_00867490);
   } while (*pcVar2 != '\0');
   return uVar4;
 }

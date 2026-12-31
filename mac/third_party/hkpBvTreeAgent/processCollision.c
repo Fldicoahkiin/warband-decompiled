@@ -22,7 +22,7 @@ void FUN_1008a8b90(long param_1,long param_2,undefined8 *param_3,long param_4,lo
   float fStack_4c4;
   float fStack_4c0;
   float fStack_4bc;
-  undefined1 local_4b8 [64];
+  float local_4b8 [16];
   undefined8 local_478 [3];
   undefined8 local_460;
   undefined8 *local_458;
@@ -46,7 +46,7 @@ void FUN_1008a8b90(long param_1,long param_2,undefined8 *param_3,long param_4,lo
   local_248 = local_238;
   local_240 = 0;
   local_23c = -0x7fffff80;
-  FUN_100804800(local_4b8,param_3[2],*(undefined8 *)(param_2 + 0x10));
+  FUN_100804800(local_4b8,(float *)param_3[2],*(float **)(param_2 + 0x10));
   lVar7 = *(long *)(param_2 + 0x10);
   lVar2 = param_3[2];
   fVar11 = *(float *)(lVar7 + 0x5c) * *(float *)(param_4 + 0x68);

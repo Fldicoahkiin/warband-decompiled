@@ -12,7 +12,7 @@ void FUN_1008ac600(long param_1,long param_2,long param_3,undefined8 param_4,und
   undefined8 local_a8;
   undefined8 local_a0;
   undefined8 local_98;
-  undefined1 local_88 [96];
+  float local_88 [24];
   long local_28;
   
   puVar1 = PTR____stack_chk_guard_100c10798;
@@ -22,7 +22,7 @@ void FUN_1008ac600(long param_1,long param_2,long param_3,undefined8 param_4,und
   local_b8 = param_2;
   local_b0 = param_3;
   local_a0 = param_4;
-  FUN_100804800(local_88,*(undefined8 *)(param_2 + 0x10),*(undefined8 *)(param_3 + 0x10));
+  FUN_100804800(local_88,*(float **)(param_2 + 0x10),*(float **)(param_3 + 0x10));
   FUN_100748740(&local_b8,local_c0,local_d0,param_1 + 0x18,param_1 + 0x40,param_1 + 0x30,param_5,
                 param_6);
   if (*(long *)puVar1 != local_28) {

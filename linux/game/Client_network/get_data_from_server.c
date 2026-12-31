@@ -3,8 +3,10 @@
 /* Client_network::get_data_from_server(Network_buffer&, rglStable_vector<Agent>&, Network_player*)
     */
 
-void Client_network::get_data_from_server
-               (Network_buffer *param_1,rglStable_vector *param_2,Network_player *param_3)
+void __thiscall
+Client_network::get_data_from_server
+          (Client_network *this,Network_buffer *param_1,rglStable_vector *param_2,
+          Network_player *param_3)
 
 {
   uint *puVar1;
@@ -17,7 +19,6 @@ void Client_network::get_data_from_server
   sbyte sVar8;
   byte bVar9;
   byte bVar10;
-  long in_RCX;
   uint uVar11;
   uint uVar12;
   int iVar13;
@@ -40,25 +41,25 @@ void Client_network::get_data_from_server
   undefined4 in_XMM1_Db;
   uint local_54;
   int local_50;
-  float local_4c;
+  int local_4c;
   float local_48;
-  int local_44;
+  float local_44;
   long local_40;
   
   uVar19 = 0;
-  local_44 = *(int *)param_3 * basic_game._33436_4_;
+  local_44 = (float)(*(int *)param_2 * basic_game._33436_4_);
   local_48 = 0.0;
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   fVar24 = (float)DAT_040ff1b0 / 100000.0;
   Network_manager::ensure_client_table_size
-            ((Network_manager *)&network_manager,(int *)&local_48,&local_44);
-  uVar11 = *(uint *)(param_2 + 0x5fc);
+            ((Network_manager *)&network_manager,(int *)&local_48,(int *)&local_44);
+  uVar11 = *(uint *)(param_1 + 0x5fc);
   bVar10 = 0;
   iVar20 = uVar11 + 4;
   do {
-    if (*(int *)(param_2 + 0x5f8) <= iVar20) break;
+    if (*(int *)(param_1 + 0x5f8) <= iVar20) break;
     iVar14 = (int)uVar11 >> 5;
-    lVar18 = *(long *)(param_2 + 0x5f0);
+    lVar18 = *(long *)(param_1 + 0x5f0);
     uVar12 = 0x20 - (uVar11 & 0x1f);
     sVar8 = (sbyte)(uVar11 & 0x1f);
     if ((int)uVar12 < 5) {
@@ -74,7 +75,7 @@ void Client_network::get_data_from_server
     else {
       uVar5 = (basic_game._32324_4_ << sVar8 & *(uint *)(lVar18 + (long)iVar14 * 4)) >> sVar8;
     }
-    *(int *)(param_2 + 0x5fc) = iVar20;
+    *(int *)(param_1 + 0x5fc) = iVar20;
     iVar14 = iVar20 >> 5;
     uVar19 = uVar19 | uVar5 << (bVar10 & 0x1f);
     bVar9 = (byte)iVar20 & 0x1f;
@@ -83,7 +84,7 @@ void Client_network::get_data_from_server
     bVar10 = bVar10 + 4;
     uVar5 = basic_game._32312_4_ << bVar9;
     uVar12 = *(uint *)(lVar18 + (long)iVar14 * 4);
-    *(uint *)(param_2 + 0x5fc) = uVar11;
+    *(uint *)(param_1 + 0x5fc) = uVar11;
   } while ((uVar5 & uVar12) >> bVar9 == 1);
   iVar20 = -1;
   lVar18 = DAT_040f3150;
@@ -94,9 +95,9 @@ joined_r0x00fd3f07:
     local_48 = 0.0;
     local_54 = iVar20 / (int)basic_game._33436_4_;
     local_50 = iVar20 % (int)basic_game._33436_4_;
-    local_44 = iVar20 + 1;
+    local_44 = (float)(iVar20 + 1);
     Network_manager::ensure_client_table_size
-              ((Network_manager *)&network_manager,(int *)&local_48,&local_44);
+              ((Network_manager *)&network_manager,(int *)&local_48,(int *)&local_44);
     puVar1 = (uint *)(DAT_040f3150 + (long)iVar20 * 0x34);
     if (puVar1[0xb] < DAT_031272d8) {
       puVar1[0xb] = DAT_031272d8;
@@ -104,58 +105,58 @@ joined_r0x00fd3f07:
     }
     switch(local_50) {
     case 0:
-      local_44 = 0x3c23d70a;
+      local_44 = 0.01;
       local_48 = -0.2;
-      local_4c = 1.54143e-44;
-      Network_buffer::read_position((int *)param_2,(int *)&local_54,&local_4c,&local_48);
-      uVar12 = *(uint *)(param_2 + 0x5fc);
+      local_4c = 0xb;
+      Network_buffer::read_position(param_1,(int *)&local_54,&local_4c,&local_48,&local_44);
+      uVar12 = *(uint *)(param_1 + 0x5fc);
       puVar1[3] = extraout_XMM0_Da;
       puVar1[4] = extraout_XMM0_Db;
       *(ulong *)(puVar1 + 5) = CONCAT44(in_XMM1_Db,in_XMM1_Da);
       break;
     case 1:
     case 6:
-      local_4c = 1.4013e-44;
+      local_4c = 10;
       local_48 = 0.0;
-      uVar12 = *(uint *)(param_2 + 0x5fc);
+      uVar12 = *(uint *)(param_1 + 0x5fc);
       fVar25 = 0.0;
-      if (*(int *)(param_2 + 0x5f8) < (int)(uVar12 + 10)) goto LAB_00fd419c;
-      local_44 = 0;
+      if (*(int *)(param_1 + 0x5f8) < (int)(uVar12 + 10)) goto LAB_00fd419c;
+      local_44 = 0.0;
       read_bits_from_buffer_to_uint32
-                (*(uint **)(param_2 + 0x5f0),(int *)(param_2 + 0x5fc),(uint *)&local_48,
-                 (int *)&local_4c,&local_44);
-      if (local_4c == 4.48416e-44) {
+                (*(uint **)(param_1 + 0x5f0),(int *)(param_1 + 0x5fc),(uint *)&local_48,&local_4c,
+                 (int *)&local_44);
+      if (local_4c == 0x20) {
 LAB_00fd538c:
-        uVar12 = *(uint *)(param_2 + 0x5fc);
+        uVar12 = *(uint *)(param_1 + 0x5fc);
         puVar1[1] = (uint)local_48;
       }
       else {
-        uVar12 = *(uint *)(param_2 + 0x5fc);
+        uVar12 = *(uint *)(param_1 + 0x5fc);
         puVar1[1] = (uint)((float)(uint)local_48 * 0.01 - 4.0);
       }
       break;
     case 2:
-      uVar12 = *(uint *)(param_2 + 0x5fc);
-      local_4c = 1.4013e-44;
+      uVar12 = *(uint *)(param_1 + 0x5fc);
+      local_4c = 10;
       local_48 = 0.0;
       fVar25 = 0.0;
-      if ((int)(uVar12 + 10) <= *(int *)(param_2 + 0x5f8)) {
-        local_44 = 0;
+      if ((int)(uVar12 + 10) <= *(int *)(param_1 + 0x5f8)) {
+        local_44 = 0.0;
         read_bits_from_buffer_to_uint32
-                  (*(uint **)(param_2 + 0x5f0),(int *)(param_2 + 0x5fc),(uint *)&local_48,
-                   (int *)&local_4c,&local_44);
-        if (local_4c == 4.48416e-44) goto LAB_00fd538c;
-        uVar12 = *(uint *)(param_2 + 0x5fc);
+                  (*(uint **)(param_1 + 0x5f0),(int *)(param_1 + 0x5fc),(uint *)&local_48,&local_4c,
+                   (int *)&local_44);
+        if (local_4c == 0x20) goto LAB_00fd538c;
+        uVar12 = *(uint *)(param_1 + 0x5fc);
         fVar25 = (float)(uint)local_48 * 0.05 - 5.0;
       }
       goto LAB_00fd419c;
     case 3:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
       uVar12 = uVar19 + 8;
-      if (*(int *)(param_2 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
+      if (*(int *)(param_1 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
       iVar14 = (int)uVar19 >> 5;
-      lVar18 = *(long *)(param_2 + 0x5f0);
+      lVar18 = *(long *)(param_1 + 0x5f0);
       uVar11 = 0x20 - (uVar19 & 0x1f);
       sVar8 = (sbyte)(uVar19 & 0x1f);
       if ((int)uVar11 < 9) {
@@ -176,26 +177,26 @@ LAB_00fd538c:
         uVar19 = uVar19 | basic_game._32404_4_ << 8;
       }
 LAB_00fd423f:
-      *(uint *)(param_2 + 0x5fc) = uVar12;
+      *(uint *)(param_1 + 0x5fc) = uVar12;
       *puVar1 = uVar19;
       break;
     case 4:
     case 5:
-      local_44 = -200;
+      local_44 = -NAN;
       local_48 = 1.4013e-44;
       goto LAB_00fd3fa0;
     case 7:
-      uVar12 = *(uint *)(param_2 + 0x5fc);
-      local_4c = 1.26117e-44;
+      uVar12 = *(uint *)(param_1 + 0x5fc);
+      local_4c = 9;
       local_48 = 0.0;
       fVar25 = 0.0;
-      if ((int)(uVar12 + 9) <= *(int *)(param_2 + 0x5f8)) {
-        local_44 = 0;
+      if ((int)(uVar12 + 9) <= *(int *)(param_1 + 0x5f8)) {
+        local_44 = 0.0;
         read_bits_from_buffer_to_uint32
-                  (*(uint **)(param_2 + 0x5f0),(int *)(param_2 + 0x5fc),(uint *)&local_48,
-                   (int *)&local_4c,&local_44);
-        if (local_4c == 4.48416e-44) goto LAB_00fd538c;
-        uVar12 = *(uint *)(param_2 + 0x5fc);
+                  (*(uint **)(param_1 + 0x5f0),(int *)(param_1 + 0x5fc),(uint *)&local_48,&local_4c,
+                   (int *)&local_44);
+        if (local_4c == 0x20) goto LAB_00fd538c;
+        uVar12 = *(uint *)(param_1 + 0x5fc);
         fVar25 = (float)(uint)local_48 * 0.005 - 1.01;
       }
 LAB_00fd419c:
@@ -203,12 +204,12 @@ LAB_00fd419c:
       break;
     case 8:
     case 9:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
       uVar12 = uVar19 + 3;
-      if ((int)uVar12 <= *(int *)(param_2 + 0x5f8)) {
+      if ((int)uVar12 <= *(int *)(param_1 + 0x5f8)) {
         iVar14 = (int)uVar19 >> 5;
-        lVar18 = *(long *)(param_2 + 0x5f0);
+        lVar18 = *(long *)(param_1 + 0x5f0);
         uVar11 = 0x20 - (uVar19 & 0x1f);
         sVar8 = (sbyte)(uVar19 & 0x1f);
         if ((int)uVar11 < 4) {
@@ -232,16 +233,16 @@ LAB_00fd419c:
       }
       goto LAB_00fd40df;
     case 10:
-      local_44 = -1;
+      local_44 = -NAN;
       local_48 = 2.8026e-45;
       goto LAB_00fd3fa0;
     case 0xb:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
       uVar12 = uVar19 + 2;
-      if (*(int *)(param_2 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
+      if (*(int *)(param_1 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
       iVar14 = (int)uVar19 >> 5;
-      lVar18 = *(long *)(param_2 + 0x5f0);
+      lVar18 = *(long *)(param_1 + 0x5f0);
       uVar11 = 0x20 - (uVar19 & 0x1f);
       sVar8 = (sbyte)(uVar19 & 0x1f);
       if ((int)uVar11 < 3) {
@@ -255,49 +256,49 @@ LAB_00fd419c:
       else {
         uVar19 = (basic_game._32316_4_ << sVar8 & *(uint *)(lVar18 + (long)iVar14 * 4)) >> sVar8;
       }
-      *(uint *)(param_2 + 0x5fc) = uVar12;
+      *(uint *)(param_1 + 0x5fc) = uVar12;
       *puVar1 = uVar19 - 1;
       break;
     case 0xc:
-      local_44 = -2;
+      local_44 = -NAN;
       local_48 = 4.2039e-45;
       goto LAB_00fd3fa0;
     case 0xd:
-      local_44 = -1;
+      local_44 = -NAN;
       local_48 = 1.54143e-44;
       goto LAB_00fd3fa0;
     case 0xe:
     case 0xf:
     case 0x10:
     case 0x11:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
       uVar12 = uVar19 + 0x20;
-      if (*(int *)(param_2 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
+      if (*(int *)(param_1 + 0x5f8) < (int)uVar12) goto LAB_00fd40df;
       uVar5 = 0x20 - (uVar19 & 0x1f);
       sVar8 = (sbyte)(uVar19 & 0x1f);
       uVar11 = (*(int *)(basic_game + (ulong)uVar5 * 4 + 0x7e34) << sVar8 &
-               *(uint *)(*(long *)(param_2 + 0x5f0) + (long)((int)uVar19 >> 5) * 4)) >> sVar8;
+               *(uint *)(*(long *)(param_1 + 0x5f0) + (long)((int)uVar19 >> 5) * 4)) >> sVar8;
       if (uVar5 != 0x20) {
         uVar11 = uVar11 & ~(*(uint *)(basic_game + (ulong)(0x20 - uVar5) * 4 + 0x7e34) <<
                            ((byte)uVar5 & 0x1f)) |
-                 (*(uint *)(*(long *)(param_2 + 0x5f0) + 4 + (long)((int)uVar19 >> 5) * 4) &
+                 (*(uint *)(*(long *)(param_1 + 0x5f0) + 4 + (long)((int)uVar19 >> 5) * 4) &
                  *(uint *)(basic_game + (ulong)(0x20 - uVar5) * 4 + 0x7e34)) << ((byte)uVar5 & 0x1f)
         ;
       }
-      *(uint *)(param_2 + 0x5fc) = uVar12;
+      *(uint *)(param_1 + 0x5fc) = uVar12;
       *puVar1 = uVar11;
       break;
     case 0x12:
     case 0x13:
     case 0x14:
     case 0x15:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
       uVar12 = uVar19 + 0xe;
-      if ((int)uVar12 <= *(int *)(param_2 + 0x5f8)) {
+      if ((int)uVar12 <= *(int *)(param_1 + 0x5f8)) {
         iVar14 = (int)uVar19 >> 5;
-        lVar18 = *(long *)(param_2 + 0x5f0);
+        lVar18 = *(long *)(param_1 + 0x5f0);
         uVar5 = 0x20 - (uVar19 & 0x1f);
         sVar8 = (sbyte)(uVar19 & 0x1f);
         if ((int)uVar5 < 0xf) {
@@ -315,7 +316,7 @@ LAB_00fd419c:
           uVar11 = (basic_game._32364_4_ << sVar8 & *(uint *)(lVar18 + (long)iVar14 * 4)) >> sVar8;
         }
         uVar11 = uVar11 - 1;
-        *(uint *)(param_2 + 0x5fc) = uVar12;
+        *(uint *)(param_1 + 0x5fc) = uVar12;
         uVar19 = uVar12;
       }
 LAB_00fd40df:
@@ -327,28 +328,28 @@ LAB_00fd40df:
     case 0x18:
     case 0x1a:
     case 0x1c:
-      local_44 = 0;
+      local_44 = 0.0;
       local_48 = 1.4013e-45;
       goto LAB_00fd3fa0;
     case 0x19:
-      uVar19 = *(uint *)(param_2 + 0x5fc);
+      uVar19 = *(uint *)(param_1 + 0x5fc);
       uVar11 = 0;
-      if (*(int *)(param_2 + 0x5f8) <= (int)uVar19) goto LAB_00fd40df;
+      if (*(int *)(param_1 + 0x5f8) <= (int)uVar19) goto LAB_00fd40df;
       uVar12 = uVar19 + 1;
       bVar10 = (byte)uVar19 & 0x1f;
       uVar5 = basic_game._32312_4_ << bVar10;
-      uVar11 = *(uint *)(*(long *)(param_2 + 0x5f0) + (long)((int)uVar19 >> 5) * 4);
-      *(uint *)(param_2 + 0x5fc) = uVar12;
+      uVar11 = *(uint *)(*(long *)(param_1 + 0x5f0) + (long)((int)uVar19 >> 5) * 4);
+      *(uint *)(param_1 + 0x5fc) = uVar12;
       *puVar1 = (uVar5 & uVar11) >> bVar10;
       break;
     case 0x1b:
-      local_44 = -1;
+      local_44 = -NAN;
       local_48 = 1.12104e-44;
 LAB_00fd3fa0:
-      uVar11 = Network_buffer::read_int((Network_buffer *)param_2,(int *)&local_48,&local_44);
+      uVar11 = Network_buffer::read_int(param_1,(int *)&local_48,(int *)&local_44);
       *puVar1 = uVar11;
 switchD_00fd3f87_default:
-      uVar12 = *(uint *)(param_2 + 0x5fc);
+      uVar12 = *(uint *)(param_1 + 0x5fc);
       break;
     default:
       goto switchD_00fd3f87_default;
@@ -358,8 +359,8 @@ switchD_00fd3f87_default:
     uVar19 = 0;
     do {
       lVar18 = DAT_040f3150;
-      if (*(int *)(param_2 + 0x5f8) <= iVar14) break;
-      lVar18 = *(long *)(param_2 + 0x5f0);
+      if (*(int *)(param_1 + 0x5f8) <= iVar14) break;
+      lVar18 = *(long *)(param_1 + 0x5f0);
       uVar11 = 0x20 - (uVar12 & 0x1f);
       lVar21 = (long)((int)uVar12 >> 5);
       sVar8 = (sbyte)(uVar12 & 0x1f);
@@ -377,7 +378,7 @@ switchD_00fd3f87_default:
       else {
         uVar5 = (basic_game._32324_4_ << sVar8 & *(uint *)(lVar18 + lVar21 * 4)) >> sVar8;
       }
-      *(int *)(param_2 + 0x5fc) = iVar14;
+      *(int *)(param_1 + 0x5fc) = iVar14;
       iVar15 = iVar14 >> 5;
       uVar19 = uVar19 | uVar5 << (bVar10 & 0x1f);
       bVar9 = (byte)iVar14 & 0x1f;
@@ -386,7 +387,7 @@ switchD_00fd3f87_default:
       bVar10 = bVar10 + 4;
       uVar5 = basic_game._32312_4_ << bVar9;
       uVar11 = *(uint *)(lVar18 + (long)iVar15 * 4);
-      *(uint *)(param_2 + 0x5fc) = uVar12;
+      *(uint *)(param_1 + 0x5fc) = uVar12;
       lVar18 = DAT_040f3150;
     } while ((uVar5 & uVar11) >> bVar9 == 1);
     goto joined_r0x00fd3f07;
@@ -403,9 +404,9 @@ switchD_00fd3f87_default:
         uVar6 = (long)uVar6 % (long)(int)basic_game._33436_4_;
         local_54 = (uint)uVar3;
         local_50 = (int)uVar6;
-        if ((-1 < (int)local_54) && ((int)local_54 < *(int *)(param_3 + 4))) {
+        if ((-1 < (int)local_54) && ((int)local_54 < *(int *)(param_2 + 4))) {
           pAVar16 = (Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
-                             *(long *)(*(long *)(param_3 + 0x20) + (uVar3 >> 4 & 0xfffffff) * 8));
+                             *(long *)(*(long *)(param_2 + 0x20) + (uVar3 >> 4 & 0xfffffff) * 8));
           if (*(int *)(pAVar16 + 8) != 0) {
             switch(uVar6 & 0xffffffff) {
             case 0:
@@ -414,7 +415,7 @@ switchD_00fd3f87_default:
               if (((cVar4 != '\0') &&
                   (lVar17 = DAT_040f3150 + lVar21, 3.0 < fVar24 - *(float *)(lVar17 + 0x30))) &&
                  (*(int *)(lVar17 + 0x2c) != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 *(float *)(lVar17 + 0x30) = fVar24;
                 Agent::set_position_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -429,7 +430,7 @@ switchD_00fd3f87_default:
               if (((cVar4 != '\0') &&
                   (lVar17 = DAT_040f3150 + lVar21, 2.0 < fVar24 - *(float *)(lVar17 + 0x30))) &&
                  (*(int *)(lVar17 + 0x2c) != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 *(float *)(lVar17 + 0x30) = fVar24;
                 *(undefined4 *)
                  ((ulong)(local_54 & 0xf) * 0x94c0 + *(long *)(lVar18 + (ulong)(local_54 >> 4) * 8)
@@ -443,18 +444,18 @@ switchD_00fd3f87_default:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 3.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 pAVar16 = (Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
                                    *(long *)(lVar18 + (ulong)(local_54 >> 4) * 8));
-                local_44 = 0;
-                iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+                local_44 = 0.0;
+                iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
                 if (iVar20 != *piVar22) {
-                  local_44 = 0;
-                  iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+                  local_44 = 0.0;
+                  iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
                   if (rgl_HLSL_mode != 0) {
-                    local_44 = 0;
-                    iVar14 = Agent::get_wielded_item(pAVar16,&local_44);
+                    local_44 = 0.0;
+                    iVar14 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
                     if (((-1 < iVar14) &&
                         (lVar18 = *(long *)(pAVar16 + (long)(iVar20 + 9) * 8 + 0x870), lVar18 != 0))
                        && (iVar20 = *(int *)(lVar18 + 0xc0), 0 < iVar20)) {
@@ -471,9 +472,9 @@ switchD_00fd3f87_default:
                       ;
                     }
                   }
-                  local_44 = 0;
+                  local_44 = 0.0;
 LAB_00fd42f8:
-                  Agent::set_wielded_item(pAVar16,&local_44,piVar22);
+                  Agent::set_wielded_item(pAVar16,(int *)&local_44,piVar22);
                   if (*(long *)(pAVar16 + 0xa38) != 0) {
                     Agent::update_weapons(pAVar16);
                     lVar18 = DAT_040f3150;
@@ -489,14 +490,14 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 3.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 pAVar16 = (Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
                                    *(long *)(lVar18 + (ulong)(local_54 >> 4) * 8));
-                local_44 = 1;
-                iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+                local_44 = 1.4013e-45;
+                iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
                 if (iVar20 != *piVar22) {
-                  local_44 = 1;
+                  local_44 = 1.4013e-45;
                   goto LAB_00fd42f8;
                 }
                 goto LAB_00fd56c7;
@@ -508,7 +509,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_0_item_flags_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -522,7 +523,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_1_item_flags_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -536,7 +537,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_2_item_flags_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -550,7 +551,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_3_item_flags_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -564,7 +565,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_0_id_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -578,7 +579,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_1_id_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -592,7 +593,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_2_id_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -606,7 +607,7 @@ LAB_00fd42f8:
               if (((cVar4 != '\0') &&
                   (piVar22 = (int *)(DAT_040f3150 + lVar21), 2.0 < fVar24 - (float)piVar22[0xc])) &&
                  (piVar22[0xb] != 0)) {
-                lVar18 = *(long *)(param_3 + 0x20);
+                lVar18 = *(long *)(param_2 + 0x20);
                 piVar22[0xc] = (int)fVar24;
                 Agent::set_item_3_id_client
                           ((Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -620,7 +621,7 @@ LAB_00fd42f8:
               if (cVar4 != '\0') {
                 puVar2 = (undefined4 *)(DAT_040f3150 + lVar21);
                 if ((1.0 < fVar24 - (float)puVar2[0xc]) && (puVar2[0xb] != 0)) {
-                  lVar17 = *(long *)(param_3 + 0x20);
+                  lVar17 = *(long *)(param_2 + 0x20);
                   puVar2[0xc] = fVar24;
                   *(undefined4 *)
                    ((ulong)(local_54 & 0xf) * 0x94c0 +
@@ -637,10 +638,10 @@ LAB_00fd42f8:
       uVar6 = (long)uVar6 % (long)(int)basic_game._33436_4_;
       local_54 = (uint)uVar3;
       local_50 = (int)uVar6;
-      if (((int)local_54 < 0) || (*(int *)(param_3 + 4) <= (int)local_54))
+      if (((int)local_54 < 0) || (*(int *)(param_2 + 4) <= (int)local_54))
       goto switchD_00fd4086_caseD_1;
       pAVar16 = (Agent *)((ulong)(local_54 & 0xf) * 0x94c0 +
-                         *(long *)(*(long *)(param_3 + 0x20) + (uVar3 >> 4 & 0xfffffff) * 8));
+                         *(long *)(*(long *)(param_2 + 0x20) + (uVar3 >> 4 & 0xfffffff) * 8));
       if (*(int *)(pAVar16 + 8) == 0) goto switchD_00fd4086_caseD_1;
       switch(uVar6 & 0xffffffff) {
       case 0:
@@ -675,14 +676,14 @@ LAB_00fd42f8:
         lVar18 = DAT_040f3150;
         break;
       case 8:
-        local_44 = 0;
-        iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+        local_44 = 0.0;
+        iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
         if (iVar20 != *piVar22) {
-          local_44 = 0;
-          iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+          local_44 = 0.0;
+          iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
           if (rgl_HLSL_mode != 0) {
-            local_44 = 0;
-            iVar14 = Agent::get_wielded_item(pAVar16,&local_44);
+            local_44 = 0.0;
+            iVar14 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
             if (((-1 < iVar14) &&
                 (lVar18 = *(long *)(pAVar16 + (long)(iVar20 + 9) * 8 + 0x870), lVar18 != 0)) &&
                (iVar20 = *(int *)(lVar18 + 0xc0), 0 < iVar20)) {
@@ -698,19 +699,19 @@ LAB_00fd42f8:
               } while (puVar7 != (undefined8 *)(lVar18 + 0x60 + (ulong)(iVar20 - 1) * 0x18));
             }
           }
-          local_44 = 0;
+          local_44 = 0.0;
 LAB_00fd56a5:
-          Agent::set_wielded_item(pAVar16,&local_44,piVar22);
+          Agent::set_wielded_item(pAVar16,(int *)&local_44,piVar22);
           if (*(long *)(pAVar16 + 0xa38) != 0) {
             Agent::update_weapons(pAVar16);
           }
         }
         goto LAB_00fd56c7;
       case 9:
-        local_44 = 1;
-        iVar20 = Agent::get_wielded_item(pAVar16,&local_44);
+        local_44 = 1.4013e-45;
+        iVar20 = Agent::get_wielded_item(pAVar16,(int *)&local_44);
         if (iVar20 != *piVar22) {
-          local_44 = 1;
+          local_44 = 1.4013e-45;
           goto LAB_00fd56a5;
         }
 LAB_00fd56c7:
@@ -792,17 +793,17 @@ switchD_00fd4086_caseD_1:
       lVar21 = lVar21 + 0x34;
     } while (uVar23 < (ulong)((DAT_040f3158 - lVar18 >> 2) * 0x4ec4ec4ec4ec4ec5));
   }
-  local_44 = 500;
+  local_44 = 7.00649e-43;
   local_48 = 1.4013e-45;
   bVar10 = 0;
   Network_manager::ensure_client_table_size
-            ((Network_manager *)&network_manager,(int *)&local_48,&local_44);
-  uVar11 = *(uint *)(param_2 + 0x5fc);
+            ((Network_manager *)&network_manager,(int *)&local_48,(int *)&local_44);
+  uVar11 = *(uint *)(param_1 + 0x5fc);
   uVar19 = 0;
   iVar20 = uVar11 + 4;
   do {
-    if (*(int *)(param_2 + 0x5f8) <= iVar20) break;
-    lVar18 = *(long *)(param_2 + 0x5f0);
+    if (*(int *)(param_1 + 0x5f8) <= iVar20) break;
+    lVar18 = *(long *)(param_1 + 0x5f0);
     uVar12 = 0x20 - (uVar11 & 0x1f);
     lVar21 = (long)((int)uVar11 >> 5);
     sVar8 = (sbyte)(uVar11 & 0x1f);
@@ -819,7 +820,7 @@ switchD_00fd4086_caseD_1:
     else {
       uVar5 = (basic_game._32324_4_ << sVar8 & *(uint *)(lVar18 + lVar21 * 4)) >> sVar8;
     }
-    *(int *)(param_2 + 0x5fc) = iVar20;
+    *(int *)(param_1 + 0x5fc) = iVar20;
     iVar14 = iVar20 >> 5;
     uVar19 = uVar19 | uVar5 << (bVar10 & 0x1f);
     bVar9 = (byte)iVar20 & 0x1f;
@@ -828,7 +829,7 @@ switchD_00fd4086_caseD_1:
     bVar10 = bVar10 + 4;
     uVar5 = basic_game._32312_4_ << bVar9;
     uVar12 = *(uint *)(lVar18 + (long)iVar14 * 4);
-    *(uint *)(param_2 + 0x5fc) = uVar11;
+    *(uint *)(param_1 + 0x5fc) = uVar11;
   } while ((uVar5 & uVar12) >> bVar9 == 1);
   iVar20 = -1;
   if (uVar19 == 0) {
@@ -840,9 +841,9 @@ switchD_00fd4086_caseD_1:
       local_48 = 1.4013e-45;
       local_54 = iVar20 / 2;
       local_50 = iVar20 % 2;
-      local_44 = iVar20 + 1;
+      local_44 = (float)(iVar20 + 1);
       Network_manager::ensure_client_table_size
-                ((Network_manager *)&network_manager,(int *)&local_48,&local_44);
+                ((Network_manager *)&network_manager,(int *)&local_48,(int *)&local_44);
       lVar18 = DAT_040f3168;
       piVar22 = (int *)(DAT_040f3168 + (long)iVar20 * 0x34);
       if ((uint)piVar22[0xb] < DAT_031272d8) {
@@ -850,12 +851,12 @@ switchD_00fd4086_caseD_1:
         piVar22[0xc] = (int)fVar24;
       }
       if (local_50 == 0) {
-        uVar11 = *(uint *)(param_2 + 0x5fc);
-        iVar14 = *(int *)(param_2 + 0x5f8);
+        uVar11 = *(uint *)(param_1 + 0x5fc);
+        iVar14 = *(int *)(param_1 + 0x5f8);
         uVar19 = uVar11 + 0xd;
         iVar15 = 0;
         if ((int)uVar19 <= iVar14) {
-          lVar21 = *(long *)(param_2 + 0x5f0);
+          lVar21 = *(long *)(param_1 + 0x5f0);
           lVar17 = (long)((int)uVar11 >> 5);
           uVar12 = 0x20 - (uVar11 & 0x1f);
           sVar8 = (sbyte)(uVar11 & 0x1f);
@@ -876,19 +877,19 @@ switchD_00fd4086_caseD_1:
           if (uVar11 >> 0xc != 0) {
             uVar11 = uVar11 | basic_game._32320_4_ << 0xd;
           }
-          *(uint *)(param_2 + 0x5fc) = uVar19;
+          *(uint *)(param_1 + 0x5fc) = uVar19;
           iVar15 = (int)(short)uVar11;
           uVar11 = uVar19;
         }
         *piVar22 = iVar15;
       }
       else if (local_50 == 1) {
-        uVar11 = *(uint *)(param_2 + 0x5fc);
-        iVar14 = *(int *)(param_2 + 0x5f8);
+        uVar11 = *(uint *)(param_1 + 0x5fc);
+        iVar14 = *(int *)(param_1 + 0x5f8);
         uVar19 = 0;
         uVar12 = uVar11 + 10;
         if ((int)uVar12 <= iVar14) {
-          lVar21 = *(long *)(param_2 + 0x5f0);
+          lVar21 = *(long *)(param_1 + 0x5f0);
           lVar17 = (long)((int)uVar11 >> 5);
           uVar5 = 0x20 - (uVar11 & 0x1f);
           sVar8 = (sbyte)(uVar11 & 0x1f);
@@ -906,22 +907,22 @@ switchD_00fd4086_caseD_1:
           else {
             uVar19 = (basic_game._32348_4_ << sVar8 & *(uint *)(lVar21 + lVar17 * 4)) >> sVar8;
           }
-          *(uint *)(param_2 + 0x5fc) = uVar12;
+          *(uint *)(param_1 + 0x5fc) = uVar12;
           uVar19 = uVar19 & 0xffff;
           uVar11 = uVar12;
         }
         piVar22[2] = uVar19;
       }
       else {
-        iVar14 = *(int *)(param_2 + 0x5f8);
-        uVar11 = *(uint *)(param_2 + 0x5fc);
+        iVar14 = *(int *)(param_1 + 0x5f8);
+        uVar11 = *(uint *)(param_1 + 0x5fc);
       }
       iVar15 = uVar11 + 4;
       bVar10 = 0;
       uVar19 = 0;
       do {
         if (iVar14 <= iVar15) break;
-        lVar21 = *(long *)(param_2 + 0x5f0);
+        lVar21 = *(long *)(param_1 + 0x5f0);
         uVar12 = 0x20 - (uVar11 & 0x1f);
         lVar17 = (long)((int)uVar11 >> 5);
         sVar8 = (sbyte)(uVar11 & 0x1f);
@@ -939,7 +940,7 @@ switchD_00fd4086_caseD_1:
         else {
           uVar5 = (basic_game._32324_4_ << sVar8 & *(uint *)(lVar21 + lVar17 * 4)) >> sVar8;
         }
-        *(int *)(param_2 + 0x5fc) = iVar15;
+        *(int *)(param_1 + 0x5fc) = iVar15;
         iVar13 = iVar15 >> 5;
         uVar19 = uVar19 | uVar5 << (bVar10 & 0x1f);
         bVar9 = (byte)iVar15 & 0x1f;
@@ -948,7 +949,7 @@ switchD_00fd4086_caseD_1:
         bVar10 = bVar10 + 4;
         uVar5 = basic_game._32312_4_ << bVar9;
         uVar12 = *(uint *)(lVar21 + (long)iVar13 * 4);
-        *(uint *)(param_2 + 0x5fc) = uVar11;
+        *(uint *)(param_1 + 0x5fc) = uVar11;
       } while ((uVar5 & uVar12) >> bVar9 == 1);
     } while (uVar19 != 0);
   }
@@ -965,11 +966,11 @@ LAB_00fd44bd:
         if ((uVar6 & 1) != 0) {
           uVar6 = uVar6 + 1;
           lVar21 = lVar21 + 0x34;
-          *(short *)(in_RCX + 0xf516 + lVar17) = (short)puVar2[2];
+          *(short *)(param_3 + lVar17 + 0xf516) = (short)puVar2[2];
           if (uVar23 <= uVar6) break;
           goto LAB_00fd44bd;
         }
-        *(short *)(in_RCX + 0xf510 + lVar17) = (short)*puVar2;
+        *(short *)(param_3 + lVar17 + 0xf510) = (short)*puVar2;
       }
       uVar6 = uVar6 + 1;
       lVar21 = lVar21 + 0x34;

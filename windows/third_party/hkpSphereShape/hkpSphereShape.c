@@ -1,13 +1,13 @@
 // hkpSphereShape::hkpSphereShape(float)  Windows 0x66c4e0
 
-void __thiscall FUN_0066c4e0(undefined4 *param_1,undefined4 param_2)
+void * __thiscall FUN_0066c4e0(void *this,undefined4 param_1)
 
 {
-  param_1[4] = param_2;
-  *(undefined2 *)((int)param_1 + 6) = 1;
-  param_1[2] = 0;
-  param_1[3] = 1;
-  *param_1 = hkpSphereShape::vftable;
-  return;
+  *(undefined4 *)((int)this + 0x10) = param_1;
+  *(undefined2 *)((int)this + 6) = 1;
+  *(undefined4 *)((int)this + 8) = 0;
+  *(undefined4 *)((int)this + 0xc) = 1;
+  *(undefined ***)this = hkpSphereShape::vftable;
+  return this;
 }
 

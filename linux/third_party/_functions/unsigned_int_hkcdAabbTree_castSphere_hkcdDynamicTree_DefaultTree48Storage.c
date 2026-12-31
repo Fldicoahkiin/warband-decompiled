@@ -13,6 +13,7 @@ uint hkcdAabbTree_castSphere<hkcdDynamicTree::DefaultTree48Storage>
   undefined1 auVar2 [16];
   uint uVar3;
   undefined4 uVar4;
+  void *extraout_RAX;
   undefined8 *in_FS_OFFSET;
   undefined1 in_XMM3 [16];
   undefined1 auVar5 [16];
@@ -83,7 +84,8 @@ uint hkcdAabbTree_castSphere<hkcdDynamicTree::DefaultTree48Storage>
   local_88 = *(void **)(phVar1 + 0x18);
   local_a8 = param_5;
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)local_88 + 0x100U)) {
-    local_88 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    local_88 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)local_88 + 0x100U;

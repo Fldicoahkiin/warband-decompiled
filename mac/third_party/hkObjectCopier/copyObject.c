@@ -181,7 +181,7 @@ LAB_10085a2e3:
     (**(code **)(DAT_103b87f60 + 0x28))(&DAT_103b87f60,local_50,local_44 & 0x3fffffff);
   }
   FUN_1008041a0(&local_b8);
-  cVar2 = FUN_10080a3f0(local_d8);
+  cVar2 = FUN_10080a3f0((long)local_d8);
   FUN_100809d90(local_d8);
   plVar1 = local_a8;
   local_b8 = &PTR_FUN_100dbbcc0;

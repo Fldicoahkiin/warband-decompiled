@@ -2,7 +2,7 @@
 
 /* Group_window::check(float) */
 
-void Group_window::check(float param_1)
+void __thiscall Group_window::check(Group_window *this,float param_1)
 
 {
   long lVar1;
@@ -14,7 +14,6 @@ void Group_window::check(float param_1)
   rglString *prVar7;
   rglString *prVar8;
   int iVar9;
-  Group_window *in_RDI;
   Group_window *pGVar10;
   int iVar11;
   long in_FS_OFFSET;
@@ -29,27 +28,27 @@ void Group_window::check(float param_1)
   long local_40;
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  if (*(int *)(in_RDI + 0x1c8) < 1) {
+  if (*(int *)(this + 0x1c8) < 1) {
     iVar11 = -1;
-    if (*(int *)(in_RDI + 0x1b8) == *(int *)(*(long *)(in_RDI + 0x198) + 0x2f8)) {
-      *(int *)(in_RDI + 0x1b8) = *(int *)(in_RDI + 0x1b8);
+    if (*(int *)(this + 0x1b8) == *(int *)(*(long *)(this + 0x198) + 0x2f8)) {
+      *(int *)(this + 0x1b8) = *(int *)(this + 0x1b8);
       goto LAB_00f35d01;
     }
 LAB_00f35c6b:
-    update_party_group_information_label(in_RDI);
+    update_party_group_information_label(this);
     lVar1 = cur_game;
-    iVar9 = 8 - *(int *)(*(long *)(in_RDI + 0x198) + 0x2f8);
-    if (-1 < *(int *)(in_RDI + 0x1bc)) {
-      *(int *)((long)*(int *)(in_RDI + 0x1bc) * 0x1070 + *(long *)(cur_game + 0x141a8) + 0x2ec) =
+    iVar9 = 8 - *(int *)(*(long *)(this + 0x198) + 0x2f8);
+    if (-1 < *(int *)(this + 0x1bc)) {
+      *(int *)((long)*(int *)(this + 0x1bc) * 0x1070 + *(long *)(cur_game + 0x141a8) + 0x2ec) =
            iVar9;
     }
-    *(int *)(in_RDI + 0x1c0) = iVar9;
+    *(int *)(this + 0x1c0) = iVar9;
     pcVar6 = (char *)rglString::char_p((rglString *)(lVar1 + 0x1e0 + (long)iVar9 * 0x98));
-    rglString::operator=((rglString *)(in_RDI + 0x1d0),pcVar6);
-    iVar9 = *(int *)(*(long *)(in_RDI + 0x198) + 0x2f8);
+    rglString::operator=((rglString *)(this + 0x1d0),pcVar6);
+    iVar9 = *(int *)(*(long *)(this + 0x198) + 0x2f8);
   }
   else {
-    pGVar10 = in_RDI + 0x168;
+    pGVar10 = this + 0x168;
     iVar9 = 0;
     iVar11 = -1;
     do {
@@ -70,17 +69,17 @@ LAB_00f35c6b:
       }
       iVar9 = iVar9 + 1;
       pGVar10 = pGVar10 + 8;
-    } while (iVar9 < *(int *)(in_RDI + 0x1c8));
-    iVar9 = *(int *)(in_RDI + 0x1b8);
-    if (*(int *)(*(long *)(in_RDI + 0x198) + 0x2f8) != iVar9) goto LAB_00f35c6b;
+    } while (iVar9 < *(int *)(this + 0x1c8));
+    iVar9 = *(int *)(this + 0x1b8);
+    if (*(int *)(*(long *)(this + 0x198) + 0x2f8) != iVar9) goto LAB_00f35c6b;
   }
-  *(int *)(in_RDI + 0x1b8) = iVar9;
+  *(int *)(this + 0x1b8) = iVar9;
   if (iVar11 != -1) {
-    *(int *)(in_RDI + 0x1c4) = iVar11;
+    *(int *)(this + 0x1c4) = iVar11;
     Game_screen::pop_active_window((Game_screen *)&game_screen);
   }
 LAB_00f35d01:
-  plVar3 = *(long **)(in_RDI + 0x1a8);
+  plVar3 = *(long **)(this + 0x1a8);
   if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
     uVar2 = *(uint *)(plVar3 + 0x1b);
     *(uint *)(plVar3 + 0x1b) = uVar2 & 0xfffeffff;
@@ -100,7 +99,7 @@ LAB_00f35d01:
     pcVar6 = (char *)rglString::char_p(prVar7);
     rgl_snprintf(local_248,0x200,pcVar6);
     rglString::~rglString(local_4c8);
-    iVar11 = *(int *)(in_RDI + 0x1c0);
+    iVar11 = *(int *)(this + 0x1c0);
     lVar1 = cur_game + 0x1e0;
                     /* try { // try from 00f35dd9 to 00f35ddd has its CatchHandler @ 00f3600f */
     rglString::rglString(local_388,"ui_cancel");
@@ -128,7 +127,7 @@ LAB_00f35d01:
     *(undefined8 *)(lVar4 + 0x1d0) = 0;
     *(undefined4 **)(lVar4 + 0x1b0) = &local_56c;
     *(undefined8 *)(lVar4 + 0x308) = 0;
-    rglString::operator=((rglString *)(lVar4 + 0x1d8),(rglString *)(in_RDI + 0x1d0));
+    rglString::operator=((rglString *)(lVar4 + 0x1d8),(rglString *)(this + 0x1d0));
     *(undefined4 *)(lVar4 + 8) = 3;
     rglString::~rglString(local_2e8);
     rglString::~rglString(local_428);
@@ -137,7 +136,7 @@ LAB_00f35d01:
     Game_screen::set_active_window((Game_screen *)&game_screen,0);
     rglString::~rglString(local_568);
   }
-  plVar3 = *(long **)(in_RDI + 0x1b0);
+  plVar3 = *(long **)(this + 0x1b0);
   if (*(code **)(*plVar3 + 0xb8) == rglWidget_base::get_event) {
     uVar2 = *(uint *)(plVar3 + 0x1b);
     *(uint *)(plVar3 + 0x1b) = uVar2 & 0xfffeffff;

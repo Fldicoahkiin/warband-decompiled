@@ -1,7 +1,7 @@
 // rglWidget_base::set_mesh_as_frame(rglWidget_mesh_kind const&, rglString const&, rglString const&, rglVec2 const&, rglVec2 const&, float const&)  macOS 0x10092b8c4
 
-void FUN_10092b8c4(long *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
-                  float *param_5,float *param_6,float *param_7)
+void FUN_10092b8c4(long *param_1,undefined4 *param_2,long param_3,long param_4,float *param_5,
+                  float *param_6,float *param_7)
 
 {
   float *pfVar1;

@@ -401,7 +401,8 @@ hkcdGskBase::handlePenetration
   local_98 = param_1;
   local_78 = param_2;
   local_70 = param_3;
-  uVar8 = hkcdConvexPenetrationUtil::calculatePenetrationDepth((GetClosestPointOutput *)&local_e8);
+  uVar8 = hkcdConvexPenetrationUtil::calculatePenetrationDepth
+                    ((hkcdConvexPenetrationUtil *)&local_e8,param_7);
   if ((int)uVar8 == 7) {
     local_19c = 0x15;
     fVar11 = (float)0xff7fffee;

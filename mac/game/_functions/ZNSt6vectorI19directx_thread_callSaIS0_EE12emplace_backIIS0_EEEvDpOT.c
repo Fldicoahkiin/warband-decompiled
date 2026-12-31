@@ -27,7 +27,7 @@ void FUN_1008e0166(long *param_1,undefined4 *param_2)
   FUN_1008e0272(local_50,uVar5,lVar4,param_1 + 2);
   puVar3 = local_40;
   *local_40 = *param_2;
-  FUN_100ab1754(local_40 + 2,param_2 + 2);
+  FUN_100ab1754(local_40 + 2,(long)(param_2 + 2));
   puVar3[0x2c] = param_2[0x2c];
   uVar2 = *(undefined8 *)(param_2 + 0x28);
   *(undefined8 *)(puVar3 + 0x2a) = *(undefined8 *)(param_2 + 0x2a);

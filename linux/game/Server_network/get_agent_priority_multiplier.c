@@ -2,7 +2,7 @@
 
 /* Server_network::get_agent_priority_multiplier(int const&, int const&) const */
 
-void __thiscall
+float __thiscall
 Server_network::get_agent_priority_multiplier(Server_network *this,int *param_1,int *param_2)
 
 {
@@ -90,8 +90,8 @@ Server_network::get_agent_priority_multiplier(Server_network *this,int *param_1,
   }
   if (lVar2 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(fVar6);
+    __stack_chk_fail();
   }
-  return;
+  return fVar6;
 }
 

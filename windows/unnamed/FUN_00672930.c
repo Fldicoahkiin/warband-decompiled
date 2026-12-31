@@ -17,8 +17,8 @@ int __fastcall FUN_00672930(int *param_1)
   iVar1 = (-(uint)(param_1[0x2a] != 0) & 0x80000000) + 0x80000000;
   iVar2 = (**(code **)(*param_1 + 0x14))(iVar1,local_210);
   if (*(int *)(iVar2 + 0xc) == 3) {
-    pcVar3 = (char *)FUN_00683e60(auStack_216 + -3,iVar2 + 0x20,iVar2 + 0x30,iVar2 + 0x40,
-                                  _DAT_00867490);
+    pcVar3 = (char *)FUN_00683e60(auStack_216 + -3,(float *)(iVar2 + 0x20),(float *)(iVar2 + 0x30),
+                                  (float *)(iVar2 + 0x40),_DAT_00867490);
     if (*pcVar3 != '\0') {
       iVar1 = (**(code **)(*param_1 + 0xc))(iVar1);
       return iVar1;

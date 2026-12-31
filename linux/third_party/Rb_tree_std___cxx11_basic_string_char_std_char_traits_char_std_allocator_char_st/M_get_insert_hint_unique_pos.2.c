@@ -26,7 +26,7 @@ _Rb_tree<std::__cxx11::string,std::pair<std::__cxx11::string_const,int>,std::_Se
   if (param_2 == (_Rb_tree_node_base *)(this + 8)) {
     if (*(long *)(this + 0x28) != 0) {
       uVar1 = *(ulong *)(this + 0x20);
-      iVar2 = std::__cxx11::string::compare((string *)(uVar1 + 0x20));
+      iVar2 = std::__cxx11::string::compare((void *)(uVar1 + 0x20),param_3);
       if (iVar2 < 0) {
         auVar7._8_8_ = 0;
         auVar7._0_8_ = uVar1;
@@ -37,13 +37,13 @@ LAB_010627cb:
     auVar7 = _M_get_insert_unique_pos(this,param_3);
     return auVar7;
   }
-  iVar2 = std::__cxx11::string::compare(param_3);
+  iVar2 = std::__cxx11::string::compare(param_3,(string *)(param_2 + 0x20));
   if (iVar2 < 0) {
     p_Var3 = *(_Rb_tree_node_base **)(this + 0x18);
     local_30 = p_Var3;
     if (p_Var3 != param_2) {
       p_Var3 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(param_2);
-      iVar2 = std::__cxx11::string::compare((string *)(p_Var3 + 0x20));
+      iVar2 = std::__cxx11::string::compare(p_Var3 + 0x20,param_3);
       if (iVar2 < 0) {
         p_Var4 = (_Rb_tree_node_base *)0x0;
         if (*(long *)(p_Var3 + 0x18) != 0) {
@@ -58,7 +58,7 @@ LAB_010627cb:
     }
   }
   else {
-    iVar2 = std::__cxx11::string::compare((string *)(param_2 + 0x20));
+    iVar2 = std::__cxx11::string::compare((string *)(param_2 + 0x20),param_3);
     p_Var3 = (_Rb_tree_node_base *)0x0;
     local_30 = param_2;
     if (iVar2 < 0) {
@@ -69,7 +69,7 @@ LAB_010627cb:
       else {
         local_30 = (_Rb_tree_node_base *)0x0;
         p_Var4 = (_Rb_tree_node_base *)std::_Rb_tree_increment(param_2);
-        iVar2 = std::__cxx11::string::compare(param_3);
+        iVar2 = std::__cxx11::string::compare(param_3,(string *)(p_Var4 + 0x20));
         if (-1 < iVar2) goto LAB_010627cb;
         if (*(long *)(param_2 + 0x18) != 0) {
           local_30 = p_Var4;

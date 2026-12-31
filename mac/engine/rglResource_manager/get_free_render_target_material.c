@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_100a5d5c0(int param_1,int param_2,int param_3,int param_4)
+undefined8 * FUN_100a5d5c0(int param_1,int param_2,int param_3,int param_4)
 
 {
   undefined8 *puVar1;
@@ -25,7 +25,7 @@ void FUN_100a5d5c0(int param_1,int param_2,int param_3,int param_4)
       lVar2 = *plVar5;
       *(undefined4 *)(lVar2 + 0xa0) = 1;
       if (lVar2 != 0) {
-        return;
+        return (undefined8 *)lVar2;
       }
       plVar3 = DAT_10384bee8;
     }
@@ -63,6 +63,6 @@ void FUN_100a5d5c0(int param_1,int param_2,int param_3,int param_4)
   puVar4 = local_38;
 LAB_100a5d790:
   *(undefined4 *)(puVar4 + 0x14) = 1;
-  return;
+  return puVar4;
 }
 

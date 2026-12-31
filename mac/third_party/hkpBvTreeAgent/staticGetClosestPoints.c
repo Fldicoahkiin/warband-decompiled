@@ -20,7 +20,7 @@ void FUN_1008a8100(long *param_1,undefined8 *param_2,long *param_3,undefined8 pa
   undefined8 local_2a8;
   undefined8 *local_2a0;
   undefined1 local_298 [32];
-  undefined1 local_278 [64];
+  float local_278 [16];
   undefined1 local_238 [512];
   long local_38;
   
@@ -35,7 +35,7 @@ void FUN_1008a8100(long *param_1,undefined8 *param_2,long *param_3,undefined8 pa
     *(int *)(puVar10 + 1) = (int)uVar4;
     *(undefined8 **)((long)pvVar7 + 8) = puVar10 + 3;
   }
-  FUN_100804800(local_278,param_2[2],param_1[2]);
+  FUN_100804800(local_278,(float *)param_2[2],(float *)param_1[2]);
   (**(code **)(*(long *)*param_1 + 0x30))((int)param_3[2],(long *)*param_1,local_278,local_298);
   pvVar7 = _pthread_getspecific(DAT_103b88b88);
   if (*(int *)((long)pvVar7 + 0x10) < 0x2000) {

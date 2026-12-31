@@ -6,7 +6,7 @@ undefined4 FUN_005fb240(int param_1)
 
 {
   char cVar1;
-  undefined *puVar2;
+  undefined4 *puVar2;
   char *pcVar3;
   undefined1 *puVar4;
   undefined4 uVar5;
@@ -36,6 +36,7 @@ undefined4 FUN_005fb240(int param_1)
   undefined4 uStack_9c;
   undefined4 uStack_98;
   undefined4 uStack_94;
+  undefined4 auStack_90 [3];
   int iStack_84;
   
   local_dc = CONCAT31(local_dc._1_3_,DAT_008613dd);
@@ -56,7 +57,7 @@ undefined4 FUN_005fb240(int param_1)
      ((local_e5 == '\0' || (DAT_02dab821 != '\0')))) {
     return 0;
   }
-  iVar7 = FUN_004326b0();
+  iVar7 = FUN_004326b0(0xa6ec00);
   if (-1 < iVar7) {
     _DAT_00a633a0 = _DAT_00a633a0 + 1;
     FUN_00586c60();
@@ -73,7 +74,7 @@ undefined4 FUN_005fb240(int param_1)
     }
     (**(code **)(*DAT_00a6ed00 + 0xac))(DAT_00a6ed00,0,0,uVar5,0,0x3f800000,0);
     cVar1 = FUN_004313c0(0);
-    if (((cVar1 != '\0') && (DAT_00861994 != 0)) && (iVar7 = FUN_004326b0(), -1 < iVar7)) {
+    if (((cVar1 != '\0') && (DAT_00861994 != 0)) && (iVar7 = FUN_004326b0(0xa6ec00), -1 < iVar7)) {
       uStack_98 = 0;
       uStack_9c = DAT_0086cd84;
       uStack_94 = 0x3f800000;
@@ -86,15 +87,15 @@ undefined4 FUN_005fb240(int param_1)
       if ((DAT_008619ac != 0) || (DAT_008619a4 != 0)) {
         if ((_DAT_02dabe60 & 1) == 0) {
           _DAT_02dabe60 = _DAT_02dabe60 | 1;
-          FUN_00452e40();
+          FUN_00452e40((undefined4 *)&DAT_02dabdd0);
           _atexit(FUN_007bd5b0);
         }
         FUN_004043f0(&DAT_02dab7e0,DAT_008613dd);
-        puVar2 = &DAT_0086170c;
+        puVar2 = (undefined4 *)&DAT_0086170c;
         if (DAT_008613dd == '\0') {
-          puVar2 = &DAT_008615d4;
+          puVar2 = (undefined4 *)&DAT_008615d4;
         }
-        FUN_00452fb0(puVar2);
+        FUN_00452fb0(&DAT_02dabdd0,puVar2);
         FUN_0046b630(local_dc);
         iVar6 = DAT_02dabddc;
         uStack_b0 = 0;
@@ -105,7 +106,7 @@ undefined4 FUN_005fb240(int param_1)
         uStack_b8 = DAT_0086cd80;
         (**(code **)(*DAT_00a6ed00 + 0xbc))(DAT_00a6ed00,&uStack_c0);
         fStack_e0 = 40.0;
-        FUN_00452e40();
+        FUN_00452e40(auStack_90);
         iVar7 = 0;
         if (0 < iVar6) {
           do {

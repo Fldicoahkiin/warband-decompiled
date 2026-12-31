@@ -2,7 +2,7 @@
 
 /* WARNING: Function: __EH_prolog3 replaced with injection: EH_prolog3 */
 
-void FUN_00623dfa(void)
+undefined4 FUN_00623dfa(void)
 
 {
   undefined1 local_54 [40];

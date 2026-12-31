@@ -1,6 +1,6 @@
 // FUN_00474980  Windows 0x474980
 
-void FUN_00474980(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+undefined4 * FUN_00474980(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -20,6 +20,6 @@ void FUN_00474980(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
       puVar5 = puVar5 + 1;
     }
   }
-  return;
+  return param_3;
 }
 

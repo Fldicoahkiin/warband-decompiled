@@ -15,6 +15,7 @@ void __thiscall Terrain_generator::set_key(Terrain_generator *this,rglString *pa
   int iVar8;
   long in_FS_OFFSET;
   int local_180;
+  int local_17c;
   rglString local_178 [20];
   int local_164;
   rglString local_d8 [152];
@@ -42,7 +43,11 @@ void __thiscall Terrain_generator::set_key(Terrain_generator *this,rglString *pa
   iVar8 = 0;
   if (iVar7 < local_180) {
     do {
-      rglString::get_substring((int *)local_d8,(int *)param_1);
+      local_17c = local_180 + -8;
+      if (local_180 + -8 < iVar7) {
+        local_17c = iVar7;
+      }
+      rglString::get_substring(local_d8,param_1,&local_17c,&local_180);
                     /* try { // try from 010062d7 to 010062db has its CatchHandler @ 010063e0 */
       rglString::operator=(local_178,local_d8);
       rglString::~rglString(local_d8);

@@ -2,12 +2,12 @@
 
 /* hkTypeManager::Type::findTerminal() */
 
-void __thiscall hkTypeManager::Type::findTerminal(Type *this)
+Type * __thiscall hkTypeManager::Type::findTerminal(Type *this)
 
 {
-  do {
+  while (*(Type **)(this + 8) != (Type *)0x0) {
     this = *(Type **)(this + 8);
-  } while (this != (Type *)0x0);
-  return;
+  }
+  return this;
 }
 

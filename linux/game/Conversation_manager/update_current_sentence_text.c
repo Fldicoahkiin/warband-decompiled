@@ -16,6 +16,7 @@ void __thiscall Conversation_manager::update_current_sentence_text(Conversation_
   rglString *prVar9;
   long lVar10;
   long in_FS_OFFSET;
+  bool local_179;
   rglString local_178 [160];
   rglString local_d8 [152];
   long local_40;
@@ -62,7 +63,8 @@ LAB_01015390:
   }
   rglString::operator=(local_178,prVar9);
 LAB_01015316:
-  Basic_game::process_text(local_d8,(bool *)basic_game);
+  local_179 = false;
+  Basic_game::process_text(local_d8,(Basic_game *)basic_game,local_178,&local_179);
                     /* try { // try from 01015346 to 0101534a has its CatchHandler @ 010153d5 */
   rglString::operator=((rglString *)(this + 0x54038),local_d8);
   rglString::~rglString(local_d8);

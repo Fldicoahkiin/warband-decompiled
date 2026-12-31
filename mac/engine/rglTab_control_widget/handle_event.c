@@ -50,7 +50,7 @@ LAB_100a1c1bc:
         if (iVar3 == 0xd) {
           pcVar1 = *(code **)(*param_1 + 0x120);
           FUN_100ab16ee(local_d0,"ui_general_op_hl");
-          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
           uVar4 = FUN_1008d7db0(uVar4);
           (*pcVar1)(param_1,0,uVar4);
           if (local_c8 != local_b8) {
@@ -61,7 +61,7 @@ LAB_100a1c1bc:
         if (iVar3 == 0xe) {
           pcVar1 = *(code **)(*param_1 + 0x120);
           FUN_100ab16ee(local_d0,"ui_video_op_hl");
-          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
           uVar4 = FUN_1008d7db0(uVar4);
           (*pcVar1)(param_1,0,uVar4);
           if (local_c8 != local_b8) {
@@ -72,7 +72,7 @@ LAB_100a1c1bc:
         if (iVar3 == 0xf) {
           pcVar1 = *(code **)(*param_1 + 0x120);
           FUN_100ab16ee(local_d0,"ui_control_hl");
-          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+          uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
           uVar4 = FUN_1008d7db0(uVar4);
           (*pcVar1)(param_1,0,uVar4);
           if (local_c8 != local_b8) {
@@ -133,7 +133,7 @@ LAB_100a1c1bc:
     if (iVar3 == 0xd) {
       pcVar1 = *(code **)(*param_1 + 0x120);
       FUN_100ab16ee(local_d0,"ui_general_op_off");
-      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
       uVar4 = FUN_1008d7db0(uVar4);
       (*pcVar1)(param_1,0,uVar4);
       if (local_c8 != local_b8) {
@@ -144,7 +144,7 @@ LAB_100a1c1bc:
     if (iVar3 == 0xe) {
       pcVar1 = *(code **)(*param_1 + 0x120);
       FUN_100ab16ee(local_d0,"ui_video_op_off");
-      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
       uVar4 = FUN_1008d7db0(uVar4);
       (*pcVar1)(param_1,0,uVar4);
       if (local_c8 != local_b8) {
@@ -155,7 +155,7 @@ LAB_100a1c1bc:
     if (iVar3 == 0xf) {
       pcVar1 = *(code **)(*param_1 + 0x120);
       FUN_100ab16ee(local_d0,"ui_control_off");
-      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,local_d0);
+      uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d0);
       uVar4 = FUN_1008d7db0(uVar4);
       (*pcVar1)(param_1,0,uVar4);
       if (local_c8 != local_b8) {

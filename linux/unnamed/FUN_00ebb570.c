@@ -48,7 +48,7 @@ void FUN_00ebb570(rglWidget_base *param_1,rglString *param_2)
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString(local_c8,"_text_color");
                     /* try { // try from 00ebb5b8 to 00ebb5bc has its CatchHandler @ 00ebc203 */
-  rglString::operator+(local_fc8,param_2);
+  rglString::operator+(local_fc8,param_2,local_c8);
   rglString::~rglString(local_c8);
                     /* try { // try from 00ebb5d4 to 00ebb623 has its CatchHandler @ 00ebc220 */
   iVar4 = rglIni_file::find_key((rglIni_file *)game_variables_ini,local_fc8);
@@ -70,7 +70,7 @@ void FUN_00ebb570(rglWidget_base *param_1,rglString *param_2)
   }
   rglString::rglString(local_f28,"_highlight_text_color");
                     /* try { // try from 00ebb637 to 00ebb63b has its CatchHandler @ 00ebc21b */
-  rglString::operator+(local_e88,param_2);
+  rglString::operator+(local_e88,param_2,local_f28);
                     /* try { // try from 00ebb649 to 00ebb64d has its CatchHandler @ 00ebc1b5 */
   rglString::operator=(local_fc8,local_e88);
   rglString::~rglString(local_e88);
@@ -94,7 +94,7 @@ void FUN_00ebb570(rglWidget_base *param_1,rglString *param_2)
   fStack_fd4 = 0.0;
   rglString::rglString(local_de8,"_position_x");
                     /* try { // try from 00ebb6e1 to 00ebb6e5 has its CatchHandler @ 00ebc1d7 */
-  rglString::operator+(local_d48,param_2);
+  rglString::operator+(local_d48,param_2,local_de8);
                     /* try { // try from 00ebb6f3 to 00ebb6f7 has its CatchHandler @ 00ebc1ec */
   rglString::operator=(local_fc8,local_d48);
   rglString::~rglString(local_d48);
@@ -117,7 +117,7 @@ void FUN_00ebb570(rglWidget_base *param_1,rglString *param_2)
   }
   rglString::rglString(local_ca8,"_position_y");
                     /* try { // try from 00ebb76a to 00ebb76e has its CatchHandler @ 00ebc1fe */
-  rglString::operator+(local_c08,param_2);
+  rglString::operator+(local_c08,param_2,local_ca8);
                     /* try { // try from 00ebb77c to 00ebb780 has its CatchHandler @ 00ebc17e */
   rglString::operator=(local_fc8,local_c08);
   rglString::~rglString(local_c08);
@@ -144,7 +144,7 @@ LAB_00ebb7c8:
   fStack_fd4 = 0.0;
   rglString::rglString(local_b68,"_size_x");
                     /* try { // try from 00ebb810 to 00ebb814 has its CatchHandler @ 00ebc23d */
-  rglString::operator+(local_ac8,param_2);
+  rglString::operator+(local_ac8,param_2,local_b68);
                     /* try { // try from 00ebb822 to 00ebb826 has its CatchHandler @ 00ebc252 */
   rglString::operator=(local_fc8,local_ac8);
   rglString::~rglString(local_ac8);
@@ -167,7 +167,7 @@ LAB_00ebb7c8:
   }
   rglString::rglString(local_a28,"_size_y");
                     /* try { // try from 00ebb899 to 00ebb89d has its CatchHandler @ 00ebc264 */
-  rglString::operator+(local_988,param_2);
+  rglString::operator+(local_988,param_2,local_a28);
                     /* try { // try from 00ebb8ab to 00ebb8af has its CatchHandler @ 00ebc279 */
   rglString::operator=(local_fc8,local_988);
   rglString::~rglString(local_988);
@@ -194,7 +194,7 @@ LAB_00ebb8f7:
   fStack_fd4 = 0.0;
   rglString::rglString(local_8e8,"_text_size_x");
                     /* try { // try from 00ebb944 to 00ebb948 has its CatchHandler @ 00ebc2c2 */
-  rglString::operator+(local_848,param_2);
+  rglString::operator+(local_848,param_2,local_8e8);
                     /* try { // try from 00ebb956 to 00ebb95a has its CatchHandler @ 00ebc28b */
   rglString::operator=(local_fc8,local_848);
   rglString::~rglString(local_848);
@@ -217,7 +217,7 @@ LAB_00ebb8f7:
   }
   rglString::rglString(local_7a8,"_text_size_y");
                     /* try { // try from 00ebb9cd to 00ebb9d1 has its CatchHandler @ 00ebc2ad */
-  rglString::operator+(local_708,param_2);
+  rglString::operator+(local_708,param_2,local_7a8);
                     /* try { // try from 00ebb9df to 00ebb9e3 has its CatchHandler @ 00ebc2c7 */
   rglString::operator=(local_fc8,local_708);
   rglString::~rglString(local_708);
@@ -244,7 +244,7 @@ LAB_00ebba2b:
   fStack_fd4 = 0.0;
   rglString::rglString(local_668,"_text_position_x");
                     /* try { // try from 00ebba78 to 00ebba7c has its CatchHandler @ 00ebc2d9 */
-  rglString::operator+(local_5c8,param_2);
+  rglString::operator+(local_5c8,param_2,local_668);
                     /* try { // try from 00ebba8a to 00ebba8e has its CatchHandler @ 00ebc2ee */
   rglString::operator=(local_fc8,local_5c8);
   rglString::~rglString(local_5c8);
@@ -267,7 +267,7 @@ LAB_00ebba2b:
   }
   rglString::rglString(local_528,"_text_position_y");
                     /* try { // try from 00ebbb01 to 00ebbb05 has its CatchHandler @ 00ebc15a */
-  rglString::operator+(local_488,param_2);
+  rglString::operator+(local_488,param_2,local_528);
                     /* try { // try from 00ebbb13 to 00ebbb17 has its CatchHandler @ 00ebc16c */
   rglString::operator=(local_fc8,local_488);
   rglString::~rglString(local_488);
@@ -301,7 +301,7 @@ LAB_00ebba2b:
 LAB_00ebbb9b:
   rglString::rglString(local_3e8,"_text_flags");
                     /* try { // try from 00ebbbc0 to 00ebbbc4 has its CatchHandler @ 00ebc102 */
-  rglString::operator+(local_348,param_2);
+  rglString::operator+(local_348,param_2,local_3e8);
                     /* try { // try from 00ebbbd2 to 00ebbbd6 has its CatchHandler @ 00ebc124 */
   rglString::operator=(local_fc8,local_348);
   rglString::~rglString(local_348);
@@ -323,7 +323,7 @@ LAB_00ebbb9b:
   }
   rglString::rglString(local_2a8,"_width");
                     /* try { // try from 00ebbc5a to 00ebbc5e has its CatchHandler @ 00ebc136 */
-  rglString::operator+(local_208,param_2);
+  rglString::operator+(local_208,param_2,local_2a8);
                     /* try { // try from 00ebbc6c to 00ebbc70 has its CatchHandler @ 00ebc148 */
   rglString::operator=(local_fc8,local_208);
   rglString::~rglString(local_208);
@@ -342,7 +342,7 @@ LAB_00ebbb9b:
   }
   rglString::rglString(local_168,"_frame_thickness");
                     /* try { // try from 00ebbce2 to 00ebbce6 has its CatchHandler @ 00ebc1a0 */
-  rglString::operator+(local_c8,param_2);
+  rglString::operator+(local_c8,param_2,local_168);
                     /* try { // try from 00ebbcf4 to 00ebbcf8 has its CatchHandler @ 00ebc228 */
   rglString::operator=(local_fc8,local_c8);
   rglString::~rglString(local_c8);

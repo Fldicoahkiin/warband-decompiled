@@ -1,9 +1,10 @@
 // rglShadowmap::setup_shadow_coords()  Windows 0x4fe670
 
-void __fastcall FUN_004fe670(int param_1)
+float __fastcall FUN_004fe670(int param_1)
 
 {
   int iVar1;
+  float fVar2;
   undefined4 local_14;
   
   iVar1 = *(int *)(param_1 + 0x2c4);
@@ -26,10 +27,11 @@ void __fastcall FUN_004fe670(int param_1)
        *(float *)(iVar1 + 0x2ac) * *(float *)(iVar1 + 0x284) + *(float *)(iVar1 + 0x2dc);
   *(undefined4 *)(iVar1 + 0x2a0) = local_14;
   iVar1 = *(int *)(param_1 + 0x2c4);
+  fVar2 = *(float *)(iVar1 + 0x26c) - *(float *)(iVar1 + 0x25c);
   *(float *)(iVar1 + 0x274) = *(float *)(iVar1 + 0x264) - *(float *)(iVar1 + 0x254);
   *(float *)(iVar1 + 0x278) = *(float *)(iVar1 + 0x268) - *(float *)(iVar1 + 600);
-  *(float *)(iVar1 + 0x27c) = *(float *)(iVar1 + 0x26c) - *(float *)(iVar1 + 0x25c);
+  *(float *)(iVar1 + 0x27c) = fVar2;
   *(undefined4 *)(iVar1 + 0x280) = local_14;
-  return;
+  return fVar2;
 }
 

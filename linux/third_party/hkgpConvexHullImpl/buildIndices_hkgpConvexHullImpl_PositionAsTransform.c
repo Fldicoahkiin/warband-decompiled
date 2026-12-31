@@ -40,16 +40,15 @@ hkgpConvexHullImpl::buildIndices<hkgpConvexHullImpl::PositionAsTransform>(hkgpCo
   uint uVar25;
   uint uVar26;
   float fVar27;
-  undefined4 extraout_XMM0_Da;
   float fVar28;
   float fVar30;
-  undefined4 extraout_XMM0_Db;
+  float extraout_XMM0_Db;
   float fVar31;
   float fVar32;
-  undefined4 extraout_XMM0_Dc;
+  float extraout_XMM0_Dc;
   float fVar33;
   undefined1 auVar29 [16];
-  undefined4 extraout_XMM0_Dd;
+  float extraout_XMM0_Dd;
   float fVar34;
   float fVar35;
   float fVar38;
@@ -171,12 +170,12 @@ hkgpConvexHullImpl::buildIndices<hkgpConvexHullImpl::PositionAsTransform>(hkgpCo
                   ((hkMapBase<unsigned_long,unsigned_long,hkMapOperations<unsigned_long>> *)
                    &local_68,(hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,(ulong)pTVar23,
                    uVar24);
-        planeFromTriangle<hkgpConvexHullImpl::PositionAsTransform>(this,pTVar23,true);
-        puVar21 = (undefined4 *)(uVar24 * 0x10 + local_58);
-        *puVar21 = extraout_XMM0_Da;
-        puVar21[1] = extraout_XMM0_Db;
-        puVar21[2] = extraout_XMM0_Dc;
-        puVar21[3] = extraout_XMM0_Dd;
+        fVar28 = planeFromTriangle<hkgpConvexHullImpl::PositionAsTransform>(this,pTVar23,true);
+        pfVar13 = (float *)(uVar24 * 0x10 + local_58);
+        *pfVar13 = fVar28;
+        pfVar13[1] = extraout_XMM0_Db;
+        pfVar13[2] = extraout_XMM0_Dc;
+        pfVar13[3] = extraout_XMM0_Dd;
         *(int *)(pTVar23 + 100) = (int)uVar24;
         uVar24 = uVar24 + 1;
         *(undefined4 *)(pTVar23 + 0x58) = 0xffffffff;

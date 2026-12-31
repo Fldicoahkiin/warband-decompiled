@@ -19,7 +19,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   undefined4 uStack_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
-  undefined1 auStack_30 [48];
+  undefined4 auStack_30 [12];
   
   param_1[0x6000b] = 0;
   param_1[0x6000c] = 0;
@@ -111,7 +111,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   *(undefined4 *)param_1[0x62bdb] = param_1[0x62bdb];
   *(undefined4 *)(param_1[0x62bdb] + 8) = param_1[0x62bdb];
   param_1[0x62bdc] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62bea);
   param_1[0x62be7] = 0;
   param_1[0x62c0f] = 0xfffffffe;
   param_1[0x62c10] = 0xfffffffe;
@@ -121,7 +121,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62c14] = 0;
   param_1[0x62c0e] = 0;
   param_1[0x62c15] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62c19);
   param_1[0x62c16] = 0;
   param_1[0x62c3e] = 0xfffffffe;
   param_1[0x62c3f] = 0xfffffffe;
@@ -131,7 +131,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62c43] = 0;
   param_1[0x62c3d] = 0;
   param_1[0x62c44] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62c48);
   param_1[0x62c45] = 0;
   param_1[0x62c6d] = 0xfffffffe;
   param_1[0x62c6e] = 0xfffffffe;
@@ -141,7 +141,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62c72] = 0;
   param_1[0x62c6c] = 0;
   param_1[0x62c73] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62c77);
   param_1[0x62c74] = 0;
   param_1[0x62c9c] = 0xfffffffe;
   param_1[0x62c9d] = 0xfffffffe;
@@ -151,7 +151,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62ca1] = 0;
   param_1[0x62c9b] = 0;
   param_1[0x62ca2] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62ca6);
   param_1[0x62ca3] = 0;
   param_1[0x62ccb] = 0xfffffffe;
   param_1[0x62ccc] = 0xfffffffe;
@@ -161,7 +161,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62cd0] = 0;
   param_1[0x62cca] = 0;
   param_1[0x62cd1] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62cd5);
   param_1[0x62cd2] = 0;
   param_1[0x62cfa] = 0xfffffffe;
   param_1[0x62cfb] = 0xfffffffe;
@@ -171,7 +171,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62cff] = 0;
   param_1[0x62cf9] = 0;
   param_1[0x62d00] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62d0b);
   param_1[0x62d08] = 0;
   param_1[0x62d30] = 0xfffffffe;
   param_1[0x62d31] = 0xfffffffe;
@@ -181,7 +181,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62d35] = 0;
   param_1[0x62d2f] = 0;
   param_1[0x62d36] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62d3a);
   param_1[0x62d37] = 0;
   param_1[0x62d5f] = 0xfffffffe;
   param_1[0x62d60] = 0xfffffffe;
@@ -191,7 +191,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62d64] = 0;
   param_1[0x62d5e] = 0;
   param_1[0x62d65] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62d69);
   param_1[0x62d66] = 0;
   param_1[0x62d8e] = 0xfffffffe;
   param_1[0x62d8f] = 0xfffffffe;
@@ -201,7 +201,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62d93] = 0;
   param_1[0x62d8d] = 0;
   param_1[0x62d94] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62d98);
   param_1[0x62d95] = 0;
   param_1[0x62dbd] = 0xfffffffe;
   param_1[0x62dbe] = 0xfffffffe;
@@ -214,7 +214,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   puVar2 = param_1 + 0x62dc4;
   local_88 = 1;
   do {
-    FUN_00452e40();
+    FUN_00452e40(puVar2 + 3);
     *puVar2 = 0;
     puVar2[0x28] = 0xfffffffe;
     puVar2[0x29] = 0xfffffffe;
@@ -227,7 +227,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
     puVar2 = puVar2 + 0x2f;
     local_88 = local_88 + -1;
   } while (-1 < local_88);
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62e25);
   param_1[0x62e22] = 0;
   param_1[0x62e4a] = 0xfffffffe;
   param_1[0x62e4b] = 0xfffffffe;
@@ -240,7 +240,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62e5a] = 0;
   param_1[0x62e5b] = 0;
   param_1[0x62e5c] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x62e81);
   param_1[0x62e7e] = 0;
   param_1[0x62ea6] = 0xfffffffe;
   param_1[0x62ea7] = 0xfffffffe;
@@ -251,7 +251,7 @@ undefined4 * __fastcall FUN_005dc250(undefined4 *param_1)
   param_1[0x62ea5] = 0;
   param_1[0x62eac] = 0;
   param_1[0x6009d] = 0;
-  uVar1 = FUN_00623e32(0x800);
+  uVar1 = FUN_00623e32();
   param_1[0x600a2] = uVar1;
   local_88 = 0;
   do {

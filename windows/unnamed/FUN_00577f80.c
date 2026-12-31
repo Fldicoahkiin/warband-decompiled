@@ -9,7 +9,7 @@ undefined4 FUN_00577f80(HWND param_1,int param_2,short param_3)
   HANDLE h;
   HFONT wParam;
   LPCSTR lpString;
-  undefined1 local_10cc [12];
+  undefined4 local_10cc [3];
   int local_10c0;
   LOGFONTA local_103c;
   CHAR local_1000 [4092];
@@ -26,7 +26,7 @@ undefined4 FUN_00577f80(HWND param_1,int param_2,short param_3)
     SendDlgItemMessageA(param_1,2,0x30,(WPARAM)wParam,1);
     SendDlgItemMessageA(param_1,0x4b9,0x30,(WPARAM)wParam,1);
     SendDlgItemMessageA(param_1,0x4b8,0x30,(WPARAM)wParam,1);
-    FUN_00452e40();
+    FUN_00452e40(local_10cc);
     FUN_00488350("module_system_folder",local_10cc);
     lpString = (LPCSTR)FUN_00452f30();
     SetDlgItemTextA(param_1,0x4b8,lpString);

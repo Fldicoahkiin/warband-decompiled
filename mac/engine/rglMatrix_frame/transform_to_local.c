@@ -1,30 +1,23 @@
 // rglMatrix_frame::transform_to_local(rglMatrix_frame const&) const  macOS 0x100a19fe2
 
-undefined8 *
-FUN_100a19fe2(undefined8 param_1,undefined8 param_2,undefined8 *param_3,undefined8 param_4,
-             long param_5)
+two_doubles *
+FUN_100a19fe2(undefined8 param_1,double param_2,two_doubles *param_3,float *param_4,float *param_5)
 
 {
-  undefined8 uVar1;
-  undefined8 uVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined8 uVar5;
+  double dVar1;
+  two_doubles tVar2;
+  two_doubles tVar3;
+  two_doubles tVar4;
   
-  uVar1 = FUN_1008fe6c8(param_4,param_5 + 0x30);
-  param_3[6] = uVar1;
-  param_3[7] = param_2;
-  uVar2 = FUN_1008fe73e(param_4,param_5);
-  uVar1 = param_2;
-  uVar3 = FUN_1008fe73e(param_4,param_5 + 0x10);
-  uVar5 = uVar1;
-  uVar4 = FUN_1008fe73e(param_4,param_5 + 0x20);
-  *param_3 = uVar2;
-  param_3[1] = param_2;
-  param_3[2] = uVar3;
-  param_3[3] = uVar1;
-  param_3[4] = uVar4;
-  param_3[5] = uVar5;
+  dVar1 = (double)FUN_1008fe6c8(param_4,param_5 + 0xc);
+  param_3[3].low = dVar1;
+  param_3[3].high = param_2;
+  tVar2 = FUN_1008fe73e(param_4,param_5);
+  tVar3 = FUN_1008fe73e(param_4,param_5 + 4);
+  tVar4 = FUN_1008fe73e(param_4,param_5 + 8);
+  *param_3 = tVar2;
+  param_3[1] = tVar3;
+  param_3[2] = tVar4;
   return param_3;
 }
 

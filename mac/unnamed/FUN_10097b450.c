@@ -63,7 +63,7 @@ void FUN_10097b450(long param_1)
       if (0 < (int)uVar7) {
         lVar9 = 0;
         do {
-          plVar6 = (long *)FUN_100a45afc(*(undefined8 *)(param_1 + 0xf921a8),9);
+          plVar6 = (long *)FUN_100a45afc(*(long *)(param_1 + 0xf921a8),9);
           plVar1 = (long *)(param_1 + lVar9 * 0x28 + 0xfb72c0 + lVar13 * 8);
           *plVar1 = (long)plVar6;
           iVar11 = *(int *)(param_1 + 0xf932a0);

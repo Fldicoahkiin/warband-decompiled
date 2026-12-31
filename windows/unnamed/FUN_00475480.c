@@ -1,6 +1,6 @@
 // FUN_00475480  Windows 0x475480
 
-void __fastcall FUN_00475480(int param_1)
+int * __fastcall FUN_00475480(int param_1)
 
 {
   int *piVar1;
@@ -20,6 +20,6 @@ void __fastcall FUN_00475480(int param_1)
     piVar1 = piVar1 + 0x19;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
-  return;
+  return piVar1;
 }
 

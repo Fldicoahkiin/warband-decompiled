@@ -1,6 +1,6 @@
 // FUN_0067af50  Windows 0x67af50
 
-void __fastcall FUN_0067af50(undefined4 *param_1)
+undefined4 * __fastcall FUN_0067af50(undefined4 *param_1)
 
 {
   *param_1 = hkpStorageMeshShape::SubpartStorage::vftable;
@@ -23,6 +23,6 @@ void __fastcall FUN_0067af50(undefined4 *param_1)
   param_1[0x11] = 0;
   param_1[0x12] = 0;
   param_1[0x13] = 0x80000000;
-  return;
+  return param_1;
 }
 

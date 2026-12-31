@@ -5,7 +5,7 @@ long * FUN_100866890(long param_1,undefined8 param_2)
 {
   int *piVar1;
   Dummy *pDVar2;
-  undefined1 uVar3;
+  byte bVar3;
   long *plVar4;
   char cVar5;
   undefined4 uVar6;
@@ -123,9 +123,9 @@ LAB_100866961:
         }
 LAB_100866b33:
         uVar14 = puVar16[3];
-        uVar3 = *(undefined1 *)((long)puVar16 + 0x19);
-        uVar6 = FUN_1007fcc90(puVar16);
-        uVar12 = FUN_100847090(param_1 + 0x20,(char)uVar14,uVar3,uVar12,uVar6);
+        bVar3 = *(byte *)((long)puVar16 + 0x19);
+        iVar9 = FUN_1007fcc90(puVar16);
+        uVar12 = FUN_100847090(param_1 + 0x20,(ulong)(byte)uVar14,(uint)bVar3,uVar12,iVar9);
       }
       else {
         uVar12 = *(undefined8 *)(param_1 + 0x40);

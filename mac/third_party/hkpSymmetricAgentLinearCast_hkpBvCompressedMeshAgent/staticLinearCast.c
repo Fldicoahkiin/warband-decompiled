@@ -17,18 +17,12 @@ void hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent>::staticLinearCast
   hkpCdPointCollector *local_160;
   undefined8 local_158;
   undefined8 uStack_150;
-  undefined4 local_148;
-  undefined4 uStack_144;
-  undefined4 uStack_140;
-  undefined4 uStack_13c;
-  undefined4 local_138;
-  undefined4 uStack_134;
-  undefined4 uStack_130;
-  undefined4 uStack_12c;
-  undefined4 local_128;
-  undefined4 uStack_124;
-  undefined4 uStack_120;
-  undefined4 uStack_11c;
+  undefined8 local_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
   undefined8 local_118;
   undefined8 uStack_110;
   undefined8 local_108;
@@ -58,10 +52,8 @@ void hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent>::staticLinearCast
   float fStack_6c;
   undefined **local_68;
   undefined4 local_60;
-  undefined4 local_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
+  undefined8 local_58;
+  undefined8 uStack_50;
   hkpCdPointCollector *local_48;
   long local_38;
   
@@ -75,31 +67,24 @@ void hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent>::staticLinearCast
   uStack_110 = *(undefined8 *)(param_3 + 0x48);
   local_158 = *(undefined8 *)param_3;
   uStack_150 = *(undefined8 *)(param_3 + 8);
-  local_148 = *(undefined4 *)(param_3 + 0x10);
-  uStack_144 = *(undefined4 *)(param_3 + 0x14);
-  uStack_140 = *(undefined4 *)(param_3 + 0x18);
-  uStack_13c = *(undefined4 *)(param_3 + 0x1c);
-  local_138 = *(undefined4 *)(param_3 + 0x20);
-  uStack_134 = *(undefined4 *)(param_3 + 0x24);
-  uStack_130 = *(undefined4 *)(param_3 + 0x28);
-  uStack_12c = *(undefined4 *)(param_3 + 0x2c);
-  local_128 = *(undefined4 *)(param_3 + 0x30);
-  uStack_124 = *(undefined4 *)(param_3 + 0x34);
-  uStack_120 = *(undefined4 *)(param_3 + 0x38);
-  uStack_11c = *(undefined4 *)(param_3 + 0x3c);
+  local_148 = *(undefined8 *)(param_3 + 0x10);
+  uStack_140 = *(undefined8 *)(param_3 + 0x18);
+  local_138 = *(undefined8 *)(param_3 + 0x20);
+  uStack_130 = *(undefined8 *)(param_3 + 0x28);
+  local_128 = *(undefined8 *)(param_3 + 0x30);
+  uStack_120 = *(undefined8 *)(param_3 + 0x38);
   local_f8 = *(ulong *)(param_3 + 0x60) ^ 0x8000000080000000;
   uStack_f0 = *(ulong *)(param_3 + 0x68) ^ 0x8000000080000000;
   local_60 = 0x7f7fffee;
   local_68 = &PTR_FUN_100dcd550;
-  local_58 = *(undefined4 *)(param_3 + 0x60);
-  uStack_54 = *(undefined4 *)(param_3 + 100);
-  uStack_50 = *(undefined4 *)(param_3 + 0x68);
-  uStack_4c = *(undefined4 *)(param_3 + 0x6c);
+  local_58 = *(undefined8 *)(param_3 + 0x60);
+  uStack_50 = *(undefined8 *)(param_3 + 0x68);
   local_48 = param_4;
   if (param_5 == (hkpCdPointCollector *)0x0) {
     pfVar1 = *(float **)(param_1 + 0x10);
-    FUN_100804800(&local_d8,pfVar1,*(undefined8 *)(param_2 + 0x10));
-    (**(code **)(**(long **)param_2 + 0x30))(local_148,*(long **)param_2,&local_d8,&local_88);
+    FUN_100804800((float *)&local_d8,pfVar1,*(float **)(param_2 + 0x10));
+    (**(code **)(**(long **)param_2 + 0x30))
+              ((undefined4)local_148,*(long **)param_2,&local_d8,&local_88);
     fStack_8c = (float)uStack_f0 * pfVar1[10] +
                 local_f8._4_4_ * pfVar1[9] + (float)local_f8 * pfVar1[8];
     local_98 = pfVar1[2] * (float)uStack_f0 + pfVar1[1] * local_f8._4_4_ + *pfVar1 * (float)local_f8
@@ -117,8 +102,9 @@ void hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent>::staticLinearCast
     local_170 = &PTR_FUN_100dcd500;
     pfVar1 = *(float **)(param_1 + 0x10);
     local_160 = param_5;
-    FUN_100804800(&local_d8,pfVar1,*(undefined8 *)(param_2 + 0x10));
-    (**(code **)(**(long **)param_2 + 0x30))(local_148,*(long **)param_2,&local_d8,&local_88);
+    FUN_100804800((float *)&local_d8,pfVar1,*(float **)(param_2 + 0x10));
+    (**(code **)(**(long **)param_2 + 0x30))
+              ((undefined4)local_148,*(long **)param_2,&local_d8,&local_88);
     fStack_8c = (float)uStack_f0 * pfVar1[10] +
                 local_f8._4_4_ * pfVar1[9] + (float)local_f8 * pfVar1[8];
     local_98 = pfVar1[2] * (float)uStack_f0 + pfVar1[1] * local_f8._4_4_ + *pfVar1 * (float)local_f8

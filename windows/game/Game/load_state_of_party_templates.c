@@ -7,19 +7,22 @@ void FUN_005ada50(int *param_1)
   int unaff_EBX;
   int iVar2;
   int iVar3;
-  undefined1 local_1b4 [308];
+  undefined4 local_1b4;
+  int iStack_1b0;
+  undefined4 auStack_124 [41];
   undefined1 auStack_80 [112];
   int iStack_10;
   undefined4 uStack_c;
   undefined4 uStack_8;
   
-  (**(code **)(*param_1 + 0x4c))(local_1b4);
+  (**(code **)(*param_1 + 0x4c))(&local_1b4);
+  iVar3 = unaff_EBX;
   if (DAT_008b8590 < unaff_EBX) {
-    FUN_00455da0("Load error: Number of party_templates in file: %d, exceeds %d",unaff_EBX,
-                 DAT_008b8590);
+    FUN_00455da0("Load error: Number of party_templates in file: %d, exceeds %d",(char)unaff_EBX);
+    iVar3 = iStack_1b0;
   }
   iVar2 = 0;
-  if (0 < unaff_EBX) {
+  if (0 < iVar3) {
     iVar3 = 0;
     do {
       if (iVar2 < DAT_008b8590) {
@@ -30,8 +33,8 @@ void FUN_005ada50(int *param_1)
         FUN_005ac030(param_1);
       }
       else {
-        FUN_00452e40();
-        FUN_00452e40();
+        FUN_00452e40(&local_1b4);
+        FUN_00452e40(auStack_124);
         iStack_10 = 0;
         uStack_c = 0;
         uStack_8 = 0;

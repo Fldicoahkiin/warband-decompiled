@@ -4,8 +4,8 @@ undefined4 * __fastcall FUN_0059dc20(undefined4 *param_1)
 
 {
   *param_1 = Game_window::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 7);
+  FUN_00452e40(param_1 + 0x2b);
   param_1[1] = 0;
   param_1[2] = 99;
   *param_1 = Tactical_window::vftable;
@@ -16,7 +16,7 @@ undefined4 * __fastcall FUN_0059dc20(undefined4 *param_1)
   param_1[0xfe] = 0;
   param_1[0x100] = DAT_008b84c8;
   param_1[0x101] = DAT_008b84cc;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x11b);
   param_1[0x140] = 0;
   param_1[0x142] = DAT_008b84c8;
   param_1[0x143] = DAT_008b84cc;

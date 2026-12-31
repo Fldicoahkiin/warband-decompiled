@@ -19,7 +19,7 @@ void FUN_100ae72b6(undefined4 param_1,undefined8 *param_2,float *param_3,float *
   float fVar13;
   float fVar14;
   
-  lVar3 = FUN_100a45afc(*(undefined8 *)(DAT_101846c90 + -8),9);
+  lVar3 = FUN_100a45afc(*(long *)(DAT_101846c90 + -8),9);
   lVar4 = FUN_1009498ae(&DAT_1037df810,param_1);
   if ((((*param_3 < 0.99999) || (1.00001 <= *param_3)) || (param_3[1] < 0.99999)) ||
      (((1.00001 <= param_3[1] || (param_3[2] < 0.99999)) || (1.00001 <= param_3[2])))) {

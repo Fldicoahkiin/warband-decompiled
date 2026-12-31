@@ -2,7 +2,7 @@
 
 /* WARNING: Type propagation algorithm not settling */
 
-void FUN_100ab279e(undefined8 param_1,long param_2,long param_3)
+void FUN_100ab279e(undefined4 *param_1,long param_2,long param_3)
 
 {
   char cVar1;
@@ -30,7 +30,7 @@ void FUN_100ab279e(undefined8 param_1,long param_2,long param_3)
   undefined8 *******pppppppuStack_104f0;
   undefined8 uStack_104e8;
   undefined1 auStack_104e0 [128];
-  undefined1 auStack_10460 [8];
+  undefined4 auStack_10460 [2];
   undefined1 *puStack_10458;
   int iStack_1044c;
   undefined1 auStack_10448 [128];
@@ -38,7 +38,7 @@ void FUN_100ab279e(undefined8 param_1,long param_2,long param_3)
   undefined8 *******pppppppuStack_103c0;
   undefined8 uStack_103b8;
   undefined1 auStack_103b0 [128];
-  undefined1 auStack_10330 [8];
+  undefined4 auStack_10330 [2];
   char *pcStack_10328;
   int iStack_1031c;
   char acStack_10318 [128];
@@ -150,7 +150,7 @@ LAB_100ab3646:
 LAB_100ab2a19:
   pcVar10 = (char *)(param_2 + 8);
   if (**(char **)(param_2 + 8) == '.') {
-    FUN_100ab1754(auStack_10330,&DAT_1014a3f90);
+    FUN_100ab1754(auStack_10330,0x1014a3f90);
     if (iStack_1031c == 0) {
       bVar21 = false;
     }
@@ -370,7 +370,7 @@ LAB_100ab398c:
             _free(local_160);
           }
           if (cVar1 != '\0') goto LAB_100ab38d2;
-          FUN_100ab1754(local_200,local_d0);
+          FUN_100ab1754(local_200,(long)local_d0);
         }
         else {
           if (local_160 != local_150) {
@@ -806,7 +806,7 @@ LAB_100ab35f6:
     pcVar10 = pcVar10 + 1;
   } while( true );
   FUN_100ab16ee(local_d0,acStack_10298);
-  FUN_100ab1754(param_1,local_d0);
+  FUN_100ab1754(param_1,(long)local_d0);
   if (local_c8 != local_b8) {
     _free(local_c8);
   }

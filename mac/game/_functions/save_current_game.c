@@ -1,6 +1,8 @@
 // save_current_game(int, rglString*)  macOS 0x10093b670
 
-int FUN_10093b670(int param_1,long param_2)
+int FUN_10093b670(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 int param_9,long param_10)
 
 {
   char cVar1;
@@ -9,7 +11,11 @@ int FUN_10093b670(int param_1,long param_2)
   size_t sVar4;
   int *piVar5;
   undefined8 uVar6;
+  undefined8 extraout_RDX;
   long lVar7;
+  undefined8 in_R9;
+  undefined8 extraout_XMM0_Qa;
+  undefined1 in_stack_fffffffffffff4e8;
   byte local_b08 [8];
   undefined1 *local_b00;
   undefined8 local_af8;
@@ -60,8 +66,8 @@ int FUN_10093b670(int param_1,long param_2)
     iVar2 = 1;
     goto LAB_10093be17;
   }
-  if (-1 < param_1) {
-    *DAT_1018450c0 = param_1;
+  if (-1 < param_9) {
+    *DAT_1018450c0 = param_9;
   }
   FUN_1008e045c(&DAT_10145cd20,"\nSaving Game...");
   FUN_1008ee48e(&local_398,0x104,"");
@@ -127,7 +133,7 @@ int FUN_10093b670(int param_1,long param_2)
   if (*(int **)(DAT_1018450c0 + 0x2c) != (int *)0x0) {
     piVar5 = *(int **)(DAT_1018450c0 + 0x2c);
   }
-  FUN_1008ee48e(local_6a8,0x200,"%s%s/new_game.sav",local_4a8,piVar5);
+  FUN_1008ee48e(local_6a8,0x200,"%s%s/new_game.sav");
   FUN_1008e045c(&DAT_10145cd20,"Creating new savegame file...");
   iVar2 = FUN_100931604(&local_398,local_6a8);
   if (iVar2 == 0) {
@@ -145,7 +151,7 @@ int FUN_10093b670(int param_1,long param_2)
     local_b00 = local_af0;
     local_a68 = local_a58;
     FUN_10093c070(DAT_1018450c0,local_b08);
-    if (param_2 != 0) {
+    if (param_10 != 0) {
       FUN_100ab1816(local_b08);
     }
     iVar2 = FUN_10093c13e(local_b08,&local_398);
@@ -165,6 +171,7 @@ int FUN_10093b670(int param_1,long param_2)
     }
   }
   local_7e8 = 0x80;
+  uVar6 = 0;
   local_7e0[0] = 0;
   local_7f8 = 0;
   local_740 = 0x80;
@@ -184,7 +191,9 @@ int FUN_10093b670(int param_1,long param_2)
     cVar1 = (*(code *)local_800[0x1f])(&local_800,local_6a8);
     if (cVar1 == '\0') {
                     /* WARNING: Subroutine does not return */
-      FUN_100a66ea3("Unable to open file: %s\n",local_6a8);
+      FUN_100a66ea3(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                    "Unable to open file: %s\n",local_6a8,extraout_RDX,uVar6,piVar5,in_R9,
+                    in_stack_fffffffffffff4e8);
     }
     FUN_1008e045c(&DAT_10145cd20,"Performing checksum control...");
     lVar7 = 0;

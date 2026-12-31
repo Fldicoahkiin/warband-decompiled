@@ -23,7 +23,7 @@ void __thiscall FUN_00446040(int param_1,int param_2)
   piVar4 = *(int **)(param_1 + 0xb0);
   while( true ) {
     if (*(int **)(param_1 + 0xb4) <= piVar4) {
-      FUN_00455da0("unable to remove entity %d \n",param_2);
+      FUN_00455da0("unable to remove entity %d \n",(char)param_2);
       return;
     }
     iVar2 = *piVar4;

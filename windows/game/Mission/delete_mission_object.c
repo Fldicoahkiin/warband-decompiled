@@ -19,7 +19,7 @@ void __thiscall FUN_00477d80(int param_1,uint param_2,char *param_3)
     FUN_00480450(local_228,&param_2);
     FUN_0048b710(local_228);
   }
-  FUN_00477490(param_2);
+  FUN_00477490((void *)(param_1 + 0xc75c),param_2);
   return;
 }
 

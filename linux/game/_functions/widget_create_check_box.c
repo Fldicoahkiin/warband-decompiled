@@ -38,9 +38,9 @@ widget_create_check_box
   if (((fVar1 == -1.0) && (fVar2 == -1.0)) && (*param_6 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ee4137 to 00ee413b has its CatchHandler @ 00ee428b */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ee4154 to 00ee4158 has its CatchHandler @ 00ee4281 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00ee415f to 00ee4163 has its CatchHandler @ 00ee427c */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

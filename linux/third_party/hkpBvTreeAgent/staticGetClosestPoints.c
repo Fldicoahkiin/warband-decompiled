@@ -17,6 +17,7 @@ void hkpBvTreeAgent::staticGetClosestPoints
   ulong uVar7;
   char cVar8;
   int iVar9;
+  undefined4 *extraout_RAX;
   long *plVar10;
   ulong extraout_RDX;
   ulong uVar11;
@@ -46,7 +47,8 @@ void hkpBvTreeAgent::staticGetClosestPoints
   phVar4 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_2b0 = *(undefined4 **)(phVar4 + 0x18);
   if ((*(int *)(phVar4 + 0x10) < 0x2000) || (*(undefined4 **)(phVar4 + 0x20) < local_2b0 + 0x800)) {
-    local_2b0 = (undefined4 *)hkLifoAllocator::allocateFromNewSlab(phVar4,0x2000);
+    hkLifoAllocator::allocateFromNewSlab(phVar4,0x2000);
+    local_2b0 = extraout_RAX;
   }
   else {
     *(undefined4 **)(phVar4 + 0x18) = local_2b0 + 0x800;

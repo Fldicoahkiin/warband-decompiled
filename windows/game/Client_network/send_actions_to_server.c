@@ -315,7 +315,8 @@ LAB_0046f502:
           }
           pfVar17 = &local_e6c;
         }
-        FUN_0046dc90(pfVar17,&DAT_0080d678,&DAT_0080d67c,&DAT_0080d680);
+        FUN_0046dc90(local_e28,pfVar17,(int *)&DAT_0080d678,(float *)&DAT_0080d67c,
+                     (float *)&DAT_0080d680);
         puVar15 = &DAT_01d9a4b8;
         for (iVar8 = 10; iVar8 != 0; iVar8 = iVar8 + -1) {
           *puVar15 = *param_3;

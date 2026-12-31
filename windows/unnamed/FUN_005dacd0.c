@@ -24,7 +24,7 @@ void __fastcall FUN_005dacd0(float param_1)
   float local_3c;
   float local_38;
   float local_34;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   *(undefined4 *)(DAT_008b829c + 0xc7e8) = *(undefined4 *)(DAT_008b82a0 + 0x19500);
   local_64 = param_1;
@@ -37,7 +37,7 @@ LAB_005dae95:
     local_40 = local_60 - local_50;
     local_3c = local_5c - local_4c;
     local_38 = local_58 - local_48;
-    FUN_0040f340();
+    FUN_0040f340(&local_40);
     iVar5 = DAT_008b829c;
     iVar4 = 0;
     uVar6 = 0;
@@ -152,7 +152,7 @@ LAB_005dae95:
   {
     FUN_00414630(local_30);
     local_64 = ((float)_DAT_008e30a0 + (float)_DAT_008e309c) * 0.005 * local_68;
-    FUN_00423c90(&local_64);
+    FUN_00423c90(local_30,&local_64);
     FUN_005a3380(*(undefined4 *)(DAT_008b829c + 0xc7e8),local_30);
     *(undefined1 *)(DAT_008b829c + 0xc830) = 1;
     *(undefined1 *)(DAT_008b829c + 0xc831) = 1;
@@ -210,7 +210,7 @@ LAB_005db58e:
     if (DAT_008e2554 == 0) {
       FUN_00414630(local_30);
       local_64 = ((float)_DAT_008e30a0 + (float)_DAT_008e309c) * 0.005 * local_68;
-      FUN_00423f10(&local_64);
+      FUN_00423f10(local_30,&local_64);
       FUN_005a3380(*(undefined4 *)(DAT_008b829c + 0xc7e8),local_30);
       *(undefined1 *)(DAT_008b829c + 0xc830) = 1;
       *(undefined1 *)(DAT_008b829c + 0xc831) = 1;

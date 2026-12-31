@@ -10,8 +10,8 @@ long FUN_100866c30(long *param_1,undefined8 param_2,long *param_3)
   long *plVar5;
   long *plVar6;
   undefined8 uVar7;
-  int *piVar8;
-  undefined8 uVar9;
+  long lVar8;
+  int *piVar9;
   long lVar10;
   ulong uVar11;
   long lVar12;
@@ -90,20 +90,20 @@ long FUN_100866c30(long *param_1,undefined8 param_2,long *param_3)
     lVar12 = 0x10;
     do {
       pvVar2 = local_78;
-      uVar7 = FUN_100851c60(param_1 + 4,*(undefined8 *)((long)local_78 + lVar12));
-      piVar8 = (int *)FUN_100851060(uVar7);
-      if (*piVar8 == 6) {
+      lVar8 = FUN_100851c60(param_1 + 4,*(undefined8 *)((long)local_78 + lVar12));
+      piVar9 = (int *)FUN_100851060(lVar8);
+      if (*piVar9 == 6) {
         pcVar1 = *(code **)(*param_3 + 0x58);
-        uVar9 = FUN_100851050(uVar7);
-        lVar10 = (*pcVar1)(param_3,uVar9);
+        uVar7 = FUN_100851050(lVar8);
+        lVar10 = (*pcVar1)(param_3,uVar7);
         if (lVar10 != 0) {
           pcVar1 = *(code **)(*param_1 + 200);
-          uVar9 = FUN_100851050(piVar8);
-          (*pcVar1)(param_1,uVar9,param_3);
+          uVar7 = FUN_100851050(piVar9);
+          (*pcVar1)(param_1,uVar7,param_3);
         }
       }
       (**(code **)(*param_1 + 0x90))
-                (param_1,&local_80,*(undefined8 *)((long)pvVar2 + lVar12 + -0x10),uVar7,0);
+                (param_1,&local_80,*(undefined8 *)((long)pvVar2 + lVar12 + -0x10),lVar8,0);
       uVar11 = CONCAT44(iStack_6c,local_70);
       lVar12 = lVar12 + 0x20;
       iVar3 = iVar3 + 1;

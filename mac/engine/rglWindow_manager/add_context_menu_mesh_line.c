@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_100a2073e(undefined4 param_1,undefined8 param_2,undefined4 param_3)
+void FUN_100a2073e(undefined4 param_1,long param_2,undefined4 param_3)
 
 {
   float *pfVar1;
@@ -22,7 +22,7 @@ void FUN_100a2073e(undefined4 param_1,undefined8 param_2,undefined4 param_3)
   float fStack_d4;
   undefined8 uStack_d0;
   undefined4 local_c4;
-  undefined1 local_c0 [8];
+  undefined4 local_c0 [2];
   undefined1 *local_b8;
   undefined1 local_a8 [128];
   long local_28;
@@ -47,8 +47,8 @@ void FUN_100a2073e(undefined4 param_1,undefined8 param_2,undefined4 param_3)
   local_f8 = -1.0;
   local_e0 = CONCAT44(local_e0._4_4_,0x3f800000);
   local_e4 = 0;
-  FUN_10091336a(DAT_1014a4040,local_c0,&DAT_10383eff4,&local_108,DAT_10383add8,&local_c4,&local_f8,
-                &local_e0,0x10,&local_e4);
+  FUN_10091336a(DAT_1014a4040,(long)local_c0,&DAT_10383eff4,&local_108,DAT_10383add8,&local_c4,
+                &local_f8,(float *)&local_e0,0x10,&local_e4);
   DAT_10383eff4 = DAT_10383eff4 - local_d8;
   FUN_1008dc9c4(DAT_10383add8,&local_108,&local_f8);
   fVar7 = local_f8;

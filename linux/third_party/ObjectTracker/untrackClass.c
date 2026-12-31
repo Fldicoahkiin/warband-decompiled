@@ -17,8 +17,10 @@ hkDataWorldDict::ObjectTracker::untrackClass(ObjectTracker *this,hkDataClassDict
   uint uVar7;
   long *plVar8;
   hkDataClassDict *phVar9;
+  void *extraout_RAX;
   ulong uVar10;
   hkDataClassDict *phVar11;
+  void *extraout_RAX_00;
   void *pvVar12;
   undefined8 *puVar13;
   uint uVar14;
@@ -83,7 +85,8 @@ LAB_0135759d:
   phVar2 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_68 = *(void **)(phVar2 + 0x18);
   if ((*(int *)(phVar2 + 0x10) < 0x200) || (*(ulong *)(phVar2 + 0x20) < (long)local_68 + 0x200U)) {
-    local_68 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x200);
+    hkLifoAllocator::allocateFromNewSlab(phVar2,0x200);
+    local_68 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar2 + 0x18) = (long)local_68 + 0x200U;
@@ -196,7 +199,8 @@ LAB_0135770b:
       pvVar12 = *(void **)(phVar2 + 0x18);
       if ((*(int *)(phVar2 + 0x10) < 0x200) || (*(ulong *)(phVar2 + 0x20) < (long)pvVar12 + 0x200U))
       {
-        pvVar12 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,0x200);
+        hkLifoAllocator::allocateFromNewSlab(phVar2,0x200);
+        pvVar12 = extraout_RAX_00;
       }
       else {
         *(ulong *)(phVar2 + 0x18) = (long)pvVar12 + 0x200U;

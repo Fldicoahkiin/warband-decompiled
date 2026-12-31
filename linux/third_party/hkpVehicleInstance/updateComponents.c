@@ -15,6 +15,7 @@ hkpVehicleInstance::updateComponents
   undefined8 *puVar2;
   hkLifoAllocator *phVar3;
   undefined8 uVar4;
+  void *extraout_RAX;
   long lVar5;
   int iVar6;
   long lVar7;
@@ -22,7 +23,8 @@ hkpVehicleInstance::updateComponents
   long lVar9;
   int iVar10;
   undefined8 *in_FS_OFFSET;
-  FilteredDriverInputOutput local_138 [24];
+  FilteredDriverInputOutput local_138 [16];
+  TransmissionOutput local_128 [8];
   void *local_120;
   undefined1 *local_108;
   undefined4 local_100;
@@ -52,19 +54,20 @@ hkpVehicleInstance::updateComponents
   uVar8 = *(char *)(*(long *)(this + 0x38) + 0x20) * 4 + 0x7fU & 0xffffff80;
   if ((*(int *)(phVar3 + 0x10) < (int)uVar8) ||
      (*(ulong *)(phVar3 + 0x20) < (ulong)((long)(int)uVar8 + (long)local_120))) {
-    local_120 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,uVar8);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,uVar8);
+    local_120 = extraout_RAX;
   }
   else {
     *(long *)(phVar3 + 0x18) = (long)(int)uVar8 + (long)local_120;
   }
   fVar1 = *(float *)(param_1 + 8);
-  updateWheels(fVar1,(CollisionDetectionWheelOutput *)this);
-  updateDriverInput(fVar1,(FilteredDriverInputOutput *)this);
+  updateWheels(this,fVar1,param_2);
+  updateDriverInput(this,fVar1,local_138);
   updateSteering(this,fVar1,local_138);
-  updateTransmission(fVar1,(TransmissionOutput *)this);
+  updateTransmission(this,fVar1,local_128);
   updateEngine(fVar1,(FilteredDriverInputOutput *)this,(TransmissionOutput *)local_138);
   updateBrake(this,fVar1,local_138,(WheelBreakingOutput *)&local_108);
-  updateSuspension(fVar1,(CollisionDetectionWheelOutput *)this,(hkArray *)param_2);
+  updateSuspension(this,fVar1,param_2,param_4);
   updateAerodynamics(fVar1,(AerodynamicsDragOutput *)this);
   lVar7 = *(long *)(this + 0x38);
   iVar10 = (int)*(char *)(lVar7 + 0x20);

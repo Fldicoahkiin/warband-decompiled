@@ -1,6 +1,6 @@
 // FUN_006e95b0  Windows 0x6e95b0
 
-void __fastcall FUN_006e95b0(float *param_1)
+uint * __fastcall FUN_006e95b0(float *param_1)
 
 {
   float *in_EAX;
@@ -29,9 +29,9 @@ void __fastcall FUN_006e95b0(float *param_1)
   }
   if (param_1[3] * in_EAX[3] < 0.0) {
     *unaff_ESI = uVar1 | 1 | uVar2 | uVar3;
-    return;
+    return unaff_ESI;
   }
   *unaff_ESI = uVar1 | uVar2 | uVar3;
-  return;
+  return unaff_ESI;
 }
 

@@ -12,6 +12,7 @@ hkpStaticCompoundShape::queryAabb(hkpStaticCompoundShape *this,hkAabb *param_1,h
   hkLifoAllocator *phVar3;
   undefined8 uVar4;
   undefined4 uVar5;
+  void *extraout_RAX;
   uint uVar6;
   undefined8 *in_FS_OFFSET;
   void *local_b8;
@@ -57,7 +58,8 @@ hkpStaticCompoundShape::queryAabb(hkpStaticCompoundShape *this,hkAabb *param_1,h
   local_68[0] = this;
   local_38 = param_2;
   if ((*(int *)(phVar3 + 0x10) < 0xc00) || (*(ulong *)(phVar3 + 0x20) < (long)local_a8 + 0xc00U)) {
-    local_a8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar3,0xc00);
+    local_a8 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar3 + 0x18) = (long)local_a8 + 0xc00U;

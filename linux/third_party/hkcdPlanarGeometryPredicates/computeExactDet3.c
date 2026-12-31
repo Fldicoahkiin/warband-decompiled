@@ -42,7 +42,7 @@ void hkcdPlanarGeometryPredicates::computeExactDet3
   hkInt64Vector4Impl::Shr<(hkMathValueType)0>::shr((hkInt64Vector4 *)param_2,local_c8,0xe);
   hkInt64Vector4Impl::Shr<(hkMathValueType)0>::shr((hkInt64Vector4 *)param_3,local_a8,0xe);
   hkInt128Vector4::setCross(local_68,local_c8,local_a8);
-  hkInt128Vector4::dot<3>((hkInt64Vector4 *)&local_88);
+  hkInt128Vector4::dot<3>(&local_88,local_68,ahStack_e8);
   auVar10._12_4_ = (int)uStack_7c >> 0x1f;
   auVar10._4_4_ = auVar10._12_4_;
   auVar10._0_4_ = auVar10._12_4_;

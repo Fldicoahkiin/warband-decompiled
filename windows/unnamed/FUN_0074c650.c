@@ -1,6 +1,6 @@
 // FUN_0074c650  Windows 0x74c650
 
-void __fastcall FUN_0074c650(undefined4 *param_1)
+undefined4 * __fastcall FUN_0074c650(undefined4 *param_1)
 
 {
   *param_1 = hkpSerializedAgentNnEntry::vftable;
@@ -37,6 +37,6 @@ void __fastcall FUN_0074c650(undefined4 *param_1)
   param_1[0x42] = 0x80000000;
   param_1[0x43] = 0x103;
   param_1[0x44] = 1;
-  return;
+  return param_1;
 }
 

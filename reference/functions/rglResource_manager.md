@@ -2,7 +2,7 @@
 
 **English** · [简体中文](rglResource_manager.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-75 functions, of which 28 were found on macOS and 49 on Windows.
+75 functions, of which 28 were found on macOS and 48 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -18,7 +18,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `delete_image_textures_for_newconfig(bool, bool)` | [`0xe37570`](../../linux/engine/rglResource_manager/delete_image_textures_for_newconfig.c) 86 |  | [`0x43d970`](../../windows/engine/rglResource_manager/delete_image_textures_for_newconfig.c) 114 |
 | `delete_render_target_material(rglMaterial*)` | [`0xe39860`](../../linux/engine/rglResource_manager/delete_render_target_material.c) 869 |  |  |
 | `delete_render_target_texture(rglTexture*)` | [`0xe39410`](../../linux/engine/rglResource_manager/delete_render_target_texture.c) 883 |  | [`0x43e1c0`](../../windows/engine/rglResource_manager/delete_render_target_texture.c) 301 |
-| `delete_resources()` | [`0xe37630`](../../linux/engine/rglResource_manager/delete_resources.c) 168 |  | [`0x40bc90`](../../windows/engine/rglResource_manager/delete_resources.c) 85 ? |
+| `delete_resources()` | [`0xe37630`](../../linux/engine/rglResource_manager/delete_resources.c) 168 |  |  |
 | `delete_shaders()` | [`0xe376e0`](../../linux/engine/rglResource_manager/delete_shaders.c) 2 |  |  |
 | `delete_special_chunks(std::vector<rglResource*, std::allocator<rglResource*>>&, rglResource_type)` | [`0xe38740`](../../linux/engine/rglResource_manager/delete_special_chunks.c) 338 |  |  |
 | `export_recent_resources_to_stream(rglIO_Stream&)` | [`0xe36600`](../../linux/engine/rglResource_manager/export_recent_resources_to_stream.c) 3,360 | [`0x100a55960`](../../mac/engine/rglResource_manager/export_recent_resources_to_stream.c) 6,168 | [`0x43d370`](../../windows/engine/rglResource_manager/export_recent_resources_to_stream.c) 1,175 |

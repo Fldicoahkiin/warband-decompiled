@@ -106,7 +106,7 @@ void FUN_10087a8c0(long *param_1,long *param_2,long param_3,long *param_4)
   fVar13 = *(float *)(lVar4 + 0x28) + fVar9;
   fVar9 = fVar9 + *(float *)(lVar4 + 0x2c);
   fVar1 = *(float *)(param_3 + 0x10);
-  FUN_100804800(&local_1c8,param_1[2],param_2[2]);
+  FUN_100804800((float *)&local_1c8,(float *)param_1[2],(float *)param_2[2]);
   local_160 = param_1[2];
   local_158 = param_2[2];
   local_178 = 0;

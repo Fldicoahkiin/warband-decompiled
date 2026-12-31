@@ -5,18 +5,18 @@
 void __fastcall FUN_00451170(int param_1)
 
 {
-  int *piVar1;
+  Channel **ppCVar1;
   float fVar2;
   uint *puVar3;
   int iVar4;
   undefined3 uVar5;
   uint uVar6;
-  uint uVar7;
+  undefined4 uVar7;
+  uint uVar8;
   undefined4 unaff_EBX;
   undefined3 unaff_ESI;
   undefined4 unaff_EDI;
-  float10 fVar8;
-  undefined4 uVar9;
+  float10 fVar9;
   undefined4 local_210;
   float local_20c;
   float local_208;
@@ -24,41 +24,41 @@ void __fastcall FUN_00451170(int param_1)
   
   uVar5 = (undefined3)local_210;
   if (*(char *)(param_1 + 0x104c) != '\0') {
-    piVar1 = (int *)(param_1 + 0x1004);
+    ppCVar1 = (Channel **)(param_1 + 0x1004);
     if (*(int *)(param_1 + 0x1004) == 0) {
-      uVar9 = 0;
       FMOD::Sound::getOpenState
-                (*(FMOD_OPENSTATE **)(param_1 + 0xffc),(uint *)&local_20c,(bool *)0x0,(bool *)0x0);
+                (*(void **)(param_1 + 0xffc),(FMOD_OPENSTATE *)&local_20c,(uint *)0x0,(bool *)0x0,
+                 (bool *)0x0);
       if (local_210 == 0) {
         FMOD::System::playSound
-                  (*(FMOD_CHANNELINDEX *)(param_1 + 0xe58),(Sound *)0xffffffff,
-                   SUB41(*(undefined4 *)(param_1 + 0xffc),0),(Channel **)0x0);
-        if (*piVar1 != 0) {
-          FMOD::Channel::setPriority(*piVar1);
+                  (*(void **)(param_1 + 0xe58),0xffffffff,*(Sound **)(param_1 + 0xffc),false,ppCVar1
+                  );
+        if (*ppCVar1 != (Channel *)0x0) {
+          FMOD::Channel::setPriority(*ppCVar1,0);
           FMOD::Channel::setCallback
-                    ((_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr
-                      *)*piVar1);
+                    (*ppCVar1,(_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr
+                               *)0x0);
         }
       }
       else if (local_210 == 2) {
-        uVar9 = FUN_00452f30();
-        FUN_00404380(local_204,0x200,"Error: Unable to load %s",uVar9);
+        uVar7 = FUN_00452f30();
+        FUN_00404380(local_204,0x200,"Error: Unable to load %s",uVar7);
         (**(code **)(PTR_vftable_008617a0 + 0x28))(local_204);
         *(undefined1 *)(param_1 + 0x104c) = 0;
-        *piVar1 = 0;
+        *ppCVar1 = (Channel *)0x0;
       }
       else {
-        uVar9 = FUN_00452f30(local_210,uVar9);
-        FUN_00404380(local_204,0x200,"Error: Unable to load %s : %d\n",uVar9);
+        uVar7 = FUN_00452f30(local_210);
+        FUN_00404380(local_204,0x200,"Error: Unable to load %s : %d\n",uVar7);
         (**(code **)(PTR_vftable_008617a0 + 0x28))(local_204);
         *(undefined1 *)(param_1 + 0x104c) = 0;
-        *piVar1 = 0;
+        *ppCVar1 = (Channel *)0x0;
       }
       goto LAB_0045159f;
     }
     if (*(char *)(param_1 + 0x104c) != '\0') {
       local_210 = CONCAT13(1,(undefined3)local_210);
-      FMOD::Channel::isPlaying(*(bool **)(param_1 + 0x1004));
+      FMOD::Channel::isPlaying(*(void **)(param_1 + 0x1004),(bool *)((int)&local_210 + 3));
       if (((-1 < *(int *)(param_1 + 0x3c)) &&
           (*(int *)(param_1 + 0x3c) == *(int *)(param_1 + 0x1060))) &&
          (0 < *(int *)(param_1 + 0x40))) {
@@ -81,7 +81,7 @@ void __fastcall FUN_00451170(int param_1)
           goto LAB_0045159f;
         }
       }
-      FMOD::Sound::release();
+      FMOD::Sound::release(*(void **)(param_1 + 0xffc));
       *(undefined4 *)(param_1 + 0xffc) = 0;
       *(undefined1 *)(param_1 + 0x104c) = 0;
       *(undefined4 *)(param_1 + 0x1004) = 0;
@@ -89,19 +89,19 @@ void __fastcall FUN_00451170(int param_1)
     }
   }
   if (_DAT_008618f0 <= 0.02) goto LAB_0045159f;
-  uVar7 = *(uint *)(param_1 + 0x3c);
+  uVar8 = *(uint *)(param_1 + 0x3c);
   local_210 = local_210 & 0xffffff;
-  if ((int)uVar7 < 0) {
+  if ((int)uVar8 < 0) {
 LAB_004513c8:
-    uVar7 = *(uint *)(param_1 + 0x38);
+    uVar8 = *(uint *)(param_1 + 0x38);
     local_204[0] = 0xffffffff;
-    if (uVar7 == 0) goto LAB_0045159f;
+    if (uVar8 == 0) goto LAB_0045159f;
     uVar6 = *(uint *)(param_1 + 0x1060);
     if ((((int)uVar6 < 0) ||
-        (iVar4 = *(int *)(*(int *)(param_1 + 0x1c) + uVar6 * 4), (*(uint *)(iVar4 + 4) & uVar7) == 0
+        (iVar4 = *(int *)(*(int *)(param_1 + 0x1c) + uVar6 * 4), (*(uint *)(iVar4 + 4) & uVar8) == 0
         )) || ((*(uint *)(param_1 + 0x106c) != 0 &&
                ((*(uint *)(iVar4 + 0xc) & *(uint *)(param_1 + 0x106c)) == 0)))) {
-      if (uVar7 == 0) goto LAB_0045159f;
+      if (uVar8 == 0) goto LAB_0045159f;
     }
     else {
       local_204[0] = uVar6;
@@ -112,7 +112,7 @@ LAB_004513c8:
     if (*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c) >> 2 != 0) {
       do {
         if (((uVar6 != local_204[0]) &&
-            (puVar3 = *(uint **)(*(int *)(param_1 + 0x1c) + uVar6 * 4), (*puVar3 & uVar7) != 0)) &&
+            (puVar3 = *(uint **)(*(int *)(param_1 + 0x1c) + uVar6 * 4), (*puVar3 & uVar8) != 0)) &&
            ((*(uint *)(param_1 + 0x106c) == 0 || ((puVar3[2] & *(uint *)(param_1 + 0x106c)) != 0))))
         {
           local_208 = (local_20c - (float)puVar3[0x28]) + 500.0 + local_208;
@@ -120,15 +120,15 @@ LAB_004513c8:
         uVar6 = uVar6 + 1;
       } while (uVar6 < (uint)(*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c) >> 2));
       if (0.0 < local_208) {
-        fVar8 = (float10)FUN_004043b0();
-        uVar7 = 0;
-        fVar2 = (float)(fVar8 * (float10)local_208);
+        fVar9 = (float10)FUN_004043b0();
+        uVar8 = 0;
+        fVar2 = (float)(fVar9 * (float10)local_208);
         local_208 = fVar2;
         if (*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c) >> 2 != 0) {
           do {
-            if (uVar7 != local_204[0]) {
+            if (uVar8 != local_204[0]) {
               if (*(uint *)(param_1 + 0x38) != 0) {
-                puVar3 = *(uint **)(*(int *)(param_1 + 0x1c) + uVar7 * 4);
+                puVar3 = *(uint **)(*(int *)(param_1 + 0x1c) + uVar8 * 4);
                 if (((*puVar3 & *(uint *)(param_1 + 0x38)) != 0) &&
                    ((*(uint *)(param_1 + 0x106c) == 0 ||
                     ((puVar3[2] & *(uint *)(param_1 + 0x106c)) != 0)))) {
@@ -140,74 +140,74 @@ LAB_004513c8:
                 }
               }
             }
-            uVar7 = uVar7 + 1;
-          } while (uVar7 < (uint)(*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c) >> 2));
+            uVar8 = uVar8 + 1;
+          } while (uVar8 < (uint)(*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c) >> 2));
         }
         goto LAB_0045159f;
       }
     }
-    uVar7 = local_204[0];
+    uVar8 = local_204[0];
   }
   else {
     *(undefined4 *)(param_1 + 0x3c) = 0xffffffff;
     local_210 = CONCAT13(1,uVar5);
-    if (uVar7 == 0xffffffff) goto LAB_004513c8;
+    if (uVar8 == 0xffffffff) goto LAB_004513c8;
   }
 LAB_00451541:
-  if ((-1 < (int)uVar7) &&
+  if ((-1 < (int)uVar8) &&
      ((((local_210._3_1_ != '\0' || (*(char *)(param_1 + 0x1090) != '\0')) ||
-       ((**(byte **)(*(int *)(param_1 + 0x1c) + uVar7 * 4) & 0x80) != 0)) ||
-      (fVar8 = (float10)FUN_004043b0(), fVar8 < (float10)0.01)))) {
+       ((**(byte **)(*(int *)(param_1 + 0x1c) + uVar8 * 4) & 0x80) != 0)) ||
+      (fVar9 = (float10)FUN_004043b0(), fVar9 < (float10)0.01)))) {
     *(undefined1 *)(param_1 + 0x1090) = 0;
     local_20c = 0.0;
-    FUN_00450fb0(uVar7,&local_20c);
+    FUN_00450fb0(uVar8,&local_20c);
     if ((**(uint **)(*(int *)(param_1 + 0x1c) + *(int *)(param_1 + 0x1060) * 4) & 0x100) != 0) {
       *(undefined4 *)(param_1 + 0x38) = 0;
     }
   }
 LAB_0045159f:
   if (*(char *)(param_1 + 0x104d) != '\0') {
-    piVar1 = (int *)(param_1 + 0x1008);
+    ppCVar1 = (Channel **)(param_1 + 0x1008);
     if (*(int *)(param_1 + 0x1008) == 0) {
-      uVar9 = 0;
       FMOD::Sound::getOpenState
-                (*(FMOD_OPENSTATE **)(param_1 + 0x1000),(uint *)&local_20c,(bool *)0x0,(bool *)0x0);
+                (*(void **)(param_1 + 0x1000),(FMOD_OPENSTATE *)&local_20c,(uint *)0x0,(bool *)0x0,
+                 (bool *)0x0);
       if (local_210 != 0) {
         if (local_210 == 2) {
-          uVar9 = FUN_00452f30();
-          FUN_00404380(local_204,0x200,"Error: Unable to load %s",uVar9);
+          uVar7 = FUN_00452f30();
+          FUN_00404380(local_204,0x200,"Error: Unable to load %s",uVar7);
           (**(code **)(PTR_vftable_008617a0 + 0x28))(local_204);
-          *piVar1 = 0;
+          *ppCVar1 = (Channel *)0x0;
           *(undefined1 *)(param_1 + 0x104d) = 0;
           return;
         }
-        uVar9 = FUN_00452f30(local_210,uVar9);
-        FUN_00404380(local_204,0x200,"Error: Unable to load %s : %d\n",uVar9);
+        uVar7 = FUN_00452f30(local_210);
+        FUN_00404380(local_204,0x200,"Error: Unable to load %s : %d\n",uVar7);
         (**(code **)(PTR_vftable_008617a0 + 0x28))(local_204);
-        *piVar1 = 0;
+        *ppCVar1 = (Channel *)0x0;
         *(undefined1 *)(param_1 + 0x104d) = 0;
         return;
       }
       FMOD::System::playSound
-                (*(FMOD_CHANNELINDEX *)(param_1 + 0xe58),(Sound *)0xffffffff,
-                 SUB41(*(undefined4 *)(param_1 + 0x1000),0),(Channel **)0x0);
+                (*(void **)(param_1 + 0xe58),0xffffffff,*(Sound **)(param_1 + 0x1000),false,ppCVar1)
+      ;
       *(undefined4 *)(param_1 + 0x1088) = (&DAT_008b84c8)[*(int *)(param_1 + 0x1080) * 2];
       *(undefined4 *)(param_1 + 0x108c) = (&DAT_008b84cc)[*(int *)(param_1 + 0x1080) * 2];
-      if (*piVar1 == 0) {
+      if (*ppCVar1 == (Channel *)0x0) {
         return;
       }
-      FMOD::Channel::setPriority(*piVar1);
+      FMOD::Channel::setPriority(*ppCVar1,0);
       FMOD::Channel::setCallback
-                ((_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr *)
-                 *piVar1);
+                (*ppCVar1,(_func_FMOD_RESULT_FMOD_CHANNEL_ptr_FMOD_CHANNEL_CALLBACKTYPE_void_ptr_void_ptr
+                           *)0x0);
       return;
     }
     if (*(char *)(param_1 + 0x104d) != '\0') {
-      FMOD::Sound::getLength(*(uint **)(param_1 + 0x1000),(uint)local_204);
-      FMOD::Channel::getPosition(*(uint **)(param_1 + 0x1008),(uint)&local_210);
-      FMOD::Channel::isPlaying(*(bool **)(param_1 + 0x1008));
+      FMOD::Sound::getLength(*(void **)(param_1 + 0x1000),local_204,1);
+      FMOD::Channel::getPosition(*(void **)(param_1 + 0x1008),&local_210,1);
+      FMOD::Channel::isPlaying(*(void **)(param_1 + 0x1008),(bool *)((int)local_204 + -0x11));
       if (((char)((uint)unaff_EDI >> 0x18) == '\0') || (local_210 <= CONCAT13(1,unaff_ESI))) {
-        FMOD::Sound::release();
+        FMOD::Sound::release(*(void **)(param_1 + 0x1000));
         *(undefined4 *)(param_1 + 0x1000) = 0;
         *(undefined1 *)(param_1 + 0x104d) = 0;
         *(undefined4 *)(param_1 + 0x1008) = 0;

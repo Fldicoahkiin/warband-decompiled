@@ -3,8 +3,8 @@
 void FUN_1008d4150(long param_1,long param_2,undefined8 *param_3,long param_4,undefined8 param_5)
 
 {
-  long lVar1;
-  long lVar2;
+  float *pfVar1;
+  float *pfVar2;
   undefined4 uVar3;
   char cVar4;
   int iVar5;
@@ -26,7 +26,7 @@ void FUN_1008d4150(long param_1,long param_2,undefined8 *param_3,long param_4,un
   undefined8 local_b8;
   long local_b0;
   undefined8 local_a8;
-  undefined1 local_98 [80];
+  float local_98 [20];
   float local_48;
   float local_44;
   float local_40;
@@ -45,22 +45,18 @@ void FUN_1008d4150(long param_1,long param_2,undefined8 *param_3,long param_4,un
   }
   local_b8 = 0;
   local_a8 = *(undefined8 *)(param_1 + 0x10);
-  lVar1 = *(long *)(param_2 + 0x10);
-  lVar2 = param_3[2];
-  fVar13 = *(float *)(lVar1 + 0x5c) * *(float *)(param_4 + 0x68);
-  fVar12 = *(float *)(param_4 + 0x68) * *(float *)(lVar2 + 0x5c);
-  local_48 = (*(float *)(lVar2 + 0x50) - *(float *)(lVar2 + 0x40)) * fVar12 +
-             (*(float *)(lVar1 + 0x40) - *(float *)(lVar1 + 0x50)) * fVar13;
-  local_44 = (*(float *)(lVar2 + 0x54) - *(float *)(lVar2 + 0x44)) * fVar12 +
-             (*(float *)(lVar1 + 0x44) - *(float *)(lVar1 + 0x54)) * fVar13;
-  local_40 = (*(float *)(lVar2 + 0x58) - *(float *)(lVar2 + 0x48)) * fVar12 +
-             (*(float *)(lVar1 + 0x48) - *(float *)(lVar1 + 0x58)) * fVar13;
-  local_3c = fVar12 * *(float *)(lVar2 + 0x9c) * *(float *)(lVar2 + 0xa0) +
-             fVar13 * *(float *)(lVar1 + 0x9c) * *(float *)(lVar1 + 0xa0);
+  pfVar1 = *(float **)(param_2 + 0x10);
+  pfVar2 = (float *)param_3[2];
+  fVar13 = pfVar1[0x17] * *(float *)(param_4 + 0x68);
+  fVar12 = *(float *)(param_4 + 0x68) * pfVar2[0x17];
+  local_48 = (pfVar2[0x14] - pfVar2[0x10]) * fVar12 + (pfVar1[0x10] - pfVar1[0x14]) * fVar13;
+  local_44 = (pfVar2[0x15] - pfVar2[0x11]) * fVar12 + (pfVar1[0x11] - pfVar1[0x15]) * fVar13;
+  local_40 = (pfVar2[0x16] - pfVar2[0x12]) * fVar12 + (pfVar1[0x12] - pfVar1[0x16]) * fVar13;
+  local_3c = fVar12 * pfVar2[0x27] * pfVar2[0x28] + fVar13 * pfVar1[0x27] * pfVar1[0x28];
   local_c8 = param_2;
   local_c0 = param_3;
   local_b0 = param_4;
-  FUN_100804800(local_98);
+  FUN_100804800(local_98,pfVar1,pfVar2);
   local_2d8 = local_2c8;
   local_2cc = -0x7fffff80;
   local_2c8[0] = 0xffffffff;

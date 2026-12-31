@@ -1,6 +1,6 @@
 // String_manager::get_string(int, int)  macOS 0x100ae40bc
 
-void FUN_100ae40bc(undefined8 param_1,uint param_2,int param_3)
+void FUN_100ae40bc(undefined4 *param_1,uint param_2,int param_3)
 
 {
   long lVar1;
@@ -38,7 +38,7 @@ LAB_100ae417a:
     puVar3 = puVar2;
   }
 LAB_100ae4158:
-  FUN_100ab1754(param_1,puVar3);
+  FUN_100ab1754(param_1,(long)puVar3);
   return;
 }
 

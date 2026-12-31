@@ -12,7 +12,7 @@ void __thiscall FUN_004d4370(int param_1,int *param_2,float *param_3)
   undefined4 *puVar5;
   undefined4 *puVar6;
   float local_58;
-  undefined1 local_54 [4];
+  int local_54;
   float local_50;
   float local_4c;
   float local_48;
@@ -28,7 +28,7 @@ void __thiscall FUN_004d4370(int param_1,int *param_2,float *param_3)
     puVar5 = puVar5 + 1;
     puVar6 = puVar6 + 1;
   }
-  FUN_0042a180(&local_10,&local_58,local_54);
+  FUN_0042a180(&local_10,&local_58,&local_54);
   pfVar2 = param_3;
   local_8 = local_58 + 0.1;
   if (0.0 < *param_3) {
@@ -39,7 +39,7 @@ void __thiscall FUN_004d4370(int param_1,int *param_2,float *param_3)
     local_50 = (float)param_3 - 0.5;
     local_48 = 0.0;
     local_4c = local_58;
-    FUN_0040f340();
+    FUN_0040f340(&local_50);
     if (*pfVar2 != 1.0) {
       local_50 = *pfVar2 * local_50;
       local_4c = *pfVar2 * local_4c;

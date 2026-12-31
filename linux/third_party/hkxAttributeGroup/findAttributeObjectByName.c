@@ -15,7 +15,7 @@ hkxAttributeGroup::findAttributeObjectByName(hkxAttributeGroup *this,char *param
   bool bVar6;
   long *local_28 [3];
   
-  findAttributeVariantByName((char *)local_28);
+  findAttributeVariantByName(local_28,this,param_1);
   if (local_28[0] == (long *)0x0) {
     local_28[0] = (long *)0x0;
 LAB_01349b22:

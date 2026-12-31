@@ -110,7 +110,7 @@ LAB_100956d3d:
   (**(code **)(*plVar3 + 0x108))(plVar3);
   pcVar2 = *(code **)(*plVar3 + 0x130);
   FUN_100ab16ee(&local_200,"button_drop");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar5 = FUN_1008d7db0(uVar5);
   (*pcVar2)(plVar3,4,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
@@ -123,7 +123,7 @@ LAB_100956d3d:
   FUN_100901314(plVar3[0x3d],&local_200,0);
   pcVar2 = *(code **)(*plVar3 + 0x130);
   FUN_100ab16ee(&local_200,"button_drop_clicked");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar5 = FUN_1008d7db0(uVar5);
   (*pcVar2)(plVar3,3,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
@@ -135,7 +135,7 @@ LAB_100956d3d:
   FUN_100901314(plVar3[0x3c],&local_200,0);
   pcVar2 = *(code **)(*plVar3 + 0x130);
   FUN_100ab16ee(&local_200,"button_drop_hl");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   uVar5 = FUN_1008d7db0(uVar5);
   (*pcVar2)(plVar3,5,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
@@ -152,21 +152,21 @@ LAB_100956d3d:
   *(ulong *)((long)plVar3 + 0x19c) = CONCAT44(fVar9,fVar9);
   pcVar2 = *(code **)(*plVar3 + 0x1e8);
   FUN_100ab16ee(&local_200,"button_drop_child");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   (*pcVar2)(plVar3,4,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
     _free((undefined1 *)CONCAT44(uStack_1f4,local_1f8));
   }
   pcVar2 = *(code **)(*plVar3 + 0x1e8);
   FUN_100ab16ee(&local_200,"button_drop_child_clicked");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   (*pcVar2)(plVar3,3,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
     _free((undefined1 *)CONCAT44(uStack_1f4,local_1f8));
   }
   pcVar2 = *(code **)(*plVar3 + 0x1e8);
   FUN_100ab16ee(&local_200,"button_drop_child_hl");
-  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,&local_200);
+  uVar5 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_200);
   (*pcVar2)(plVar3,5,uVar5);
   if ((undefined1 *)CONCAT44(uStack_1f4,local_1f8) != local_1e8) {
     _free((undefined1 *)CONCAT44(uStack_1f4,local_1f8));

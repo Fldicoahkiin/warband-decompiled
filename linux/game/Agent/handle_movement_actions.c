@@ -1059,7 +1059,7 @@ LAB_010ad940:
       lVar21 = hkpCharacterProxy::getShapePhantom(*(hkpCharacterProxy **)(this + 0x7f0));
       rglPhysicsManager::set_collidable_filter
                 ((rglPhysicsManager *)rgl_physics_manager,lVar21 + 0x20,cVar13);
-      get_hk_vec((rglVec3 *)local_4a8);
+      get_hk_vec((hkVector4f *)local_4a8,(rglVec3 *)(this + 0x44));
       hkpCharacterProxy::setPosition(*(hkpCharacterProxy **)(this + 0x7f0),(hkVector4f *)local_4a8);
       rglPhysicsManager::set_character_position
                 (*(rglPhysicsManager **)(this + 0x44),*(undefined8 *)(this + 0x4c),

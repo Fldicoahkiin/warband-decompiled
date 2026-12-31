@@ -86,10 +86,10 @@ void __fastcall FUN_005ba990(int param_1)
           }
         }
         if (*(int *)((int)local_40 + local_50 + 8) == 0) {
-          iVar8 = FUN_004107d0();
+          iVar8 = FUN_004107d0((int *)(param_1 + 0x3c));
           *(int *)((int)local_40 + local_50 + 8) = iVar8;
           *(undefined4 *)(iVar8 + 0x34) = 2;
-          iVar9 = FUN_00410750();
+          iVar9 = FUN_00410750((int *)(param_1 + 0x2c));
           fVar6 = (float)local_4c;
           *(int *)((int)local_40 + local_50) = iVar9;
           *(float *)(iVar9 + 4) = local_30 / fVar6;
@@ -100,7 +100,7 @@ void __fastcall FUN_005ba990(int param_1)
         }
         local_50 = local_50 + 4;
       } while (local_50 < 8);
-      iVar8 = FUN_004107d0();
+      iVar8 = FUN_004107d0((int *)(param_1 + 0x3c));
       *(undefined4 *)(iVar8 + 0x34) = 2;
       *(int *)(iVar8 + 4) = local_40[0];
       *(int *)(iVar8 + 8) = local_40[1];

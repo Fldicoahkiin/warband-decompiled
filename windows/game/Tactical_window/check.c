@@ -33,6 +33,7 @@ void FUN_00613122(void)
   char in_stack_00000024;
   int *in_stack_00000028;
   int in_stack_00000030;
+  float fStack000000c4;
   
   if (in_AL == '\0') {
 LAB_00613368:
@@ -84,7 +85,7 @@ LAB_00613368:
              *(undefined4 *)
               (*(int *)(*(int *)(DAT_008b829c + 0xc778) + ((uint)unaff_EBX[0x103] >> 4) * 4) + 0x244
               + (unaff_EBX[0x103] & 0xfU) * 0x298);
-        FUN_0051a7d0();
+        FUN_0051a7d0(0x10);
       }
     }
 LAB_006133ed:
@@ -193,13 +194,16 @@ LAB_00613767:
        ) {
       piVar9 = (int *)(DAT_008b829c + 4);
       fStack00000020 = 10000.0;
-      uVar10 = FUN_0040f7b0();
+      uVar10 = FUN_0040f7b0(piVar9);
       if ((int)uVar10 < *piVar9) {
         do {
           iVar8 = (uVar10 & 0xf) * 0x6200 + *(int *)(*(int *)(iVar6 + 0x20) + (uVar10 >> 4) * 4);
           if (((*(int *)(iVar8 + 0x30) == 1) && (*(int *)(iVar8 + 0x28) == 0)) &&
              (cVar5 = FUN_004adcc0(), iVar6 = DAT_008b829c, cVar5 != '\0')) {
-            FUN_00410ae0();
+            FUN_00410ae0((void *)(iVar8 + 0x40),&fStack000000c4,
+                         (float *)((*(uint *)(DAT_008b829c + 0x94) & 0xf) * 0x6200 +
+                                   *(int *)(*(int *)(DAT_008b829c + 0x20) +
+                                           (*(uint *)(DAT_008b829c + 0x94) >> 4) * 4) + 0x40));
             fVar12 = (float10)FUN_00410b70();
             if ((float)fVar12 < fStack00000020) {
               fStack00000020 = (float)fVar12;
@@ -307,7 +311,7 @@ LAB_00613767:
                 unaff_EBP = DAT_008b82a0;
               }
             }
-            iVar6 = FUN_00624936();
+            iVar6 = FUN_00624936(0x38);
             uVar10 = 0;
             if (iVar6 == 0) {
               iVar6 = 0;
@@ -428,7 +432,7 @@ LAB_00613767:
         FUN_00459100();
         if ((*(int *)(DAT_008b82a0 + 0x7ac) - *(int *)(DAT_008b82a0 + 0x7a8) >> 3 != 0) &&
            (*(int *)(*(int *)(DAT_008b82a0 + 0x7ac) + -8) == 0xf)) {
-          iVar6 = FUN_00624936();
+          iVar6 = FUN_00624936(0x38);
           if (iVar6 == 0) {
             iVar6 = 0;
           }

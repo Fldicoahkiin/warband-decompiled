@@ -6,6 +6,7 @@ int __thiscall FUN_0046a2b0(undefined4 param_1,undefined4 param_2,undefined4 par
   char cVar1;
   char *pcVar2;
   int iVar3;
+  undefined4 *puVar4;
   
   pcVar2 = (char *)FUN_00469ad0(param_2,param_3);
   if (((pcVar2 == (char *)0x0) || (*pcVar2 == '\0')) || (*pcVar2 != '<')) {
@@ -31,11 +32,11 @@ int __thiscall FUN_0046a2b0(undefined4 param_1,undefined4 param_2,undefined4 par
           iVar3 = FUN_00468a60(&DAT_007c0dd8);
         }
         else {
-          iVar3 = FUN_00624936(0x2c);
-          if (iVar3 == 0) {
+          puVar4 = (undefined4 *)FUN_00624936(0x2c);
+          if (puVar4 == (undefined4 *)0x0) {
             return 0;
           }
-          iVar3 = FUN_004695b0();
+          iVar3 = FUN_004695b0(puVar4);
         }
       }
       else {

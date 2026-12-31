@@ -1,6 +1,6 @@
 // hkpCollisionFilter::hkpCollisionFilter()  Windows 0x67bd90
 
-void __fastcall FUN_0067bd90(undefined4 *param_1)
+undefined4 * __fastcall FUN_0067bd90(undefined4 *param_1)
 
 {
   *(undefined2 *)((int)param_1 + 6) = 1;
@@ -14,6 +14,6 @@ void __fastcall FUN_0067bd90(undefined4 *param_1)
   param_1[4] = hkpCollisionFilter::vftable;
   param_1[5] = hkpCollisionFilter::vftable;
   param_1[8] = 0;
-  return;
+  return param_1;
 }
 

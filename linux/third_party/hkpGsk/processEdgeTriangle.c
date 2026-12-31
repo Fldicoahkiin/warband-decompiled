@@ -3,7 +3,7 @@
 /* hkpGsk::processEdgeTriangle(hkVector4f*, hkVector4f*, hkPadSpu<int>&, hkPadSpu<int>&, hkBool,
    hkpGsk::SupportTypes) */
 
-undefined4 __thiscall
+ulong __thiscall
 hkpGsk::processEdgeTriangle
           (hkpGsk *this,hkVector4f *param_1,float *param_2,int *param_3,int *param_4,char param_6,
           undefined4 param_7)
@@ -12,7 +12,10 @@ hkpGsk::processEdgeTriangle
   undefined8 uVar1;
   undefined8 uVar2;
   int iVar3;
-  float fVar4;
+  undefined4 extraout_var;
+  undefined8 uVar4;
+  undefined4 extraout_var_00;
+  undefined4 extraout_var_01;
   float fVar5;
   float fVar6;
   float fVar7;
@@ -22,15 +25,16 @@ hkpGsk::processEdgeTriangle
   float fVar11;
   float fVar12;
   float fVar13;
-  undefined1 auVar14 [16];
-  float fVar15;
+  float fVar14;
+  undefined1 auVar15 [16];
   float fVar16;
-  float fVar19;
+  float fVar17;
   float fVar20;
   float fVar21;
   float fVar22;
-  undefined1 auVar17 [16];
+  float fVar23;
   undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
   float local_118;
   float fStack_114;
   float fStack_110;
@@ -55,87 +59,86 @@ hkpGsk::processEdgeTriangle
   float local_68;
   
   if (param_6 != '\0') {
-    fVar16 = *param_2;
-    fVar20 = param_2[1];
-    fVar22 = param_2[2];
-    local_f8 = fVar16 - param_2[8];
-    fStack_f4 = fVar20 - param_2[9];
-    fStack_f0 = fVar22 - param_2[10];
+    fVar17 = *param_2;
+    fVar21 = param_2[1];
+    fVar23 = param_2[2];
+    local_f8 = fVar17 - param_2[8];
+    fStack_f4 = fVar21 - param_2[9];
+    fStack_f0 = fVar23 - param_2[10];
     fStack_ec = param_2[3] - param_2[0xb];
-    fVar5 = *(float *)param_1;
-    fVar6 = *(float *)(param_1 + 4);
-    fVar7 = *(float *)(param_1 + 8);
-    fVar9 = *(float *)(param_1 + 0xc);
+    fVar6 = *(float *)param_1;
+    fVar7 = *(float *)(param_1 + 4);
+    fVar8 = *(float *)(param_1 + 8);
+    fVar10 = *(float *)(param_1 + 0xc);
     local_108 = param_2[4] - param_2[8];
     fStack_104 = param_2[5] - param_2[9];
     fStack_100 = param_2[6] - param_2[10];
     fStack_fc = param_2[7] - param_2[0xb];
-    fVar10 = *(float *)(param_1 + 0x10);
-    fVar11 = *(float *)(param_1 + 0x14);
-    fVar13 = *(float *)(param_1 + 0x18);
-    fVar4 = fStack_f4 * local_108 - fStack_104 * local_f8;
-    fVar8 = fStack_f0 * fStack_104 - fStack_100 * fStack_f4;
-    fVar12 = local_f8 * fStack_100 - local_108 * fStack_f0;
-    fVar15 = (fVar5 - fVar16) * fVar8;
-    fVar19 = (fVar6 - fVar20) * fVar12;
-    fVar21 = (fVar7 - fVar22) * fVar4;
-    fVar8 = (fVar10 - fVar16) * fVar8;
-    fVar12 = (fVar11 - fVar20) * fVar12;
-    fVar4 = (fVar13 - fVar22) * fVar4;
-    fVar16 = fVar21 + fVar19 + fVar15;
-    fVar20 = fVar21 + fVar19 + fVar15;
-    fVar22 = fVar21 + fVar19 + fVar15;
-    fVar21 = fVar21 + fVar19 + fVar15;
-    auVar18._0_4_ = fVar4 + fVar12 + fVar8;
-    auVar18._4_4_ = fVar4 + fVar12 + fVar8;
-    auVar18._8_4_ = fVar4 + fVar12 + fVar8;
-    auVar18._12_4_ = fVar4 + fVar12 + fVar8;
-    if (auVar18._0_4_ < 0.0 == fVar16 < 0.0) {
-      if (ABS(auVar18._0_4_) < ABS(fVar16)) {
-        *(float *)param_1 = fVar10;
-        *(float *)(param_1 + 4) = fVar11;
-        *(float *)(param_1 + 8) = fVar13;
+    fVar11 = *(float *)(param_1 + 0x10);
+    fVar12 = *(float *)(param_1 + 0x14);
+    fVar14 = *(float *)(param_1 + 0x18);
+    fVar5 = fStack_f4 * local_108 - fStack_104 * local_f8;
+    fVar9 = fStack_f0 * fStack_104 - fStack_100 * fStack_f4;
+    fVar13 = local_f8 * fStack_100 - local_108 * fStack_f0;
+    fVar16 = (fVar6 - fVar17) * fVar9;
+    fVar20 = (fVar7 - fVar21) * fVar13;
+    fVar22 = (fVar8 - fVar23) * fVar5;
+    fVar9 = (fVar11 - fVar17) * fVar9;
+    fVar13 = (fVar12 - fVar21) * fVar13;
+    fVar5 = (fVar14 - fVar23) * fVar5;
+    fVar17 = fVar22 + fVar20 + fVar16;
+    fVar21 = fVar22 + fVar20 + fVar16;
+    fVar23 = fVar22 + fVar20 + fVar16;
+    fVar22 = fVar22 + fVar20 + fVar16;
+    auVar19._0_4_ = fVar5 + fVar13 + fVar9;
+    auVar19._4_4_ = fVar5 + fVar13 + fVar9;
+    auVar19._8_4_ = fVar5 + fVar13 + fVar9;
+    auVar19._12_4_ = fVar5 + fVar13 + fVar9;
+    if (auVar19._0_4_ < 0.0 == fVar17 < 0.0) {
+      if (ABS(auVar19._0_4_) < ABS(fVar17)) {
+        *(float *)param_1 = fVar11;
+        *(float *)(param_1 + 4) = fVar12;
+        *(float *)(param_1 + 8) = fVar14;
         *(float *)(param_1 + 0xc) = *(float *)(param_1 + 0x1c);
-        uVar1 = *(undefined8 *)(param_1 + 0x50);
-        uVar2 = *(undefined8 *)(param_1 + 0x58);
-        *(float *)(param_1 + 0x10) = fVar5;
-        *(float *)(param_1 + 0x14) = fVar6;
-        *(float *)(param_1 + 0x18) = fVar7;
-        *(float *)(param_1 + 0x1c) = fVar9;
+        uVar4 = *(undefined8 *)(param_1 + 0x50);
+        uVar1 = *(undefined8 *)(param_1 + 0x58);
+        *(float *)(param_1 + 0x10) = fVar6;
+        *(float *)(param_1 + 0x14) = fVar7;
+        *(float *)(param_1 + 0x18) = fVar8;
+        *(float *)(param_1 + 0x1c) = fVar10;
         *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(param_1 + 0x40);
         *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(param_1 + 0x44);
         *(undefined4 *)(param_1 + 0x58) = *(undefined4 *)(param_1 + 0x48);
         *(undefined4 *)(param_1 + 0x5c) = *(undefined4 *)(param_1 + 0x4c);
-        *(undefined8 *)(param_1 + 0x40) = uVar1;
-        *(undefined8 *)(param_1 + 0x48) = uVar2;
+        *(undefined8 *)(param_1 + 0x40) = uVar4;
+        *(undefined8 *)(param_1 + 0x48) = uVar1;
       }
       iVar3 = checkTriangleBoundaries(this,param_1,param_2,1);
       if (iVar3 == 7) {
         *param_3 = *param_3 + -1;
-        return 0;
+        return CONCAT44(extraout_var_01,iVar3) & 0xffffffffffffff00;
       }
     }
     else {
-      fVar4 = fVar20 - auVar18._4_4_;
-      fVar8 = fVar22 - auVar18._8_4_;
-      fVar12 = fVar21 - auVar18._12_4_;
-      auVar14._4_4_ = fVar4;
-      auVar14._0_4_ = fVar16 - auVar18._0_4_;
-      auVar14._8_4_ = fVar8;
-      auVar14._12_4_ = fVar12;
-      auVar14 = rcpps(auVar18,auVar14);
-      local_88 = ((float)0x40000000 - (fVar16 - auVar18._0_4_) * auVar14._0_4_) * auVar14._0_4_ *
-                 fVar16 * (fVar10 - fVar5) + fVar5;
-      fStack_84 = ((float)0x40000000 - fVar4 * auVar14._4_4_) * auVar14._4_4_ * fVar20 *
-                  (fVar11 - fVar6) + fVar6;
-      fStack_80 = ((float)0x40000000 - fVar8 * auVar14._8_4_) * auVar14._8_4_ * fVar22 *
-                  (fVar13 - fVar7) + fVar7;
-      fStack_7c = ((float)0x40000000 - fVar12 * auVar14._12_4_) * auVar14._12_4_ * fVar21 *
-                  (*(float *)(param_1 + 0x1c) - fVar9) + fVar9;
+      fVar5 = fVar21 - auVar19._4_4_;
+      fVar9 = fVar23 - auVar19._8_4_;
+      fVar13 = fVar22 - auVar19._12_4_;
+      auVar15._4_4_ = fVar5;
+      auVar15._0_4_ = fVar17 - auVar19._0_4_;
+      auVar15._8_4_ = fVar9;
+      auVar15._12_4_ = fVar13;
+      auVar15 = rcpps(auVar19,auVar15);
+      local_88 = ((float)0x40000000 - (fVar17 - auVar19._0_4_) * auVar15._0_4_) * auVar15._0_4_ *
+                 fVar17 * (fVar11 - fVar6) + fVar6;
+      fStack_84 = ((float)0x40000000 - fVar5 * auVar15._4_4_) * auVar15._4_4_ * fVar21 *
+                  (fVar12 - fVar7) + fVar7;
+      fStack_80 = ((float)0x40000000 - fVar9 * auVar15._8_4_) * auVar15._8_4_ * fVar23 *
+                  (fVar14 - fVar8) + fVar8;
+      fStack_7c = ((float)0x40000000 - fVar13 * auVar15._12_4_) * auVar15._12_4_ * fVar22 *
+                  (*(float *)(param_1 + 0x1c) - fVar10) + fVar10;
       iVar3 = checkTriangleBoundaries(this,&local_88,param_2,0);
-      if (iVar3 == 7) {
-        return 1;
-      }
+      uVar4 = CONCAT44(extraout_var,iVar3);
+      if (iVar3 == 7) goto LAB_012c1c5e;
     }
     local_e8 = *(float *)(param_1 + 0x10) - *(float *)param_1;
     fStack_e4 = *(float *)(param_1 + 0x14) - *(float *)(param_1 + 4);
@@ -147,50 +150,52 @@ hkpGsk::processEdgeTriangle
     hkLineSegmentUtil::closestLineSegLineSeg
               (param_1,(hkVector4f *)&local_e8,(hkVector4f *)(param_2 + 8),(hkVector4f *)&local_f8,
                (ClosestLineSegLineSegResult *)&local_88);
-    uVar1 = *(undefined8 *)(param_2 + 10);
+    uVar4 = *(undefined8 *)(param_2 + 10);
     *(undefined8 *)(param_2 + (ulong)(local_68 < local_b8) * 4) = *(undefined8 *)(param_2 + 8);
-    *(undefined8 *)(param_2 + (ulong)(local_68 < local_b8) * 4 + 2) = uVar1;
-    uVar1 = *(undefined8 *)(param_2 + 0x1a);
+    *(undefined8 *)(param_2 + (ulong)(local_68 < local_b8) * 4 + 2) = uVar4;
+    uVar4 = *(undefined8 *)(param_2 + 0x1a);
     *(undefined8 *)(param_2 + ((ulong)(local_68 < local_b8) + 4) * 4) =
          *(undefined8 *)(param_2 + 0x18);
-    *(undefined8 *)(param_2 + ((ulong)(local_68 < local_b8) + 4) * 4 + 2) = uVar1;
+    *(undefined8 *)(param_2 + ((ulong)(local_68 < local_b8) + 4) * 4 + 2) = uVar4;
     *param_4 = *param_4 + -1;
     return 2;
   }
   uVar1 = *(undefined8 *)(this + 0x180);
   uVar2 = *(undefined8 *)(this + 0x188);
-  fVar16 = *(float *)param_1;
-  fVar20 = *(float *)(param_1 + 4);
-  fVar22 = *(float *)(param_1 + 8);
-  fVar5 = (*(float *)(param_1 + 0x10) - *param_2) * *(float *)(this + 0x120);
-  fVar9 = (*(float *)(param_1 + 0x14) - param_2[1]) * *(float *)(this + 0x124);
-  fVar13 = (*(float *)(param_1 + 0x18) - param_2[2]) * *(float *)(this + 0x128);
-  fVar12 = fVar13 + fVar9 + fVar5;
-  fVar6 = (fVar16 - *param_2) * *(float *)(this + 0x120);
-  fVar10 = (fVar20 - param_2[1]) * *(float *)(this + 0x124);
-  fVar4 = (fVar22 - param_2[2]) * *(float *)(this + 0x128);
-  fVar7 = fVar4 + fVar10 + fVar6;
-  fVar11 = fVar4 + fVar10 + fVar6;
-  fVar8 = fVar4 + fVar10 + fVar6;
-  fVar4 = fVar4 + fVar10 + fVar6;
-  if (fVar7 * fVar12 < 0.0) {
-    auVar17._0_4_ = fVar7 - fVar12;
-    auVar17._4_4_ = fVar11 - (fVar13 + fVar9 + fVar5);
-    auVar17._8_4_ = fVar8 - (fVar13 + fVar9 + fVar5);
-    auVar17._12_4_ = fVar4 - (fVar13 + fVar9 + fVar5);
-    auVar18 = rcpps(auVar17,auVar17);
-    local_88 = ((float)0x40000000 - auVar17._0_4_ * auVar18._0_4_) * auVar18._0_4_ * fVar7 *
-               (*(float *)(param_1 + 0x10) - fVar16) + fVar16;
-    fStack_84 = ((float)0x40000000 - auVar17._4_4_ * auVar18._4_4_) * auVar18._4_4_ * fVar11 *
-                (*(float *)(param_1 + 0x14) - fVar20) + fVar20;
-    fStack_80 = ((float)0x40000000 - auVar17._8_4_ * auVar18._8_4_) * auVar18._8_4_ * fVar8 *
-                (*(float *)(param_1 + 0x18) - fVar22) + fVar22;
-    fStack_7c = ((float)0x40000000 - auVar17._12_4_ * auVar18._12_4_) * auVar18._12_4_ * fVar4 *
+  fVar17 = *(float *)param_1;
+  fVar21 = *(float *)(param_1 + 4);
+  fVar23 = *(float *)(param_1 + 8);
+  fVar6 = (*(float *)(param_1 + 0x10) - *param_2) * *(float *)(this + 0x120);
+  fVar10 = (*(float *)(param_1 + 0x14) - param_2[1]) * *(float *)(this + 0x124);
+  fVar14 = (*(float *)(param_1 + 0x18) - param_2[2]) * *(float *)(this + 0x128);
+  fVar13 = fVar14 + fVar10 + fVar6;
+  fVar7 = (fVar17 - *param_2) * *(float *)(this + 0x120);
+  fVar11 = (fVar21 - param_2[1]) * *(float *)(this + 0x124);
+  fVar5 = (fVar23 - param_2[2]) * *(float *)(this + 0x128);
+  fVar8 = fVar5 + fVar11 + fVar7;
+  fVar12 = fVar5 + fVar11 + fVar7;
+  fVar9 = fVar5 + fVar11 + fVar7;
+  fVar5 = fVar5 + fVar11 + fVar7;
+  if (fVar8 * fVar13 < 0.0) {
+    auVar18._0_4_ = fVar8 - fVar13;
+    auVar18._4_4_ = fVar12 - (fVar14 + fVar10 + fVar6);
+    auVar18._8_4_ = fVar9 - (fVar14 + fVar10 + fVar6);
+    auVar18._12_4_ = fVar5 - (fVar14 + fVar10 + fVar6);
+    auVar19 = rcpps(auVar18,auVar18);
+    local_88 = ((float)0x40000000 - auVar18._0_4_ * auVar19._0_4_) * auVar19._0_4_ * fVar8 *
+               (*(float *)(param_1 + 0x10) - fVar17) + fVar17;
+    fStack_84 = ((float)0x40000000 - auVar18._4_4_ * auVar19._4_4_) * auVar19._4_4_ * fVar12 *
+                (*(float *)(param_1 + 0x14) - fVar21) + fVar21;
+    fStack_80 = ((float)0x40000000 - auVar18._8_4_ * auVar19._8_4_) * auVar19._8_4_ * fVar9 *
+                (*(float *)(param_1 + 0x18) - fVar23) + fVar23;
+    fStack_7c = ((float)0x40000000 - auVar18._12_4_ * auVar19._12_4_) * auVar19._12_4_ * fVar5 *
                 (*(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0xc)) + *(float *)(param_1 + 0xc)
     ;
     iVar3 = checkTriangleBoundaries(this,&local_88,param_2,0);
+    uVar4 = CONCAT44(extraout_var_00,iVar3);
     if (iVar3 == 7) {
-      return 1;
+LAB_012c1c5e:
+      return CONCAT71((int7)((ulong)uVar4 >> 8),1);
     }
   }
   iVar3 = checkTriangleBoundaries(this,param_1 + 0x10,param_2,0);

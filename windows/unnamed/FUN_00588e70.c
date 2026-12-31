@@ -6,22 +6,22 @@ undefined4 * __fastcall FUN_00588e70(undefined4 *param_1)
   undefined4 local_4;
   
   *param_1 = Game_window::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 7);
+  FUN_00452e40(param_1 + 0x2b);
   param_1[1] = 0;
   param_1[2] = 99;
   *param_1 = Map_window::vftable;
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x60);
+  FUN_00452e40(param_1 + 0x84);
   FUN_00419510();
   param_1[0xf1] = 0x3e4ccccd;
-  *(undefined1 *)(param_1 + 0xab) = 1;
+  *(char *)(param_1 + 0xab) = '\x01';
   param_1[0xf2] = 0x43960000;
   param_1[0xed] = 0xbdcccccd;
   param_1[0xee] = 0x3dcccccd;
   param_1[0xf0] = 0xbd8f5c29;
   param_1[0xef] = 0x3d8f5c29;
-  FUN_00417b70();
+  FUN_00417b70((char *)(param_1 + 0xab));
   *(undefined1 *)(param_1 + 0x5d) = 0;
   param_1[0xe9] = 0;
   param_1[0xea] = 0;

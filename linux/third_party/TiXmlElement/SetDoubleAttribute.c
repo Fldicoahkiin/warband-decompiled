@@ -5,13 +5,14 @@
 void __thiscall TiXmlElement::SetDoubleAttribute(TiXmlElement *this,char *param_1,double param_2)
 
 {
-  long lVar1;
+  TiXmlAttribute *this_00;
   
-  lVar1 = TiXmlAttributeSet::FindOrCreate((TiXmlAttributeSet *)(this + 0x50),param_1);
-  if (lVar1 == 0) {
+  this_00 = (TiXmlAttribute *)
+            TiXmlAttributeSet::FindOrCreate((TiXmlAttributeSet *)(this + 0x50),param_1);
+  if (this_00 == (TiXmlAttribute *)0x0) {
     return;
   }
-  TiXmlAttribute::SetDoubleValue(param_2);
+  TiXmlAttribute::SetDoubleValue(this_00,param_2);
   return;
 }
 

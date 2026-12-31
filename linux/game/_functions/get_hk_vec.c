@@ -2,19 +2,18 @@
 
 /* get_hk_vec(rglVec3 const&) */
 
-rglVec3 * get_hk_vec(rglVec3 *param_1)
+void * get_hk_vec(void *result,rglVec3 *param_2)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
-  undefined4 *in_RSI;
   
-  uVar1 = in_RSI[1];
-  uVar2 = in_RSI[2];
-  *(undefined4 *)param_1 = *in_RSI;
-  *(undefined4 *)(param_1 + 4) = uVar1;
-  *(undefined4 *)(param_1 + 8) = uVar2;
-  *(undefined4 *)(param_1 + 0xc) = 0x3f800000;
-  return param_1;
+  uVar1 = *(undefined4 *)(param_2 + 4);
+  uVar2 = *(undefined4 *)(param_2 + 8);
+  *(undefined4 *)result = *(undefined4 *)param_2;
+  *(undefined4 *)((long)result + 4) = uVar1;
+  *(undefined4 *)((long)result + 8) = uVar2;
+  *(undefined4 *)((long)result + 0xc) = 0x3f800000;
+  return result;
 }
 

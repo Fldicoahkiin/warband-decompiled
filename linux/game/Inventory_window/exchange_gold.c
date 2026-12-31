@@ -10,7 +10,6 @@ void __thiscall Inventory_window::exchange_gold(Inventory_window *this,int param
   rglString *prVar3;
   char *pcVar4;
   int iVar5;
-  int iVar6;
   long in_FS_OFFSET;
   rglString arStack_378 [160];
   rglString local_2d8 [160];
@@ -20,9 +19,8 @@ void __thiscall Inventory_window::exchange_gold(Inventory_window *this,int param
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   iVar5 = *(int *)(this + 0xf78) + param_1;
   *(int *)(this + 0xf78) = iVar5;
-  iVar6 = (int)local_2d8;
   if (iVar5 < 0) {
-    Game::get_money_string(iVar6);
+    Game::get_money_string(local_2d8,cur_game,-iVar5);
                     /* try { // try from 00ef6e24 to 00ef6e3b has its CatchHandler @ 00ef6e60 */
     uVar2 = rglString::char_p(local_2d8);
     rglString::rglString(arStack_378,"ui_notification_payment_value");
@@ -42,7 +40,7 @@ void __thiscall Inventory_window::exchange_gold(Inventory_window *this,int param
       rglString::~rglString(local_2d8);
       goto LAB_00ef6d65;
     }
-    Game::get_money_string(iVar6);
+    Game::get_money_string(local_2d8,cur_game,iVar5);
                     /* try { // try from 00ef6d0b to 00ef6d22 has its CatchHandler @ 00ef6e7f */
     uVar2 = rglString::char_p(local_2d8);
     rglString::rglString(arStack_378,"ui_notification_payment_receive_value");

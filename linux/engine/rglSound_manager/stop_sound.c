@@ -5,16 +5,14 @@
 void __thiscall rglSound_manager::stop_sound(rglSound_manager *this,int param_1)
 
 {
-  long lVar1;
-  undefined4 in_register_00000034;
   long in_FS_OFFSET;
+  Channel *local_18;
+  long local_10;
   
-  lVar1 = *(long *)(in_FS_OFFSET + 0x28);
-  FMOD::System::getChannel
-            ((int)*(undefined8 *)(this + 0x1018),(Channel **)CONCAT44(in_register_00000034,param_1))
-  ;
-  FMOD::Channel::stop();
-  if (lVar1 != *(long *)(in_FS_OFFSET + 0x28)) {
+  local_10 = *(long *)(in_FS_OFFSET + 0x28);
+  FMOD::System::getChannel(*(void **)(this + 0x1018),param_1,&local_18);
+  FMOD::Channel::stop(local_18);
+  if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }

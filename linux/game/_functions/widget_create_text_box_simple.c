@@ -45,9 +45,9 @@ widget_create_text_box_simple
   if ((((fVar1 == -1.0) && (*param_5 == -1.0)) && (*param_6 == 0.0)) && (*param_7 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ee3dd9 to 00ee3ddd has its CatchHandler @ 00ee3e7b */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ee3df6 to 00ee3dfa has its CatchHandler @ 00ee3e71 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+((rglString *)&local_d8,local_178,param_2);
                     /* try { // try from 00ee3e01 to 00ee3e05 has its CatchHandler @ 00ee3e6c */
     FUN_00ebb570(this,(rglString *)&local_d8);
     rglString::~rglString((rglString *)&local_d8);

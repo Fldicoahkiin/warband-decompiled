@@ -17,7 +17,7 @@ void FUN_1009ecda2(long *param_1,undefined8 *param_2)
     lVar2 = param_1[1];
     do {
       lVar1 = lVar2 + -0xb0;
-      FUN_100ab1754(lVar4 + -0xb0,lVar1);
+      FUN_100ab1754((undefined4 *)(lVar4 + -0xb0),lVar1);
       FUN_1009ecee4(lVar4 + -0x18,lVar2 + -0x18);
       lVar4 = param_2[1] + -0xb0;
       param_2[1] = lVar4;

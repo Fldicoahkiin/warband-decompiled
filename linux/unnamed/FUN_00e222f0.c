@@ -34,8 +34,8 @@ void FUN_00e222f0(long param_1,undefined8 *param_2)
   local_24 = *(undefined4 *)(param_1 + 0x138c);
   local_20 = *(undefined4 *)(param_1 + 0x1390);
   FMOD::System::set3DListenerAttributes
-            ((int)*(undefined8 *)(param_1 + 0x1018),(FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_48,
-             (FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_38);
+            (*(void **)(param_1 + 0x1018),0,(FMOD_VECTOR *)&local_48,(FMOD_VECTOR *)0x0,
+             (FMOD_VECTOR *)&local_38,(FMOD_VECTOR *)&local_28);
   if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();

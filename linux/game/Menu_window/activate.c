@@ -190,7 +190,8 @@ void __thiscall Menu_window::activate(Menu_window *this)
     (**(code **)(**(long **)(this + 0x150) + 0x1e8))(*(long **)(this + 0x150),prVar9);
     rglString::rglString((rglString *)&local_178,"_text");
                     /* try { // try from 00fa2023 to 00fa2027 has its CatchHandler @ 00fa2e4f */
-    rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+    rglString::operator+
+              (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00fa202d to 00fa2031 has its CatchHandler @ 00fa2e4a */
     prVar10 = ::operator_new(0x848);
                     /* try { // try from 00fa2040 to 00fa2044 has its CatchHandler @ 00fa2e48 */
@@ -233,7 +234,8 @@ void __thiscall Menu_window::activate(Menu_window *this)
     *(rglScrollbar_widget **)(*(long *)(this + 0x270) + 0x820) = prVar9;
     rglString::rglString((rglString *)&local_178,"_text_container");
                     /* try { // try from 00fa21e2 to 00fa21e6 has its CatchHandler @ 00fa2db3 */
-    rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+    rglString::operator+
+              (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00fa21ec to 00fa21f0 has its CatchHandler @ 00fa2db1 */
     prVar10 = ::operator_new(0x3d0);
                     /* try { // try from 00fa21ff to 00fa2203 has its CatchHandler @ 00fa2e1d */
@@ -316,7 +318,8 @@ void __thiscall Menu_window::activate(Menu_window *this)
               (*(long **)(this + 0x150),*(undefined8 *)(this + 0x270));
     rglString::rglString((rglString *)&local_178,"_buttons");
                     /* try { // try from 00fa250d to 00fa2511 has its CatchHandler @ 00fa2d76 */
-    rglString::operator+((rglString *)&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318));
+    rglString::operator+
+              (&local_d8,(rglString *)(*(long *)(this + 0x150) + 0x318),(rglString *)&local_178);
                     /* try { // try from 00fa2517 to 00fa251b has its CatchHandler @ 00fa2d71 */
     prVar10 = ::operator_new(0x3d0);
                     /* try { // try from 00fa252a to 00fa252e has its CatchHandler @ 00fa2e64 */

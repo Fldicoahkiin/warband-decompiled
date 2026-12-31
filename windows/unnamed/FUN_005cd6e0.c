@@ -1,6 +1,6 @@
 // FUN_005cd6e0  Windows 0x5cd6e0
 
-void FUN_005cd6e0(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4)
+void FUN_005cd6e0(undefined4 param_1,void *param_2,int param_3,undefined4 param_4)
 
 {
   undefined4 uVar1;
@@ -16,8 +16,8 @@ void FUN_005cd6e0(undefined4 param_1,undefined4 param_2,int param_3,undefined4 p
   undefined4 local_4c;
   undefined4 local_48;
   undefined4 local_44;
-  undefined1 local_40 [16];
-  undefined1 local_30 [48];
+  float local_40 [4];
+  float local_30 [12];
   
   iVar5 = *(int *)(param_3 + 0x254);
   if (iVar5 != 0) {
@@ -26,12 +26,12 @@ void FUN_005cd6e0(undefined4 param_1,undefined4 param_2,int param_3,undefined4 p
     uVar6 = 0;
     if (*(int *)(iVar5 + 0x10c) - *(int *)(iVar5 + 0x108) >> 2 != 0) {
       do {
-        puVar3 = (undefined4 *)FUN_00410d10(local_40,iVar5 + 0x88);
+        puVar3 = (undefined4 *)FUN_00410d10(param_2,local_40,(float *)(iVar5 + 0x88));
         local_50 = *puVar3;
         local_4c = puVar3[1];
         local_48 = puVar3[2];
         local_44 = puVar3[3];
-        puVar3 = (undefined4 *)FUN_00432160(local_30,iVar5 + 0x58);
+        puVar3 = (undefined4 *)FUN_00432160(param_2,local_30,(float *)(iVar5 + 0x58));
         puVar7 = local_80;
         for (iVar5 = 0xc; iVar5 != 0; iVar5 = iVar5 + -1) {
           *puVar7 = *puVar3;
@@ -55,12 +55,12 @@ void FUN_005cd6e0(undefined4 param_1,undefined4 param_2,int param_3,undefined4 p
           if (*(int *)(iVar4 + 0x50) - *(int *)(iVar4 + 0x4c) >> 2 != 0) {
             do {
               uVar1 = *(undefined4 *)(*(int *)(iVar4 + 0x4c) + uVar6 * 4);
-              puVar3 = (undefined4 *)FUN_00410d10(local_40,iVar5 + 0x88);
+              puVar3 = (undefined4 *)FUN_00410d10(param_2,local_40,(float *)(iVar5 + 0x88));
               local_50 = *puVar3;
               local_4c = puVar3[1];
               local_48 = puVar3[2];
               local_44 = puVar3[3];
-              puVar3 = (undefined4 *)FUN_00432160(local_30,iVar5 + 0x58);
+              puVar3 = (undefined4 *)FUN_00432160(param_2,local_30,(float *)(iVar5 + 0x58));
               puVar7 = local_80;
               for (iVar5 = 0xc; iVar5 != 0; iVar5 = iVar5 + -1) {
                 *puVar7 = *puVar3;

@@ -13,7 +13,7 @@ byte * FUN_006fc660(int *param_1,byte *param_2,undefined4 param_3)
   int iVar8;
   int iVar9;
   undefined1 auStack_546 [6];
-  undefined1 auStack_530 [7];
+  int iStack_530;
   undefined1 local_529;
   int local_528;
   undefined1 auStack_4e8 [504];
@@ -36,7 +36,8 @@ byte * FUN_006fc660(int *param_1,byte *param_2,undefined4 param_3)
     puVar4 = auStack_546 + 6;
     if ((*param_2 & 8) != 0) {
       puVar4 = (undefined1 *)
-               FUN_00719070(auStack_546 + 6,auStack_530,auStack_2f0,4,auStack_546 + -3);
+               FUN_00719070((int *)(auStack_546 + 6),&iStack_530,(int)auStack_2f0,4,auStack_546 + -3
+                           );
     }
     if (((*param_2 & 7) == 3) || ((*param_2 & 7) == 5)) {
       iVar9 = param_1[6];

@@ -19,7 +19,7 @@ uint FUN_100a19588(long param_1,int *param_2,undefined8 param_3,undefined8 param
   uint local_34;
   
   if ((int)*param_7 < 0) {
-    uVar2 = FUN_100a198d8();
+    uVar2 = FUN_100a198d8((int *)(param_1 + 0xd990));
     lVar5 = *(long *)(*(long *)(param_1 + 0xd9b0) + (ulong)(uVar2 >> 4) * 8);
     lVar4 = (ulong)(uVar2 & 0xf) * 0x2b8;
     (**(code **)(*(long *)(lVar5 + lVar4) + 0x10))(lVar5 + lVar4);

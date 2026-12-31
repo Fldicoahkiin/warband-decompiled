@@ -20,7 +20,8 @@ bool hkGeometryProcessingInternals::generateRandomDistribution
   float fStack_8c;
   float local_88 [4];
   hkVector4f local_78 [16];
-  hkVector4fComparison local_68 [32];
+  hkVector4fComparison local_68 [16];
+  undefined1 local_58 [16];
   float local_48;
   float fStack_44;
   float fStack_40;
@@ -28,11 +29,11 @@ bool hkGeometryProcessingInternals::generateRandomDistribution
   
   iVar6 = param_2 * 8;
   iVar5 = 0;
-  hkgpMesh::getBoundingBox();
-  local_98 = local_68._16_4_;
-  fStack_94 = local_68._20_4_;
-  fStack_90 = local_68._24_4_;
-  fStack_8c = local_68._28_4_;
+  hkgpMesh::getBoundingBox(local_58,param_1);
+  local_98 = local_58._0_4_;
+  fStack_94 = local_58._4_4_;
+  fStack_90 = local_58._8_4_;
+  fStack_8c = local_58._12_4_;
   do {
     if (param_2 == 0) {
       return true;
@@ -48,7 +49,7 @@ bool hkGeometryProcessingInternals::generateRandomDistribution
       local_88[3] = (fStack_3c - fStack_8c) * local_88[3] + fStack_8c;
       local_88[2] = (fStack_40 - fStack_90) * local_88[2] + fStack_90;
       uVar2 = hkgpMesh::squaredDistanceToPoint(param_1,(hkVector4f *)local_88,local_78,local_68);
-      iVar3 = movmskps(uVar2,(undefined1  [16])local_68._0_16_);
+      iVar3 = movmskps(uVar2,(undefined1  [16])local_68);
       if (iVar3 == 0) break;
       uVar1 = *(uint *)(param_3 + 8);
       local_88[3] = 1.0;

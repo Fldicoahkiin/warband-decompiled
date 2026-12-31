@@ -277,9 +277,9 @@ void __thiscall Tactical_window::open_orders_panel(Tactical_window *this)
                     /* try { // try from 00ef96cb to 00ef96cf has its CatchHandler @ 00efcc06 */
     rglString::rglString(local_7e68," - ");
                     /* try { // try from 00ef96e5 to 00ef96e9 has its CatchHandler @ 00efbd52 */
-    rglString::operator+(local_7dc8,local_8b88);
+    rglString::operator+(local_7dc8,local_8b88,local_7e68);
                     /* try { // try from 00ef9702 to 00ef9706 has its CatchHandler @ 00efbd4d */
-    rglString::operator+(local_7be8,local_7dc8);
+    rglString::operator+(local_7be8,local_7dc8,local_7c88);
                     /* try { // try from 00ef9716 to 00ef9718 has its CatchHandler @ 00efbd48 */
     (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_7be8);
     rglString::~rglString(local_7be8);
@@ -299,9 +299,9 @@ void __thiscall Tactical_window::open_orders_panel(Tactical_window *this)
                     /* try { // try from 00ef97cb to 00ef97cf has its CatchHandler @ 00efbd3e */
     rglString::rglString(local_7b48," - ");
                     /* try { // try from 00ef97e5 to 00ef97e9 has its CatchHandler @ 00efbd39 */
-    rglString::operator+(local_7aa8,local_8b88);
+    rglString::operator+(local_7aa8,local_8b88,local_7b48);
                     /* try { // try from 00ef9802 to 00ef9806 has its CatchHandler @ 00efbcee */
-    rglString::operator+(local_78c8,local_7aa8);
+    rglString::operator+(local_78c8,local_7aa8,local_7968);
                     /* try { // try from 00ef9816 to 00ef9818 has its CatchHandler @ 00efbce9 */
     (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_78c8);
     rglString::~rglString(local_78c8);
@@ -321,9 +321,9 @@ void __thiscall Tactical_window::open_orders_panel(Tactical_window *this)
                     /* try { // try from 00ef98cb to 00ef98cf has its CatchHandler @ 00efcb1c */
     rglString::rglString(local_7828," - ");
                     /* try { // try from 00ef98e5 to 00ef98e9 has its CatchHandler @ 00efcb21 */
-    rglString::operator+(local_7788,local_8b88);
+    rglString::operator+(local_7788,local_8b88,local_7828);
                     /* try { // try from 00ef9902 to 00ef9906 has its CatchHandler @ 00efcb17 */
-    rglString::operator+(local_75a8,local_7788);
+    rglString::operator+(local_75a8,local_7788,local_7648);
                     /* try { // try from 00ef9916 to 00ef9918 has its CatchHandler @ 00efcb12 */
     (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_75a8);
     rglString::~rglString(local_75a8);
@@ -343,9 +343,9 @@ void __thiscall Tactical_window::open_orders_panel(Tactical_window *this)
                     /* try { // try from 00ef99cb to 00ef99cf has its CatchHandler @ 00efcb02 */
     rglString::rglString(local_7508," - ");
                     /* try { // try from 00ef99e5 to 00ef99e9 has its CatchHandler @ 00efcafa */
-    rglString::operator+(local_7468,local_8b88);
+    rglString::operator+(local_7468,local_8b88,local_7508);
                     /* try { // try from 00ef9a02 to 00ef9a06 has its CatchHandler @ 00efbe80 */
-    rglString::operator+(local_7288,local_7468);
+    rglString::operator+(local_7288,local_7468,local_7328);
                     /* try { // try from 00ef9a16 to 00ef9a18 has its CatchHandler @ 00efbe76 */
     (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_7288);
     rglString::~rglString(local_7288);
@@ -365,9 +365,9 @@ void __thiscall Tactical_window::open_orders_panel(Tactical_window *this)
                     /* try { // try from 00ef9acb to 00ef9acf has its CatchHandler @ 00efbe71 */
     rglString::rglString(local_71e8," - ");
                     /* try { // try from 00ef9ae5 to 00ef9ae9 has its CatchHandler @ 00efcb79 */
-    rglString::operator+(local_7148,local_8b88);
+    rglString::operator+(local_7148,local_8b88,local_71e8);
                     /* try { // try from 00ef9b02 to 00ef9b06 has its CatchHandler @ 00efcb71 */
-    rglString::operator+(local_6f68,local_7148);
+    rglString::operator+(local_6f68,local_7148,local_7008);
                     /* try { // try from 00ef9b16 to 00ef9b18 has its CatchHandler @ 00efcb81 */
     (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_6f68);
     rglString::~rglString(local_6f68);
@@ -392,9 +392,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb938 to 00efb93c has its CatchHandler @ 00efcc7f */
       rglString::rglString(local_6ec8," - ");
                     /* try { // try from 00efb952 to 00efb956 has its CatchHandler @ 00efcc84 */
-      rglString::operator+(local_6e28,local_8b88);
+      rglString::operator+(local_6e28,local_8b88,local_6ec8);
                     /* try { // try from 00efb96f to 00efb973 has its CatchHandler @ 00efcc7a */
-      rglString::operator+(local_6c48,local_6e28);
+      rglString::operator+(local_6c48,local_6e28,local_6ce8);
                     /* try { // try from 00efb983 to 00efb985 has its CatchHandler @ 00efcc75 */
       (*pcVar2)(*(undefined8 *)(this + 0x2d0),local_6c48);
       rglString::~rglString(local_6c48);
@@ -414,9 +414,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efba38 to 00efba3c has its CatchHandler @ 00efcc6b */
       rglString::rglString(local_6ba8," - ");
                     /* try { // try from 00efba52 to 00efba56 has its CatchHandler @ 00efcc66 */
-      rglString::operator+(local_6b08,local_8b88);
+      rglString::operator+(local_6b08,local_8b88,local_6ba8);
                     /* try { // try from 00efba6f to 00efba73 has its CatchHandler @ 00efcc1b */
-      rglString::operator+(local_6928,local_6b08);
+      rglString::operator+(local_6928,local_6b08,local_69c8);
                     /* try { // try from 00efba83 to 00efba84 has its CatchHandler @ 00efcc16 */
       (*pcVar2)(*(undefined8 *)(this + 0x2d8),local_6928);
       rglString::~rglString(local_6928);
@@ -441,9 +441,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa82a to 00efa82e has its CatchHandler @ 00efc64d */
       rglString::rglString(local_52a8," - ");
                     /* try { // try from 00efa844 to 00efa848 has its CatchHandler @ 00efc25c */
-      rglString::operator+(local_5208,local_8b88);
+      rglString::operator+(local_5208,local_8b88,local_52a8);
                     /* try { // try from 00efa861 to 00efa865 has its CatchHandler @ 00efc257 */
-      rglString::operator+(local_5028,local_5208);
+      rglString::operator+(local_5028,local_5208,local_50c8);
                     /* try { // try from 00efa875 to 00efa877 has its CatchHandler @ 00efc1c6 */
       (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_5028);
       rglString::~rglString(local_5028);
@@ -463,9 +463,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa92a to 00efa92e has its CatchHandler @ 00efc3b5 */
       rglString::rglString(local_4f88," - ");
                     /* try { // try from 00efa944 to 00efa948 has its CatchHandler @ 00efc39b */
-      rglString::operator+(local_4ee8,local_8b88);
+      rglString::operator+(local_4ee8,local_8b88,local_4f88);
                     /* try { // try from 00efa961 to 00efa965 has its CatchHandler @ 00efc3a8 */
-      rglString::operator+(local_4d08,local_4ee8);
+      rglString::operator+(local_4d08,local_4ee8,local_4da8);
                     /* try { // try from 00efa975 to 00efa977 has its CatchHandler @ 00efc38e */
       (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_4d08);
       rglString::~rglString(local_4d08);
@@ -485,9 +485,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efaa2a to 00efaa2e has its CatchHandler @ 00efc396 */
       rglString::rglString(local_4c68," - ");
                     /* try { // try from 00efaa44 to 00efaa48 has its CatchHandler @ 00efc3a3 */
-      rglString::operator+(local_4bc8,local_8b88);
+      rglString::operator+(local_4bc8,local_8b88,local_4c68);
                     /* try { // try from 00efaa61 to 00efaa65 has its CatchHandler @ 00efc389 */
-      rglString::operator+(local_49e8,local_4bc8);
+      rglString::operator+(local_49e8,local_4bc8,local_4a88);
                     /* try { // try from 00efaa75 to 00efaa77 has its CatchHandler @ 00efc384 */
       (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_49e8);
       rglString::~rglString(local_49e8);
@@ -507,9 +507,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efab2a to 00efab2e has its CatchHandler @ 00efc37a */
       rglString::rglString(local_4948," - ");
                     /* try { // try from 00efab44 to 00efab48 has its CatchHandler @ 00efc375 */
-      rglString::operator+(local_48a8,local_8b88);
+      rglString::operator+(local_48a8,local_8b88,local_4948);
                     /* try { // try from 00efab61 to 00efab65 has its CatchHandler @ 00efc32a */
-      rglString::operator+(local_46c8,local_48a8);
+      rglString::operator+(local_46c8,local_48a8,local_4768);
                     /* try { // try from 00efab75 to 00efab77 has its CatchHandler @ 00efc325 */
       (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_46c8);
       rglString::~rglString(local_46c8);
@@ -529,9 +529,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efac2a to 00efac2e has its CatchHandler @ 00efc315 */
       rglString::rglString(local_4628," - ");
                     /* try { // try from 00efac44 to 00efac48 has its CatchHandler @ 00efc156 */
-      rglString::operator+(local_4588,local_8b88);
+      rglString::operator+(local_4588,local_8b88,local_4628);
                     /* try { // try from 00efac61 to 00efac65 has its CatchHandler @ 00efc151 */
-      rglString::operator+(local_43a8,local_4588);
+      rglString::operator+(local_43a8,local_4588,local_4448);
                     /* try { // try from 00efac75 to 00efac77 has its CatchHandler @ 00efc14c */
       (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_43a8);
       rglString::~rglString(local_43a8);
@@ -551,9 +551,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efad2a to 00efad2e has its CatchHandler @ 00efc142 */
       rglString::rglString(local_4308," - ");
                     /* try { // try from 00efad44 to 00efad48 has its CatchHandler @ 00efc13d */
-      rglString::operator+(local_4268,local_8b88);
+      rglString::operator+(local_4268,local_8b88,local_4308);
                     /* try { // try from 00efad61 to 00efad65 has its CatchHandler @ 00efc0f2 */
-      rglString::operator+(local_4088,local_4268);
+      rglString::operator+(local_4088,local_4268,local_4128);
                     /* try { // try from 00efad75 to 00efad76 has its CatchHandler @ 00efc0ed */
       (*pcVar2)(*(undefined8 *)(this + 0x2d0),local_4088);
       rglString::~rglString(local_4088);
@@ -576,9 +576,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef9c00 to 00ef9c04 has its CatchHandler @ 00efc5f8 */
       rglString::rglString(local_6888," - ");
                     /* try { // try from 00ef9c1a to 00ef9c1e has its CatchHandler @ 00efc5fd */
-      rglString::operator+(local_67e8,local_8b88);
+      rglString::operator+(local_67e8,local_8b88,local_6888);
                     /* try { // try from 00ef9c37 to 00ef9c3b has its CatchHandler @ 00efc5f3 */
-      rglString::operator+(local_6608,local_67e8);
+      rglString::operator+(local_6608,local_67e8,local_66a8);
                     /* try { // try from 00ef9c4b to 00ef9c4d has its CatchHandler @ 00efc5ee */
       (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_6608);
       rglString::~rglString(local_6608);
@@ -598,9 +598,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef9d00 to 00ef9d04 has its CatchHandler @ 00efc5e4 */
       rglString::rglString(local_6568," - ");
                     /* try { // try from 00ef9d1a to 00ef9d1e has its CatchHandler @ 00efc5df */
-      rglString::operator+(local_64c8,local_8b88);
+      rglString::operator+(local_64c8,local_8b88,local_6568);
                     /* try { // try from 00ef9d37 to 00ef9d3b has its CatchHandler @ 00efc594 */
-      rglString::operator+(local_62e8,local_64c8);
+      rglString::operator+(local_62e8,local_64c8,local_6388);
                     /* try { // try from 00ef9d4b to 00ef9d4d has its CatchHandler @ 00efc58f */
       (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_62e8);
       rglString::~rglString(local_62e8);
@@ -620,9 +620,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef9e00 to 00ef9e04 has its CatchHandler @ 00efc585 */
       rglString::rglString(local_6248," - ");
                     /* try { // try from 00ef9e1a to 00ef9e1e has its CatchHandler @ 00efc53a */
-      rglString::operator+(local_61a8,local_8b88);
+      rglString::operator+(local_61a8,local_8b88,local_6248);
                     /* try { // try from 00ef9e37 to 00ef9e3b has its CatchHandler @ 00efc535 */
-      rglString::operator+(local_5fc8,local_61a8);
+      rglString::operator+(local_5fc8,local_61a8,local_6068);
                     /* try { // try from 00ef9e4b to 00ef9e4d has its CatchHandler @ 00efc530 */
       (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_5fc8);
       rglString::~rglString(local_5fc8);
@@ -642,9 +642,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef9f00 to 00ef9f04 has its CatchHandler @ 00efc49a */
       rglString::rglString(local_5f28," - ");
                     /* try { // try from 00ef9f1a to 00ef9f1e has its CatchHandler @ 00efc486 */
-      rglString::operator+(local_5e88,local_8b88);
+      rglString::operator+(local_5e88,local_8b88,local_5f28);
                     /* try { // try from 00ef9f37 to 00ef9f3b has its CatchHandler @ 00efc490 */
-      rglString::operator+(local_5ca8,local_5e88);
+      rglString::operator+(local_5ca8,local_5e88,local_5d48);
                     /* try { // try from 00ef9f4b to 00ef9f4d has its CatchHandler @ 00efc47c */
       (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_5ca8);
       rglString::~rglString(local_5ca8);
@@ -664,9 +664,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa000 to 00efa004 has its CatchHandler @ 00efc481 */
       rglString::rglString(local_5c08," - ");
                     /* try { // try from 00efa01a to 00efa01e has its CatchHandler @ 00efc48b */
-      rglString::operator+(local_5b68,local_8b88);
+      rglString::operator+(local_5b68,local_8b88,local_5c08);
                     /* try { // try from 00efa037 to 00efa03b has its CatchHandler @ 00efc477 */
-      rglString::operator+(local_5988,local_5b68);
+      rglString::operator+(local_5988,local_5b68,local_5a28);
                     /* try { // try from 00efa04b to 00efa04d has its CatchHandler @ 00efc472 */
       (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_5988);
       rglString::~rglString(local_5988);
@@ -686,9 +686,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa100 to 00efa104 has its CatchHandler @ 00efc468 */
       rglString::rglString(local_58e8," - ");
                     /* try { // try from 00efa11a to 00efa11e has its CatchHandler @ 00efc463 */
-      rglString::operator+(local_5848,local_8b88);
+      rglString::operator+(local_5848,local_8b88,local_58e8);
                     /* try { // try from 00efa137 to 00efa13b has its CatchHandler @ 00efc418 */
-      rglString::operator+(local_5668,local_5848);
+      rglString::operator+(local_5668,local_5848,local_5708);
                     /* try { // try from 00efa14b to 00efa14d has its CatchHandler @ 00efc413 */
       (*pcVar2)(*(undefined8 *)(this + 0x2d0),local_5668);
       rglString::~rglString(local_5668);
@@ -708,9 +708,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa200 to 00efa204 has its CatchHandler @ 00efc403 */
       rglString::rglString(local_55c8," - ");
                     /* try { // try from 00efa21a to 00efa21e has its CatchHandler @ 00efc2ca */
-      rglString::operator+(local_5528,local_8b88);
+      rglString::operator+(local_5528,local_8b88,local_55c8);
                     /* try { // try from 00efa237 to 00efa23b has its CatchHandler @ 00efc2c5 */
-      rglString::operator+(local_5348,local_5528);
+      rglString::operator+(local_5348,local_5528,local_53e8);
                     /* try { // try from 00efa24b to 00efa24c has its CatchHandler @ 00efc2c0 */
       (*pcVar2)(*(undefined8 *)(this + 0x2d8),local_5348);
       rglString::~rglString(local_5348);
@@ -735,9 +735,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efae27 to 00efae2b has its CatchHandler @ 00efc098 */
       rglString::rglString(local_2d28," - ");
                     /* try { // try from 00efae41 to 00efae45 has its CatchHandler @ 00efc09d */
-      rglString::operator+(local_2c88,local_8b88);
+      rglString::operator+(local_2c88,local_8b88,local_2d28);
                     /* try { // try from 00efae5e to 00efae62 has its CatchHandler @ 00efc093 */
-      rglString::operator+(local_2aa8,local_2c88);
+      rglString::operator+(local_2aa8,local_2c88,local_2b48);
                     /* try { // try from 00efae72 to 00efae74 has its CatchHandler @ 00efc08e */
       (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_2aa8);
       rglString::~rglString(local_2aa8);
@@ -757,9 +757,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efaf27 to 00efaf2b has its CatchHandler @ 00efc084 */
       rglString::rglString(local_2a08," - ");
                     /* try { // try from 00efaf41 to 00efaf45 has its CatchHandler @ 00efc07f */
-      rglString::operator+(local_2968,local_8b88);
+      rglString::operator+(local_2968,local_8b88,local_2a08);
                     /* try { // try from 00efaf5e to 00efaf62 has its CatchHandler @ 00efc034 */
-      rglString::operator+(local_2788,local_2968);
+      rglString::operator+(local_2788,local_2968,local_2828);
                     /* try { // try from 00efaf72 to 00efaf74 has its CatchHandler @ 00efc02f */
       (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_2788);
       rglString::~rglString(local_2788);
@@ -779,9 +779,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb027 to 00efb02b has its CatchHandler @ 00efc025 */
       rglString::rglString(local_26e8," - ");
                     /* try { // try from 00efb041 to 00efb045 has its CatchHandler @ 00efc020 */
-      rglString::operator+(local_2648,local_8b88);
+      rglString::operator+(local_2648,local_8b88,local_26e8);
                     /* try { // try from 00efb05e to 00efb062 has its CatchHandler @ 00efc01b */
-      rglString::operator+(local_2468,local_2648);
+      rglString::operator+(local_2468,local_2648,local_2508);
                     /* try { // try from 00efb072 to 00efb074 has its CatchHandler @ 00efbf8a */
       (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_2468);
       rglString::~rglString(local_2468);
@@ -801,9 +801,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb127 to 00efb12b has its CatchHandler @ 00efc1b9 */
       rglString::rglString(local_23c8," - ");
                     /* try { // try from 00efb141 to 00efb145 has its CatchHandler @ 00efc1b1 */
-      rglString::operator+(local_2328,local_8b88);
+      rglString::operator+(local_2328,local_8b88,local_23c8);
                     /* try { // try from 00efb15e to 00efb162 has its CatchHandler @ 00efc1a9 */
-      rglString::operator+(local_2148,local_2328);
+      rglString::operator+(local_2148,local_2328,local_21e8);
                     /* try { // try from 00efb172 to 00efb173 has its CatchHandler @ 00efc1a1 */
       (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_2148);
       rglString::~rglString(local_2148);
@@ -826,9 +826,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa324 to 00efa328 has its CatchHandler @ 00efc2b6 */
       rglString::rglString(local_3fe8," - ");
                     /* try { // try from 00efa33e to 00efa342 has its CatchHandler @ 00efc2b1 */
-      rglString::operator+(local_3f48,local_8b88);
+      rglString::operator+(local_3f48,local_8b88,local_3fe8);
                     /* try { // try from 00efa35b to 00efa35f has its CatchHandler @ 00efc266 */
-      rglString::operator+(local_3d68,local_3f48);
+      rglString::operator+(local_3d68,local_3f48,local_3e08);
                     /* try { // try from 00efa36f to 00efa371 has its CatchHandler @ 00efc261 */
       (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_3d68);
       rglString::~rglString(local_3d68);
@@ -851,9 +851,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa438 to 00efa43c has its CatchHandler @ 00efbf6e */
         rglString::rglString(local_39a8," - ");
                     /* try { // try from 00efa452 to 00efa456 has its CatchHandler @ 00efbf23 */
-        rglString::operator+(local_3908,local_8b88);
+        rglString::operator+(local_3908,local_8b88,local_39a8);
                     /* try { // try from 00efa46f to 00efa473 has its CatchHandler @ 00efbf1e */
-        rglString::operator+(local_3728,local_3908);
+        rglString::operator+(local_3728,local_3908,local_37c8);
                     /* try { // try from 00efa483 to 00efa485 has its CatchHandler @ 00efbf19 */
         (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_3728);
         rglString::~rglString(local_3728);
@@ -873,9 +873,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa538 to 00efa53c has its CatchHandler @ 00efbe4c */
         rglString::rglString(local_3688," - ");
                     /* try { // try from 00efa552 to 00efa556 has its CatchHandler @ 00efbe47 */
-        rglString::operator+(local_35e8,local_8b88);
+        rglString::operator+(local_35e8,local_8b88,local_3688);
                     /* try { // try from 00efa56f to 00efa573 has its CatchHandler @ 00efbdfc */
-        rglString::operator+(local_3408,local_35e8);
+        rglString::operator+(local_3408,local_35e8,local_34a8);
                     /* try { // try from 00efa583 to 00efa585 has its CatchHandler @ 00efbdf7 */
         (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_3408);
         rglString::~rglString(local_3408);
@@ -895,9 +895,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa638 to 00efa63c has its CatchHandler @ 00efbded */
         rglString::rglString(local_3368," - ");
                     /* try { // try from 00efa652 to 00efa656 has its CatchHandler @ 00efbda2 */
-        rglString::operator+(local_32c8,local_8b88);
+        rglString::operator+(local_32c8,local_8b88,local_3368);
                     /* try { // try from 00efa66f to 00efa673 has its CatchHandler @ 00efbd9d */
-        rglString::operator+(local_30e8,local_32c8);
+        rglString::operator+(local_30e8,local_32c8,local_3188);
                     /* try { // try from 00efa683 to 00efa685 has its CatchHandler @ 00efbe69 */
         (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_30e8);
         rglString::~rglString(local_30e8);
@@ -917,9 +917,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efa738 to 00efa73c has its CatchHandler @ 00efbe59 */
         rglString::rglString(local_3048," - ");
                     /* try { // try from 00efa752 to 00efa756 has its CatchHandler @ 00efbe51 */
-        rglString::operator+(local_2fa8,local_8b88);
+        rglString::operator+(local_2fa8,local_8b88,local_3048);
                     /* try { // try from 00efa76f to 00efa773 has its CatchHandler @ 00efbc9e */
-        rglString::operator+(local_2dc8,local_2fa8);
+        rglString::operator+(local_2dc8,local_2fa8,local_2e68);
                     /* try { // try from 00efa783 to 00efa784 has its CatchHandler @ 00efbc99 */
         (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_2dc8);
         rglString::~rglString(local_2dc8);
@@ -940,9 +940,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb829 to 00efb82d has its CatchHandler @ 00efcbdc */
       rglString::rglString(local_3cc8," - ");
                     /* try { // try from 00efb843 to 00efb847 has its CatchHandler @ 00efcbd7 */
-      rglString::operator+(local_3c28,local_8b88);
+      rglString::operator+(local_3c28,local_8b88,local_3cc8);
                     /* try { // try from 00efb860 to 00efb864 has its CatchHandler @ 00efcbd2 */
-      rglString::operator+(local_3a48,local_3c28);
+      rglString::operator+(local_3a48,local_3c28,local_3ae8);
                     /* try { // try from 00efb874 to 00efb875 has its CatchHandler @ 00efcb89 */
       (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_3a48);
       rglString::~rglString(local_3a48);
@@ -967,9 +967,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb23b to 00efb23f has its CatchHandler @ 00efc842 */
     rglString::rglString(local_20a8," - ");
                     /* try { // try from 00efb255 to 00efb259 has its CatchHandler @ 00efc847 */
-    rglString::operator+(local_2008,local_8b88);
+    rglString::operator+(local_2008,local_8b88,local_20a8);
                     /* try { // try from 00efb272 to 00efb276 has its CatchHandler @ 00efc83d */
-    rglString::operator+(local_1e28,local_2008);
+    rglString::operator+(local_1e28,local_2008,local_1ec8);
                     /* try { // try from 00efb286 to 00efb288 has its CatchHandler @ 00efc838 */
     (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_1e28);
     rglString::~rglString(local_1e28);
@@ -989,9 +989,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb33b to 00efb33f has its CatchHandler @ 00efc82e */
     rglString::rglString(local_1d88," - ");
                     /* try { // try from 00efb355 to 00efb359 has its CatchHandler @ 00efc829 */
-    rglString::operator+(local_1ce8,local_8b88);
+    rglString::operator+(local_1ce8,local_8b88,local_1d88);
                     /* try { // try from 00efb372 to 00efb376 has its CatchHandler @ 00efc7de */
-    rglString::operator+(local_1b08,local_1ce8);
+    rglString::operator+(local_1b08,local_1ce8,local_1ba8);
                     /* try { // try from 00efb386 to 00efb388 has its CatchHandler @ 00efc7d9 */
     (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_1b08);
     rglString::~rglString(local_1b08);
@@ -1011,9 +1011,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb43b to 00efb43f has its CatchHandler @ 00efc7cf */
     rglString::rglString(local_1a68," - ");
                     /* try { // try from 00efb455 to 00efb459 has its CatchHandler @ 00efc784 */
-    rglString::operator+(local_19c8,local_8b88);
+    rglString::operator+(local_19c8,local_8b88,local_1a68);
                     /* try { // try from 00efb472 to 00efb476 has its CatchHandler @ 00efc77f */
-    rglString::operator+(local_17e8,local_19c8);
+    rglString::operator+(local_17e8,local_19c8,local_1888);
                     /* try { // try from 00efb486 to 00efb488 has its CatchHandler @ 00efc77a */
     (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_17e8);
     rglString::~rglString(local_17e8);
@@ -1033,9 +1033,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb53b to 00efb53f has its CatchHandler @ 00efc6e4 */
     rglString::rglString(local_1748," - ");
                     /* try { // try from 00efb555 to 00efb559 has its CatchHandler @ 00efc6d0 */
-    rglString::operator+(local_16a8,local_8b88);
+    rglString::operator+(local_16a8,local_8b88,local_1748);
                     /* try { // try from 00efb572 to 00efb576 has its CatchHandler @ 00efc6da */
-    rglString::operator+(local_14c8,local_16a8);
+    rglString::operator+(local_14c8,local_16a8,local_1568);
                     /* try { // try from 00efb586 to 00efb588 has its CatchHandler @ 00efc6c6 */
     (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_14c8);
     rglString::~rglString(local_14c8);
@@ -1055,9 +1055,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb63b to 00efb63f has its CatchHandler @ 00efc6cb */
     rglString::rglString(local_1428," - ");
                     /* try { // try from 00efb655 to 00efb659 has its CatchHandler @ 00efc6d5 */
-    rglString::operator+(local_1388,local_8b88);
+    rglString::operator+(local_1388,local_8b88,local_1428);
                     /* try { // try from 00efb672 to 00efb676 has its CatchHandler @ 00efc6c1 */
-    rglString::operator+(local_11a8,local_1388);
+    rglString::operator+(local_11a8,local_1388,local_1248);
                     /* try { // try from 00efb686 to 00efb688 has its CatchHandler @ 00efc6bc */
     (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_11a8);
     rglString::~rglString(local_11a8);
@@ -1077,9 +1077,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efb73b to 00efb73f has its CatchHandler @ 00efc6b2 */
     rglString::rglString(local_1108," - ");
                     /* try { // try from 00efb755 to 00efb759 has its CatchHandler @ 00efc6ad */
-    rglString::operator+(local_1068,local_8b88);
+    rglString::operator+(local_1068,local_8b88,local_1108);
                     /* try { // try from 00efb772 to 00efb776 has its CatchHandler @ 00efc662 */
-    rglString::operator+(local_e88,local_1068);
+    rglString::operator+(local_e88,local_1068,local_f28);
                     /* try { // try from 00efb786 to 00efb787 has its CatchHandler @ 00efc65d */
     (*pcVar2)(*(undefined8 *)(this + 0x2d0),local_e88);
     rglString::~rglString(local_e88);
@@ -1102,9 +1102,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef8f04 to 00ef8f08 has its CatchHandler @ 00efcaa5 */
     rglString::rglString(local_de8," - ");
                     /* try { // try from 00ef8f1e to 00ef8f22 has its CatchHandler @ 00efcaaa */
-    rglString::operator+(local_d48,local_8b88);
+    rglString::operator+(local_d48,local_8b88,local_de8);
                     /* try { // try from 00ef8f3b to 00ef8f3f has its CatchHandler @ 00efcaa0 */
-    rglString::operator+(local_b68,local_d48);
+    rglString::operator+(local_b68,local_d48,local_c08);
                     /* try { // try from 00ef8f4f to 00ef8f51 has its CatchHandler @ 00efca9b */
     (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_b68);
     rglString::~rglString(local_b68);
@@ -1124,9 +1124,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef9004 to 00ef9008 has its CatchHandler @ 00efca91 */
     rglString::rglString(local_ac8," - ");
                     /* try { // try from 00ef901e to 00ef9022 has its CatchHandler @ 00efca8c */
-    rglString::operator+(local_a28,local_8b88);
+    rglString::operator+(local_a28,local_8b88,local_ac8);
                     /* try { // try from 00ef903b to 00ef903f has its CatchHandler @ 00efca41 */
-    rglString::operator+(local_848,local_a28);
+    rglString::operator+(local_848,local_a28,local_8e8);
                     /* try { // try from 00ef904f to 00ef9051 has its CatchHandler @ 00efca3c */
     (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_848);
     rglString::~rglString(local_848);
@@ -1142,9 +1142,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef90eb to 00ef90ef has its CatchHandler @ 00efca37 */
     rglString::rglString(local_7a8," - ");
                     /* try { // try from 00ef9105 to 00ef9109 has its CatchHandler @ 00efca32 */
-    rglString::operator+(local_708,local_8b88);
+    rglString::operator+(local_708,local_8b88,local_7a8);
                     /* try { // try from 00ef9122 to 00ef9126 has its CatchHandler @ 00efc9f4 */
-    rglString::operator+(local_5c8,local_708);
+    rglString::operator+(local_5c8,local_708,local_668);
                     /* try { // try from 00ef9136 to 00ef9138 has its CatchHandler @ 00efc9ef */
     (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_5c8);
     rglString::~rglString(local_5c8);
@@ -1159,9 +1159,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef91c5 to 00ef91c9 has its CatchHandler @ 00efc9ea */
     rglString::rglString(local_528," - ");
                     /* try { // try from 00ef91df to 00ef91e3 has its CatchHandler @ 00efc9e5 */
-    rglString::operator+(local_488,local_8b88);
+    rglString::operator+(local_488,local_8b88,local_528);
                     /* try { // try from 00ef91fc to 00ef9200 has its CatchHandler @ 00efc9a7 */
-    rglString::operator+(local_348,local_488);
+    rglString::operator+(local_348,local_488,local_3e8);
                     /* try { // try from 00ef9210 to 00ef9212 has its CatchHandler @ 00efc9a2 */
     (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_348);
     rglString::~rglString(local_348);
@@ -1176,9 +1176,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef929f to 00ef92a3 has its CatchHandler @ 00efc99d */
     rglString::rglString(local_2a8," - ");
                     /* try { // try from 00ef92b9 to 00ef92bd has its CatchHandler @ 00efc998 */
-    rglString::operator+(local_208,local_8b88);
+    rglString::operator+(local_208,local_8b88,local_2a8);
                     /* try { // try from 00ef92d6 to 00ef92da has its CatchHandler @ 00efc95a */
-    rglString::operator+(local_c8,local_208);
+    rglString::operator+(local_c8,local_208,local_168);
                     /* try { // try from 00ef92ea to 00ef92eb has its CatchHandler @ 00efc955 */
     (*pcVar2)(*(undefined8 *)(this + 0x2c8),local_c8);
     rglString::~rglString(local_c8);
@@ -1200,9 +1200,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef93a6 to 00ef93aa has its CatchHandler @ 00efc94b */
     rglString::rglString(local_8ae8," - ");
                     /* try { // try from 00ef93c0 to 00ef93c4 has its CatchHandler @ 00efc900 */
-    rglString::operator+(local_8a48,local_8b88);
+    rglString::operator+(local_8a48,local_8b88,local_8ae8);
                     /* try { // try from 00ef93dd to 00ef93e1 has its CatchHandler @ 00efc8fb */
-    rglString::operator+(local_8868,local_8a48);
+    rglString::operator+(local_8868,local_8a48,local_8908);
                     /* try { // try from 00ef93f1 to 00ef93f3 has its CatchHandler @ 00efc8f6 */
     (*pcVar2)(*(undefined8 *)(this + 0x2a8),local_8868);
     rglString::~rglString(local_8868);
@@ -1222,9 +1222,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef94a6 to 00ef94aa has its CatchHandler @ 00efc8ec */
     rglString::rglString(local_87c8," - ");
                     /* try { // try from 00ef94c0 to 00ef94c4 has its CatchHandler @ 00efc8e7 */
-    rglString::operator+(local_8728,local_8b88);
+    rglString::operator+(local_8728,local_8b88,local_87c8);
                     /* try { // try from 00ef94dd to 00ef94e1 has its CatchHandler @ 00efc89c */
-    rglString::operator+(local_8548,local_8728);
+    rglString::operator+(local_8548,local_8728,local_85e8);
                     /* try { // try from 00ef94f1 to 00ef94f3 has its CatchHandler @ 00efc897 */
     (*pcVar2)(*(undefined8 *)(this + 0x2b0),local_8548);
     rglString::~rglString(local_8548);
@@ -1244,9 +1244,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00ef95a6 to 00ef95aa has its CatchHandler @ 00efcbf6 */
     rglString::rglString(local_84a8," - ");
                     /* try { // try from 00ef95c0 to 00ef95c4 has its CatchHandler @ 00efcbee */
-    rglString::operator+(local_8408,local_8b88);
+    rglString::operator+(local_8408,local_8b88,local_84a8);
                     /* try { // try from 00ef95dd to 00ef95e1 has its CatchHandler @ 00efcbe6 */
-    rglString::operator+(local_8228,local_8408);
+    rglString::operator+(local_8228,local_8408,local_82c8);
                     /* try { // try from 00ef95f1 to 00ef95f3 has its CatchHandler @ 00efbbe5 */
     (*pcVar2)(*(undefined8 *)(this + 0x2b8),local_8228);
     rglString::~rglString(local_8228);
@@ -1270,9 +1270,9 @@ LAB_00ef9b6a:
                     /* try { // try from 00efbb47 to 00efbb4b has its CatchHandler @ 00efbc8f */
       rglString::rglString(local_8188," - ");
                     /* try { // try from 00efbb61 to 00efbb65 has its CatchHandler @ 00efbc8a */
-      rglString::operator+(local_80e8,local_8b88);
+      rglString::operator+(local_80e8,local_8b88,local_8188);
                     /* try { // try from 00efbb7e to 00efbb82 has its CatchHandler @ 00efbc85 */
-      rglString::operator+(local_7f08,local_80e8);
+      rglString::operator+(local_7f08,local_80e8,local_7fa8);
                     /* try { // try from 00efbb92 to 00efbb93 has its CatchHandler @ 00efbbea */
       (*pcVar2)(*(undefined8 *)(this + 0x2c0),local_7f08);
       rglString::~rglString(local_7f08);

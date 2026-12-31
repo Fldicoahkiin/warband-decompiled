@@ -2,7 +2,7 @@
 
 **English** · [简体中文](CD3DApplication.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-35 functions, of which 3 were found on macOS and 8 on Windows.
+35 functions, of which 3 were found on macOS and 9 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -26,7 +26,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `HandlePossibleSizeChange_Imp()` | [`0x10e0a50`](../../linux/engine/CD3DApplication/HandlePossibleSizeChange_Imp.c) 3 |  |  |
 | `InitDeviceObjects()` | [`0x10e1ff0`](../../linux/engine/CD3DApplication/InitDeviceObjects.c) 3 |  |  |
 | `Initialize3DEnvironment()` | [`0x10e11f0`](../../linux/engine/CD3DApplication/Initialize3DEnvironment.c) 148 |  |  |
-| `Initialize3DEnvironment_Imp()` | [`0x10e0a60`](../../linux/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 78 |  |  |
+| `Initialize3DEnvironment_Imp()` | [`0x10e0a60`](../../linux/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 78 |  | [`0x5179b0`](../../windows/engine/CD3DApplication/Initialize3DEnvironment_Imp.c) 108 ? |
 | `InvalidateDeviceObjects()` | [`0x10e2040`](../../linux/engine/CD3DApplication/InvalidateDeviceObjects.c) 3 |  |  |
 | `InvalidateDeviceObjects_Imp()` | [`0x10e2050`](../../linux/engine/CD3DApplication/InvalidateDeviceObjects_Imp.c) 3 |  |  |
 | `OneTimeSceneInit()` | [`0x10e1fe0`](../../linux/engine/CD3DApplication/OneTimeSceneInit.c) 3 |  | [`0x587d90`](../../windows/engine/CD3DApplication/OneTimeSceneInit.c) 5 ? |

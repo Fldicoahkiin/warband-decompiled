@@ -37,7 +37,7 @@ void __thiscall Agent::compute_body_rotation(Agent *this,float param_1)
   sincosf(*(float *)(this + 0x74) + *(float *)(this + 0x24),&local_3c,&local_40);
   local_38 = local_40 * 0.0 - local_3c;
   local_34 = local_40 + local_3c * 0.0;
-  fVar8 = (float)get_move_look_angle_dif((rglVec2 *)&local_38,(rglVec2 *)&local_28);
+  fVar8 = get_move_look_angle_dif((rglVec2 *)&local_38,(rglVec2 *)&local_28);
   fVar12 = *(float *)(this + 0x9454);
   if (fVar12 <= fVar8) {
     fVar9 = *(float *)(this + 0x9458);

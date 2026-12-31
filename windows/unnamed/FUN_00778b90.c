@@ -1,7 +1,8 @@
 // FUN_00778b90  Windows 0x778b90
 
-void FUN_00778b90(undefined1 *param_1,float *param_2,int *param_3,int param_4,int param_5,
-                 float *param_6,int *param_7)
+undefined1 *
+FUN_00778b90(undefined1 *param_1,float *param_2,int *param_3,int param_4,int param_5,float *param_6,
+            int *param_7)
 
 {
   float fVar1;
@@ -80,6 +81,6 @@ void FUN_00778b90(undefined1 *param_1,float *param_2,int *param_3,int param_4,in
     uVar5 = local_41;
   }
   *param_1 = uVar5;
-  return;
+  return param_1;
 }
 

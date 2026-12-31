@@ -1,11 +1,11 @@
 // FUN_005728c0  Windows 0x5728c0
 
-int __fastcall FUN_005728c0(int param_1)
+undefined4 * __fastcall FUN_005728c0(undefined4 *param_1)
 
 {
-  FUN_00452e40();
-  FUN_00452e40();
-  *(undefined4 *)(param_1 + 0x130) = 0;
+  FUN_00452e40(param_1);
+  FUN_00452e40(param_1 + 0x24);
+  param_1[0x4c] = 0;
   return param_1;
 }
 

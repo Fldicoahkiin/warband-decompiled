@@ -61,9 +61,9 @@ void __fastcall FUN_0050f5a0(int param_1)
   int local_50 [16];
   undefined1 local_10 [16];
   
-  iVar8 = *(int *)(&DAT_00fb5bf4 + param_1);
-  if (*(int *)(&DAT_00fb5bf0 + param_1) != iVar8) {
-    uVar7 = FUN_00415390(iVar8,iVar8,*(int *)(&DAT_00fb5bf0 + param_1));
+  puVar2 = *(undefined4 **)(&DAT_00fb5bf4 + param_1);
+  if (*(undefined4 **)(&DAT_00fb5bf0 + param_1) != puVar2) {
+    uVar7 = FUN_00415390(puVar2,puVar2,*(undefined4 **)(&DAT_00fb5bf0 + param_1));
     *(undefined4 *)(&DAT_00fb5bf4 + param_1) = uVar7;
   }
   if (*(int *)(&DAT_00fb5c00 + param_1) != *(int *)(&DAT_00fb5c04 + param_1)) {
@@ -74,7 +74,7 @@ void __fastcall FUN_0050f5a0(int param_1)
     local_168 = 0;
   }
   else {
-    local_168 = FUN_0050d520();
+    local_168 = FUN_0050d520(iVar8);
   }
   piVar9 = (int *)FUN_00624936(0x20);
   if (piVar9 == (int *)0x0) {

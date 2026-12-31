@@ -61,7 +61,7 @@ void __thiscall rglTable_widget::create_table(rglTable_widget *this)
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   rglString::rglString((rglString *)&local_178,"_board");
                     /* try { // try from 00dd42b6 to 00dd42ba has its CatchHandler @ 00dd5dbc */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(this + 0x318));
+  rglString::operator+(&local_d8,(rglString *)(this + 0x318),(rglString *)&local_178);
                     /* try { // try from 00dd42c0 to 00dd42c4 has its CatchHandler @ 00dd5dba */
   prVar7 = ::operator_new(0x848);
                     /* try { // try from 00dd42cb to 00dd42cf has its CatchHandler @ 00dd5db8 */
@@ -204,7 +204,7 @@ void __thiscall rglTable_widget::create_table(rglTable_widget *this)
            *(float *)(this + 0x2d4) * 1.1;
   rglString::rglString((rglString *)&local_178,"_table");
                     /* try { // try from 00dd48c3 to 00dd48c7 has its CatchHandler @ 00dd5d8d */
-  rglString::operator+((rglString *)&local_d8,(rglString *)(this + 0x318));
+  rglString::operator+(&local_d8,(rglString *)(this + 0x318),(rglString *)&local_178);
                     /* try { // try from 00dd48cd to 00dd48d1 has its CatchHandler @ 00dd5d85 */
   prVar7 = ::operator_new(0x3d0);
                     /* try { // try from 00dd48d8 to 00dd48dc has its CatchHandler @ 00dd5d7d */

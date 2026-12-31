@@ -69,7 +69,7 @@ void __fastcall FUN_0041cac0(int param_1)
       *local_c = (fVar6 - fVar7) * (fVar14 - fVar15) - (fVar8 - fVar9) * (fVar12 - fVar13);
       local_c[1] = (fVar10 - fVar11) * (fVar8 - fVar9) - (fVar4 - fVar5) * (fVar14 - fVar15);
       local_c[2] = (fVar12 - fVar13) * (fVar4 - fVar5) - (fVar6 - fVar7) * (fVar10 - fVar11);
-      FUN_0040f340();
+      FUN_0040f340(local_c);
       local_30 = local_30 + 6;
       local_2c = local_2c + 1;
       local_c = local_c + 3;
@@ -130,7 +130,7 @@ void __fastcall FUN_0041cac0(int param_1)
         pfVar18[2] = 0.0;
       }
       else {
-        FUN_0040f340();
+        FUN_0040f340(pfVar18);
       }
       uVar20 = uVar20 + 1;
       iVar19 = iVar19 + 0x48;

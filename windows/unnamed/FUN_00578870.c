@@ -20,7 +20,7 @@ float * FUN_00578870(float *param_1,float param_2)
   *param_1 = *(float *)(iVar1 + 0x30) * local_8 - local_4 * *(float *)(iVar1 + 0x2c);
   param_1[1] = param_2;
   param_1[2] = local_10;
-  FUN_0040f340();
+  FUN_0040f340(param_1);
   return param_1;
 }
 

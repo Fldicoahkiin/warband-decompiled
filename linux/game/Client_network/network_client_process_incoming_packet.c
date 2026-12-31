@@ -346,8 +346,8 @@ LAB_00e9931f:
         local_48 = local_48 + 1;
       } while ((int)local_48 < 2);
       get_data_from_server
-                ((Network_buffer *)this,(rglStable_vector *)param_2,
-                 (Network_player *)(cur_mission + 8));
+                (this,param_2,(rglStable_vector *)(cur_mission + 8),(Network_player *)&DAT_03117f78)
+      ;
       if ((*(char *)(cur_mission + 0x59cf8) != '\0') && (DAT_040f33f8 != 0)) {
         FUN_00e91960();
       }

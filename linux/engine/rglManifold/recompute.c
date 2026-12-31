@@ -333,7 +333,7 @@ LAB_00f291bf:
         local_110[0x15] = (int)(fVar35 * fVar31 - fVar32 * fVar34);
         local_110[0x16] = (int)(fVar34 * fVar37 - fVar35 * fVar33);
         local_110[0x17] = (int)(fVar33 * fVar32 - fVar31 * fVar37);
-        fVar33 = (float)rglVec3::normalize((rglVec3 *)(local_110 + 0x15));
+        fVar33 = rglVec3::normalize((rglVec3 *)(local_110 + 0x15));
         local_110 = *(int **)(this + 0x18);
         piVar29 = local_110 + uVar30 * 0x24;
         piVar29[0x19] = (int)(ABS(fVar33) * 0.5);

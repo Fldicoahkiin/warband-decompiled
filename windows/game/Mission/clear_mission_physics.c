@@ -7,11 +7,12 @@ void __fastcall FUN_004ed840(int *param_1)
   uint uVar2;
   int *piVar3;
   
-  uVar2 = FUN_0040f7b0();
-  if ((int)uVar2 < param_1[1]) {
+  piVar3 = param_1 + 1;
+  uVar2 = FUN_0040f7b0(piVar3);
+  if ((int)uVar2 < *piVar3) {
     do {
       *(undefined4 *)(*(int *)(param_1[8] + (uVar2 >> 4) * 4) + 0x6b0 + (uVar2 & 0xf) * 0x6200) = 0;
-      iVar1 = param_1[1];
+      iVar1 = *piVar3;
       uVar2 = uVar2 + 1;
       if (iVar1 <= (int)uVar2) break;
       do {

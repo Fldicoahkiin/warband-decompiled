@@ -6,16 +6,17 @@
    hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,
    hkContainerHeapAllocator>, -1, 4, 15, false>::Edge::getAndClearConstraint() const */
 
-void __thiscall
+uint __thiscall
 hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>
 ::Edge::getAndClearConstraint(Edge *this)
 
 {
   ulong uVar1;
   char cVar2;
-  byte bVar3;
-  ulong uVar4;
-  byte bVar5;
+  uint uVar3;
+  byte bVar4;
+  ulong uVar5;
+  uint uVar6;
   
   cVar2 = hkgpTopology::
           Edge<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>::Edge,hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>::Vertex,hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>::Triangle,hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>::Vertex*>
@@ -23,16 +24,16 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
                       *)this);
   if (cVar2 == '\0') {
     uVar1 = *(ulong *)(*(long *)this + 0x28 + (long)*(int *)(this + 8) * 8);
-    uVar4 = uVar1 & 0xfffffffffffffffc;
-    bVar3 = (byte)uVar1 & 3;
+    uVar5 = uVar1 & 0xfffffffffffffffc;
+    bVar4 = (byte)uVar1 & 3;
   }
   else {
-    bVar3 = (byte)*(undefined4 *)(this + 8);
-    uVar4 = *(ulong *)this;
+    bVar4 = (byte)*(undefined4 *)(this + 8);
+    uVar5 = *(ulong *)this;
   }
-  bVar5 = *(byte *)(uVar4 + 0x40) & 7;
-  *(byte *)(uVar4 + 0x40) =
-       *(byte *)(uVar4 + 0x40) & 0xf8 | ~((byte)(1 << (bVar3 & 0x1f)) & bVar5) & bVar5;
-  return;
+  uVar6 = *(byte *)(uVar5 + 0x40) & 7;
+  uVar3 = 1 << (bVar4 & 0x1f) & uVar6;
+  *(byte *)(uVar5 + 0x40) = *(byte *)(uVar5 + 0x40) & 0xf8 | ~(byte)uVar3 & (byte)uVar6;
+  return uVar3;
 }
 

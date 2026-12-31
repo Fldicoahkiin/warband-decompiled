@@ -2,7 +2,7 @@
 
 /* rglVec2::normalize() */
 
-void __thiscall rglVec2::normalize(rglVec2 *this)
+float __thiscall rglVec2::normalize(rglVec2 *this)
 
 {
   float fVar1;
@@ -16,10 +16,10 @@ void __thiscall rglVec2::normalize(rglVec2 *this)
   if (0.0 < fVar1) {
     *(float *)this = *(float *)this / fVar1;
     *(float *)(this + 4) = *(float *)(this + 4) / fVar1;
-    return;
+    return fVar1;
   }
   *(undefined4 *)this = 0;
   *(undefined4 *)(this + 4) = 0x3f800000;
-  return;
+  return fVar1;
 }
 

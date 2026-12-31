@@ -1,14 +1,14 @@
 // FUN_00417720  Windows 0x417720
 
-void __thiscall
-FUN_00417720(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
-            undefined4 *param_5)
+void * __thiscall
+FUN_00417720(void *this,undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,
+            undefined4 *param_4)
 
 {
-  *param_1 = *param_2;
-  param_1[1] = *param_3;
-  param_1[2] = *param_4;
-  param_1[3] = *param_5;
-  return;
+  *(undefined4 *)this = *param_1;
+  *(undefined4 *)((int)this + 4) = *param_2;
+  *(undefined4 *)((int)this + 8) = *param_3;
+  *(undefined4 *)((int)this + 0xc) = *param_4;
+  return this;
 }
 

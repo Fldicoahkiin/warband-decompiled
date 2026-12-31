@@ -1,6 +1,6 @@
 // hkpLinkedCollidable::sortEntries()  macOS 0x1008cc3d0
 
-void FUN_1008cc3d0(long param_1)
+long FUN_1008cc3d0(long param_1)
 
 {
   long lVar1;
@@ -24,6 +24,6 @@ void FUN_1008cc3d0(long param_1)
       lVar2 = lVar2 + 0x10;
     } while (iVar3 < *(int *)(param_1 + 0x78));
   }
-  return;
+  return lVar2;
 }
 

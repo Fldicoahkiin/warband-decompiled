@@ -7,6 +7,7 @@ void __thiscall FUN_00426720(int param_1,int param_2)
   int iVar2;
   int *piVar3;
   uint uVar4;
+  undefined1 local_50 [76];
   
   iVar1 = param_2 * 0x30 + *(int *)(param_1 + 4);
   if ((*(int *)(param_2 * 0x30 + 8 + *(int *)(param_1 + 4)) != 0) &&
@@ -26,7 +27,7 @@ void __thiscall FUN_00426720(int param_1,int param_2)
       }
     }
     iVar1 = *(int *)(iVar1 + 8);
-    FUN_006e0a70(2);
+    FUN_006e0a70(local_50,2);
     FUN_006e0af0(iVar1 + 0x14,0,0);
   }
   return;

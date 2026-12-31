@@ -55,7 +55,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     local_ac = param_2[0xc] - *param_5;
     local_a8 = param_2[0xd] - param_5[1];
     local_a4 = param_2[0xe] - param_5[2];
-    FUN_0040f340();
+    FUN_0040f340(&local_ac);
     param_3[4] = local_ac;
     param_3[5] = local_a8;
     param_3[6] = local_a4;
@@ -67,7 +67,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     local_b4 = param_3[9] * param_3[4] - param_3[8] * param_3[5];
     param_3[2] = local_b4;
     param_3[3] = local_b0;
-    FUN_0040f340();
+    FUN_0040f340(param_3);
     local_bc = param_3[9] * param_3[2] - param_3[10] * param_3[1];
     local_b8 = *param_3 * param_3[10] - param_3[8] * param_3[2];
     param_3[4] = local_bc;
@@ -81,7 +81,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     local_ac = param_2[0xc] - *param_5;
     local_a8 = param_2[0xd] - param_5[1];
     local_a4 = param_2[0xe] - param_5[2];
-    FUN_0040f340();
+    FUN_0040f340(&local_ac);
     param_3[4] = local_ac;
     param_3[5] = local_a8;
     param_3[6] = local_a4;
@@ -93,7 +93,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     local_b4 = param_3[4] * 0.0 - param_3[5] * 0.0;
     param_3[2] = local_b4;
     param_3[3] = local_b0;
-    FUN_0040f340();
+    FUN_0040f340(param_3);
     local_bc = param_3[1] * param_3[6] - param_3[5] * param_3[2];
     local_b8 = param_3[4] * param_3[2] - *param_3 * param_3[6];
     param_3[8] = local_bc;
@@ -107,7 +107,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     local_ac = param_2[0xc] - *param_5;
     local_a8 = param_2[0xd] - param_5[1];
     local_a4 = param_2[0xe] - param_5[2];
-    FUN_0040f340();
+    FUN_0040f340(&local_ac);
     param_3[4] = local_ac;
     param_3[5] = local_a8;
     param_3[6] = local_a4;
@@ -117,13 +117,13 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     param_3[9] = param_2[0x11];
     param_3[10] = param_2[0x12];
     param_3[0xb] = param_2[0x13];
-    FUN_0040f340();
+    FUN_0040f340(pfVar7);
     pfVar6 = (float *)FUN_0040f3c0(&local_68,param_3 + 4,pfVar7);
     *param_3 = *pfVar6;
     param_3[1] = pfVar6[1];
     param_3[2] = pfVar6[2];
     param_3[3] = pfVar6[3];
-    FUN_0040f340();
+    FUN_0040f340(param_3);
     pfVar6 = (float *)FUN_0040f3c0(&local_68,param_3,param_3 + 4);
     *pfVar7 = *pfVar6;
     param_3[9] = pfVar6[1];
@@ -137,13 +137,13 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
     param_3[5] = param_2[0x11];
     param_3[6] = param_2[0x12];
     param_3[7] = param_2[0x13];
-    FUN_0040f340();
+    FUN_0040f340(pfVar7);
     pfVar6 = (float *)FUN_0040f3c0(&local_68,pfVar7,param_3 + 8);
     *param_3 = *pfVar6;
     param_3[1] = pfVar6[1];
     param_3[2] = pfVar6[2];
     param_3[3] = pfVar6[3];
-    FUN_0040f340();
+    FUN_0040f340(param_3);
     pfVar7 = (float *)FUN_0040f3c0(&local_68,param_3,pfVar7);
     param_3[8] = *pfVar7;
     param_3[9] = pfVar7[1];
@@ -159,7 +159,7 @@ void __thiscall FUN_00425070(int param_1,float *param_2,float *param_3,int param
       pfVar7 = pfVar7 + 1;
       pfVar6 = pfVar6 + 1;
     }
-    FUN_00423f10(param_2 + 0x16);
+    FUN_00423f10(param_3,param_2 + 0x16);
     param_1 = local_58;
   }
   fVar1 = param_2[0x14];

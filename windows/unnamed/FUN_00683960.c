@@ -6,8 +6,9 @@ float10 __fastcall FUN_00683960(float *param_1)
   undefined4 *puVar1;
   float fVar2;
   char *pcVar3;
-  int iVar4;
-  float *pfVar5;
+  float *pfVar4;
+  LPVOID this;
+  int iVar5;
   int iVar6;
   int iVar7;
   uint uVar8;
@@ -20,7 +21,7 @@ float10 __fastcall FUN_00683960(float *param_1)
   int local_24;
   float local_20;
   float local_1c;
-  int local_18;
+  undefined4 *local_18;
   uint local_14;
   uint local_10;
   undefined4 local_c;
@@ -37,7 +38,7 @@ float10 __fastcall FUN_00683960(float *param_1)
     FUN_006837e0(param_1[1],0,(int)fVar11 + -1,local_1c);
   }
   fVar11 = param_1[2];
-  local_18 = 0;
+  local_18 = (undefined4 *)0x0;
   local_14 = 0;
   local_10 = 0x80000000;
   local_20 = 0.0;
@@ -55,27 +56,27 @@ LAB_006839f9:
         iVar6 = (int)fVar11 - (int)local_20;
         iVar10 = 0;
         if (3 < iVar6) {
-          iVar4 = (iVar6 - 4U >> 2) + 1;
-          iVar10 = iVar4 * 4;
-          pfVar5 = (float *)((int)param_1[1] + 4 + iVar7);
+          iVar5 = (iVar6 - 4U >> 2) + 1;
+          iVar10 = iVar5 * 4;
+          pfVar4 = (float *)((int)param_1[1] + 4 + iVar7);
           pfVar9 = (float *)((int)param_1[1] + 0x18 + iVar7);
           do {
-            iVar4 = iVar4 + -1;
-            local_28 = (pfVar5[9] - pfVar9[3]) +
-                       (pfVar5[6] - *pfVar9) +
-                       (pfVar5[3] - pfVar5[2]) + (*pfVar5 - pfVar9[-6]) + local_28;
-            pfVar5 = pfVar5 + 0xc;
+            iVar5 = iVar5 + -1;
+            local_28 = (pfVar4[9] - pfVar9[3]) +
+                       (pfVar4[6] - *pfVar9) +
+                       (pfVar4[3] - pfVar4[2]) + (*pfVar4 - pfVar9[-6]) + local_28;
+            pfVar4 = pfVar4 + 0xc;
             pfVar9 = pfVar9 + 0xc;
-          } while (iVar4 != 0);
+          } while (iVar5 != 0);
           uVar8 = local_14;
         }
         if (iVar10 < iVar6) {
           iVar6 = iVar6 - iVar10;
-          pfVar5 = (float *)((int)param_1[1] + (iVar10 + (int)local_20) * 0xc);
+          pfVar4 = (float *)((int)param_1[1] + (iVar10 + (int)local_20) * 0xc);
           do {
             iVar6 = iVar6 + -1;
-            local_28 = (pfVar5[1] - *pfVar5) + local_28;
-            pfVar5 = pfVar5 + 3;
+            local_28 = (pfVar4[1] - *pfVar4) + local_28;
+            pfVar4 = pfVar4 + 3;
           } while (iVar6 != 0);
         }
         local_4 = *(undefined4 *)((int)param_1[1] + 8 + iVar7);
@@ -95,7 +96,7 @@ LAB_006839f9:
           FUN_00645410(&local_18,0xc);
           uVar8 = local_14;
         }
-        puVar1 = (undefined4 *)(local_18 + uVar8 * 0xc);
+        puVar1 = local_18 + uVar8 * 3;
         *puVar1 = local_c;
         puVar1[1] = local_8;
         puVar1[2] = local_4;
@@ -120,16 +121,16 @@ LAB_006839f9:
   local_1c = 3.1415927;
   fVar11 = 0.0;
   if (0 < (int)uVar8) {
-    pfVar5 = (float *)(local_18 + 8);
+    pfVar4 = (float *)(local_18 + 2);
     do {
-      if (0.6 <= pfVar5[-1] - pfVar5[-2]) {
-        local_20 = *pfVar5;
+      if (0.6 <= pfVar4[-1] - pfVar4[-2]) {
+        local_20 = *pfVar4;
         if (local_20 <= local_1c) {
           local_1c = local_20;
         }
         bVar12 = true;
       }
-      pfVar5 = pfVar5 + 3;
+      pfVar4 = pfVar4 + 3;
       uVar8 = uVar8 - 1;
     } while (uVar8 != 0);
     if (bVar12) {
@@ -139,8 +140,8 @@ LAB_006839f9:
   local_1c = fVar11;
   if (-1 < (int)local_10) {
     uVar8 = local_10 & 0x3fffffff;
-    TlsGetValue(DAT_02dad240);
-    FUN_00645b20(local_18,uVar8 * 0xc,0x18);
+    this = TlsGetValue(DAT_02dad240);
+    FUN_00645b20(this,local_18,uVar8 * 0xc,0x18);
   }
   return (float10)local_1c;
 }

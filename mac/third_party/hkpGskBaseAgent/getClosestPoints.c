@@ -27,8 +27,8 @@ void FUN_1008cdcd0(long param_1,undefined8 *param_2,undefined8 *param_3,long par
   undefined4 uStack_a4;
   undefined4 uStack_a0;
   undefined4 uStack_9c;
-  undefined1 local_98 [64];
-  undefined1 *local_58;
+  float local_98 [16];
+  float *local_58;
   undefined8 local_50;
   undefined8 local_48;
   undefined8 local_40;
@@ -42,7 +42,7 @@ void FUN_1008cdcd0(long param_1,undefined8 *param_2,undefined8 *param_3,long par
     *(int *)(puVar1 + 1) = (int)uVar2;
     *(undefined8 **)((long)pvVar4 + 8) = puVar1 + 2;
   }
-  FUN_100804800(local_98,param_2[2],param_3[2]);
+  FUN_100804800(local_98,(float *)param_2[2],(float *)param_3[2]);
   local_48 = *param_2;
   local_40 = *param_3;
   local_50 = param_2[2];

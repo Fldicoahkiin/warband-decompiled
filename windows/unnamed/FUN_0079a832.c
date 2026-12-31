@@ -321,7 +321,7 @@ LAB_0079a8c0:
           *pfStack00000018 = fVar2 + fVar11;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002e,pfStack00000014 + 6);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002e,(undefined1 *)(pfStack00000014 + 6));
           pfStack00000014 = pfStack00000014 + 0xc;
           pfVar20 = pfVar20 + 0xc;
           pfVar30 = pfVar20;
@@ -395,7 +395,7 @@ LAB_0079a8c0:
           *pfStack00000018 = (float)pfStack00000014 + fVar11;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack00000027,pfStack0000001c + 6);
+          pcVar22 = (char *)FUN_007a7d10(&uStack00000027,(undefined1 *)(pfStack0000001c + 6));
           pfStack0000001c = pfStack0000001c + 0xc;
           pfVar20 = pfVar20 + 0xc;
           pfVar30 = pfVar20;
@@ -475,7 +475,7 @@ LAB_0079a8c0:
           *pfStack00000018 = fVar2 + fVar11;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack00000024,pfStack00000014 + 10);
+          pcVar22 = (char *)FUN_007a7d10(&uStack00000024,(undefined1 *)(pfStack00000014 + 10));
           pfStack00000014 = pfStack00000014 + 0x10;
           pfVar20 = pfVar20 + 0x10;
           pfVar30 = pfVar20;
@@ -574,7 +574,7 @@ LAB_0079a8c0:
           }
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002a,pfStack00000014 + 10);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002a,(undefined1 *)(pfStack00000014 + 10));
           pfStack00000014 = pfStack00000014 + 0x10;
           pfVar20 = pfVar20 + 0x10;
           pfVar30 = pfVar20;
@@ -648,7 +648,7 @@ LAB_0079a8c0:
           *pfStack00000018 = (float)pfStack00000014 + fVar11;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack00000029,pfStack0000001c + 10);
+          pcVar22 = (char *)FUN_007a7d10(&uStack00000029,(undefined1 *)(pfStack0000001c + 10));
           pfStack0000001c = pfStack0000001c + 0x10;
           pfVar20 = pfVar20 + 0x10;
           pfVar30 = pfVar20;
@@ -751,7 +751,7 @@ LAB_0079a8c0:
           *pfStack00000018 = (float)pfStack0000001c + fVar11;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack00000025,pfStack00000020 + 7);
+          pcVar22 = (char *)FUN_007a7d10(&uStack00000025,(undefined1 *)(pfStack00000020 + 7));
           pfStack00000020 = pfStack00000020 + 0x14;
           pfVar20 = pfVar20 + 0x14;
           pfVar30 = pfVar20;
@@ -836,7 +836,7 @@ LAB_0079a8c0:
           *pfStack00000018 = fVar9 + fVar8;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002c,pfStack00000014 + 2);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002c,(undefined1 *)(pfStack00000014 + 2));
           pfStack00000014 = pfStack00000014 + 8;
           pfVar20 = pfVar20 + 8;
           pfVar30 = pfVar20;
@@ -914,7 +914,7 @@ LAB_0079a8c0:
           }
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002d,pfStack00000014 + 6);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002d,(undefined1 *)(pfStack00000014 + 6));
           pfStack00000014 = pfStack00000014 + 0xc;
           pfVar20 = pfVar20 + 0xc;
           pfVar30 = pfVar20;
@@ -967,7 +967,7 @@ LAB_0079a8c0:
           *pfStack00000018 = (float)pfStack00000014 + fVar8;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002b,pfStack00000020 + 6);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002b,(undefined1 *)(pfStack00000020 + 6));
           pfStack00000020 = pfStack00000020 + 0xc;
           pfVar20 = pfVar20 + 0xc;
           pfVar30 = pfVar20;
@@ -1042,7 +1042,7 @@ LAB_0079a8c0:
           *pfStack00000018 = (float)pfStack00000020 + fVar8;
           iVar21 = FUN_007a7d20(pfVar20);
           pfStack00000018 = pfStack00000018 + iVar21;
-          pcVar22 = (char *)FUN_007a7d10(&uStack0000002f,pfStack0000001c + 7);
+          pcVar22 = (char *)FUN_007a7d10(&uStack0000002f,(undefined1 *)(pfStack0000001c + 7));
           pfStack0000001c = pfStack0000001c + 0x10;
           pfVar20 = pfVar20 + 0x10;
           pfVar30 = pfVar20;
@@ -1626,7 +1626,7 @@ LAB_0079cfcc:
         *(float *)(uVar40 + 0x28) =
              *(float *)(uVar40 + 0x28) + fVar10 * fVar5 * (float)pfStack0000001c;
         pfStack00000018[1] = (float)pfStack0000001c + fVar11;
-        pcVar22 = (char *)FUN_007a7d10(&uStack00000028,pfVar20 + 0x1c);
+        pcVar22 = (char *)FUN_007a7d10(&uStack00000028,(undefined1 *)(pfVar20 + 0x1c));
         cVar17 = *pcVar22;
         pfVar20 = pfVar20 + 0x1c;
         pfStack00000018 = pfStack00000018 + 3;
@@ -1676,7 +1676,7 @@ LAB_0079cfcc:
         iVar21 = FUN_007a7d20(pfVar20);
         pfStack00000018 = pfStack00000018 + iVar21;
         pfVar20 = pfVar20 + 0x14;
-        pcVar22 = (char *)FUN_007a7d10(&uStack00000026,pfVar20);
+        pcVar22 = (char *)FUN_007a7d10(&uStack00000026,(undefined1 *)pfVar20);
         if (*pcVar22 != '\x17') {
           pfVar30 = pfVar20;
           pfVar29 = pfStack00000018;

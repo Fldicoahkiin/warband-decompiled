@@ -406,7 +406,7 @@ LAB_00eb3a8c:
         fVar16 = (float)(~-(uint)(fVar20 <= 0.18) & 0x3e3851ec |
                         (uint)fVar20 & -(uint)(fVar20 <= 0.18));
       }
-      get_missile_rotation_frame();
+      get_missile_rotation_frame(&local_108,this);
       fVar20 = fVar47 * local_d8 + fVar28 * local_d4 + fVar15 * local_d0 + local_1e8 * fVar16 + 0.0;
       fStack_54 = fVar48 * local_d8 + fVar29 * local_d4 + fVar23 * local_d0 +
                   local_1f4 * fVar16 + 0.23;
@@ -525,13 +525,13 @@ LAB_00eb3a8c:
       *(float *)(this + 0x54) = fVar15 * *(float *)(this + 0x40) - *(float *)(this + 0x48) * fVar38;
       *(float *)(this + 0x58) =
            fVar38 * *(float *)(this + 0x44) - local_228 * *(float *)(this + 0x40);
-      update_entity_frame();
+      update_entity_frame(this);
       goto LAB_00eb3b37;
     }
   }
 LAB_00eb3b28:
   *(undefined4 *)(this + 0x20) = 1;
-  update_entity_frame();
+  update_entity_frame(this);
 LAB_00eb3b37:
   if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */

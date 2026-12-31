@@ -2,10 +2,9 @@
 
 /* send_https_message_to_server(rglString const&, rglString const&) */
 
-rglString * send_https_message_to_server(rglString *param_1,rglString *param_2)
+void * send_https_message_to_server(void *result,rglString *param_2,rglString *param_3)
 
 {
-  rglString *in_RDX;
   long in_FS_OFFSET;
   rglString arStack_158 [160];
   rglString local_b8 [152];
@@ -20,15 +19,15 @@ rglString * send_https_message_to_server(rglString *param_1,rglString *param_2)
   rglString::~rglString(local_b8);
                     /* try { // try from 010204a9 to 010204cf has its CatchHandler @ 0102051f */
   rglString::append(arStack_158,param_2);
-  if (0 < *(int *)(in_RDX + 0x14)) {
-    rglString::append(arStack_158,in_RDX);
+  if (0 < *(int *)(param_3 + 0x14)) {
+    rglString::append(arStack_158,param_3);
   }
-  Network_manager::send_https_request(param_1);
+  Network_manager::send_https_request(result);
   rglString::~rglString(arStack_158);
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return param_1;
+  return result;
 }
 

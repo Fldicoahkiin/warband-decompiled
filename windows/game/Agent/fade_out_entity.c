@@ -9,7 +9,7 @@ void __fastcall FUN_004d4830(int param_1)
   
   iVar1 = DAT_008b829c;
   if (*(int *)(param_1 + 0x868) != 0) {
-    uVar2 = FUN_004ce890();
+    uVar2 = FUN_004ce890((int *)(DAT_008b829c + 0xc72c));
     (**(code **)(*(int *)(*(int *)(*(int *)(iVar1 + 0xc748) + (uVar2 >> 4) * 4) +
                          (uVar2 & 0xf) * 0x30) + 4))();
     FUN_004e06b0(*(undefined4 *)(param_1 + 0x868),1);

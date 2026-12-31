@@ -8,16 +8,18 @@ hkpVehicleCastBatchingManager::updateBeforeCollisionDetection
           (hkpVehicleCastBatchingManager *this,hkArray *param_1)
 
 {
-  int iVar1;
-  long lVar2;
+  undefined8 *puVar1;
+  int iVar2;
+  long lVar3;
   
-  iVar1 = *(int *)(param_1 + 8);
-  if (0 < iVar1) {
-    lVar2 = 0;
+  iVar2 = *(int *)(param_1 + 8);
+  if (0 < iVar2) {
+    lVar3 = 0;
     do {
-      lVar2 = lVar2 + 8;
-      hkpVehicleInstance::updateBeforeCollisionDetection();
-    } while (lVar2 != (ulong)(iVar1 - 1) * 8 + 8);
+      puVar1 = (undefined8 *)(*(long *)param_1 + lVar3);
+      lVar3 = lVar3 + 8;
+      hkpVehicleInstance::updateBeforeCollisionDetection((hkpVehicleInstance *)*puVar1);
+    } while (lVar3 != (ulong)(iVar2 - 1) * 8 + 8);
   }
   return;
 }

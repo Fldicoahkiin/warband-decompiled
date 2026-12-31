@@ -27,7 +27,7 @@ uint __thiscall FUN_0050f170(int param_1,int param_2)
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   iVar11 = *(int *)(param_1 + 0xd0);
   if (iVar11 != 0) {
@@ -150,14 +150,18 @@ uint __thiscall FUN_0050f170(int param_1,int param_2)
       iVar10 = iVar10 + 0x88;
     } while (uVar12 < (uint)((*(int *)(param_2 + 0x18) - *(int *)(param_2 + 0x14)) / 0x88));
   }
-  iVar11 = *(int *)(param_2 + 8) - *(int *)(param_2 + 4);
-  uVar12 = iVar11 * 0x38e38e39;
+  iVar11 = *(int *)(param_2 + 4);
+  iVar10 = *(int *)(param_2 + 8) - iVar11;
+  uVar12 = iVar10 * 0x38e38e39;
   uVar16 = 0;
-  if (iVar11 / 0x24 + (iVar11 >> 0x1f) != iVar11 >> 0x1f) {
+  if (iVar10 / 0x24 + (iVar10 >> 0x1f) != iVar10 >> 0x1f) {
+    iVar10 = 0;
     do {
-      FUN_0040f340();
-      uVar12 = (*(int *)(param_2 + 8) - *(int *)(param_2 + 4)) / 0x24;
+      FUN_0040f340((float *)(iVar11 + 0x10 + iVar10));
+      iVar11 = *(int *)(param_2 + 4);
+      uVar12 = (*(int *)(param_2 + 8) - iVar11) / 0x24;
       uVar16 = uVar16 + 1;
+      iVar10 = iVar10 + 0x24;
     } while (uVar16 < uVar12);
   }
   return uVar12;

@@ -2,7 +2,7 @@
 
 /* hkgpMesh::setPartIdAsConvexQuads(float) */
 
-void __thiscall hkgpMesh::setPartIdAsConvexQuads(hkgpMesh *this,float param_1)
+int __thiscall hkgpMesh::setPartIdAsConvexQuads(hkgpMesh *this,float param_1)
 
 {
   float fVar1;
@@ -155,14 +155,14 @@ LAB_013daf2e:
   puVar16 = *(undefined8 **)(this + 0x30);
   do {
     if (puVar16 == (undefined8 *)0x0) {
-      return;
+      return iVar13;
     }
     while (*(int *)(puVar16 + 10) == -1) {
       *(int *)(puVar16 + 10) = iVar13;
       puVar16 = (undefined8 *)*puVar16;
       iVar13 = iVar13 + 1;
       if (puVar16 == (undefined8 *)0x0) {
-        return;
+        return iVar13;
       }
     }
     puVar16 = (undefined8 *)*puVar16;

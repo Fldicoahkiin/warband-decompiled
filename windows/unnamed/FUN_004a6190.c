@@ -1,6 +1,6 @@
 // FUN_004a6190  Windows 0x4a6190
 
-void FUN_004a6190(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+undefined4 * FUN_004a6190(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   for (; param_1 != param_2; param_1 = param_1 + 3) {
@@ -9,6 +9,6 @@ void FUN_004a6190(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
     param_3[2] = param_1[2];
     param_3 = param_3 + 3;
   }
-  return;
+  return param_3;
 }
 

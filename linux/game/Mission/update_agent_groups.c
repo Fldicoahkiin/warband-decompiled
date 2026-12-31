@@ -499,7 +499,7 @@ LAB_00ef2ee0:
                       local_54 = *(float *)(lVar30 + 0x48) - *(float *)(lVar22 + 100);
                       local_50 = *(float *)(lVar30 + 0x4c) - *(float *)(lVar22 + 0x68);
                       local_58 = *(float *)(lVar30 + 0x44) - *(float *)(lVar22 + 0x60);
-                      fVar38 = (float)rglVec3::normalize((rglVec3 *)&local_58);
+                      fVar38 = rglVec3::normalize((rglVec3 *)&local_58);
                       fVar36 = 0.5;
                       if ((2.0 <= fVar38) && (fVar36 = 0.0025, fVar38 <= 400.0)) {
                         fVar36 = 1.0 / fVar38;
@@ -523,7 +523,7 @@ LAB_00ef2ee0:
               }
 LAB_00ef3010:
               local_60 = 0.0;
-              fVar38 = (float)rglVec3::normalize((rglVec3 *)&local_68);
+              fVar38 = rglVec3::normalize((rglVec3 *)&local_68);
               if (fVar38 <= 1e-11) {
                 if ((10.0 < (float)DAT_040ff1b0 / 100000.0) &&
                    (lVar18 = lVar18 + *(long *)(this_00 + 8),

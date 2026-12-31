@@ -1,6 +1,6 @@
 // FUN_100846ce0  macOS 0x100846ce0
 
-void FUN_100846ce0(undefined8 param_1,undefined4 param_2)
+undefined8 FUN_100846ce0(undefined8 param_1,undefined4 param_2)
 
 {
   undefined8 uVar1;
@@ -8,7 +8,7 @@ void FUN_100846ce0(undefined8 param_1,undefined4 param_2)
   
   uVar1 = (**(code **)(*DAT_103b8e7e0 + 0x30))();
   uVar2 = (**(code **)(*DAT_103b8e7e0 + 0x28))();
-  FUN_100846d30(param_1,uVar1,uVar2,param_2);
-  return;
+  uVar1 = FUN_100846d30(param_1,uVar1,uVar2,param_2);
+  return uVar1;
 }
 

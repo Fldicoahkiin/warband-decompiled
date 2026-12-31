@@ -1,6 +1,6 @@
 // FUN_01320e50  Linux 0x1320e50
 
-void FUN_01320e50(long *param_1,hkMatrix3f *param_2,float *param_3)
+float FUN_01320e50(long *param_1,hkMatrix3f *param_2,float *param_3)
 
 {
   long lVar1;
@@ -12,7 +12,7 @@ void FUN_01320e50(long *param_1,hkMatrix3f *param_2,float *param_3)
   float fVar7;
   float fVar10;
   float fVar11;
-  undefined8 extraout_XMM0_Qb;
+  undefined1 extraout_var [12];
   undefined1 auVar8 [16];
   float fVar12;
   undefined1 auVar9 [16];
@@ -85,14 +85,14 @@ LAB_01320f1d:
         if (param_2 == phVar4) {
           phVar4 = *(hkMatrix3f **)(*(long *)(local_c8 + lVar6) + 0x30);
         }
-        auVar18._0_8_ = FUN_01320e50(param_1,phVar4,param_3);
-        auVar18._8_8_ = extraout_XMM0_Qb;
+        auVar18._0_4_ = FUN_01320e50(param_1,phVar4,param_3);
+        auVar18._4_12_ = extraout_var;
         iVar5 = iVar5 + -1;
         lVar6 = lVar6 + -8;
-        local_138._0_4_ = (float)local_138._0_4_ + (float)auVar18._0_8_;
-        local_138._4_4_ = (float)local_138._4_4_ + (float)((ulong)auVar18._0_8_ >> 0x20);
-        fStack_130 = fStack_130 + (float)extraout_XMM0_Qb;
-        fStack_12c = fStack_12c + (float)((ulong)extraout_XMM0_Qb >> 0x20);
+        local_138._0_4_ = (float)local_138._0_4_ + auVar18._0_4_;
+        local_138._4_4_ = (float)local_138._4_4_ + extraout_var._0_4_;
+        fStack_130 = fStack_130 + extraout_var._4_4_;
+        fStack_12c = fStack_12c + extraout_var._8_4_;
         local_108 = maxps(auVar18,local_108);
       } while (iVar5 != -1);
       goto LAB_01320fb0;
@@ -104,7 +104,10 @@ LAB_01320f1d:
   fStack_12c = 0.0;
   local_108 = ZEXT816(0);
 LAB_01320fb0:
-  if ((param_2[0x15c] != (hkMatrix3f)0x5) && (param_2[0x15c] != (hkMatrix3f)0x4)) {
+  if ((param_2[0x15c] == (hkMatrix3f)0x5) || (param_2[0x15c] == (hkMatrix3f)0x4)) {
+    auVar18 = (undefined1  [16])g_vectorfConstants._32_16_;
+  }
+  else {
     (**(code **)(*(long *)(param_2 + 0x150) + 0x48))(param_2 + 0x150,local_f8);
     auVar14._4_4_ = uStack_e4;
     auVar14._0_4_ = local_f8[0];
@@ -153,7 +156,7 @@ LAB_01320fb0:
       auVar2._8_4_ = fStack_130 + fVar11;
       auVar2._12_4_ = fStack_12c + fVar12;
       auVar18 = minps(auVar9,auVar2);
-      maxps(auVar18,auVar20);
+      auVar18 = maxps(auVar18,auVar20);
     }
   }
   local_c0 = 0;
@@ -161,6 +164,6 @@ LAB_01320fb0:
     (**(code **)(hkContainerHeapAllocator::s_alloc + 0x28))
               (&hkContainerHeapAllocator::s_alloc,local_c8,local_bc << 3);
   }
-  return;
+  return auVar18._0_4_;
 }
 

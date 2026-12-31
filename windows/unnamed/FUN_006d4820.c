@@ -33,7 +33,7 @@ undefined4 FUN_006d4820(int param_1,int param_2,undefined4 *param_3)
   int local_74;
   undefined ***local_60 [23];
   
-  FUN_0066c4e0(0x3c23d70a);
+  FUN_0066c4e0(local_80,0x3c23d70a);
   local_130[0xc] = *param_3;
   local_fc = param_3[1];
   local_14c = 0xffffffff;
@@ -73,7 +73,7 @@ undefined4 FUN_006d4820(int param_1,int param_2,undefined4 *param_3)
     ppppuVar4 = ppppuVar4 + 1;
   }
   local_60[1] = (undefined ***)0x7effffee;
-  FUN_0067bd90();
+  FUN_0067bd90(local_f0);
   local_60[2] = local_f0;
   local_f0[0] = hkpNullCollisionFilter::vftable;
   local_e8 = hkpNullCollisionFilter::vftable;

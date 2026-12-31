@@ -14,6 +14,7 @@ hkpMultiThreadedSimulation::processAgentNnEntries
   hkLifoAllocator *phVar2;
   undefined8 *puVar3;
   ulong uVar4;
+  void *extraout_RAX;
   uint uVar5;
   undefined8 *in_FS_OFFSET;
   void *local_1e8;
@@ -78,7 +79,8 @@ hkpMultiThreadedSimulation::processAgentNnEntries
     local_1e8 = *(void **)(phVar2 + 0x18);
     if ((*(int *)(phVar2 + 0x10) < (int)uVar5) ||
        (uVar4 = (long)local_1e8 + (long)(int)uVar5, *(ulong *)(phVar2 + 0x20) < uVar4)) {
-      local_1e8 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      local_1e8 = extraout_RAX;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = uVar4;

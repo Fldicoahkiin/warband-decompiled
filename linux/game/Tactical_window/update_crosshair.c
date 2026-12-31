@@ -349,7 +349,7 @@ void __thiscall Tactical_window::update_crosshair(Tactical_window *this)
   }
   iVar8 = Agent::get_weapon_item(this_00,0);
   local_78 = *(long *)(this_00 + 0x9478);
-  fVar16 = (float)get_move_look_angle_dif((rglVec2 *)(this_00 + 0x14),(rglVec2 *)&local_78);
+  fVar16 = get_move_look_angle_dif((rglVec2 *)(this_00 + 0x14),(rglVec2 *)&local_78);
   if ((0.0 < *(float *)(this_00 + 0x92a8)) && (-1 < iVar8)) {
     if (DAT_040f55a0 < 0) {
       if (-1 < DAT_040f55a4) {

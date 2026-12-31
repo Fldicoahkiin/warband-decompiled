@@ -11,7 +11,7 @@ void __fastcall FUN_0050adc0(int param_1)
   int iVar2;
   undefined4 *puVar3;
   undefined4 local_74;
-  undefined1 local_70 [48];
+  undefined4 local_70 [12];
   undefined4 local_40 [12];
   undefined4 local_10;
   undefined4 local_c;

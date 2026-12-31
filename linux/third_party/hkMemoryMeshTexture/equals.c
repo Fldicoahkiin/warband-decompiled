@@ -2,13 +2,14 @@
 
 /* hkMemoryMeshTexture::equals(hkMeshTexture const*) const */
 
-bool __thiscall hkMemoryMeshTexture::equals(hkMemoryMeshTexture *this,hkMeshTexture *param_1)
+undefined8 __thiscall hkMemoryMeshTexture::equals(hkMemoryMeshTexture *this,hkMeshTexture *param_1)
 
 {
   char cVar1;
   int iVar2;
   hkClass *phVar3;
   hkClass *phVar4;
+  undefined4 extraout_var;
   char *pcVar5;
   char *pcVar6;
   
@@ -25,25 +26,25 @@ bool __thiscall hkMemoryMeshTexture::equals(hkMemoryMeshTexture *this,hkMeshText
       pcVar5 = (char *)(*(ulong *)(param_1 + 0x10) & 0xfffffffffffffffe);
       if ((pcVar5 == (char *)0x0) || (pcVar6 == (char *)0x0)) {
         if (pcVar6 != (char *)0x0) {
-          return false;
+          return 0;
         }
         if (pcVar5 != (char *)0x0) {
-          return false;
+          return 0;
         }
       }
       else {
         iVar2 = hkString::strCmp(pcVar6,pcVar5);
         if (iVar2 != 0) {
-          return false;
+          return 0;
         }
       }
       if (*(int *)(this + 0x2c) == *(int *)(param_1 + 0x2c)) {
         iVar2 = hkString::memCmp(*(void **)(this + 0x18),*(void **)(param_1 + 0x18),
                                  *(int *)(this + 0x20));
-        return iVar2 == 0;
+        return CONCAT71((int7)(CONCAT44(extraout_var,iVar2) >> 8),iVar2 == 0);
       }
     }
   }
-  return false;
+  return 0;
 }
 

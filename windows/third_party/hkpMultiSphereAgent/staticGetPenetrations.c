@@ -34,7 +34,7 @@ void FUN_0069c5c0(int *param_1,int *param_2,int *param_3,int param_4)
   
   iVar4 = *param_1;
   FUN_0069a990(param_1[2]);
-  FUN_0066c4e0(0);
+  FUN_0066c4e0(local_e0,0);
   local_e8 = &local_c0;
   local_e4 = param_1;
   iVar5 = *(int *)(*param_2 + 0xc);

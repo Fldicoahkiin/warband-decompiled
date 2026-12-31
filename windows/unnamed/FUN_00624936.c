@@ -2,7 +2,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00624936(size_t param_1)
+void * FUN_00624936(size_t param_1)
 
 {
   int iVar1;
@@ -12,7 +12,7 @@ void FUN_00624936(size_t param_1)
   do {
     pvVar2 = _malloc(param_1);
     if (pvVar2 != (void *)0x0) {
-      return;
+      return pvVar2;
     }
     iVar1 = __callnewh(param_1);
   } while (iVar1 != 0);

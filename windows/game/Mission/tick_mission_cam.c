@@ -264,7 +264,7 @@ float * __thiscall FUN_005a3820(int param_1,float *param_2,float *param_3)
       }
     }
   }
-  FUN_00410c90();
+  FUN_00410c90(param_2);
   return param_2;
 }
 

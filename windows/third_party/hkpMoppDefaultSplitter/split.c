@@ -28,7 +28,7 @@ int * __thiscall FUN_0072e1a0(int param_1,int *param_2,undefined4 *param_3,uint 
   if ((*(char *)(*(int *)(param_1 + 8) + 0x14) != '\0') && (*(int *)(param_1 + 0x14) == 0)) {
     (**(code **)(**(int **)(param_1 + 0x24) + 0x14))(*(undefined4 *)(param_1 + 0x2c),param_1,0x800);
   }
-  piVar2 = (int *)FUN_0072df50();
+  piVar2 = (int *)FUN_0072df50(param_1);
   piVar2[0x1e] = puVar1[1];
   iVar4 = 0;
   *piVar2 = (int)param_2;

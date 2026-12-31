@@ -30,7 +30,7 @@ undefined8 FUN_100749390(long param_1,float *param_2,float *param_3)
   undefined8 uStack_d0;
   undefined8 local_c8;
   undefined8 uStack_c0;
-  long local_b8;
+  hkpBvCompressedMeshShapeTree *local_b8;
   undefined8 local_b0;
   undefined8 local_a8;
   undefined8 local_a0;
@@ -51,7 +51,7 @@ undefined8 FUN_100749390(long param_1,float *param_2,float *param_3)
   
   puVar7 = PTR____stack_chk_guard_100c10798;
   local_20 = *(long *)PTR____stack_chk_guard_100c10798;
-  local_b8 = param_1 + 0x60;
+  local_b8 = (hkpBvCompressedMeshShapeTree *)(param_1 + 0x60);
   local_c8 = 0;
   uStack_c0 = 0;
   local_d8 = 0;
@@ -80,7 +80,7 @@ undefined8 FUN_100749390(long param_1,float *param_2,float *param_3)
   local_100[0] = fVar8;
   local_68 = param_1;
   local_60 = param_2;
-  fVar11 = (float)FUN_10074b110(local_b8,param_2,param_2 + 4,&local_f8,local_100);
+  fVar11 = FUN_10074b110(local_b8,param_2,param_2 + 4,&local_f8,local_100);
   if (fVar8 <= fVar11) {
     uVar9 = 0;
   }

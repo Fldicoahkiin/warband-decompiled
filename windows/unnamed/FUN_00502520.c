@@ -27,7 +27,7 @@ void __fastcall FUN_00502520(int param_1)
     *(float *)(iVar1 + 0x28) = fVar7 * fVar9 - fVar6 * fVar10;
     *(float *)(iVar1 + 0x2c) = fVar5 * fVar10 - fVar8 * fVar7;
     *(float *)(iVar1 + 0x30) = fVar8 * fVar6 - fVar5 * fVar9;
-    FUN_0040f340();
+    FUN_0040f340((float *)(iVar1 + 0x28));
   }
   return;
 }

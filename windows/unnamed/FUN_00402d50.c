@@ -18,7 +18,7 @@ undefined4 __fastcall FUN_00402d50(int param_1)
   }
   puVar1 = (undefined4 *)(param_1 + 0x48);
   FUN_0040c840(param_1 + 0x1c,puVar1);
-  iVar2 = FUN_0040e770(*(undefined4 *)(param_1 + 0xc0));
+  iVar2 = FUN_0040e770(*(HWND *)(param_1 + 0xc0));
   if (iVar2 == 1) {
     puVar3 = local_6c;
     puVar4 = puVar1;

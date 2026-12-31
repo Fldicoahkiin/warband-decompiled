@@ -13,10 +13,10 @@ undefined4 * __thiscall FUN_006df260(undefined4 *param_1,undefined4 param_2,int 
   param_1[5] = 0x80000008;
   param_1[9] = param_2;
   iVar1 = FUN_006df4d0(1,(uint)*(byte *)(param_3 + 0xcd),(uint)*(byte *)(param_4 + 0xcd),
-                       (int)(0x3400 / (ulonglong)
-                                      (longlong)
-                                      (int)(((uint)*(byte *)(param_4 + 0xcd) +
-                                            (uint)*(byte *)(param_3 + 0xcd)) * 4 + 0x34)));
+                       (short)(0x3400 / (ulonglong)
+                                        (longlong)
+                                        (int)(((uint)*(byte *)(param_4 + 0xcd) +
+                                              (uint)*(byte *)(param_3 + 0xcd)) * 4 + 0x34)));
   param_1[10] = iVar1;
   *(undefined2 *)(iVar1 + 0x10) = 0;
   *(undefined2 *)(iVar1 + 0x12) = 3;

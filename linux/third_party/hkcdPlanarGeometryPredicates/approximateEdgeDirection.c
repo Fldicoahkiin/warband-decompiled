@@ -105,7 +105,7 @@ void hkcdPlanarGeometryPredicates::approximateEdgeDirection
   uStack_140 = auVar22._8_8_ >> 0xe | auVar20._8_8_ << 0x32;
   hkInt128Vector4::setCross(local_138,(hkInt64Vector4 *)&local_178,(hkInt64Vector4 *)&local_158);
   hkInt128Vector4::setAbs<3>(local_f8,local_138);
-  iVar26 = hkInt128Vector4::getIndexOfMaxComponent<3>();
+  iVar26 = hkInt128Vector4::getIndexOfMaxComponent<3>(local_f8);
   uVar9 = 1 << ((byte)iVar26 & 0x1f);
   local_1a8 = *(undefined1 (*) [16])(local_f8 + (long)iVar26 * 0x10);
   uVar7 = uVar9 & 3;

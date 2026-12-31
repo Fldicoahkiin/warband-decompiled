@@ -35,7 +35,7 @@ void __thiscall Multiplayer_server_window::create_window(Multiplayer_server_wind
     *(int *)(this + 0x170) = iVar4;
     rglString::rglString(local_c8,"_presentation");
                     /* try { // try from 00fa44eb to 00fa44ef has its CatchHandler @ 00fa4761 */
-    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99));
+    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99),local_c8);
                     /* try { // try from 00fa44f5 to 00fa44f9 has its CatchHandler @ 00fa4763 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa4503 to 00fa4507 has its CatchHandler @ 00fa4757 */

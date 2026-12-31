@@ -9,11 +9,11 @@
 | 函数 | Linux | macOS | Windows |
 |---|---:|---:|---:|
 | `check_has_tokens()` | [`0xed4070`](../../linux/engine/rglIO_text_stream/check_has_tokens.c) 47 |  |  |
-| `operator<<(bool const&)` | [`0xe43de0`](../../linux/engine/rglIO_text_stream/operator__bool_const.c) 163 | [`0x10096d18a`](../../mac/engine/rglIO_text_stream/operator__bool_const.c) 167 | [`0x439430`](../../windows/engine/rglIO_text_stream/operator__bool_const.c) 94 ? |
-| `operator<<(char const*)` | [`0xe43c80`](../../linux/engine/rglIO_text_stream/operator__char_const.c) 155 | [`0x1008e045c`](../../mac/engine/rglIO_text_stream/operator__char_const.c) 197 | [`0x4397a0`](../../windows/engine/rglIO_text_stream/operator__char_const.c) 104 |
+| `operator<<(bool const&)` | [`0xe43de0`](../../linux/engine/rglIO_text_stream/operator__bool_const.c) 163 | [`0x10096d18a`](../../mac/engine/rglIO_text_stream/operator__bool_const.c) 167 | [`0x439430`](../../windows/engine/rglIO_text_stream/operator__bool_const.c) 94 |
+| `operator<<(char const*)` | [`0xe43c80`](../../linux/engine/rglIO_text_stream/operator__char_const.c) 155 | [`0x1008e045c`](../../mac/engine/rglIO_text_stream/operator__char_const.c) 197 | [`0x4397a0`](../../windows/engine/rglIO_text_stream/operator__char_const.c) 104 ? |
 | `operator<<(float const&)` | [`0xe461f0`](../../linux/engine/rglIO_text_stream/operator__float_const.c) 162 | [`0x10096d232`](../../mac/engine/rglIO_text_stream/operator__float_const.c) 187 |  |
 | `operator<<(int const&)` | [`0xe44050`](../../linux/engine/rglIO_text_stream/operator__int_const.c) 194 |  | [`0x4395d0`](../../windows/engine/rglIO_text_stream/operator__int_const.c) 239 ? |
-| `operator<<(long long const&)` | [`0xe43b00`](../../linux/engine/rglIO_text_stream/operator__long_long_const.c) 355 |  | [`0x439490`](../../windows/engine/rglIO_text_stream/operator__long_long_const.c) 149 ? |
+| `operator<<(long long const&)` | [`0xe43b00`](../../linux/engine/rglIO_text_stream/operator__long_long_const.c) 355 |  | [`0x439490`](../../windows/engine/rglIO_text_stream/operator__long_long_const.c) 149 |
 | `operator<<(rglIO_Stream const&)` | [`0xe43ea0`](../../linux/engine/rglIO_text_stream/operator__rglIO_Stream_const.c) 177 |  | [`0x439d00`](../../windows/engine/rglIO_text_stream/operator__rglIO_Stream_const.c) 118 ? |
 | `operator<<(rglStream_manip const&)` | [`0xe43280`](../../linux/engine/rglIO_text_stream/operator__rglStream_manip_const.c) 4 |  | [`0x439890`](../../windows/engine/rglIO_text_stream/operator__rglStream_manip_const.c) 127 ? |
 | `operator<<(rglString const&)` | [`0xe43d40`](../../linux/engine/rglIO_text_stream/operator__rglString_const.c) 136 | [`0x1008df926`](../../mac/engine/rglIO_text_stream/operator__rglString_const.c) 162 | [`0x439810`](../../windows/engine/rglIO_text_stream/operator__rglString_const.c) 119 |

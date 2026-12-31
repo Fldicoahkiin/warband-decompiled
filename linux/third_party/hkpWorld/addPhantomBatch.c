@@ -9,7 +9,10 @@ void __thiscall hkpWorld::addPhantomBatch(hkpWorld *this,hkpPhantom **param_1,in
   hkpPhantom *this_00;
   undefined4 uVar2;
   int iVar3;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
   undefined8 uVar4;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_01;
   hkpCollidableCollidableFilter *phVar5;
   uint uVar6;
   hkLifoAllocator *phVar7;
@@ -50,8 +53,9 @@ void __thiscall hkpWorld::addPhantomBatch(hkpWorld *this,hkpPhantom **param_1,in
     local_80 = param_2;
     if ((*(int *)(phVar7 + 0x10) < (int)uVar6) ||
        (*(ulong *)(phVar7 + 0x20) < (ulong)((long)(int)uVar6 + (long)local_88))) {
-      local_88 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
+      hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
       phVar7 = *(hkLifoAllocator **)*in_FS_OFFSET;
+      local_88 = extraout_RAX;
     }
     else {
       *(long *)(phVar7 + 0x18) = (long)(int)uVar6 + (long)local_88;
@@ -67,7 +71,8 @@ void __thiscall hkpWorld::addPhantomBatch(hkpWorld *this,hkpPhantom **param_1,in
     local_60 = param_2;
     if ((*(int *)(phVar7 + 0x10) < (int)uVar6) ||
        (*(ulong *)(phVar7 + 0x20) < (ulong)((long)(int)uVar6 + (long)local_68))) {
-      local_68 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
+      hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
+      local_68 = extraout_RAX_00;
     }
     else {
       *(long *)(phVar7 + 0x18) = (long)(int)uVar6 + (long)local_68;
@@ -121,8 +126,8 @@ void __thiscall hkpWorld::addPhantomBatch(hkpWorld *this,hkpPhantom **param_1,in
       local_48 = *(hkpTypedBroadPhaseHandlePair **)(phVar7 + 0x18);
       if ((*(int *)(phVar7 + 0x10) < (int)uVar6) ||
          (*(hkpTypedBroadPhaseHandlePair **)(phVar7 + 0x20) < local_48 + (int)uVar6)) {
-        local_48 = (hkpTypedBroadPhaseHandlePair *)
-                   hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
+        hkLifoAllocator::allocateFromNewSlab(phVar7,uVar6);
+        local_48 = extraout_RAX_01;
       }
       else {
         *(hkpTypedBroadPhaseHandlePair **)(phVar7 + 0x18) = local_48 + (int)uVar6;

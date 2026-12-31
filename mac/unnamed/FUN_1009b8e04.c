@@ -22,7 +22,7 @@ void FUN_1009b8e04(long *param_1,undefined8 *param_2)
       *(undefined8 *)(lVar3 + -0x2b0) = *(undefined8 *)(lVar4 + -0x2b0);
       *(undefined ***)(lVar3 + -0x2b8) = &PTR_FUN_1012c26e0;
       _memcpy((void *)(lVar3 + -0x2a4),(void *)(lVar4 + -0x2a4),0x1a8);
-      FUN_100ab1754(lVar3 + -0xf8,lVar4 + -0xf8);
+      FUN_100ab1754((undefined4 *)(lVar3 + -0xf8),lVar4 + -0xf8);
       *(undefined8 *)(lVar3 + -0x28) = *(undefined8 *)(lVar4 + -0x28);
       *(undefined8 *)(lVar3 + -0x30) = *(undefined8 *)(lVar4 + -0x30);
       *(undefined8 *)(lVar3 + -0x38) = *(undefined8 *)(lVar4 + -0x38);

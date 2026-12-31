@@ -59,7 +59,7 @@ void FUN_10096a98a(long param_1)
   undefined8 ****local_160;
   undefined8 local_158;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   undefined8 ****local_c8;
   int local_bc;
   undefined8 ***local_b8 [16];

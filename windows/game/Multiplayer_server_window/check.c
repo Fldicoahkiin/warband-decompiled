@@ -8,6 +8,8 @@ void __thiscall FUN_006105a0(int param_1,float param_2)
   int iVar1;
   char cVar2;
   undefined4 uVar3;
+  undefined4 unaff_ESI;
+  char cVar4;
   
   FUN_0059bed0(&param_2);
   param_2 = (float)((float10)CONCAT44(((&DAT_008b84cc)[*(int *)(param_1 + 0x158) * 2] -
@@ -23,9 +25,11 @@ void __thiscall FUN_006105a0(int param_1,float param_2)
         DAT_0087c338 = '\x01';
       }
       cVar2 = FUN_0047e5b0();
+      cVar4 = (char)unaff_ESI;
       while (cVar2 != '\0') {
         Sleep(10);
         cVar2 = FUN_0047e5b0();
+        cVar4 = (char)unaff_ESI;
       }
       FUN_0048b840();
       if ((DAT_00dd8048 == 2) || (DAT_00dd8048 == 3)) {
@@ -41,7 +45,7 @@ void __thiscall FUN_006105a0(int param_1,float param_2)
       FUN_00551890(10);
       cVar2 = FUN_00486520();
       if (cVar2 == '\0') {
-        FUN_00455da0("Server could not be started due to a network error. Quitting...");
+        FUN_00455da0("Server could not be started due to a network error. Quitting...",cVar4);
       }
     }
     return;

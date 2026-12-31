@@ -7,19 +7,19 @@ Missile::missile_collides_world(Missile *this,rglCapsule *param_1,rglVec3 *param
 
 {
   float *pfVar1;
-  float fVar2;
+  long *plVar2;
   long lVar3;
-  long *plVar4;
-  long lVar5;
-  long lVar6;
-  int iVar7;
-  undefined8 uVar8;
+  long lVar4;
+  int iVar5;
+  undefined8 uVar6;
+  long lVar7;
+  int iVar8;
   long lVar9;
-  int iVar10;
+  long lVar10;
   long lVar11;
-  long lVar12;
-  long lVar13;
   long in_FS_OFFSET;
+  float fVar12;
+  float fVar13;
   float fVar14;
   float fVar15;
   float fVar16;
@@ -27,7 +27,6 @@ Missile::missile_collides_world(Missile *this,rglCapsule *param_1,rglVec3 *param
   float fVar18;
   float fVar19;
   float fVar20;
-  float fVar21;
   float local_94;
   float local_90;
   float local_8c;
@@ -36,236 +35,250 @@ Missile::missile_collides_world(Missile *this,rglCapsule *param_1,rglVec3 *param
   float local_80;
   float local_7c;
   float local_60;
+  float local_58;
+  float local_54;
+  float local_50;
+  long local_40;
   
-  lVar3 = *(long *)(in_FS_OFFSET + 0x28);
-  plVar4 = *(long **)(*cur_mission + 0x98);
-  if (plVar4 != (long *)0x0) {
-    fVar18 = *(float *)(param_1 + 100) * (1.0 / *(float *)(plVar4 + 4));
-    fVar14 = (1.0 / *(float *)(plVar4 + 4)) * *(float *)(param_1 + 0x60);
-    fVar2 = fVar14;
-    if (fVar14 <= 0.0) {
-      fVar2 = fVar14 - 0.9999999;
+  local_40 = *(long *)(in_FS_OFFSET + 0x28);
+  plVar2 = *(long **)(*cur_mission + 0x98);
+  if (plVar2 != (long *)0x0) {
+    fVar17 = *(float *)(param_1 + 100) * (1.0 / *(float *)(plVar2 + 4));
+    fVar12 = (1.0 / *(float *)(plVar2 + 4)) * *(float *)(param_1 + 0x60);
+    fVar15 = fVar12;
+    if (fVar12 <= 0.0) {
+      fVar15 = fVar12 - 0.9999999;
     }
-    iVar10 = (int)fVar2;
-    if (iVar10 < 0) {
-      lVar11 = 0;
-      lVar12 = 8;
-      if (0.0 < fVar18) goto LAB_00eb196a;
-LAB_00eb1ea4:
-      iVar10 = (int)(fVar18 - 0.9999999);
-      if (-1 < iVar10) goto LAB_00eb1976;
-LAB_00eb1ebb:
-      lVar13 = 0x10;
+    iVar8 = (int)fVar15;
+    if (iVar8 < 0) {
       lVar9 = 0;
+      lVar10 = 8;
+      if (0.0 < fVar17) goto LAB_00eb196a;
+LAB_00eb1ea4:
+      iVar8 = (int)(fVar17 - 0.9999999);
+      if (-1 < iVar8) goto LAB_00eb1976;
+LAB_00eb1ebb:
+      lVar11 = 0x10;
+      lVar7 = 0;
     }
     else {
-      if ((int)plVar4[3] <= iVar10) {
-        iVar10 = (int)plVar4[3] + -1;
+      if ((int)plVar2[3] <= iVar8) {
+        iVar8 = (int)plVar2[3] + -1;
       }
-      lVar11 = (long)iVar10 * 8;
-      lVar12 = lVar11 + 8;
-      if (fVar18 <= 0.0) goto LAB_00eb1ea4;
+      lVar9 = (long)iVar8 * 8;
+      lVar10 = lVar9 + 8;
+      if (fVar17 <= 0.0) goto LAB_00eb1ea4;
 LAB_00eb196a:
-      iVar10 = (int)fVar18;
-      if (iVar10 < 0) goto LAB_00eb1ebb;
+      iVar8 = (int)fVar17;
+      if (iVar8 < 0) goto LAB_00eb1ebb;
 LAB_00eb1976:
-      if (*(int *)((long)plVar4 + 0x1c) <= iVar10) {
-        iVar10 = *(int *)((long)plVar4 + 0x1c) + -1;
+      if (*(int *)((long)plVar2 + 0x1c) <= iVar8) {
+        iVar8 = *(int *)((long)plVar2 + 0x1c) + -1;
       }
-      lVar9 = (long)iVar10 * 0x10;
-      lVar13 = lVar9 + 0x10;
+      lVar7 = (long)iVar8 * 0x10;
+      lVar11 = lVar7 + 0x10;
     }
-    fVar14 = fmodf(fVar14,1.0);
-    fVar18 = fmodf(fVar18,1.0);
-    lVar5 = *plVar4;
-    lVar11 = *(long *)(lVar5 + lVar11);
-    pfVar1 = (float *)(lVar11 + lVar9);
-    fVar2 = pfVar1[2];
+    fVar12 = fmodf(fVar12,1.0);
+    fVar17 = fmodf(fVar17,1.0);
+    lVar3 = *plVar2;
+    lVar9 = *(long *)(lVar3 + lVar9);
+    pfVar1 = (float *)(lVar9 + lVar7);
+    fVar15 = pfVar1[2];
     if (((uint)pfVar1[1] & 2) == 0) {
-      if (1.0 - fVar14 <= fVar18) {
-        fVar15 = *(float *)(*(long *)(lVar5 + lVar12) + lVar13);
-        local_60 = (1.0 - fVar14) * (*(float *)(lVar11 + lVar13) - fVar15) + fVar15 +
-                   (*(float *)(*(long *)(lVar5 + lVar12) + lVar9) - fVar15) * (1.0 - fVar18);
+      if (1.0 - fVar12 <= fVar17) {
+        fVar13 = *(float *)(*(long *)(lVar3 + lVar10) + lVar11);
+        local_60 = (1.0 - fVar12) * (*(float *)(lVar9 + lVar11) - fVar13) + fVar13 +
+                   (*(float *)(*(long *)(lVar3 + lVar10) + lVar7) - fVar13) * (1.0 - fVar17);
         goto joined_r0x00eb1e5d;
       }
-      fVar15 = *pfVar1;
-      local_60 = fVar14 * (*(float *)(*(long *)(lVar5 + lVar12) + lVar9) - fVar15) + fVar15 +
-                 fVar18 * (*(float *)(lVar11 + lVar13) - fVar15);
+      fVar13 = *pfVar1;
+      local_60 = fVar12 * (*(float *)(*(long *)(lVar3 + lVar10) + lVar7) - fVar13) + fVar13 +
+                 fVar17 * (*(float *)(lVar9 + lVar11) - fVar13);
     }
-    else if (fVar18 < fVar14) {
-      fVar15 = *(float *)(*(long *)(lVar5 + lVar12) + lVar9);
-      local_60 = (*pfVar1 - fVar15) * (1.0 - fVar14) + fVar15 +
-                 fVar18 * (*(float *)(*(long *)(lVar5 + lVar12) + lVar13) - fVar15);
+    else if (fVar17 < fVar12) {
+      fVar13 = *(float *)(*(long *)(lVar3 + lVar10) + lVar7);
+      local_60 = (*pfVar1 - fVar13) * (1.0 - fVar12) + fVar13 +
+                 fVar17 * (*(float *)(*(long *)(lVar3 + lVar10) + lVar11) - fVar13);
     }
     else {
-      fVar15 = *(float *)(lVar11 + lVar13);
-      local_60 = fVar14 * (*(float *)(*(long *)(lVar5 + lVar12) + lVar13) - fVar15) + fVar15 +
-                 (*pfVar1 - fVar15) * (1.0 - fVar18);
+      fVar13 = *(float *)(lVar9 + lVar11);
+      local_60 = fVar12 * (*(float *)(*(long *)(lVar3 + lVar10) + lVar11) - fVar13) + fVar13 +
+                 (*pfVar1 - fVar13) * (1.0 - fVar17);
 joined_r0x00eb1e5d:
       if (((uint)pfVar1[1] & 1) != 0) {
-        fVar2 = pfVar1[3];
+        fVar15 = pfVar1[3];
       }
     }
-    fVar14 = *(float *)(param_1 + 0x68);
-    if (fVar14 < local_60) {
+    fVar12 = *(float *)(param_1 + 0x68);
+    if (fVar12 < local_60) {
       local_80 = *(float *)(param_1 + 0x50);
       local_88 = *(float *)(param_1 + 0x58);
       local_84 = *(float *)(param_1 + 0x54);
-      plVar4 = *(long **)(*cur_mission + 0x98);
+      plVar2 = *(long **)(*cur_mission + 0x98);
       local_8c = *(float *)(param_1 + 0x60);
       local_90 = *(float *)(param_1 + 100);
-      fVar17 = local_84 * (1.0 / *(float *)(plVar4 + 4));
-      fVar15 = (1.0 / *(float *)(plVar4 + 4)) * local_80;
-      fVar18 = fVar15;
-      if (fVar15 <= 0.0) {
-        fVar18 = fVar15 - 0.9999999;
+      fVar16 = local_84 * (1.0 / *(float *)(plVar2 + 4));
+      fVar13 = (1.0 / *(float *)(plVar2 + 4)) * local_80;
+      fVar17 = fVar13;
+      if (fVar13 <= 0.0) {
+        fVar17 = fVar13 - 0.9999999;
       }
-      iVar10 = (int)fVar18;
-      lVar12 = 0;
-      if (-1 < iVar10) {
-        if (iVar10 < (int)plVar4[3]) {
-          lVar12 = (long)iVar10 << 3;
+      iVar8 = (int)fVar17;
+      lVar10 = 0;
+      if (-1 < iVar8) {
+        if (iVar8 < (int)plVar2[3]) {
+          lVar10 = (long)iVar8 << 3;
         }
         else {
-          lVar12 = (long)((int)plVar4[3] + -1) << 3;
+          lVar10 = (long)((int)plVar2[3] + -1) << 3;
         }
       }
-      fVar18 = fVar17;
-      if (fVar17 <= 0.0) {
-        fVar18 = fVar17 - 0.9999999;
+      fVar17 = fVar16;
+      if (fVar16 <= 0.0) {
+        fVar17 = fVar16 - 0.9999999;
       }
-      iVar10 = (int)fVar18;
-      lVar11 = 0;
-      if (-1 < iVar10) {
-        if (*(int *)((long)plVar4 + 0x1c) <= iVar10) {
-          iVar10 = *(int *)((long)plVar4 + 0x1c) + -1;
+      iVar8 = (int)fVar17;
+      lVar9 = 0;
+      if (-1 < iVar8) {
+        if (*(int *)((long)plVar2 + 0x1c) <= iVar8) {
+          iVar8 = *(int *)((long)plVar2 + 0x1c) + -1;
         }
-        lVar11 = (long)iVar10 << 4;
+        lVar9 = (long)iVar8 << 4;
       }
-      fVar18 = fmodf(fVar15,1.0);
-      fVar15 = fmodf(fVar17,1.0);
-      lVar11 = lVar11 + *(long *)(*plVar4 + lVar12);
-      local_94 = *(float *)(lVar11 + 8);
-      if ((*(uint *)(lVar11 + 4) & 2) == 0) {
-        fVar18 = 1.0 - fVar18;
+      fVar17 = fmodf(fVar13,1.0);
+      fVar13 = fmodf(fVar16,1.0);
+      lVar9 = lVar9 + *(long *)(*plVar2 + lVar10);
+      local_94 = *(float *)(lVar9 + 8);
+      if ((*(uint *)(lVar9 + 4) & 2) == 0) {
+        fVar17 = 1.0 - fVar17;
       }
-      if ((fVar18 <= fVar15) && ((*(uint *)(lVar11 + 4) & 1) != 0)) {
-        local_94 = *(float *)(lVar11 + 0xc);
+      if ((fVar17 <= fVar13) && ((*(uint *)(lVar9 + 4) & 1) != 0)) {
+        local_94 = *(float *)(lVar9 + 0xc);
       }
-      if (fVar2 == local_94) {
-        lVar12 = (long)(int)fVar2;
+      if (fVar15 == local_94) {
+        lVar10 = (long)(int)fVar15;
       }
       else {
-        iVar10 = 0;
-        local_7c = fVar14;
+        iVar8 = 0;
+        local_7c = fVar12;
         do {
-          plVar4 = *(long **)(*cur_mission + 0x98);
-          fVar19 = (local_90 + local_84) * 0.5;
-          fVar17 = (local_8c + local_80) * 0.5;
-          fVar20 = (local_7c + local_88) * 0.5;
-          fVar21 = fVar19 * (1.0 / *(float *)(plVar4 + 4));
-          fVar15 = (1.0 / *(float *)(plVar4 + 4)) * fVar17;
-          fVar18 = fVar15;
-          if (fVar15 <= 0.0) {
-            fVar18 = fVar15 - 0.9999999;
+          plVar2 = *(long **)(*cur_mission + 0x98);
+          fVar18 = (local_90 + local_84) * 0.5;
+          fVar16 = (local_8c + local_80) * 0.5;
+          fVar19 = (local_7c + local_88) * 0.5;
+          fVar20 = fVar18 * (1.0 / *(float *)(plVar2 + 4));
+          fVar13 = (1.0 / *(float *)(plVar2 + 4)) * fVar16;
+          fVar17 = fVar13;
+          if (fVar13 <= 0.0) {
+            fVar17 = fVar13 - 0.9999999;
           }
-          iVar7 = (int)fVar18;
-          if (iVar7 < 0) {
-            lVar11 = 8;
-            lVar12 = 0;
-          }
-          else {
-            if ((int)plVar4[3] <= iVar7) {
-              iVar7 = (int)plVar4[3] + -1;
-            }
-            lVar12 = (long)iVar7 * 8;
-            lVar11 = lVar12 + 8;
-          }
-          fVar18 = fVar21;
-          if (fVar21 <= 0.0) {
-            fVar18 = fVar21 - 0.9999999;
-          }
-          iVar7 = (int)fVar18;
-          if (iVar7 < 0) {
-            lVar13 = 0x10;
-            lVar9 = 0;
+          iVar5 = (int)fVar17;
+          if (iVar5 < 0) {
+            lVar9 = 8;
+            lVar10 = 0;
           }
           else {
-            if (*(int *)((long)plVar4 + 0x1c) <= iVar7) {
-              iVar7 = *(int *)((long)plVar4 + 0x1c) + -1;
+            if ((int)plVar2[3] <= iVar5) {
+              iVar5 = (int)plVar2[3] + -1;
             }
-            lVar9 = (long)iVar7 * 0x10;
-            lVar13 = lVar9 + 0x10;
+            lVar10 = (long)iVar5 * 8;
+            lVar9 = lVar10 + 8;
           }
-          fVar18 = fmodf(fVar15,1.0);
-          fVar15 = fmodf(fVar21,1.0);
-          lVar5 = *plVar4;
-          lVar6 = *(long *)(lVar5 + lVar12);
-          pfVar1 = (float *)(lVar6 + lVar9);
-          lVar12 = (long)(int)pfVar1[2];
+          fVar17 = fVar20;
+          if (fVar20 <= 0.0) {
+            fVar17 = fVar20 - 0.9999999;
+          }
+          iVar5 = (int)fVar17;
+          if (iVar5 < 0) {
+            lVar11 = 0x10;
+            lVar7 = 0;
+          }
+          else {
+            if (*(int *)((long)plVar2 + 0x1c) <= iVar5) {
+              iVar5 = *(int *)((long)plVar2 + 0x1c) + -1;
+            }
+            lVar7 = (long)iVar5 * 0x10;
+            lVar11 = lVar7 + 0x10;
+          }
+          fVar17 = fmodf(fVar13,1.0);
+          fVar13 = fmodf(fVar20,1.0);
+          lVar3 = *plVar2;
+          lVar4 = *(long *)(lVar3 + lVar10);
+          pfVar1 = (float *)(lVar4 + lVar7);
+          lVar10 = (long)(int)pfVar1[2];
           if (((uint)pfVar1[1] & 2) == 0) {
-            if (fVar15 < 1.0 - fVar18) {
-              fVar21 = *pfVar1;
-              fVar21 = (*(float *)(lVar6 + lVar13) - fVar21) * fVar15 +
-                       fVar18 * (*(float *)(*(long *)(lVar5 + lVar11) + lVar9) - fVar21) + fVar21;
+            if (fVar13 < 1.0 - fVar17) {
+              fVar20 = *pfVar1;
+              fVar20 = (*(float *)(lVar4 + lVar11) - fVar20) * fVar13 +
+                       fVar17 * (*(float *)(*(long *)(lVar3 + lVar9) + lVar7) - fVar20) + fVar20;
             }
             else {
-              fVar16 = *(float *)(*(long *)(lVar5 + lVar11) + lVar13);
-              fVar21 = (*(float *)(lVar6 + lVar13) - fVar16) * (1.0 - fVar18) + fVar16;
-              fVar16 = *(float *)(*(long *)(lVar5 + lVar11) + lVar9) - fVar16;
+              fVar14 = *(float *)(*(long *)(lVar3 + lVar9) + lVar11);
+              fVar20 = (*(float *)(lVar4 + lVar11) - fVar14) * (1.0 - fVar17) + fVar14;
+              fVar14 = *(float *)(*(long *)(lVar3 + lVar9) + lVar7) - fVar14;
 LAB_00eb1bf5:
-              fVar21 = fVar16 * (1.0 - fVar15) + fVar21;
+              fVar20 = fVar14 * (1.0 - fVar13) + fVar20;
               if (((uint)pfVar1[1] & 1) != 0) {
-                lVar12 = (long)(int)pfVar1[3];
+                lVar10 = (long)(int)pfVar1[3];
               }
             }
           }
           else {
-            if (fVar18 <= fVar15) {
-              fVar21 = *(float *)(lVar6 + lVar13);
-              fVar16 = *pfVar1 - fVar21;
-              fVar21 = fVar18 * (*(float *)(*(long *)(lVar5 + lVar11) + lVar13) - fVar21) + fVar21;
+            if (fVar17 <= fVar13) {
+              fVar20 = *(float *)(lVar4 + lVar11);
+              fVar14 = *pfVar1 - fVar20;
+              fVar20 = fVar17 * (*(float *)(*(long *)(lVar3 + lVar9) + lVar11) - fVar20) + fVar20;
               goto LAB_00eb1bf5;
             }
-            fVar21 = *(float *)(*(long *)(lVar5 + lVar11) + lVar9);
-            fVar21 = (*(float *)(*(long *)(lVar5 + lVar11) + lVar13) - fVar21) * fVar15 +
-                     (*pfVar1 - fVar21) * (1.0 - fVar18) + fVar21;
+            fVar20 = *(float *)(*(long *)(lVar3 + lVar9) + lVar7);
+            fVar20 = (*(float *)(*(long *)(lVar3 + lVar9) + lVar11) - fVar20) * fVar13 +
+                     (*pfVar1 - fVar20) * (1.0 - fVar17) + fVar20;
           }
-          if (fVar21 <= fVar20) {
-            local_94 = (float)lVar12;
-            local_88 = fVar20;
-            local_84 = fVar19;
-            local_80 = fVar17;
+          if (fVar20 <= fVar19) {
+            local_94 = (float)lVar10;
+            local_88 = fVar19;
+            local_84 = fVar18;
+            local_80 = fVar16;
           }
           else {
-            local_90 = fVar19;
-            local_8c = fVar17;
-            local_7c = fVar20;
-            local_60 = fVar21;
-            fVar2 = (float)lVar12;
+            local_90 = fVar18;
+            local_8c = fVar16;
+            local_7c = fVar19;
+            local_60 = fVar20;
+            fVar15 = (float)lVar10;
           }
-          iVar10 = iVar10 + 1;
-        } while ((fVar2 != local_94) && (iVar10 != 0x10));
+          iVar8 = iVar8 + 1;
+        } while ((fVar15 != local_94) && (iVar8 != 0x10));
       }
       *param_3 = 0.0;
-      if (-1 < (int)fVar2) {
-        lVar12 = lVar12 * 0x90 + *(long *)(*(long *)(*cur_mission + 0x130) + 0x18);
-        *param_3 = ((local_60 - fVar14) * *(float *)(lVar12 + 0x5c)) /
-                   ((-*(float *)(lVar12 + 0x58) * *(float *)(param_2 + 4) -
-                    *(float *)(lVar12 + 0x54) * *(float *)param_2) -
-                   *(float *)(lVar12 + 0x5c) * *(float *)(param_2 + 8));
-        stick_to_static((rglVec3 *)this);
+      if (-1 < (int)fVar15) {
+        lVar10 = lVar10 * 0x90 + *(long *)(*(long *)(*cur_mission + 0x130) + 0x18);
+        iVar8 = *(int *)(this + 0x2050);
+        fVar15 = ((local_60 - fVar12) * *(float *)(lVar10 + 0x5c)) /
+                 ((-*(float *)(lVar10 + 0x58) * *(float *)(param_2 + 4) -
+                  *(float *)(lVar10 + 0x54) * *(float *)param_2) -
+                 *(float *)(lVar10 + 0x5c) * *(float *)(param_2 + 8));
+        fVar12 = 0.8;
+        *param_3 = fVar15;
+        if (-1 < iVar8) {
+          fVar12 = (float)*(int *)((long)iVar8 * 0xd28 + item_kinds + 0xcf0) * 0.01;
+        }
+        fVar12 = fVar12 - fVar15;
+        local_50 = fVar12 * *(float *)(param_2 + 8) + *(float *)(this + 0x98);
+        local_54 = *(float *)(param_2 + 4) * fVar12 + *(float *)(this + 0x94);
+        local_58 = fVar12 * *(float *)param_2 + *(float *)(this + 0x90);
+        stick_to_static(this,(rglVec3 *)&local_58);
       }
-      uVar8 = 1;
+      uVar6 = 1;
       goto LAB_00eb1de2;
     }
   }
-  uVar8 = 0;
+  uVar6 = 0;
 LAB_00eb1de2:
-  if (lVar3 != *(long *)(in_FS_OFFSET + 0x28)) {
+  if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return uVar8;
+  return uVar6;
 }
 

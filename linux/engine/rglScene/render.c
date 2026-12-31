@@ -238,8 +238,9 @@ LAB_00e0168c:
       while (plVar20 = (long *)*plVar13, (char)plVar20[0x2e] != '\0') {
         if ((*(byte *)((long)plVar20 + 0x179) & 1) == 0) {
           iVar11 = rglFrustum::encloses_bounding_box
-                             ((rglBounding_box *)(param_1 + 0xbc),
-                              (rglMatrix_frame *)((long)plVar20 + 0xd4),(rglVec3 *)(plVar20 + 0xd));
+                             (param_1 + 0xbc,(rglBounding_box *)((long)plVar20 + 0xd4),
+                              (rglMatrix_frame *)(plVar20 + 0xd),(rglVec3 *)((long)plVar20 + 0x17c))
+          ;
           if (iVar11 == 0) break;
           (**(code **)(*(long *)*plVar13 + 0x60))((long *)*plVar13,this + 0x3c0);
           (**(code **)(*(long *)*plVar13 + 0x58))((long *)*plVar13,param_1,local_188);
@@ -259,8 +260,8 @@ LAB_00e016ff:
     do {
       while ((lVar19 = *plVar13, *(char *)(lVar19 + 0x170) != '\0' &&
              (iVar11 = rglFrustum::encloses_bounding_box
-                                 ((rglBounding_box *)(param_1 + 0xbc),
-                                  (rglMatrix_frame *)(lVar19 + 0xd4),(rglVec3 *)(lVar19 + 0x68)),
+                                 (param_1 + 0xbc,(rglBounding_box *)(lVar19 + 0xd4),
+                                  (rglMatrix_frame *)(lVar19 + 0x68),(rglVec3 *)(lVar19 + 0x17c)),
              iVar11 != 0))) {
         plVar20 = plVar13 + 1;
         (**(code **)(*(long *)*plVar13 + 0x60))((long *)*plVar13,this + 0x3c0);

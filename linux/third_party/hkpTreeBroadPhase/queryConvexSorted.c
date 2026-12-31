@@ -12,6 +12,10 @@ hkpTreeBroadPhase::queryConvexSorted
   int iVar1;
   hkLifoAllocator *phVar2;
   long lVar3;
+  long extraout_RAX;
+  long extraout_RAX_00;
+  long extraout_RAX_01;
+  long extraout_RAX_02;
   ConvexOverlapsWrapper *pCVar4;
   ulong uVar5;
   hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0> *phVar6;
@@ -59,7 +63,8 @@ hkpTreeBroadPhase::queryConvexSorted
       local_a8 = &local_68;
       local_98 = param_2;
       local_90 = param_3;
-      local_78 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      local_78 = extraout_RAX_02;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = local_78 + 0x80U;
@@ -88,7 +93,8 @@ hkpTreeBroadPhase::queryConvexSorted
       local_a8 = &local_68;
       local_98 = param_2;
       local_90 = param_3;
-      lVar3 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      lVar3 = extraout_RAX_01;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = lVar3 + 0x80U;
@@ -118,7 +124,8 @@ hkpTreeBroadPhase::queryConvexSorted
       local_a8 = &local_68;
       local_98 = param_2;
       local_90 = param_3;
-      lVar3 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      lVar3 = extraout_RAX_00;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = lVar3 + 0x80U;
@@ -148,7 +155,8 @@ hkpTreeBroadPhase::queryConvexSorted
       local_a8 = &local_68;
       local_98 = param_2;
       local_90 = param_3;
-      lVar3 = hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,0x80);
+      lVar3 = extraout_RAX;
     }
     else {
       *(ulong *)(phVar2 + 0x18) = lVar3 + 0x80U;

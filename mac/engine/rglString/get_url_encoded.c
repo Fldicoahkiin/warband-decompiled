@@ -1,6 +1,6 @@
 // rglString::get_url_encoded(bool const&) const  macOS 0x100ab26c6
 
-void FUN_100ab26c6(undefined8 param_1,long param_2,char param_3)
+void FUN_100ab26c6(undefined4 *param_1,long param_2,char param_3)
 
 {
   byte bVar1;
@@ -12,7 +12,7 @@ void FUN_100ab26c6(undefined8 param_1,long param_2,char param_3)
   
   lVar5 = (long)*(int *)(param_2 + 0x14);
   if (lVar5 < 1) {
-    FUN_100ab1754(param_1);
+    FUN_100ab1754(param_1,param_2);
     return;
   }
   pbVar4 = *(byte **)(param_2 + 8);

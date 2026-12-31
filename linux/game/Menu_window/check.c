@@ -3,53 +3,52 @@
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Menu_window::check(float) */
 
-void Menu_window::check(float param_1)
+void __thiscall Menu_window::check(Menu_window *this,float param_1)
 
 {
   Game *pGVar1;
   undefined4 uVar2;
   uint uVar3;
-  long lVar4;
+  long *plVar4;
   long lVar5;
-  long *plVar6;
+  long lVar6;
   bool bVar7;
   long lVar8;
   byte bVar9;
   int iVar10;
   long lVar11;
   long lVar12;
-  long in_RDI;
   int iVar13;
-  long *plVar14;
+  Menu_window *pMVar14;
   long in_FS_OFFSET;
   bool local_31;
   long local_30;
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
-  Presentation_container::tick((float *)(in_RDI + 0x158));
+  Presentation_container::tick((float *)(this + 0x158));
   lVar12 = game_menus + (long)*(int *)(cur_game + 0x14464) * 0x288;
   if (DAT_020b5088 != 0) {
     if (DAT_020b0204 < 0.3) {
       rglScrollbar_widget::scroll_up_down
-                (*(rglScrollbar_widget **)(*(long *)(in_RDI + 0x278) + 0x820),(float)DAT_020b5088);
-      lVar11 = *(long *)(in_RDI + 0x278);
+                (*(rglScrollbar_widget **)(*(long *)(this + 0x278) + 0x820),(float)DAT_020b5088);
+      lVar11 = *(long *)(this + 0x278);
     }
     else {
       rglScrollbar_widget::scroll_up_down
-                (*(rglScrollbar_widget **)(*(long *)(in_RDI + 0x270) + 0x820),(float)DAT_020b5088);
-      lVar11 = *(long *)(in_RDI + 0x270);
+                (*(rglScrollbar_widget **)(*(long *)(this + 0x270) + 0x820),(float)DAT_020b5088);
+      lVar11 = *(long *)(this + 0x270);
     }
-    plVar14 = *(long **)(lVar11 + 0x820);
-    if (*(code **)(*plVar14 + 0xc0) == rglWidget_base::add_event) {
-      *(uint *)(plVar14 + 0x1b) = *(uint *)(plVar14 + 0x1b) | 0x10000;
-      *(uint *)((long)plVar14 + 0xdc) = *(uint *)((long)plVar14 + 0xdc) | 0x10000;
+    plVar4 = *(long **)(lVar11 + 0x820);
+    if (*(code **)(*plVar4 + 0xc0) == rglWidget_base::add_event) {
+      *(uint *)(plVar4 + 0x1b) = *(uint *)(plVar4 + 0x1b) | 0x10000;
+      *(uint *)((long)plVar4 + 0xdc) = *(uint *)((long)plVar4 + 0xdc) | 0x10000;
     }
     else {
-      (**(code **)(*plVar14 + 0xc0))(plVar14,0x10000);
+      (**(code **)(*plVar4 + 0xc0))(plVar4,0x10000);
     }
   }
-  lVar5 = DAT_040f4020;
-  lVar4 = DAT_040f3fc8;
+  lVar6 = DAT_040f4020;
+  lVar5 = DAT_040f3fc8;
   lVar8 = DAT_040f3fc0;
   lVar11 = DAT_040f3fb8;
   if (((uint)*(undefined8 *)(lVar12 + 0x130) & 0x300) == 0x100) {
@@ -126,7 +125,7 @@ LAB_00fc77ba:
     }
     if (module_ini_options._376_4_ == 0) {
       *(undefined4 *)(DAT_040f3fc8 + 0x1c) = 0x12;
-      *(undefined4 *)(lVar4 + 8) = 0;
+      *(undefined4 *)(lVar5 + 8) = 0;
       Game_screen::set_active_window((Game_screen *)&game_screen,9);
     }
     else {
@@ -148,7 +147,7 @@ LAB_00fc7361:
       }
 LAB_00fc7638:
       *(undefined4 *)(DAT_040f4020 + 0x1c) = 0x12;
-      *(undefined4 *)(lVar5 + 8) = 0;
+      *(undefined4 *)(lVar6 + 8) = 0;
       Game_screen::set_active_window((Game_screen *)&game_screen,0x14);
       goto LAB_00fc7490;
     }
@@ -166,37 +165,37 @@ LAB_00fc74d0:
     }
     lVar11 = *(long *)(cur_game + 0x820);
     if (lVar11 - *(long *)(cur_game + 0x818) >> 3 == 0) {
-      if (*(int *)(in_RDI + 0x220) < 1) goto LAB_00fc7490;
+      if (*(int *)(this + 0x220) < 1) goto LAB_00fc7490;
 LAB_00fc794a:
-      plVar14 = (long *)(in_RDI + 0x1a0);
+      pMVar14 = this + 0x1a0;
       iVar10 = 0;
       iVar13 = -1;
       do {
-        plVar6 = (long *)*plVar14;
-        if (*(code **)(*plVar6 + 0xb8) == rglWidget_base::get_event) {
-          uVar3 = *(uint *)(plVar6 + 0x1b);
-          *(uint *)(plVar6 + 0x1b) = uVar3 & 0xfffeffff;
+        plVar4 = *(long **)pMVar14;
+        if (*(code **)(*plVar4 + 0xb8) == rglWidget_base::get_event) {
+          uVar3 = *(uint *)(plVar4 + 0x1b);
+          *(uint *)(plVar4 + 0x1b) = uVar3 & 0xfffeffff;
           bVar9 = (byte)(uVar3 >> 0x10) & 1;
         }
         else {
-          bVar9 = (**(code **)(*plVar6 + 0xb8))(plVar6,0x10000);
+          bVar9 = (**(code **)(*plVar4 + 0xb8))(plVar4,0x10000);
         }
         if (bVar9 != 0) {
           iVar13 = iVar10;
         }
         iVar10 = iVar10 + 1;
-        plVar14 = plVar14 + 1;
-      } while (iVar10 < *(int *)(in_RDI + 0x220));
+        pMVar14 = pMVar14 + 8;
+      } while (iVar10 < *(int *)(this + 0x220));
       if (iVar13 < 0) goto LAB_00fc7829;
       goto LAB_00fc7510;
     }
-    if ((*(int *)(lVar11 + -8) == 0) && (0 < *(int *)(in_RDI + 0x220))) goto LAB_00fc794a;
+    if ((*(int *)(lVar11 + -8) == 0) && (0 < *(int *)(this + 0x220))) goto LAB_00fc794a;
 LAB_00fc784e:
     if (*(int *)(lVar11 + -8) == 0) goto LAB_00fc7490;
   }
   else {
     iVar13 = 0;
-    if (*(int *)(in_RDI + 0x220) < 1) {
+    if (*(int *)(this + 0x220) < 1) {
 LAB_00fc7829:
       lVar12 = *(long *)(cur_game + 0x820) - *(long *)(cur_game + 0x818);
       lVar11 = *(long *)(cur_game + 0x820);
@@ -205,7 +204,7 @@ LAB_00fc7845:
       goto LAB_00fc784e;
     }
 LAB_00fc7510:
-    iVar13 = *(int *)(in_RDI + 0x224 + (long)iVar13 * 4);
+    iVar13 = *(int *)(this + (long)iVar13 * 4 + 0x224);
     *(undefined4 *)(cur_game + 0x14470) = 0;
     Statement_block::run
               ((Statement_block *)((long)iVar13 * 0x318 + *(long *)(lVar12 + 0x280) + 0x270),8);
@@ -215,15 +214,15 @@ LAB_00fc7510:
   lVar11 = DAT_040f3fc0;
   lVar12 = DAT_040f3fb8;
   if (cur_game == (Game *)0x0) goto LAB_00fc7490;
-  lVar4 = *(long *)(cur_game + 0x820);
-  lVar5 = *(long *)(cur_game + 0x818);
-  if ((lVar4 - lVar5 >> 3 == 0) || (iVar13 = *(int *)(lVar4 + -8), iVar13 == 0)) {
-    if (*(int *)(in_RDI + 0x1c) != 100) goto LAB_00fc7490;
+  lVar5 = *(long *)(cur_game + 0x820);
+  lVar6 = *(long *)(cur_game + 0x818);
+  if ((lVar5 - lVar6 >> 3 == 0) || (iVar13 = *(int *)(lVar5 + -8), iVar13 == 0)) {
+    if (*(int *)(this + 0x1c) != 100) goto LAB_00fc7490;
     goto LAB_00fc786a;
   }
   if (iVar13 == 1) {
-    iVar13 = *(int *)(in_RDI + 0x1c);
-    *(long *)(cur_game + 0x820) = lVar5;
+    iVar13 = *(int *)(this + 0x1c);
+    *(long *)(cur_game + 0x820) = lVar6;
     if (iVar13 == 100) {
       pGVar1 = pGVar1 + 0x76c;
       *(uint *)pGVar1 = *(uint *)pGVar1 | 1;
@@ -231,25 +230,25 @@ LAB_00fc7510:
     }
     else {
       Meta_mission::finalize_meta_mission((Meta_mission *)cur_meta_mission);
-      Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(in_RDI + 0x1c));
+      Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(this + 0x1c));
     }
     goto LAB_00fc7490;
   }
   if (iVar13 == 0x11) {
-    *(long *)(cur_game + 0x820) = lVar5;
+    *(long *)(cur_game + 0x820) = lVar6;
     cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x4000;
     Meta_mission::finalize_meta_mission((Meta_mission *)cur_meta_mission);
     Game_screen::set_active_window((Game_screen *)&game_screen,6);
     goto LAB_00fc7490;
   }
   if (iVar13 == 0xd) {
-    *(long *)(cur_game + 0x820) = lVar5;
+    *(long *)(cur_game + 0x820) = lVar6;
     cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 8;
     Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_31);
     goto LAB_00fc7490;
   }
   if (iVar13 == 2) {
-    *(long *)(cur_game + 0x820) = lVar5;
+    *(long *)(cur_game + 0x820) = lVar6;
     cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x80;
     Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_31);
     goto LAB_00fc7490;
@@ -263,19 +262,19 @@ LAB_00fc7510:
     goto LAB_00fc7490;
   }
   if (iVar13 == 0xe) {
-    *(long *)(cur_game + 0x820) = lVar5;
+    *(long *)(cur_game + 0x820) = lVar6;
     cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x800;
     Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_31);
     goto LAB_00fc7490;
   }
   if (iVar13 == 0xf) {
-    if (*(int *)(in_RDI + 0x1c) == 100) {
+    if (*(int *)(this + 0x1c) == 100) {
       cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x1000;
-      *(undefined4 *)(DAT_040f4030 + 8) = *(undefined4 *)(lVar4 + -4);
+      *(undefined4 *)(DAT_040f4030 + 8) = *(undefined4 *)(lVar5 + -4);
       Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_31);
     }
     else {
-      uVar2 = *(undefined4 *)(lVar4 + -4);
+      uVar2 = *(undefined4 *)(lVar5 + -4);
       iVar13 = 0x16;
       *(undefined4 *)(DAT_040f4030 + 0x1c) = 0x12;
       *(undefined4 *)(lVar8 + 8) = uVar2;
@@ -286,8 +285,8 @@ LAB_00fc78e9:
   }
   else {
     if (iVar13 == 0x10) {
-      iVar13 = *(int *)(in_RDI + 0x1c);
-      *(long *)(cur_game + 0x820) = lVar5;
+      iVar13 = *(int *)(this + 0x1c);
+      *(long *)(cur_game + 0x820) = lVar6;
       if (iVar13 == 100) {
         cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x2000;
         Meeting_redirector::redirect((Meeting_redirector *)meeting_redirector,&local_31);
@@ -299,8 +298,8 @@ LAB_00fc78e9:
       goto LAB_00fc7490;
     }
     if (iVar13 == 0x12) {
-      iVar13 = *(int *)(in_RDI + 0x1c);
-      *(long *)(cur_game + 0x820) = lVar5;
+      iVar13 = *(int *)(this + 0x1c);
+      *(long *)(cur_game + 0x820) = lVar6;
       *(undefined4 *)(pGVar1 + 0x14470) = 0;
       if (iVar13 != 100) {
         Game_screen::set_active_window((Game_screen *)&game_screen,0x12);
@@ -328,7 +327,7 @@ LAB_00fc78e9:
         iVar13 = 8;
         goto LAB_00fc78e9;
       }
-      *(long *)(cur_game + 0x820) = lVar5;
+      *(long *)(cur_game + 0x820) = lVar6;
       cur_meta_mission._60_4_ = cur_meta_mission._60_4_ | 0x100;
     }
 LAB_00fc786a:

@@ -38,8 +38,7 @@ uint __thiscall FUN_004356f0(float *param_1,float *param_2,float *param_3)
   local_68[0] = *param_3 - *param_2;
   local_68[1] = param_3[1] - param_2[1];
   local_68[2] = param_3[2] - param_2[2];
-  fVar9 = (float10)FUN_0040f340();
-  local_80[0] = (float)fVar9;
+  local_80[0] = FUN_0040f340(local_68);
   FUN_00433200(param_2,local_68,&local_84,local_78,local_78 + 2,0,1);
   FUN_00433200(param_2,local_68,&local_84,local_78,local_78 + 2,1,1);
   FUN_00433200(param_2,local_68,local_80,local_78,local_78 + 2,0,0xffffffff);

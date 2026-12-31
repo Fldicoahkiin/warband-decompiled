@@ -83,7 +83,7 @@ LAB_100788335:
     *(undefined8 *)(param_1 + (long)iVar16 * 4 + 0x38) = *(undefined8 *)(param_1 + 0x44);
     *(undefined8 *)(param_1 + (long)iVar16 * 4 + 0x38 + 2) = uVar13;
 switchD_10078776e_caseD_b:
-    iVar16 = FUN_100784640(param_1,pfVar2,pauVar4,1);
+    iVar16 = FUN_100784640((long)param_1,pfVar2,(float *)pauVar4,1);
     if (iVar16 == 7) goto LAB_100788335;
     iVar16 = (int)(char)(&DAT_100b4ab60)[iVar16];
     if (iVar16 < 0) {
@@ -237,7 +237,7 @@ LAB_100787f9b:
     *(undefined8 *)(param_1 + (long)iVar15 * 4 + 8) = *(undefined8 *)(param_1 + 0x14);
     *(undefined8 *)(param_1 + (long)iVar15 * 4 + 8 + 2) = uVar13;
 switchD_10078776e_caseD_19:
-    iVar16 = FUN_100784640(param_1,pauVar4,pfVar2,0xffffffff);
+    iVar16 = FUN_100784640((long)param_1,(float *)pauVar4,pfVar2,-1);
     if (iVar16 != 7) {
       iVar16 = (int)(char)(&DAT_100b4ab60)[iVar16];
       if (-1 < iVar16) goto code_r0x000100787aee;

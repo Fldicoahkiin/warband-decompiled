@@ -17,25 +17,25 @@ void FUN_100951214(long param_1)
   undefined1 local_600 [8];
   undefined1 *local_5f8;
   undefined1 local_5e8 [128];
-  undefined1 local_568 [8];
+  undefined4 local_568 [2];
   undefined1 *local_560;
   undefined1 local_550 [1000];
-  undefined1 local_168 [8];
+  undefined4 local_168 [2];
   undefined1 *local_160;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   undefined1 *local_c8;
   undefined1 local_b8 [128];
   long local_38;
   
   local_38 = *(long *)PTR____stack_chk_guard_100c10798;
-  FUN_100ab1754(local_d0,&DAT_103839528);
+  FUN_100ab1754(local_d0,0x103839528);
   cVar4 = FUN_1008efea5(local_d0);
   if (local_c8 != local_b8) {
     _free(local_c8);
   }
   if (cVar4 != '\0') {
-    FUN_100ab1754(local_168,&DAT_103839528);
+    FUN_100ab1754(local_168,0x103839528);
     FUN_1008eff30(local_568,local_168);
     FUN_100ab1816(&DAT_103839528,local_568);
     if (local_560 != local_550) {

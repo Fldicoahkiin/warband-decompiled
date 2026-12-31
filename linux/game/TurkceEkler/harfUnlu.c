@@ -2,16 +2,16 @@
 
 /* TurkceEkler::harfUnlu(rglString const&) */
 
-void TurkceEkler::harfUnlu(rglString *param_1)
+undefined4 TurkceEkler::harfUnlu(rglString *param_1)
 
 {
-  char cVar1;
+  undefined4 uVar1;
   
-  cVar1 = harfUnluInce(param_1);
-  if (cVar1 == '\0') {
-    harfUnluKalin(param_1);
-    return;
+  uVar1 = harfUnluInce(param_1);
+  if ((char)uVar1 == '\0') {
+    uVar1 = harfUnluKalin(param_1);
+    return uVar1;
   }
-  return;
+  return uVar1;
 }
 

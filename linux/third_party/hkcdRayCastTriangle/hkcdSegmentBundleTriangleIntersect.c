@@ -4,9 +4,9 @@
    hkVector4f const&, hkVector4f const&, hkSimdFloat32 const&, hkFourTransposedPointsf&,
    hkVector4f&) */
 
-void hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect
-               (hkcdRayBundle *param_1,hkVector4f *param_2,hkVector4f *param_3,hkVector4f *param_4,
-               hkSimdFloat32 *param_5,hkFourTransposedPointsf *param_6,hkVector4f *param_7)
+float hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect
+                (hkcdRayBundle *param_1,hkVector4f *param_2,hkVector4f *param_3,hkVector4f *param_4,
+                hkSimdFloat32 *param_5,hkFourTransposedPointsf *param_6,hkVector4f *param_7)
 
 {
   int iVar1;
@@ -296,7 +296,11 @@ void hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect
          ((uint)fVar2 ^ uVar14) & uVar47 | ~uVar47 & *(uint *)(param_6 + 0x28);
     *(uint *)(param_6 + 0x2c) =
          ((uint)fVar2 ^ uVar16) & uVar54 | ~uVar54 & *(uint *)(param_6 + 0x2c);
+    auVar19._4_4_ = uVar40;
+    auVar19._0_4_ = uVar33;
+    auVar19._8_4_ = uVar47;
+    auVar19._12_4_ = uVar54;
   }
-  return;
+  return auVar19._0_4_;
 }
 

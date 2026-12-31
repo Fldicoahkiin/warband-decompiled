@@ -9,24 +9,25 @@ void __thiscall FUN_005962e0(int param_1,int *param_2)
   undefined4 uVar4;
   int iStack_344;
   int iStack_340;
-  undefined1 *puStack_33c;
+  undefined4 *puStack_33c;
   int iStack_338;
   int iStack_334;
-  undefined1 auStack_31e [106];
-  undefined1 auStack_2b4 [144];
+  undefined4 local_320;
+  undefined4 auStack_31c [26];
+  undefined4 auStack_2b4 [36];
   char acStack_224 [548];
   
   iStack_334 = 0x5962f5;
-  FUN_00452e40();
+  FUN_00452e40(&local_320);
   iStack_334 = 0x5962fc;
   FUN_00596240();
   iStack_338 = 0x59630d;
   iStack_334 = param_1;
   (**(code **)(*param_2 + 0x54))();
   iStack_338 = param_1 + 0x94;
-  puStack_33c = (undefined1 *)0x59631d;
+  puStack_33c = (undefined4 *)0x59631d;
   (**(code **)(*param_2 + 0x4c))();
-  puStack_33c = auStack_31e + -10;
+  puStack_33c = auStack_2b4 + -0x1d;
   iStack_340 = 0x59632b;
   (**(code **)(*param_2 + 0x54))();
   iStack_340 = param_1 + 0x98;
@@ -48,7 +49,7 @@ void __thiscall FUN_005962e0(int param_1,int *param_2)
   uVar4 = FUN_00452f30();
   __snprintf(acStack_224,0x200,"Tableau material %s",uVar4);
   FUN_00452e60(acStack_224);
-  FUN_00452fb0(auStack_2b4);
+  FUN_00452fb0((void *)(param_1 + 0xc4),auStack_2b4);
   FUN_00452ed0();
   if (1 < iStack_338) {
     cVar3 = FUN_00453120(&DAT_007c34bc);

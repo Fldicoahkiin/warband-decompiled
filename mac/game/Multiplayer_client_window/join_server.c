@@ -30,13 +30,13 @@ void FUN_10094fe84(long param_1,int *param_2)
   undefined1 local_298 [8];
   undefined1 *local_290;
   undefined1 local_280 [128];
-  undefined1 local_200 [8];
+  undefined4 local_200 [2];
   undefined1 *local_1f8;
   undefined1 local_1e8 [128];
-  undefined1 local_168 [8];
+  undefined4 local_168 [2];
   undefined1 *local_160;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   undefined1 *local_c8;
   undefined1 local_b8 [128];
   long local_38;
@@ -52,13 +52,13 @@ void FUN_10094fe84(long param_1,int *param_2)
     _free(local_a90);
   }
   FUN_100ab1754(local_d0,lVar10);
-  FUN_100ab1754(local_168,&DAT_103839528);
+  FUN_100ab1754(local_168,0x103839528);
   cVar3 = FUN_1008efea5(local_168);
   if (local_160 != local_150) {
     _free(local_160);
   }
   if (cVar3 != '\0') {
-    FUN_100ab1754(local_200,&DAT_103839528);
+    FUN_100ab1754(local_200,0x103839528);
     FUN_1008eff30(local_a98,local_200);
     FUN_100ab1816(&DAT_103839528,local_a98);
     if (local_a90 != local_a80) {

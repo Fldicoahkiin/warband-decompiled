@@ -10,7 +10,7 @@ hkLargeBlockAllocator::walkMemory
 {
   long local_38 [4];
   
-  getIterator();
+  getIterator(local_38,this);
   while (local_38[0] != 0) {
     (*param_1)((void *)(local_38[0] + 0x10),*(ulong *)(local_38[0] + 8) & 0xfffffffffffffffc,
                (bool)((byte)(*(ulong *)(local_38[0] + 8) >> 1) & 1),0,param_2);

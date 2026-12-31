@@ -10,7 +10,7 @@ undefined8 __thiscall hkDataWorldCloner::clone(hkDataWorldCloner *this)
   long *local_18 [2];
   
   (**(code **)(**(long **)(this + 8) + 0x48))(local_28);
-  copyObject((hkDataObject *)local_18);
+  copyObject(local_18,this,(hkDataObject *)local_28);
   if (local_18[0] != (long *)0x0) {
     piVar1 = (int *)((long)local_18[0] + 0xc);
     *piVar1 = *piVar1 + -1;

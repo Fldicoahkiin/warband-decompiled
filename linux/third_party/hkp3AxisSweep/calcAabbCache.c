@@ -7,6 +7,7 @@ void __thiscall hkp3AxisSweep::calcAabbCache(hkp3AxisSweep *this,hkArrayBase *pa
 {
   long *plVar1;
   hkLifoAllocator *phVar2;
+  void *extraout_RAX;
   int iVar3;
   uint uVar4;
   uint uVar5;
@@ -33,7 +34,8 @@ void __thiscall hkp3AxisSweep::calcAabbCache(hkp3AxisSweep *this,hkArrayBase *pa
     local_28 = *(void **)(phVar2 + 0x18);
     if ((*(int *)(phVar2 + 0x10) < (int)uVar5) ||
        (*(ulong *)(phVar2 + 0x20) < (ulong)((long)(int)uVar5 + (long)local_28))) {
-      local_28 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,uVar5);
+      local_28 = extraout_RAX;
     }
     else {
       *(long *)(phVar2 + 0x18) = (long)(int)uVar5 + (long)local_28;

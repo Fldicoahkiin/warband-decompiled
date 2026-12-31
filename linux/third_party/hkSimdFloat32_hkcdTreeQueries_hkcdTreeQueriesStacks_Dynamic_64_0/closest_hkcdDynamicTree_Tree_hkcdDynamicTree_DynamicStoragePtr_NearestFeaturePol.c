@@ -19,19 +19,15 @@ closest<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>,NearestFeature
   NearestFeaturePolicy *local_48 [2];
   undefined8 local_38;
   undefined8 uStack_30;
-  undefined4 local_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
+  undefined8 local_28;
+  undefined8 uStack_20;
   undefined4 local_18;
   
   local_38 = *(undefined8 *)param_2;
   uStack_30 = *(undefined8 *)(param_2 + 8);
   local_18 = 0;
-  local_28 = *(undefined4 *)param_4;
-  uStack_24 = *(undefined4 *)(param_4 + 4);
-  uStack_20 = *(undefined4 *)(param_4 + 8);
-  uStack_1c = *(undefined4 *)(param_4 + 0xc);
+  local_28 = *(undefined8 *)param_4;
+  uStack_20 = *(undefined8 *)(param_4 + 8);
   local_68 = 0;
   local_60 = 0;
   local_5c = 0x80000000;
@@ -43,6 +39,6 @@ closest<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>,NearestFeature
   unary<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>,hkcdTreeQueriesStacks::Dynamic<64,unsigned_long>,hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::ClosestFromPointWrapper<NearestFeaturePolicy>>
             (param_1,(Dynamic *)&local_68,(ClosestFromPointWrapper *)local_48);
   hkLocalArray<unsigned_long>::~hkLocalArray((hkLocalArray<unsigned_long> *)&local_68);
-  return CONCAT44(uStack_24,local_28);
+  return local_28;
 }
 

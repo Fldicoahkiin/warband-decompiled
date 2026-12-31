@@ -25,13 +25,13 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
   byte bVar8;
   uint uVar9;
   float fVar10;
+  float fVar11;
+  undefined4 extraout_XMM0_Db;
   float fVar12;
-  undefined8 uVar11;
-  float fVar13;
   undefined4 extraout_XMM0_Dc;
   undefined4 extraout_XMM0_Dd;
-  float fVar14;
-  undefined1 auVar15 [16];
+  float fVar13;
+  undefined1 auVar14 [16];
   undefined8 local_b8;
   undefined8 uStack_b0;
   undefined8 local_a8;
@@ -49,12 +49,12 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
     auVar1 = *(undefined1 (*) [16])(param_3 + 0x10);
     local_78 = (undefined1 (*) [16])(*(long *)(param_1 + 0x20) * 0x40 + *(long *)param_1);
     iVar2 = *(int *)(param_2 + 8);
-    auVar15 = maxps(*local_78,auVar1);
-    auVar15 = minps(auVar15,local_78[1]);
-    fVar10 = auVar1._0_4_ - auVar15._0_4_;
-    fVar12 = auVar1._4_4_ - auVar15._4_4_;
-    fVar13 = auVar1._8_4_ - auVar15._8_4_;
-    fVar10 = fVar13 * fVar13 + fVar12 * fVar12 + fVar10 * fVar10;
+    auVar14 = maxps(*local_78,auVar1);
+    auVar14 = minps(auVar14,local_78[1]);
+    fVar10 = auVar1._0_4_ - auVar14._0_4_;
+    fVar11 = auVar1._4_4_ - auVar14._4_4_;
+    fVar12 = auVar1._8_4_ - auVar14._8_4_;
+    fVar10 = fVar12 * fVar12 + fVar11 * fVar11 + fVar10 * fVar10;
     if (fVar10 < *(float *)(param_3 + 0x20) || fVar10 == *(float *)(param_3 + 0x20)) {
 LAB_013ef758:
       do {
@@ -65,24 +65,24 @@ LAB_013ef764:
         auVar1 = *(undefined1 (*) [16])(param_3 + 0x10);
         local_78 = (undefined1 (*) [16])(lStack_70 * 0x40 + *(long *)param_1);
         local_98 = *(hkVector4f (*) [16])local_78;
-        auVar15 = maxps((undefined1  [16])local_98,auVar1);
+        auVar14 = maxps((undefined1  [16])local_98,auVar1);
         local_88 = *(hkVector4f (*) [16])(local_78 + 1);
-        auVar15 = minps(auVar15,(undefined1  [16])local_88);
-        fVar10 = auVar1._0_4_ - auVar15._0_4_;
-        fVar12 = auVar1._4_4_ - auVar15._4_4_;
-        fVar13 = auVar1._8_4_ - auVar15._8_4_;
+        auVar14 = minps(auVar14,(undefined1  [16])local_88);
+        fVar10 = auVar1._0_4_ - auVar14._0_4_;
+        fVar11 = auVar1._4_4_ - auVar14._4_4_;
+        fVar12 = auVar1._8_4_ - auVar14._8_4_;
         local_40 = *(long *)pauVar6[3];
         local_48 = (undefined1 (*) [16])(*(long *)pauVar6[3] * 0x40 + *(long *)param_1);
         local_68 = *local_48;
-        auVar15 = maxps(*local_48,auVar1);
-        auVar15 = minps(auVar15,local_48[1]);
+        auVar14 = maxps(*local_48,auVar1);
+        auVar14 = minps(auVar14,local_48[1]);
         local_58 = local_48[1];
-        fVar14 = fVar13 * fVar13 + fVar12 * fVar12 + fVar10 * fVar10;
-        fVar10 = auVar1._0_4_ - auVar15._0_4_;
-        fVar12 = auVar1._4_4_ - auVar15._4_4_;
-        fVar13 = auVar1._8_4_ - auVar15._8_4_;
-        fVar10 = fVar13 * fVar13 + fVar12 * fVar12 + fVar10 * fVar10;
-        bVar8 = -(fVar10 <= *(float *)(param_3 + 0x20)) & 2U | fVar14 <= *(float *)(param_3 + 0x20);
+        fVar13 = fVar12 * fVar12 + fVar11 * fVar11 + fVar10 * fVar10;
+        fVar10 = auVar1._0_4_ - auVar14._0_4_;
+        fVar11 = auVar1._4_4_ - auVar14._4_4_;
+        fVar12 = auVar1._8_4_ - auVar14._8_4_;
+        fVar10 = fVar12 * fVar12 + fVar11 * fVar11 + fVar10 * fVar10;
+        bVar8 = -(fVar10 <= *(float *)(param_3 + 0x20)) & 2U | fVar13 <= *(float *)(param_3 + 0x20);
         if (bVar8 != 3) {
           if ((bVar8 != 1) && (local_78 = local_48, bVar8 != 2)) {
             do {
@@ -104,12 +104,13 @@ LAB_013ef876:
                 local_88 = *(hkVector4f (*) [16])(*(long *)(lVar3 + 0x18) + 0x20);
                 local_78 = *(undefined1 (**) [16])(*(long *)(lVar3 + 0x20) + 0x20);
                 lStack_70 = *(undefined8 *)(*(long *)(lVar3 + 0x20) + 0x28);
-                uVar11 = hkGeometryProcessing::squaredDistanceFromPointToTriangle
+                fVar10 = hkGeometryProcessing::squaredDistanceFromPointToTriangle
                                    ((hkVector4f *)(param_3 + 0x10),local_98,local_88,
                                     (hkVector4f *)&local_78,(hkVector4f *)&local_b8,
                                     (hkVector4f *)&local_a8);
-                if (*(float *)(param_3 + 0x20) <= (float)uVar11) break;
-                *(undefined8 *)(param_3 + 0x20) = uVar11;
+                if (*(float *)(param_3 + 0x20) <= fVar10) break;
+                *(float *)(param_3 + 0x20) = fVar10;
+                *(undefined4 *)(param_3 + 0x24) = extraout_XMM0_Db;
                 *(undefined4 *)(param_3 + 0x28) = extraout_XMM0_Dc;
                 *(undefined4 *)(param_3 + 0x2c) = extraout_XMM0_Dd;
                 puVar4[4] = lVar3;
@@ -126,7 +127,7 @@ LAB_013ef876:
           }
           goto LAB_013ef758;
         }
-        uVar9 = (uint)(fVar10 < fVar14);
+        uVar9 = (uint)(fVar10 < fVar13);
         *(uint *)(param_3 + 0x30) = uVar9;
         uVar7 = *(uint *)(param_2 + 8);
         if (uVar7 == (*(uint *)(param_2 + 0xc) & 0x3fffffff)) {
@@ -137,7 +138,7 @@ LAB_013ef876:
         *(uint *)(param_2 + 8) = uVar7 + 1;
         *(undefined8 *)(*(long *)param_2 + (long)(int)uVar7 * 8) =
              *(undefined8 *)(local_68 + (long)(int)(1 - uVar9) * 0x30 + -8);
-        local_78 = *(undefined1 (**) [16])(local_88 + (ulong)(fVar10 < fVar14) * 0x30 + 0x10);
+        local_78 = *(undefined1 (**) [16])(local_88 + (ulong)(fVar10 < fVar13) * 0x30 + 0x10);
       } while( true );
     }
   }

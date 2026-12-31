@@ -15,6 +15,7 @@ void __thiscall hkpWorld::addEntityBatch(hkpWorld *this,undefined8 *param_1,int 
   short sVar8;
   undefined4 uVar9;
   undefined8 uVar10;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
   hkpCollidableCollidableFilter *phVar11;
   short sVar12;
   int iVar13;
@@ -190,8 +191,8 @@ void __thiscall hkpWorld::addEntityBatch(hkpWorld *this,undefined8 *param_1,int 
       local_48 = *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18);
       if ((*(int *)(phVar5 + 0x10) < (int)uVar15) ||
          (*(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x20) < local_48 + (int)uVar15)) {
-        local_48 = (hkpTypedBroadPhaseHandlePair *)
-                   hkLifoAllocator::allocateFromNewSlab(phVar5,uVar15);
+        hkLifoAllocator::allocateFromNewSlab(phVar5,uVar15);
+        local_48 = extraout_RAX;
       }
       else {
         *(hkpTypedBroadPhaseHandlePair **)(phVar5 + 0x18) = local_48 + (int)uVar15;

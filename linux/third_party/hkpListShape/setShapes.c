@@ -3,7 +3,7 @@
 /* hkpListShape::setShapes(hkpShape const* const*, int, unsigned int const*,
    hkpShapeContainer::ReferencePolicy) */
 
-void __thiscall
+float __thiscall
 hkpListShape::setShapes(hkpListShape *this,long param_1,int param_2,long param_3,int param_5)
 
 {
@@ -12,6 +12,7 @@ hkpListShape::setShapes(hkpListShape *this,long param_1,int param_2,long param_3
   long lVar3;
   int iVar4;
   long lVar5;
+  float fVar6;
   
   if ((int)(*(uint *)(this + 0x34) & 0x3fffffff) < param_2) {
     iVar2 = (*(uint *)(this + 0x34) & 0x3fffffff) * 2;
@@ -62,7 +63,7 @@ joined_r0x0120aebe:
     hkReferencedObject::addReferences
               (*(hkReferencedObject ***)(this + 0x28),*(int *)(this + 0x30),0x20);
   }
-  recalcAabbExtents(this);
-  return;
+  fVar6 = (float)recalcAabbExtents(this);
+  return fVar6;
 }
 

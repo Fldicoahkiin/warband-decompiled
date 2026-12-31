@@ -28,6 +28,7 @@ hkgpMesh::explodeParts
   ulong uVar15;
   ulong uVar16;
   hkgpMesh *phVar17;
+  long extraout_RAX;
   long lVar18;
   long lVar19;
   long *plVar20;
@@ -481,7 +482,8 @@ LAB_013e497e:
                 lVar14 = *(long *)(this_01 + 0x18);
                 if ((*(int *)(this_01 + 0x10) < 0x400) ||
                    (*(ulong *)(this_01 + 0x20) < lVar14 + 0x400U)) {
-                  lVar14 = hkLifoAllocator::allocateFromNewSlab(this_01,0x400);
+                  hkLifoAllocator::allocateFromNewSlab(this_01,0x400);
+                  lVar14 = extraout_RAX;
                 }
                 else {
                   *(ulong *)(this_01 + 0x18) = lVar14 + 0x400U;
@@ -536,8 +538,8 @@ LAB_013e51de:
                 if (bVar21) {
                   rebuildConvexHull(this_00);
                   rebuildConvexHull(phVar17);
-                  fVar22 = (float)getConvexHullVolume(this_00);
-                  fVar23 = (float)getConvexHullVolume(phVar17);
+                  fVar22 = getConvexHullVolume(this_00);
+                  fVar23 = getConvexHullVolume(phVar17);
                   if (fVar23 <= fVar22) goto LAB_013e5250;
                 }
                 else if (bVar8) {

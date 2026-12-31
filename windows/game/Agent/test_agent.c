@@ -3,18 +3,18 @@
 uint __thiscall FUN_004bec90(int param_1,uint param_2,uint param_3,float param_4,float *param_5)
 
 {
-  float fVar1;
+  float10 fVar1;
   uint uVar2;
   undefined2 extraout_var;
   undefined2 extraout_var_00;
   int iVar3;
   float10 fVar4;
-  float10 fVar5;
+  float fVar5;
   undefined4 local_20;
   undefined4 local_1c;
   undefined4 local_18;
   undefined4 local_14;
-  undefined1 local_10 [16];
+  float local_10 [4];
   
   uVar2 = param_2 >> 4;
   iVar3 = (param_2 & 0xf) * 0x6200 + *(int *)(*(int *)(DAT_008b829c + 0x20) + uVar2 * 4);
@@ -29,28 +29,27 @@ uint __thiscall FUN_004bec90(int param_1,uint param_2,uint param_3,float param_4
                 (uVar2 != *(uint *)(param_1 + 0x114))) &&
                (((param_3 & 0x2000) == 0 || (uVar2 = FUN_004b5d90(param_2,0), (char)uVar2 != '\0')))
                ))) {
-    FUN_00410ae0(local_10,param_1 + 0x40);
-    fVar4 = (float10)FUN_0040f340();
-    fVar1 = (float)fVar4;
-    *param_5 = fVar1;
+    FUN_00410ae0((void *)(iVar3 + 0x40),local_10,(float *)(param_1 + 0x40));
+    fVar5 = FUN_0040f340(local_10);
+    *param_5 = fVar5;
     uVar2 = CONCAT22(extraout_var,
                      (ushort)(param_4 < 0.0) << 8 | (ushort)NAN(param_4) << 10 |
                      (ushort)(param_4 == 0.0) << 0xe);
     if ((param_4 < 0.0 != 0) ||
        (uVar2 = CONCAT22(extraout_var,
-                         (ushort)(param_4 < fVar1) << 8 | (ushort)(NAN(param_4) || NAN(fVar1)) << 10
-                         | (ushort)(param_4 == fVar1) << 0xe), param_4 >= fVar1)) {
+                         (ushort)(param_4 < fVar5) << 8 | (ushort)(NAN(param_4) || NAN(fVar5)) << 10
+                         | (ushort)(param_4 == fVar5) << 0xe), param_4 >= fVar5)) {
       if ((param_3 & 0x1000) != 0) {
         local_1c = *(undefined4 *)(param_1 + 0x61bc);
         local_18 = *(undefined4 *)(param_1 + 0x61c0);
         local_20 = *(undefined4 *)(param_1 + 0x61b8);
         local_14 = *(undefined4 *)(param_1 + 0x61c4);
-        fVar5 = (float10)FUN_00410c60(local_10,&local_20);
-        fVar4 = (float10)-0.10000000149011612;
+        fVar4 = (float10)FUN_00410c60(local_10,&local_20);
+        fVar1 = (float10)-0.10000000149011612;
         uVar2 = CONCAT22(extraout_var_00,
-                         (ushort)(fVar5 < fVar4) << 8 | (ushort)(NAN(fVar5) || NAN(fVar4)) << 10 |
-                         (ushort)(fVar5 == fVar4) << 0xe);
-        if (fVar5 < fVar4) goto LAB_004bed99;
+                         (ushort)(fVar4 < fVar1) << 8 | (ushort)(NAN(fVar4) || NAN(fVar1)) << 10 |
+                         (ushort)(fVar4 == fVar1) << 0xe);
+        if (fVar4 < fVar1) goto LAB_004bed99;
       }
       return CONCAT31((int3)(uVar2 >> 8),1);
     }

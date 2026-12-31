@@ -90,9 +90,9 @@ void __fastcall FUN_00560d70(int param_1)
     else {
       FUN_00414630(afStack_30);
       fStack_44 = 1.5707964;
-      FUN_00423f10(&fStack_44);
+      FUN_00423f10(afStack_30,&fStack_44);
       fStack_44 = -*(float *)(param_1 + 0x150);
-      FUN_00423f10(&fStack_44);
+      FUN_00423f10(afStack_30,&fStack_44);
       pfVar6 = (float *)(local_54 + 0x218);
       pfVar8 = afStack_30;
       pfVar11 = pfVar6;
@@ -145,7 +145,7 @@ void __fastcall FUN_00560d70(int param_1)
     FUN_0051c2e0(0xffffffba);
   }
   if (*(int *)(param_1 + 0x53a4) == 0) {
-    FUN_0050d4b0(iVar5);
+    FUN_0050d4b0(*(void **)(param_1 + 0x5378),iVar5);
   }
   else {
     uVar7 = 0;
@@ -166,7 +166,7 @@ void __fastcall FUN_00560d70(int param_1)
   }
   if (*(int *)(param_1 + 0x53a8) == 0) {
     if (local_54 != 0) {
-      FUN_0050d4b0(local_54);
+      FUN_0050d4b0(*(void **)(param_1 + 0x5378),local_54);
     }
   }
   else {

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Windows](../../../README.md) · [Disclaimer](../../../../DISCLAIMER.md)
 
-`Operation::run` carries out every script operation of a module in one function. Here it is taken apart: 1043 operations, one file each, named by number. The text was made from the machine code of the Windows program and is shorter than ordinary decompiler output.
+`Operation::run` carries out every script operation of a module in one function of 132,767 bytes. Here it is taken apart: 1043 operations, one file each, named by number. The text was made from the machine code of the Windows program and is shorter than ordinary decompiler output.
 
 | Notation | Meaning |
 |---|---|
@@ -14,6 +14,7 @@
 | `goto L2`, `L2:` | Jump to a place in the same operation |
 | `troop[P0].flags`, `party[P0]` | A field of the record with that number |
 | `f_10290c0` | A function without a name, at this address |
+| `&stk10440` | A temporary object handed to a function. What was put into it is not listed; [`run.c`](../run.c), the whole function, has it under the `case` with the number of the operation, in hexadecimal |
 
 ## All operations
 

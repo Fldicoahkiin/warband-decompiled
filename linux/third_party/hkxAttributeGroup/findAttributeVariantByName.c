@@ -2,27 +2,26 @@
 
 /* hkxAttributeGroup::findAttributeVariantByName(char const*) const */
 
-char * hkxAttributeGroup::findAttributeVariantByName(char *param_1)
+void * hkxAttributeGroup::findAttributeVariantByName
+                 (void *result,hkxAttributeGroup *this,char *param_3)
 
 {
   uint uVar1;
   int iVar2;
-  char *in_RDX;
-  hkxAttributeGroup *in_RSI;
   long lVar3;
   long lVar4;
   bool bVar5;
   undefined8 local_28;
   undefined8 local_20;
   
-  iVar2 = findAttributeIndexByName(in_RSI,in_RDX);
+  iVar2 = findAttributeIndexByName(this,param_3);
   local_28 = 0;
   local_20 = 0;
   if (iVar2 < 0) {
-    hkRefVariant::hkRefVariant((hkRefVariant *)param_1,(hkVariant *)&local_28);
-    return param_1;
+    hkRefVariant::hkRefVariant(result,(hkVariant *)&local_28);
+    return result;
   }
-  lVar4 = (long)iVar2 * 0x10 + *(long *)(in_RSI + 8);
+  lVar4 = (long)iVar2 * 0x10 + *(long *)(this + 8);
   lVar3 = *(long *)(lVar4 + 8);
   if ((lVar3 != 0) && (*(short *)(lVar3 + 10) != 0)) {
     do {
@@ -36,7 +35,7 @@ char * hkxAttributeGroup::findAttributeVariantByName(char *param_1)
     } while (!bVar5);
     lVar3 = *(long *)(lVar4 + 8);
   }
-  *(long *)param_1 = lVar3;
-  return param_1;
+  *(long *)result = lVar3;
+  return result;
 }
 

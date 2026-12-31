@@ -85,6 +85,7 @@ void FUN_1009b3020(float param_1,long *param_2)
   float fVar60;
   float fVar61;
   float fVar62;
+  two_doubles tVar63;
   int aiStack_10220 [4];
   float fStack_10210;
   float fStack_1020c;
@@ -878,8 +879,9 @@ LAB_1009b5ef5:
                 *(float *)((long)param_2 + 0x4ac) = fVar61;
                 *(undefined4 *)(param_2 + 0x96) = uVar46;
               }
-              auVar58 = FUN_1008e15d6(lVar18 + 0x68,(long)param_2 + 0x4a4);
-              *(undefined1 (*) [16])((long)param_2 + 0x46c) = auVar58;
+              tVar63 = FUN_1008e15d6((undefined8 *)(lVar18 + 0x68),(float *)((long)param_2 + 0x4a4))
+              ;
+              *(two_doubles *)((long)param_2 + 0x46c) = tVar63;
               fStack_101e8 = (float)*(undefined8 *)((long)param_2 + 0x44c);
               fStack_101e4 = (float)((ulong)*(undefined8 *)((long)param_2 + 0x44c) >> 0x20);
               auStack_10098._0_4_ = *(undefined4 *)((long)param_2 + 0x444);

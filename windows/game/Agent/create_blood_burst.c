@@ -17,7 +17,7 @@ void __thiscall FUN_004ab8d0(int param_1,float *param_2)
   float local_4c;
   float local_48;
   undefined4 local_44;
-  undefined1 local_40 [16];
+  float local_40 [4];
   float local_30;
   float local_2c;
   float local_28;
@@ -53,7 +53,7 @@ void __thiscall FUN_004ab8d0(int param_1,float *param_2)
     local_1c = 0;
     local_18 = 0x3f800000;
     local_14 = local_44;
-    FUN_00410c90();
+    FUN_00410c90(local_40);
     if (DAT_02d54858 == 0) {
       iVar5 = 0;
       iVar4 = 0;

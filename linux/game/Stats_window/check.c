@@ -2,7 +2,7 @@
 
 /* Stats_window::check(float) */
 
-void Stats_window::check(float param_1)
+void __thiscall Stats_window::check(Stats_window *this,float param_1)
 
 {
   float fVar1;
@@ -22,7 +22,6 @@ void Stats_window::check(float param_1)
   rglString *prVar15;
   ulong uVar16;
   uint uVar17;
-  long in_RDI;
   long lVar18;
   long in_FS_OFFSET;
   float extraout_XMM0_Da;
@@ -68,10 +67,10 @@ void Stats_window::check(float param_1)
   long local_40;
   
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  if (*(int *)(in_RDI + 0x178) != 0) {
-    if (*(int *)(in_RDI + 0x17c) == 0) {
+  if (*(int *)(this + 0x178) != 0) {
+    if (*(int *)(this + 0x17c) == 0) {
       FUN_00edce80(local_848);
-      *(undefined4 *)(in_RDI + 0x17c) = 0xffffffff;
+      *(undefined4 *)(this + 0x17c) = 0xffffffff;
       rglIni_file::rglIni_file((rglIni_file *)&ppuStack_134158);
                     /* try { // try from 00f36e3f to 00f36eb4 has its CatchHandler @ 00f38144 */
       p_Var8 = (_IO_FILE *)fcaseopen(local_848,"r");
@@ -196,7 +195,7 @@ void Stats_window::check(float param_1)
       } while (prVar15 != (rglString *)&ppuStack_134158);
       goto LAB_00f36f7a;
     }
-    plVar2 = *(long **)(in_RDI + 0x160);
+    plVar2 = *(long **)(this + 0x160);
     if (*(code **)(*plVar2 + 0xb8) == rglWidget_base::get_event) {
       uVar17 = *(uint *)(plVar2 + 0x1b);
       *(uint *)(plVar2 + 0x1b) = uVar17 & 0xfffeffff;
@@ -207,7 +206,7 @@ void Stats_window::check(float param_1)
       param_1 = extraout_XMM0_Da;
     }
     if (bVar5 == 0) {
-      plVar2 = *(long **)(in_RDI + 0x168);
+      plVar2 = *(long **)(this + 0x168);
       if (*(code **)(*plVar2 + 0xb8) == rglWidget_base::get_event) {
         uVar17 = *(uint *)(plVar2 + 0x1b);
         *(uint *)(plVar2 + 0x1b) = uVar17 & 0xfffeffff;
@@ -217,7 +216,7 @@ void Stats_window::check(float param_1)
         bVar5 = (**(code **)(*plVar2 + 0xb8))(param_1);
       }
       if (bVar5 == 0) {
-        plVar2 = *(long **)(in_RDI + 0x158);
+        plVar2 = *(long **)(this + 0x158);
         if (*(code **)(*plVar2 + 0xb8) == rglWidget_base::get_event) {
           uVar17 = *(uint *)(plVar2 + 0x1b);
           *(uint *)(plVar2 + 0x1b) = uVar17 & 0xfffeffff;
@@ -227,7 +226,7 @@ void Stats_window::check(float param_1)
           bVar5 = (**(code **)(*plVar2 + 0xb8))(plVar2,0x10000);
         }
         if (bVar5 != 0) {
-          Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(in_RDI + 0x1c));
+          Game_screen::set_active_window((Game_screen *)&game_screen,*(int *)(this + 0x1c));
         }
         goto LAB_00f36f7a;
       }
@@ -235,10 +234,10 @@ void Stats_window::check(float param_1)
       cVar6 = rgl_file_exists(local_848,false);
       pGVar3 = cur_game;
       if (cVar6 == '\0') {
-        *(undefined4 *)(in_RDI + 0x178) = 0;
+        *(undefined4 *)(this + 0x178) = 0;
         goto LAB_00f36f7a;
       }
-      *(undefined4 *)(in_RDI + 0x178) = 0xffffffff;
+      *(undefined4 *)(this + 0x178) = 0xffffffff;
       pcVar14 = (char *)((long)*(int *)(pGVar3 + 0x74c) * 0x1070 + *(long *)(pGVar3 + 0x141a8));
       prVar10 = (rglString *)(pcVar14 + 8);
       if (*pcVar14 == '\0') {
@@ -272,7 +271,7 @@ void Stats_window::check(float param_1)
       rglString::rglString((rglString *)&ppuStack_134158,local_448);
                     /* try { // try from 00f37ac4 to 00f37ac8 has its CatchHandler @ 00f38025 */
       Yes_no_window::setup_simple_question
-                (game_screen,(rglString *)&ppuStack_134158,prVar15,prVar10,(int *)(in_RDI + 0x178));
+                (game_screen,(rglString *)&ppuStack_134158,prVar15,prVar10,(int *)(this + 0x178));
 LAB_00f370f5:
       rglString::~rglString((rglString *)&ppuStack_134158);
       rglString::~rglString(arStack_134298);
@@ -296,7 +295,7 @@ LAB_00f370f5:
         FUN_00edce80(local_848);
         cVar6 = rgl_file_exists(local_848,false);
         if (cVar6 != '\0') {
-          *(undefined4 *)(in_RDI + 0x17c) = 0xffffffff;
+          *(undefined4 *)(this + 0x17c) = 0xffffffff;
           rglString::rglString
                     ((rglString *)&ppuStack_134158,
                      "ui_are_you_sure_you_want_to_import_the_character");
@@ -320,8 +319,8 @@ LAB_00f370f5:
           rglString::rglString((rglString *)&ppuStack_134158,local_448);
                     /* try { // try from 00f370f0 to 00f370f4 has its CatchHandler @ 00f38020 */
           Yes_no_window::setup_simple_question
-                    (game_screen,(rglString *)&ppuStack_134158,prVar15,prVar10,
-                     (int *)(in_RDI + 0x17c));
+                    (game_screen,(rglString *)&ppuStack_134158,prVar15,prVar10,(int *)(this + 0x17c)
+                    );
           goto LAB_00f370f5;
         }
         rglString::rglString(arStack_1341f8,"ui_unable_to_find_character_import_file");
@@ -339,7 +338,7 @@ LAB_00f370f5:
     goto LAB_00f36f7a;
   }
   FUN_00edce80(local_4048);
-  *(undefined4 *)(in_RDI + 0x178) = 0xffffffff;
+  *(undefined4 *)(this + 0x178) = 0xffffffff;
   rglIO_Stream::rglIO_Stream((rglIO_Stream *)&ppuStack_134158);
   uStack_1340b8 = 0;
   uStack_1340ac = 0;

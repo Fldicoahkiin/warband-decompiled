@@ -2,49 +2,58 @@
 
 /* WARNING: Removing unreachable block (ram,0x000100aab25a) */
 
-void FUN_100aab128(long param_1,long *param_2)
+void FUN_100aab128(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                  long param_9,long *param_10,undefined8 param_11,undefined8 param_12,
+                  undefined8 param_13,undefined8 param_14)
 
 {
-  int *piVar1;
+  long *plVar1;
   long lVar2;
-  long *plVar3;
-  int iVar4;
+  int iVar3;
+  undefined8 extraout_RDX;
+  long *plVar4;
   long lVar5;
+  undefined8 extraout_XMM0_Qa;
+  undefined1 in_stack_ffffffffffffff28;
   
   lVar2 = *(long *)PTR____stack_chk_guard_100c10798;
-  piVar1 = (int *)(param_1 + 0x58);
-  (**(code **)(*param_2 + 0x30))(param_2,piVar1);
-  if (0 < *piVar1) {
+  plVar1 = (long *)(param_9 + 0x58);
+  plVar4 = plVar1;
+  (**(code **)(*param_10 + 0x30))(param_10);
+  if (0 < *(int *)plVar1) {
     lVar5 = 0;
     do {
-      iVar4 = (**(code **)(**(long **)(*(long *)(param_1 + 0x50) + lVar5 * 8) + 0x10))();
-      if (iVar4 == 0) {
-        (**(code **)(*param_2 + 0x20))(param_2,"sphere");
+      iVar3 = (**(code **)(**(long **)(*(long *)(param_9 + 0x50) + lVar5 * 8) + 0x10))();
+      if (iVar3 == 0) {
+        (**(code **)(*param_10 + 0x20))(param_10,"sphere");
       }
       else {
-        iVar4 = (**(code **)(**(long **)(*(long *)(param_1 + 0x50) + lVar5 * 8) + 0x10))();
-        if (iVar4 == 1) {
-          (**(code **)(*param_2 + 0x20))(param_2,"capsule");
+        iVar3 = (**(code **)(**(long **)(*(long *)(param_9 + 0x50) + lVar5 * 8) + 0x10))();
+        if (iVar3 == 1) {
+          (**(code **)(*param_10 + 0x20))(param_10,"capsule");
         }
         else {
-          iVar4 = (**(code **)(**(long **)(*(long *)(param_1 + 0x50) + lVar5 * 8) + 0x10))();
-          if (iVar4 == 2) {
-            (**(code **)(*param_2 + 0x20))(param_2,"face");
+          iVar3 = (**(code **)(**(long **)(*(long *)(param_9 + 0x50) + lVar5 * 8) + 0x10))();
+          if (iVar3 == 2) {
+            (**(code **)(*param_10 + 0x20))(param_10,"face");
           }
           else {
-            iVar4 = (**(code **)(**(long **)(*(long *)(param_1 + 0x50) + lVar5 * 8) + 0x10))();
-            if (iVar4 != 4) {
+            iVar3 = (**(code **)(**(long **)(*(long *)(param_9 + 0x50) + lVar5 * 8) + 0x10))();
+            if (iVar3 != 4) {
                     /* WARNING: Subroutine does not return */
-              FUN_100a66ea3("unrecognized body \n");
+              FUN_100a66ea3(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,param_7,param_8
+                            ,"unrecognized body \n",plVar4,extraout_RDX,param_12,param_13,param_14,
+                            in_stack_ffffffffffffff28);
             }
-            (**(code **)(*param_2 + 0x20))(param_2,"manifold");
+            (**(code **)(*param_10 + 0x20))(param_10,"manifold");
           }
         }
       }
-      plVar3 = *(long **)(*(long *)(param_1 + 0x50) + lVar5 * 8);
-      (**(code **)(*plVar3 + 0x28))(plVar3,param_2);
+      plVar4 = param_10;
+      (**(code **)(**(long **)(*(long *)(param_9 + 0x50) + lVar5 * 8) + 0x28))();
       lVar5 = lVar5 + 1;
-    } while (lVar5 < *piVar1);
+    } while (lVar5 < *(int *)plVar1);
   }
   if (*(long *)PTR____stack_chk_guard_100c10798 != lVar2) {
                     /* WARNING: Subroutine does not return */

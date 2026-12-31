@@ -3,9 +3,10 @@
 /* hkpWorldAgentUtil::addAgent(hkpLinkedCollidable*, hkpLinkedCollidable*, hkpProcessCollisionInput
    const&) */
 
-void hkpWorldAgentUtil::addAgent
-               (hkpLinkedCollidable *param_1,hkpLinkedCollidable *param_2,
-               hkpProcessCollisionInput *param_3)
+undefined8
+hkpWorldAgentUtil::addAgent
+          (hkpLinkedCollidable *param_1,hkpLinkedCollidable *param_2,
+          hkpProcessCollisionInput *param_3)
 
 {
   short sVar1;
@@ -22,10 +23,10 @@ void hkpWorldAgentUtil::addAgent
   undefined1 local_6c8 [8];
   undefined4 local_6c0;
   int local_6bc;
-  undefined1 local_6b8 [128];
-  undefined1 local_638 [128];
-  undefined1 local_5b8 [704];
-  undefined1 local_2f8 [712];
+  long local_6b8 [16];
+  long local_638 [16];
+  float local_5b8 [176];
+  float local_2f8 [178];
   
   phVar8 = (hkpEntity *)(param_1 + (char)param_1[0x20]);
   phVar9 = (hkpEntity *)(param_2 + (char)param_2[0x20]);
@@ -53,12 +54,14 @@ joined_r0x01271b5b:
   phVar6 = param_1;
   if (*(char *)(*(long *)param_1 + 0xc) == '\x0e') {
     phVar6 = (hkpLinkedCollidable *)
-             hkAgentMachine_processTransformedShapes(param_1,local_6b8,local_5b8,4,local_6c8);
+             hkAgentMachine_processTransformedShapes
+                       ((long *)param_1,local_6b8,local_5b8,4,local_6c8);
   }
   phVar5 = param_2;
   if (*(char *)(*(long *)param_2 + 0xc) == '\x0e') {
     phVar5 = (hkpLinkedCollidable *)
-             hkAgentMachine_processTransformedShapes(param_2,local_638,local_2f8,4,local_6c8);
+             hkAgentMachine_processTransformedShapes
+                       ((long *)param_2,local_638,local_2f8,4,local_6c8);
   }
   hkAgentNnMachine_GetAgentType(phVar6,phVar5,param_3,&local_6c0,&local_6bc);
   phVar7 = param_1;
@@ -72,8 +75,9 @@ joined_r0x01271b5b:
   plVar2 = *(long **)(*(long *)param_3 + 8 +
                      ((long)(char)phVar9[200] + 2 + (long)(char)phVar8[200] * 8) * 8);
   uVar4 = (**(code **)(*plVar2 + 0x28))(plVar2,phVar7,param_2,param_3);
-  hkAgentNnMachine_CreateAgent
-            (lVar11 + 0x98,phVar7,phVar10,param_2,phVar5,local_6c8[0],local_6c0,param_3,uVar4);
-  return;
+  uVar4 = hkAgentNnMachine_CreateAgent
+                    (lVar11 + 0x98,phVar7,phVar10,param_2,phVar5,local_6c8[0],local_6c0,param_3,
+                     uVar4);
+  return uVar4;
 }
 

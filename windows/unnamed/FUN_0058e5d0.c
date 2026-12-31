@@ -8,10 +8,10 @@ void __fastcall FUN_0058e5d0(int param_1)
   LPVOID _Dst;
   void *_Src;
   size_t _Size;
-  undefined1 local_90 [8];
+  undefined4 local_90 [2];
   size_t sStack_88;
   
-  FUN_00452e40();
+  FUN_00452e40(local_90);
   (**(code **)(**(int **)(param_1 + 0x2cc) + 0xcc))(local_90);
   BVar1 = OpenClipboard((HWND)0x0);
   if (BVar1 != 0) {

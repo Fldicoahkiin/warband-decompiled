@@ -130,7 +130,7 @@ void FUN_100925760(long param_1)
         if (*(char *)(lVar19 + 0x14) != '\x04') {
           FUN_100ab16ee(local_1908,lVar19 + 0x15);
           if (pppppppuStack_1af0 < local_1ae8[0]) {
-            FUN_100ab1754(pppppppuStack_1af0,local_1908);
+            FUN_100ab1754((undefined4 *)pppppppuStack_1af0,(long)local_1908);
             pppppppuStack_1af0 = pppppppuStack_1af0 + 0x13;
           }
           else {
@@ -147,14 +147,14 @@ void FUN_100925760(long param_1)
               uVar15 = uVar18;
             }
             FUN_1008eae2e(&local_19a0,uVar15,lVar19,local_1ae8);
-            FUN_100ab1754(local_1990,local_1908);
+            FUN_100ab1754((undefined4 *)local_1990,(long)local_1908);
             pppppppuVar17 = local_1af8;
             local_1990 = local_1990 + 0x13;
             if (pppppppuStack_1af0 != local_1af8) {
               pppppppuVar14 = pppppppuStack_1af0;
               do {
                 pppppppuVar14 = pppppppuVar14 + -0x13;
-                FUN_100ab1754(local_1998 + -0x13,pppppppuVar14);
+                FUN_100ab1754((undefined4 *)(local_1998 + -0x13),(long)pppppppuVar14);
                 local_1998 = local_1998 + -0x13;
               } while (pppppppuVar17 != pppppppuVar14);
             }
@@ -342,18 +342,20 @@ LAB_100925fca:
   if (lVar10 == 0) {
 LAB_10092600f:
     uVar15 = (ulong)uVar6;
-    if ((&DAT_1014652a8)[uVar15 * 3] == *(long *)(&DAT_1014652b0 + uVar15 * 0x18)) {
+    if ((undefined4 *)(&DAT_1014652a8)[uVar15 * 3] ==
+        *(undefined4 **)(&DAT_1014652b0 + uVar15 * 0x18)) {
       FUN_1008eacfa(&DAT_1014652a0 + uVar15 * 3,&local_19a0);
     }
     else {
-      FUN_100ab1754((&DAT_1014652a8)[uVar15 * 3],&local_19a0);
+      FUN_100ab1754((undefined4 *)(&DAT_1014652a8)[uVar15 * 3],(long)&local_19a0);
       (&DAT_1014652a8)[uVar15 * 3] = (&DAT_1014652a8)[uVar15 * 3] + 0x98;
     }
-    if ((&DAT_10147a170)[uVar15 * 3] == *(long *)(&DAT_10147a178 + uVar15 * 0x18)) {
+    if ((undefined4 *)(&DAT_10147a170)[uVar15 * 3] ==
+        *(undefined4 **)(&DAT_10147a178 + uVar15 * 0x18)) {
       FUN_1008eacfa(&DAT_10147a168 + uVar15 * 3,local_1a38);
     }
     else {
-      FUN_100ab1754((&DAT_10147a170)[uVar15 * 3],local_1a38);
+      FUN_100ab1754((undefined4 *)(&DAT_10147a170)[uVar15 * 3],(long)local_1a38);
       (&DAT_10147a170)[uVar15 * 3] = (&DAT_10147a170)[uVar15 * 3] + 0x98;
     }
   }

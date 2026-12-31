@@ -414,8 +414,8 @@ LAB_1007dd92b:
     do {
       puVar14 = local_a60;
       if ((*(char *)(*(long *)(local_a60 + lVar27 * 0x18) + 0x38) == '\x05') &&
-         (iVar16 = FUN_100757370(param_3[1],*(undefined8 *)(local_a60 + lVar27 * 0x18 + 8),
-                                 param_3[3],0x100,local_438), 0 < iVar16)) {
+         (iVar16 = FUN_100757370(param_3[1],*(char **)(local_a60 + lVar27 * 0x18 + 8),param_3[3],
+                                 0x100,local_438), 0 < iVar16)) {
         fVar35 = *(float *)(*plVar8 + 0x2754 +
                            (long)*(char *)(*(long *)(puVar14 + lVar27 * 0x18) + 0x38) * 0x40) *
                  *(float *)(puVar14 + lVar27 * 0x18 + 0x10);
@@ -595,8 +595,8 @@ LAB_1007ddbd4:
     do {
       puVar14 = local_a60;
       if ((*(char *)(*(long *)(local_a60 + lVar27 * 0x18) + 0x38) == '\x05') &&
-         (iVar26 = FUN_100757370(param_3[1],*(undefined8 *)(local_a60 + lVar27 * 0x18 + 8),
-                                 param_3[3],0x100,local_438), 0 < iVar26)) {
+         (iVar26 = FUN_100757370(param_3[1],*(char **)(local_a60 + lVar27 * 0x18 + 8),param_3[3],
+                                 0x100,local_438), 0 < iVar26)) {
         fVar35 = *(float *)(*plVar8 + 0x2754 +
                            (long)*(char *)(*(long *)(puVar14 + lVar27 * 0x18) + 0x38) * 0x40) *
                  *(float *)(puVar14 + lVar27 * 0x18 + 0x10);

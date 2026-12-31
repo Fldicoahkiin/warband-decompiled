@@ -1,6 +1,6 @@
 // create_slider_hor(rglContainer_widget*, rglString const&)  macOS 0x100935211
 
-long * FUN_100935211(long *param_1,undefined8 param_2)
+long * FUN_100935211(long *param_1,long param_2)
 
 {
   float fVar1;
@@ -12,7 +12,7 @@ long * FUN_100935211(long *param_1,undefined8 param_2)
   float local_160;
   undefined4 uStack_15c;
   undefined1 local_150 [128];
-  undefined1 local_d0 [8];
+  undefined4 local_d0 [2];
   undefined1 *local_c8;
   undefined1 local_b8 [128];
   long local_38;
@@ -34,13 +34,13 @@ long * FUN_100935211(long *param_1,undefined8 param_2)
   local_164 = fVar1 * 0.03;
   (**(code **)(*plVar2 + 0xf0))(plVar2);
   FUN_100ab16ee(&local_168,"slider_hor");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_168);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_168);
   uVar3 = FUN_1008d7db0(uVar3);
   if ((undefined1 *)CONCAT44(uStack_15c,local_160) != local_150) {
     _free((undefined1 *)CONCAT44(uStack_15c,local_160));
   }
   FUN_100ab16ee(&local_168,"handle_hor");
-  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,&local_168);
+  uVar4 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_168);
   uVar4 = FUN_1008d7db0(uVar4);
   if ((undefined1 *)CONCAT44(uStack_15c,local_160) != local_150) {
     _free((undefined1 *)CONCAT44(uStack_15c,local_160));

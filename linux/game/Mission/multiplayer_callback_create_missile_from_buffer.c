@@ -45,7 +45,7 @@ Mission::multiplayer_callback_create_missile_from_buffer
   local_40 = local_50 * local_48;
   local_44 = (float)local_58._4_4_ * local_48;
   local_48 = local_48 * (float)local_58._0_4_;
-  fVar2 = (float)rglVec3::normalize((rglVec3 *)&local_48);
+  fVar2 = rglVec3::normalize((rglVec3 *)&local_48);
   iVar1 = Network_buffer::read_int
                     ((Network_buffer *)param_3,(int *)&DAT_0143455c,(int *)&DAT_01434558);
   local_88 = Network_buffer::read_int((Network_buffer *)param_3,&DAT_044de808,(int *)&DAT_01434548);

@@ -8,7 +8,7 @@ void __thiscall FUN_0050e6f0(int *param_1,int param_2,int param_3,undefined4 *pa
   int iVar3;
   int iVar4;
   undefined4 local_44;
-  undefined1 local_40 [48];
+  undefined4 local_40 [12];
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;

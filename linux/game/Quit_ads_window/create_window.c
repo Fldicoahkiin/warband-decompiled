@@ -69,7 +69,7 @@ void __thiscall Quit_ads_window::create_window(Quit_ads_window *this)
     *(int *)(this + 0x170) = iVar4;
     rglString::rglString((rglString *)&local_b8,"_presentation");
                     /* try { // try from 00fa4cbf to 00fa4cc3 has its CatchHandler @ 00fa4fa3 */
-    rglString::operator+(local_158,(rglString *)(prVar8 + 0x318));
+    rglString::operator+(local_158,(rglString *)(prVar8 + 0x318),(rglString *)&local_b8);
                     /* try { // try from 00fa4cc9 to 00fa4ccd has its CatchHandler @ 00fa4f9e */
     prVar5 = ::operator_new(0x3d0);
                     /* try { // try from 00fa4cd9 to 00fa4cdd has its CatchHandler @ 00fa4f6d */

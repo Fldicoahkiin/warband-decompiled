@@ -23,6 +23,9 @@ hkcdPlanarGeometry::split
   uint uVar9;
   undefined1 auVar10 [16];
   int iVar11;
+  void *extraout_RAX;
+  void *extraout_RAX_00;
+  void *extraout_RAX_01;
   long lVar12;
   double *pdVar13;
   uint uVar14;
@@ -166,10 +169,11 @@ hkcdPlanarGeometry::split
   if ((iVar11 < (int)local_234) ||
      (local_200 = (void *)((long)local_208 + (long)local_1e0),
      *(void **)(this_00 + 0x20) < local_200)) {
-    local_208 = (void *)hkLifoAllocator::allocateFromNewSlab(this_00,local_234);
+    hkLifoAllocator::allocateFromNewSlab(this_00,local_234);
     this_00 = *(hkLifoAllocator **)*in_FS_OFFSET;
     iVar11 = *(int *)(this_00 + 0x10);
     local_200 = *(void **)(this_00 + 0x18);
+    local_208 = extraout_RAX;
     if ((int)local_234 <= iVar11) goto LAB_0112d50f;
   }
   else {
@@ -181,14 +185,16 @@ LAB_0112d50f:
       goto LAB_0112d55b;
     }
   }
-  local_200 = (void *)hkLifoAllocator::allocateFromNewSlab(this_00,local_234);
+  hkLifoAllocator::allocateFromNewSlab(this_00,local_234);
   this_00 = *(hkLifoAllocator **)*in_FS_OFFSET;
   local_1e0 = *(void **)(this_00 + 0x18);
   iVar11 = *(int *)(this_00 + 0x10);
+  local_200 = extraout_RAX_00;
 LAB_0112d55b:
   if ((iVar11 < (int)local_244) ||
      (*(ulong *)(this_00 + 0x20) < (ulong)((long)local_1e0 + local_210))) {
-    local_1e0 = (void *)hkLifoAllocator::allocateFromNewSlab(this_00,local_244);
+    hkLifoAllocator::allocateFromNewSlab(this_00,local_244);
+    local_1e0 = extraout_RAX_01;
   }
   else {
     *(long *)(this_00 + 0x18) = (long)local_1e0 + local_210;

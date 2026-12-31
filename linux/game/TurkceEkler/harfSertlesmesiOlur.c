@@ -9,6 +9,8 @@ undefined4 TurkceEkler::harfSertlesmesiOlur(rglString *param_1)
   rglString *prVar2;
   rglString *prVar3;
   long in_FS_OFFSET;
+  int local_510;
+  int local_50c;
   rglString local_508 [160];
   rglString local_468 [8];
   rglString local_460 [152];
@@ -35,15 +37,18 @@ undefined4 TurkceEkler::harfSertlesmesiOlur(rglString *param_1)
   rglString::rglString(local_168,"h");
                     /* try { // try from 00eaaf7a to 00eaaf7e has its CatchHandler @ 00eab142 */
   rglString::rglString(local_d0,"f");
+  local_510 = *(int *)(param_1 + 0x14);
+  local_50c = local_510 + -1;
                     /* try { // try from 00eaafa0 to 00eaafa4 has its CatchHandler @ 00eab10b */
-  rglString::get_substring((int *)local_508,(int *)param_1);
+  rglString::get_substring(local_508,param_1,&local_50c,&local_510);
   do {
                     /* try { // try from 00eaafb8 to 00eaaff4 has its CatchHandler @ 00eab121 */
     uVar1 = rglString::same_as(local_508,prVar3);
     if ((char)uVar1 != '\0') goto LAB_00eab01b;
     prVar3 = prVar3 + 0x98;
   } while (prVar3 != local_38);
-  rglString::get_substring((int *)local_468,(int *)param_1);
+  local_50c = local_510 + -2;
+  rglString::get_substring(local_468,param_1,&local_50c,&local_510);
                     /* try { // try from 00eab002 to 00eab089 has its CatchHandler @ 00eab0ce */
   uVar1 = rglString::same_as(local_468,(rglString *)c_);
   if ((char)uVar1 == '\0') {

@@ -46,7 +46,7 @@ void __thiscall FUN_0040fb90(int param_1,float *param_2)
   local_20 = 0.0;
   local_18 = 1.0;
   local_40[2] = local_30 * 0.0 - local_2c * 0.0;
-  FUN_0040f340();
+  FUN_0040f340(local_40);
   fVar5 = local_1c * local_40[2];
   fVar4 = local_18 * local_40[1];
   fVar3 = local_40[0] * local_18;
@@ -113,7 +113,7 @@ void __thiscall FUN_0040fb90(int param_1,float *param_2)
               } while (iVar14 != 0);
             }
             if (puVar11 == (undefined4 *)0x0) {
-              puVar11 = (undefined4 *)FUN_00410750();
+              puVar11 = (undefined4 *)FUN_00410750((int *)&DAT_00dd8018);
               iVar14 = *piVar17;
               fVar8 = *(float *)(iVar14 + 4) - local_10;
               fVar9 = *(float *)(iVar14 + 8) - local_c;
@@ -142,7 +142,7 @@ LAB_0040fea2:
               } while (iVar14 != 0);
             }
             if (puVar11 == (undefined4 *)0x0) {
-              puVar11 = (undefined4 *)FUN_004107d0();
+              puVar11 = (undefined4 *)FUN_004107d0((int *)&DAT_00dd8028);
               if (puVar11 != (undefined4 *)0x0) {
                 iVar14 = 0;
                 for (puVar15 = DAT_00dd8028; puVar15 != (undefined4 *)0x0;

@@ -402,7 +402,7 @@ void FUN_10096d50e(long *param_1)
       if (((int)plVar2[0x2e] < 0) || (plVar9[0x39] == 0)) {
         pcVar1 = *(code **)(*plVar9 + 0x120);
         FUN_100ab16ee(local_d8,"meeting_window");
-        uVar8 = FUN_100a5d7b0(&DAT_10384ba20,local_d8);
+        uVar8 = FUN_100a5d7b0(&DAT_10384ba20,(long)local_d8);
         uVar8 = FUN_1008d7db0(uVar8);
         (*pcVar1)(plVar9,0,uVar8);
         if (local_d0 != local_c0) {

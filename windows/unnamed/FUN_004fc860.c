@@ -31,7 +31,7 @@ float * FUN_004fc860(float *param_1,float *param_2)
   *param_1 = (fVar3 - fVar4) * (fVar11 - fVar12) - (fVar5 - fVar6) * (fVar9 - fVar10);
   param_1[1] = (fVar7 - fVar8) * (fVar5 - fVar6) - (fVar1 - fVar2) * (fVar11 - fVar12);
   param_1[2] = (fVar9 - fVar10) * (fVar1 - fVar2) - (fVar3 - fVar4) * (fVar7 - fVar8);
-  FUN_0040f340();
+  FUN_0040f340(param_1);
   return param_1;
 }
 

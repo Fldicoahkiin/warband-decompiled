@@ -30,7 +30,7 @@ int FUN_100869040(long param_1,undefined8 *param_2,int param_3)
     lVar11 = (long)iVar10 * 0x10;
     *(undefined8 *)(lVar6 + lVar11) = *param_2;
     piVar2 = (int *)param_2[2];
-    piVar4 = (int *)FUN_100851060(piVar2);
+    piVar4 = (int *)FUN_100851060((long)piVar2);
     if (*piVar4 == 6) {
       FUN_100851050(piVar4);
     }

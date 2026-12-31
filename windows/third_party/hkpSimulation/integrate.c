@@ -26,7 +26,7 @@ undefined4 __thiscall FUN_006bb4b0(int param_1,undefined4 param_2)
     *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
   *(undefined4 *)(param_1 + 0x1c) = param_2;
-  iVar4 = FUN_006a65a0();
+  iVar4 = FUN_006a65a0(*(int *)(param_1 + 0xc));
   pvVar3 = TlsGetValue(DAT_02dad240);
   if ((*(int *)((int)pvVar3 + 0x2c) - *(int *)((int)pvVar3 + 0x20)) + -0x10 < iVar4) {
     pcVar5 = (char *)(**(code **)(*DAT_02dad1f0 + 100))(&local_29,iVar4);

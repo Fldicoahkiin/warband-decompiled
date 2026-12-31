@@ -32,8 +32,8 @@ rglFont::read_font_data(rglFont *this,rglString *param_1,rglString *param_2,rglS
   int local_2c4;
   int local_2c0;
   int local_2bc;
-  undefined ***local_2b8;
-  TiXmlElement *local_2a8;
+  undefined ***local_2b8 [2];
+  TiXmlElement *local_2a8 [2];
   undefined **local_298 [11];
   undefined8 *local_240;
   int local_228 [28];
@@ -86,13 +86,13 @@ rglFont::read_font_data(rglFont *this,rglString *param_1,rglString *param_2,rglS
   }
   else {
 LAB_00f27ffc:
-    local_2b8 = local_298;
+    local_2b8[0] = local_298;
     *(undefined4 *)(this + 0x18) = 0x4b;
-    local_2a8 = (TiXmlElement *)0x0;
-    TiXmlHandle::FirstChildElement();
+    local_2a8[0] = (TiXmlElement *)0x0;
+    TiXmlHandle::FirstChildElement((TiXmlHandle *)local_148,(TiXmlHandle *)local_2b8);
     this_00 = (TiXmlElement *)TiXmlHandle::ToElement((TiXmlHandle *)local_148);
     if (this_00 != (TiXmlElement *)0x0) {
-      local_2a8 = this_00;
+      local_2a8[0] = this_00;
       TiXmlElement::QueryIntAttribute(this_00,"padding",(int *)(this + 0x14));
       TiXmlElement::QueryIntAttribute(this_00,"width",(int *)(this + 0xc));
       TiXmlElement::QueryIntAttribute(this_00,"height",(int *)(this + 0x10));
@@ -103,8 +103,8 @@ LAB_00f27ffc:
       *(float *)(this + 0x28) = (float)local_2d0 * 0.01;
       *(float *)(this + 0x1c) = (float)*(int *)(this + 0x18) / (float)*(int *)(this + 0xc);
       *(float *)(this + 0x20) = (float)*(int *)(this + 0x18) / (float)*(int *)(this + 0x10);
-      TiXmlHandle::FirstChild((char *)local_1b8);
-      TiXmlHandle::FirstChild();
+      TiXmlHandle::FirstChild((TiXmlHandle *)local_1b8,(TiXmlHandle *)local_2a8,"FontDetails");
+      TiXmlHandle::FirstChild((TiXmlHandle *)local_148,(TiXmlHandle *)local_1b8);
       for (this_01 = (TiXmlNode *)TiXmlHandle::ToElement((TiXmlHandle *)local_148);
           this_01 != (TiXmlNode *)0x0; this_01 = (TiXmlNode *)TiXmlNode::NextSiblingElement(this_01)
           ) {

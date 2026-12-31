@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Agent.zh-CN.md) · [All classes](README.md) · [Reference](../README.md) · [Data of the class](../classes/Agent.md)
 
-246 functions, of which 117 were found on macOS and 191 on Windows.
+246 functions, of which 117 were found on macOS and 190 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -74,7 +74,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `get_ammo_info(int, int&, int&, int&) const` | [`0x1089fd0`](../../linux/game/Agent/get_ammo_info.c) 1,212 | [`0x100a74e98`](../../mac/game/Agent/get_ammo_info.c) 640 | [`0x4a39d0`](../../windows/game/Agent/get_ammo_info.c) 525 |
 | `get_anim_difference_with_current(Anim_rec const&, float const&, int const&, int const&)` | [`0x1095310`](../../linux/game/Agent/get_anim_difference_with_current.c) 1,959 |  |  |
 | `get_attack_action(int const&, int const&, int&, int&) const` | [`0x1087880`](../../linux/game/Agent/get_attack_action.c) 365 |  | [`0x4a86d0`](../../windows/game/Agent/get_attack_action.c) 442 |
-| `get_attack_action_info(int const&, int&, int&)` | [`0x1005a30`](../../linux/game/Agent/get_attack_action_info.c) 126 | [`0x1009ba3ae`](../../mac/game/Agent/get_attack_action_info.c) 141 | [`0x46ce50`](../../windows/game/Agent/get_attack_action_info.c) 194 |
+| `get_attack_action_info(int const&, int&, int&)` | [`0x1005a30`](../../linux/game/Agent/get_attack_action_info.c) 126 | [`0x1009ba3ae`](../../mac/game/Agent/get_attack_action_info.c) 621 | [`0x46ce50`](../../windows/game/Agent/get_attack_action_info.c) 194 |
 | `get_attack_action_melee(int, int, int&, int&) const` | [`0x1086cd0`](../../linux/game/Agent/get_attack_action_melee.c) 968 | [`0x100a8c55e`](../../mac/game/Agent/get_attack_action_melee.c) 1,315 | [`0x4a7f10`](../../windows/game/Agent/get_attack_action_melee.c) 1,341 |
 | `get_attack_blocked_action(int)` | [`0x10d5ff0`](../../linux/game/Agent/get_attack_blocked_action.c) 446 | [`0x100a8d8d4`](../../mac/game/Agent/get_attack_blocked_action.c) 584 | [`0x4a1a70`](../../windows/game/Agent/get_attack_blocked_action.c) 217 |
 | `get_attack_dir(int) const` | [`0x10880e0`](../../linux/game/Agent/get_attack_dir.c) 941 | [`0x100a824a0`](../../mac/game/Agent/get_attack_dir.c) 820 | [`0x4b0420`](../../windows/game/Agent/get_attack_dir.c) 1,272 |
@@ -176,7 +176,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `select_and_set_destination(rglVec3 const&, float const&)` | [`0x1090b90`](../../linux/game/Agent/select_and_set_destination.c) 1,302 | [`0x100a726cc`](../../mac/game/Agent/select_and_set_destination.c) 533 | [`0x4b6f50`](../../windows/game/Agent/select_and_set_destination.c) 571 |
 | `select_and_set_destination_with_limit(rglVec3 const&, float const&, rglAI_mesh_face*, int const&)` | [`0x10b8a60`](../../linux/game/Agent/select_and_set_destination_with_limit.c) 1,710 | [`0x100a71e2a`](../../mac/game/Agent/select_and_set_destination_with_limit.c) 2,210 | [`0x4c51f0`](../../windows/game/Agent/select_and_set_destination_with_limit.c) 383 |
 | `select_and_set_formation_pos(rglVec3 const&, float const&)` | [`0x10b9130`](../../linux/game/Agent/select_and_set_formation_pos.c) 216 | [`0x100a71b9e`](../../mac/game/Agent/select_and_set_formation_pos.c) 193 | [`0x4c5370`](../../windows/game/Agent/select_and_set_formation_pos.c) 202 |
-| `select_destination(rglVec3&, rglQuad*&, rglVec3 const&, float const&)` | [`0x107eed0`](../../linux/game/Agent/select_destination.c) 436 |  | [`0x5a0320`](../../windows/game/Agent/select_destination.c) 138 ? |
+| `select_destination(rglVec3&, rglQuad*&, rglVec3 const&, float const&)` | [`0x107eed0`](../../linux/game/Agent/select_destination.c) 436 |  |  |
 | `select_melee_target()` | [`0x1087cd0`](../../linux/game/Agent/select_melee_target.c) 1,011 | [`0x100a711ca`](../../mac/game/Agent/select_melee_target.c) 997 | [`0x4b6190`](../../windows/game/Agent/select_melee_target.c) 1,223 |
 | `select_nearest_cached_enemy()` | [`0x107ed30`](../../linux/game/Agent/select_nearest_cached_enemy.c) 396 | [`0x100a783aa`](../../mac/game/Agent/select_nearest_cached_enemy.c) 258 | [`0x4a6be0`](../../windows/game/Agent/select_nearest_cached_enemy.c) 328 |
 | `select_ranged_target()` | [`0x1089910`](../../linux/game/Agent/select_ranged_target.c) 1,422 | [`0x100a728e2`](../../mac/game/Agent/select_ranged_target.c) 1,185 | [`0x4bf220`](../../windows/game/Agent/select_ranged_target.c) 1,447 |

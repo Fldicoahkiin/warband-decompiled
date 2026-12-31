@@ -2,10 +2,12 @@
 
 /* hkpCylinderShape::getSupportingVertex(hkVector4f const&, hkcdVertex&) const */
 
-void hkpCylinderShape::getSupportingVertex(hkVector4f *param_1,hkcdVertex *param_2)
+void __thiscall
+hkpCylinderShape::getSupportingVertex
+          (hkpCylinderShape *this,hkVector4f *param_1,hkcdVertex *param_2)
 
 {
-  hkVector4f *phVar1;
+  hkpCylinderShape *phVar1;
   undefined1 auVar2 [16];
   undefined1 auVar3 [16];
   undefined1 auVar4 [16];
@@ -16,7 +18,6 @@ void hkpCylinderShape::getSupportingVertex(hkVector4f *param_1,hkcdVertex *param
   float fVar9;
   float fVar10;
   uint uVar11;
-  float *in_RDX;
   undefined4 in_R9D;
   int iVar12;
   uint uVar13;
@@ -42,19 +43,19 @@ void hkpCylinderShape::getSupportingVertex(hkVector4f *param_1,hkcdVertex *param
   float fVar34;
   undefined1 auVar31 [16];
   
-  fVar5 = *(float *)(param_1 + 0x54);
-  fVar6 = *(float *)(param_1 + 0x58);
-  fVar7 = *(float *)(param_1 + 0x5c);
-  fVar14 = *(float *)param_2;
-  fVar24 = *(float *)(param_2 + 4);
-  fVar26 = *(float *)(param_2 + 8);
-  fVar8 = *(float *)(param_1 + 100);
-  fVar9 = *(float *)(param_1 + 0x68);
-  fVar10 = *(float *)(param_1 + 0x6c);
-  fVar15 = *(float *)(param_1 + 0x50) * fVar14;
+  fVar5 = *(float *)(this + 0x54);
+  fVar6 = *(float *)(this + 0x58);
+  fVar7 = *(float *)(this + 0x5c);
+  fVar14 = *(float *)param_1;
+  fVar24 = *(float *)(param_1 + 4);
+  fVar26 = *(float *)(param_1 + 8);
+  fVar8 = *(float *)(this + 100);
+  fVar9 = *(float *)(this + 0x68);
+  fVar10 = *(float *)(this + 0x6c);
+  fVar15 = *(float *)(this + 0x50) * fVar14;
   fVar17 = fVar5 * fVar24;
   fVar19 = fVar6 * fVar26;
-  fVar16 = *(float *)(param_1 + 0x60) * fVar14;
+  fVar16 = *(float *)(this + 0x60) * fVar14;
   fVar18 = fVar8 * fVar24;
   fVar20 = fVar9 * fVar26;
   fVar22 = fVar19 + fVar17 + fVar15;
@@ -113,10 +114,10 @@ void hkpCylinderShape::getSupportingVertex(hkVector4f *param_1,hkcdVertex *param
   auVar2._12_4_ = -(uint)(ABS(fVar20) <= ABS(fVar28));
   iVar12 = movmskps(in_R9D,auVar2);
   uVar11 = (uint)(0.0 <= fVar16) * 0x20 +
-           (uint)((*(float *)(param_1 + 0x48) - *(float *)(param_1 + 0x38)) * fVar26 +
-                  (*(float *)(param_1 + 0x44) - *(float *)(param_1 + 0x34)) * fVar24 +
-                  (*(float *)(param_1 + 0x40) - *(float *)(param_1 + 0x30)) * fVar14 <= 0.0) * 0x80
-           + (uint)(0.0 <= fVar15) * 0x40 + (uint)(iVar12 != 0) * 0x10 +
+           (uint)((*(float *)(this + 0x48) - *(float *)(this + 0x38)) * fVar26 +
+                  (*(float *)(this + 0x44) - *(float *)(this + 0x34)) * fVar24 +
+                  (*(float *)(this + 0x40) - *(float *)(this + 0x30)) * fVar14 <= 0.0) * 0x80 +
+           (uint)(0.0 <= fVar15) * 0x40 + (uint)(iVar12 != 0) * 0x10 +
            (int)((0.05 - s_intRoundUpThreshold) +
                 (float)((uint)ABS(fVar15) & uVar13 | ~uVar13 & (uint)ABS(fVar16)) *
                 s_virtualTesselationParameter);
@@ -181,17 +182,18 @@ void hkpCylinderShape::getSupportingVertex(hkVector4f *param_1,hkcdVertex *param
     fVar26 = 0.0 - fVar26;
     fVar15 = 0.0 - fVar15;
   }
-  fVar20 = *(float *)(param_1 + 0x1c);
-  phVar1 = param_1 + (ulong)(1 - ((int)uVar13 >> 7 & 1U)) * 0x10 + 0x30;
+  fVar20 = *(float *)(this + 0x1c);
+  phVar1 = this + (ulong)(1 - ((int)uVar13 >> 7 & 1U)) * 0x10 + 0x30;
   fVar21 = *(float *)(phVar1 + 4);
   fVar22 = *(float *)(phVar1 + 8);
   fVar23 = *(float *)(phVar1 + 0xc);
-  *in_RDX = fVar20 * (fVar14 * *(float *)(param_1 + 0x50) + fVar16 * *(float *)(param_1 + 0x60)) +
-            *(float *)phVar1;
-  in_RDX[1] = fVar20 * (fVar24 * fVar5 + fVar17 * fVar8) + fVar21;
-  in_RDX[2] = fVar20 * (fVar26 * fVar6 + fVar18 * fVar9) + fVar22;
-  in_RDX[3] = fVar20 * (fVar15 * fVar7 + fVar19 * fVar10) + fVar23;
-  in_RDX[3] = (float)(uVar11 | 0x3f000000);
+  *(float *)param_2 =
+       fVar20 * (fVar14 * *(float *)(this + 0x50) + fVar16 * *(float *)(this + 0x60)) +
+       *(float *)phVar1;
+  *(float *)(param_2 + 4) = fVar20 * (fVar24 * fVar5 + fVar17 * fVar8) + fVar21;
+  *(float *)(param_2 + 8) = fVar20 * (fVar26 * fVar6 + fVar18 * fVar9) + fVar22;
+  *(float *)(param_2 + 0xc) = fVar20 * (fVar15 * fVar7 + fVar19 * fVar10) + fVar23;
+  *(uint *)(param_2 + 0xc) = uVar11 | 0x3f000000;
   return;
 }
 

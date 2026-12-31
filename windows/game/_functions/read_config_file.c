@@ -7,7 +7,7 @@ void FUN_00573370(void)
   
   _File = (FILE *)FUN_004dd0c0("rgl_config.txt",&DAT_007c154c);
   if (_File == (FILE *)0x0) {
-    _File = (FILE *)FUN_004dd220("rgl_config.txt",&DAT_007c154c);
+    _File = (FILE *)FUN_004dd220();
     if (_File == (FILE *)0x0) {
       DAT_008619d4 = 0;
       DAT_008619d8 = 0;

@@ -26,14 +26,14 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
   undefined1 auVar1 [16];
   long local_38;
   undefined8 local_30;
-  Edge local_28 [8];
+  undefined1 local_28 [8];
   long local_20;
   undefined4 local_18;
   
   local_38 = *(long *)param_1;
   local_30 = *(undefined8 *)(param_1 + 8);
   if (*(Vertex **)(local_38 + 0x10 + (long)(int)local_30 * 8) != param_2) {
-    locateVertex(local_28,(int)this,(int)&local_38);
+    locateVertex(local_28,this,(Edge *)&local_38,*(int *)(param_2 + 0x10),*(int *)(param_2 + 0x14));
     local_30 = CONCAT44(local_30._4_4_,local_18);
     local_38 = local_20;
   }

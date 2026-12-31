@@ -2,7 +2,7 @@
 
 /* hkStackTracer::getStackTrace(unsigned long*, int, int) */
 
-void __thiscall
+int __thiscall
 hkStackTracer::getStackTrace(hkStackTracer *this,ulong *param_1,int param_2,int param_3)
 
 {
@@ -22,6 +22,6 @@ hkStackTracer::getStackTrace(hkStackTracer *this,ulong *param_1,int param_2,int 
       param_1 = param_1 + 1;
     } while (param_1 != puVar1);
   }
-  return;
+  return iVar3;
 }
 

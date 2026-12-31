@@ -1,6 +1,6 @@
 // FUN_0063f851  Windows 0x63f851
 
-void FUN_0063f851(uint param_1,uint param_2,int *param_3)
+float FUN_0063f851(uint param_1,uint param_2,int *param_3)
 
 {
   ushort uVar1;
@@ -8,14 +8,18 @@ void FUN_0063f851(uint param_1,uint param_2,int *param_3)
   int iVar3;
   int extraout_EDX;
   uint extraout_EDX_00;
+  float10 fVar4;
   
-  if ((double)CONCAT17(param_2._3_1_,CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))) ==
-      0.0) {
+  fVar4 = (float10)0;
+  if (fVar4 == (float10)(double)CONCAT17(param_2._3_1_,
+                                         CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))))
+  {
     iVar3 = 0;
   }
   else if (((param_2 & 0x7ff00000) == 0) && (((param_2 & 0xfffff) != 0 || (param_1 != 0)))) {
-    if (0.0 <= (double)CONCAT17(param_2._3_1_,
-                                CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1)))) {
+    if (fVar4 <= (float10)(double)CONCAT17(param_2._3_1_,
+                                           CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))
+                                          )) {
       bVar2 = false;
     }
     else {
@@ -37,14 +41,18 @@ void FUN_0063f851(uint param_1,uint param_2,int *param_3)
       param_2._3_1_ = param_2._3_1_ | 0x80;
     }
     param_2._2_1_ = (byte)uVar1;
-    __set_exp(CONCAT17(param_2._3_1_,CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))),0);
+    fVar4 = (float10)__set_exp(CONCAT17(param_2._3_1_,
+                                        CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))),0
+                              );
     iVar3 = extraout_EDX;
   }
   else {
-    __set_exp(CONCAT17(param_2._3_1_,CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))),0);
+    fVar4 = (float10)__set_exp(CONCAT17(param_2._3_1_,
+                                        CONCAT16(param_2._2_1_,CONCAT24((ushort)param_2,param_1))),0
+                              );
     iVar3 = (extraout_EDX_00 >> 4 & 0x7ff) - 0x3fe;
   }
   *param_3 = iVar3;
-  return;
+  return (float)fVar4;
 }
 

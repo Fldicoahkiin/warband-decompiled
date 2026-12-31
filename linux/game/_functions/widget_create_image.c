@@ -26,9 +26,9 @@ widget_create_image(rglContainer_widget *param_1,rglString *param_2,rglString *p
   if ((((*param_4 == -1.0) && (*param_5 == -1.0)) && (*param_6 == 0.0)) && (*param_7 == 0.0)) {
     rglString::rglString(local_218,"_");
                     /* try { // try from 00ee304f to 00ee3053 has its CatchHandler @ 00ee312e */
-    rglString::operator+(local_178,(rglString *)(param_1 + 0x318));
+    rglString::operator+(local_178,(rglString *)(param_1 + 0x318),local_218);
                     /* try { // try from 00ee3069 to 00ee306d has its CatchHandler @ 00ee3129 */
-    rglString::operator+((rglString *)&local_d8,local_178);
+    rglString::operator+(&local_d8,local_178,param_2);
                     /* try { // try from 00ee3079 to 00ee307d has its CatchHandler @ 00ee30e3 */
     FUN_00ebb570(this,&local_d8);
     rglString::~rglString((rglString *)&local_d8);

@@ -16,19 +16,18 @@ void hkpSimpleCollisionResponse::solveSingleContact2
   undefined8 uVar1;
   float fVar2;
   float fVar3;
-  float fVar4;
-  uint uVar5;
-  undefined4 uVar6;
-  undefined1 auVar7 [12];
+  uint uVar4;
+  float fVar5;
+  undefined1 auVar6 [12];
+  float fVar7;
   float fVar8;
   float fVar9;
   float fVar10;
-  float fVar11;
+  float fVar12;
   float fVar13;
-  float fVar14;
-  undefined1 auVar12 [16];
-  undefined1 auVar15 [16];
-  float fVar16;
+  undefined1 auVar11 [16];
+  undefined1 auVar14 [16];
+  float fVar15;
   undefined1 local_2f8 [8];
   float fStack_2f0;
   float fStack_2ec;
@@ -92,13 +91,13 @@ void hkpSimpleCollisionResponse::solveSingleContact2
   local_2e8._0_4_ = (float)uVar1;
   local_2e8._4_4_ = (float)((ulong)uVar1 >> 0x20);
   _local_2d8 = *(undefined1 (*) [16])(param_6 + 0x60);
-  fVar2 = *(float *)(param_6 + 0x20);
-  fVar3 = *(float *)(param_6 + 0x24);
-  fVar4 = *(float *)(param_6 + 0x28);
-  local_2b8 = fVar2 * (float)local_2f8._0_4_ + (float)local_2f8._4_4_ * fVar3 + fStack_2f0 * fVar4;
-  fStack_2b4 = fVar2 * (float)local_2e8 + local_2e8._4_4_ * fVar3 + (float)uStack_2e0 * fVar4;
-  fStack_2b0 = fVar2 * (float)local_2d8._0_4_ + (float)local_2d8._4_4_ * fVar3 + fStack_2d0 * fVar4;
-  fStack_2ac = fVar2 * (float)local_2d8._4_4_ + fStack_2cc * fVar3 + fStack_2cc * fVar4;
+  fVar5 = *(float *)(param_6 + 0x20);
+  fVar2 = *(float *)(param_6 + 0x24);
+  fVar3 = *(float *)(param_6 + 0x28);
+  local_2b8 = fVar5 * (float)local_2f8._0_4_ + (float)local_2f8._4_4_ * fVar2 + fStack_2f0 * fVar3;
+  fStack_2b4 = fVar5 * (float)local_2e8 + local_2e8._4_4_ * fVar2 + (float)uStack_2e0 * fVar3;
+  fStack_2b0 = fVar5 * (float)local_2d8._0_4_ + (float)local_2d8._4_4_ * fVar2 + fStack_2d0 * fVar3;
+  fStack_2ac = fVar5 * (float)local_2d8._4_4_ + fStack_2cc * fVar2 + fStack_2cc * fVar3;
   local_2e8 = uVar1;
   hkMatrix3f::transpose((hkMatrix3f *)local_2f8);
   fStack_1bc = *(float *)(param_6 + 0x30);
@@ -132,13 +131,13 @@ void hkpSimpleCollisionResponse::solveSingleContact2
   local_2e8._0_4_ = (float)uVar1;
   local_2e8._4_4_ = (float)((ulong)uVar1 >> 0x20);
   _local_2d8 = *(undefined1 (*) [16])(param_7 + 0x60);
-  fVar2 = *(float *)(param_7 + 0x20);
-  fVar3 = *(float *)(param_7 + 0x24);
-  fVar4 = *(float *)(param_7 + 0x28);
-  local_298 = fVar2 * (float)local_2f8._0_4_ + (float)local_2f8._4_4_ * fVar3 + fStack_2f0 * fVar4;
-  fStack_294 = fVar2 * (float)local_2e8 + local_2e8._4_4_ * fVar3 + (float)uStack_2e0 * fVar4;
-  fStack_290 = fVar2 * (float)local_2d8._0_4_ + (float)local_2d8._4_4_ * fVar3 + fStack_2d0 * fVar4;
-  fStack_28c = fVar2 * (float)local_2d8._4_4_ + fStack_2cc * fVar3 + fStack_2cc * fVar4;
+  fVar5 = *(float *)(param_7 + 0x20);
+  fVar2 = *(float *)(param_7 + 0x24);
+  fVar3 = *(float *)(param_7 + 0x28);
+  local_298 = fVar5 * (float)local_2f8._0_4_ + (float)local_2f8._4_4_ * fVar2 + fStack_2f0 * fVar3;
+  fStack_294 = fVar5 * (float)local_2e8 + local_2e8._4_4_ * fVar2 + (float)uStack_2e0 * fVar3;
+  fStack_290 = fVar5 * (float)local_2d8._0_4_ + (float)local_2d8._4_4_ * fVar2 + fStack_2d0 * fVar3;
+  fStack_28c = fVar5 * (float)local_2d8._4_4_ + fStack_2cc * fVar2 + fStack_2cc * fVar3;
   local_2e8 = uVar1;
   hkMatrix3f::transpose((hkMatrix3f *)local_2f8);
   fStack_1bc = *(float *)(param_7 + 0x30);
@@ -158,59 +157,59 @@ void hkpSimpleCollisionResponse::solveSingleContact2
   fStack_19c = fStack_19c * fStack_2cc;
   hkMatrix3f::setMul(local_218,(hkMatrix3f *)&local_1c8,(hkMatrix3f *)(param_7 + 0x40));
   _local_2f8 = *(undefined1 (*) [16])(param_2 + 0x10);
-  fVar2 = local_2f8._0_4_;
-  fVar3 = local_2f8._4_4_;
-  fVar4 = local_2f8._8_4_;
+  fVar5 = local_2f8._0_4_;
+  fVar2 = local_2f8._4_4_;
+  fVar3 = local_2f8._8_4_;
   local_1d8 = param_5 + 0x170;
+  fVar7 = fVar5 * fVar5;
   fVar8 = fVar2 * fVar2;
-  fVar9 = fVar3 * fVar3;
-  fVar11 = fVar2 * fVar2 + fVar4 * fVar4;
-  fVar14 = fVar4 * fVar4 + fVar2 * fVar2;
-  auVar15._0_4_ = fVar11 + 0.0;
-  auVar15._4_4_ = fVar11 + 0.0;
-  auVar15._8_4_ = fVar14 + 0.0;
-  auVar15._12_4_ = fVar14 + 0.0;
-  uVar5 = -(uint)(fVar9 + fVar8 < auVar15._0_4_);
-  fVar11 = (float)((uint)fVar2 & -(uint)(fVar9 + fVar8 < auVar15._8_4_));
-  fVar13 = (float)(~-(uint)(fVar9 + fVar8 < auVar15._4_4_) & (uint)fVar2);
-  fVar8 = (float)((uint)-fVar4 & uVar5 | ~uVar5 & (uint)-fVar3);
-  fVar9 = fVar8 * fVar8;
-  fVar14 = fVar13 * fVar13;
-  fVar10 = fVar11 * fVar11;
-  auVar12._0_4_ = fVar10 + fVar14 + fVar9;
-  auVar12._4_4_ = fVar10 + fVar14 + fVar9;
-  auVar12._8_4_ = fVar10 + fVar14 + fVar9;
-  auVar12._12_4_ = fVar10 + fVar14 + fVar9;
-  auVar15 = rsqrtps(auVar15,auVar12);
-  fVar9 = auVar15._0_4_;
-  fVar14 = auVar15._4_4_;
-  fVar10 = auVar15._8_4_;
-  fVar16 = auVar15._12_4_;
-  fVar8 = (float)(~-(uint)(auVar12._0_4_ <= 0.0) &
-                 (uint)(fVar9 * (float)0x3f000000 *
-                       ((float)0x40400000 - auVar12._0_4_ * fVar9 * fVar9))) * fVar8;
-  fVar13 = (float)(~-(uint)(auVar12._4_4_ <= 0.0) &
-                  (uint)(fVar14 * (float)0x3f000000 *
-                        ((float)0x40400000 - auVar12._4_4_ * fVar14 * fVar14))) * fVar13;
-  fVar11 = (float)(~-(uint)(auVar12._8_4_ <= 0.0) &
-                  (uint)(fVar10 * (float)0x3f000000 *
-                        ((float)0x40400000 - auVar12._8_4_ * fVar10 * fVar10))) * fVar11;
-  fVar9 = (float)(~-(uint)(auVar12._12_4_ <= 0.0) &
-                 (uint)(fVar16 * (float)0x3f000000 *
-                       ((float)0x40400000 - auVar12._12_4_ * fVar16 * fVar16))) * 0.0;
-  local_2e8 = CONCAT44(fVar13,fVar8);
-  uStack_2e0 = CONCAT44(fVar9,fVar11);
-  auVar7._0_4_ = fVar13 * fVar2 - fVar3 * fVar8;
-  auVar7._4_4_ = fVar11 * fVar3 - fVar4 * fVar13;
-  auVar7._8_4_ = fVar8 * fVar4 - fVar2 * fVar11;
-  fStack_2cc = fVar9 * local_2f8._12_4_ - local_2f8._12_4_ * fVar9;
-  local_2d8 = auVar7._4_8_;
-  fStack_2d0 = auVar7._0_4_;
+  fVar10 = fVar5 * fVar5 + fVar3 * fVar3;
+  fVar13 = fVar3 * fVar3 + fVar5 * fVar5;
+  auVar14._0_4_ = fVar10 + 0.0;
+  auVar14._4_4_ = fVar10 + 0.0;
+  auVar14._8_4_ = fVar13 + 0.0;
+  auVar14._12_4_ = fVar13 + 0.0;
+  uVar4 = -(uint)(fVar8 + fVar7 < auVar14._0_4_);
+  fVar10 = (float)((uint)fVar5 & -(uint)(fVar8 + fVar7 < auVar14._8_4_));
+  fVar12 = (float)(~-(uint)(fVar8 + fVar7 < auVar14._4_4_) & (uint)fVar5);
+  fVar7 = (float)((uint)-fVar3 & uVar4 | ~uVar4 & (uint)-fVar2);
+  fVar8 = fVar7 * fVar7;
+  fVar13 = fVar12 * fVar12;
+  fVar9 = fVar10 * fVar10;
+  auVar11._0_4_ = fVar9 + fVar13 + fVar8;
+  auVar11._4_4_ = fVar9 + fVar13 + fVar8;
+  auVar11._8_4_ = fVar9 + fVar13 + fVar8;
+  auVar11._12_4_ = fVar9 + fVar13 + fVar8;
+  auVar14 = rsqrtps(auVar14,auVar11);
+  fVar8 = auVar14._0_4_;
+  fVar13 = auVar14._4_4_;
+  fVar9 = auVar14._8_4_;
+  fVar15 = auVar14._12_4_;
+  fVar7 = (float)(~-(uint)(auVar11._0_4_ <= 0.0) &
+                 (uint)(fVar8 * (float)0x3f000000 *
+                       ((float)0x40400000 - auVar11._0_4_ * fVar8 * fVar8))) * fVar7;
+  fVar12 = (float)(~-(uint)(auVar11._4_4_ <= 0.0) &
+                  (uint)(fVar13 * (float)0x3f000000 *
+                        ((float)0x40400000 - auVar11._4_4_ * fVar13 * fVar13))) * fVar12;
+  fVar10 = (float)(~-(uint)(auVar11._8_4_ <= 0.0) &
+                  (uint)(fVar9 * (float)0x3f000000 *
+                        ((float)0x40400000 - auVar11._8_4_ * fVar9 * fVar9))) * fVar10;
+  fVar8 = (float)(~-(uint)(auVar11._12_4_ <= 0.0) &
+                 (uint)(fVar15 * (float)0x3f000000 *
+                       ((float)0x40400000 - auVar11._12_4_ * fVar15 * fVar15))) * 0.0;
+  local_2e8 = CONCAT44(fVar12,fVar7);
+  uStack_2e0 = CONCAT44(fVar8,fVar10);
+  auVar6._0_4_ = fVar12 * fVar5 - fVar2 * fVar7;
+  auVar6._4_4_ = fVar10 * fVar2 - fVar3 * fVar12;
+  auVar6._8_4_ = fVar7 * fVar3 - fVar5 * fVar10;
+  fStack_2cc = fVar8 * local_2f8._12_4_ - local_2f8._12_4_ * fVar8;
+  local_2d8 = auVar6._4_8_;
+  fStack_2d0 = auVar6._0_4_;
   (**(code **)(*(long *)param_1 + 0xd8))
             (param_1,param_2,&local_288,&local_2c8,&local_228,&local_2a8);
   hkSimpleConstraintUtil_InitInfo(&local_288,&local_228,local_2f8,&local_1c8);
-  uVar6 = hkSimpleConstraintUtil_Collide(&local_1c8,param_3,&local_2c8,&local_2a8);
-  *(undefined4 *)param_8 = uVar6;
+  fVar5 = hkSimpleConstraintUtil_Collide((long)&local_1c8,(float *)param_3,&local_2c8,&local_2a8);
+  *(float *)param_8 = fVar5;
   (**(code **)(*(long *)param_1 + 0xe0))
             (param_1,param_2,&local_288,&local_2c8,&local_228,&local_2a8);
   *(undefined8 *)(param_6 + 0x10) = local_2c8;

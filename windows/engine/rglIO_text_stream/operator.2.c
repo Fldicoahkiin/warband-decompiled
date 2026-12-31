@@ -2,25 +2,25 @@
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-undefined4 __thiscall FUN_004399b0(undefined4 param_1,undefined1 *param_2)
+undefined4 __thiscall
+FUN_004399b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 *param_4)
 
 {
   char cVar1;
-  undefined1 uVar2;
-  undefined4 uVar3;
-  undefined1 local_2004 [4];
-  undefined1 local_2000 [8188];
+  undefined4 uVar2;
+  undefined1 auStack_1ffc [4];
+  char acStack_1ff8 [8180];
   undefined4 uStack_4;
   
   uStack_4 = 0x4399ba;
   cVar1 = FUN_004532b0();
   if (cVar1 == '\0') {
-    uVar3 = FUN_00452f30();
-    FUN_00455da0("Unexpected End of File while reading file: %s",uVar3);
+    cVar1 = FUN_00452f30();
+    FUN_00455da0("Unexpected End of File while reading file: %s",cVar1);
   }
-  FUN_004539c0(local_2000,local_2004);
-  uVar2 = FUN_00626c10(local_2000);
-  *param_2 = uVar2;
+  FUN_004539c0(acStack_1ff8,auStack_1ffc);
+  uVar2 = FUN_00626c10(acStack_1ff8);
+  *param_4 = (char)uVar2;
   return param_1;
 }
 

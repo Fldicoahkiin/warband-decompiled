@@ -2,12 +2,11 @@
 
 /* int hkInt128Vector4::getIndexOfMaxComponent<3>() const */
 
-int hkInt128Vector4::getIndexOfMaxComponent<3>(void)
+int __thiscall hkInt128Vector4::getIndexOfMaxComponent<3>(hkInt128Vector4 *this)
 
 {
   undefined4 in_ECX;
   undefined4 uVar1;
-  undefined8 *in_RDI;
   undefined1 auVar2 [16];
   undefined8 local_c8;
   undefined8 uStack_c0;
@@ -27,12 +26,12 @@ int hkInt128Vector4::getIndexOfMaxComponent<3>(void)
   int iStack_1c;
   int iStack_c;
   
-  local_c8 = *in_RDI;
-  uStack_c0 = in_RDI[1];
-  local_a8 = in_RDI[2];
-  uStack_a0 = in_RDI[3];
-  local_78 = in_RDI[4];
-  uStack_70 = in_RDI[5];
+  local_c8 = *(undefined8 *)this;
+  uStack_c0 = *(undefined8 *)(this + 8);
+  local_a8 = *(undefined8 *)(this + 0x10);
+  uStack_a0 = *(undefined8 *)(this + 0x18);
+  local_78 = *(undefined8 *)(this + 0x20);
+  uStack_70 = *(undefined8 *)(this + 0x28);
   local_b8 = local_c8;
   uStack_b0 = uStack_c0;
   local_88 = local_a8;

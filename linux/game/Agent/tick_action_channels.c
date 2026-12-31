@@ -22,31 +22,32 @@ void __thiscall Agent::tick_action_channels(Agent *this,float param_1)
   long lVar15;
   Agent *pAVar16;
   ulong uVar17;
-  uint uVar18;
-  int *piVar19;
-  uint uVar20;
-  uint *puVar21;
-  ulong *puVar22;
+  long lVar18;
+  uint uVar19;
+  int *piVar20;
+  uint uVar21;
+  uint *puVar22;
+  ulong *puVar23;
   undefined1 *this_00;
   char unaff_R14B;
-  long lVar23;
-  ulong uVar24;
-  undefined1 *puVar25;
+  long lVar24;
+  ulong uVar25;
+  undefined1 *puVar26;
   long in_FS_OFFSET;
-  float fVar26;
   float fVar27;
-  double dVar28;
-  float fVar29;
+  float fVar28;
+  double dVar29;
   float fVar30;
   float fVar31;
   float fVar32;
   float fVar33;
   float fVar34;
-  undefined1 auVar35 [12];
+  float fVar35;
   undefined1 auVar36 [12];
   undefined1 auVar37 [12];
-  float fVar38;
+  undefined1 auVar38 [12];
   float fVar39;
+  float fVar40;
   float local_1b0;
   int local_18c;
   float local_180;
@@ -99,68 +100,69 @@ LAB_010a88b8:
       lVar14 = item_kinds;
       if ((-1 < iVar8) && (*(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870) != 0)) {
         iVar8 = get_weapon_item(this,0);
+        lVar15 = item_kinds;
         uVar17 = *(ulong *)(lVar14 + 0xcb0 + (long)iVar8 * 0xd28);
         if ((uVar17 & 0xf00) == 0) {
-          uVar20 = (uint)uVar17 & 0xff;
-          if (((uVar20 < 0x12) && ((0x3061cUL >> (uVar17 & 0x3f) & 1) != 0)) && (1 < uVar20 - 7))
+          uVar21 = (uint)uVar17 & 0xff;
+          if (((uVar21 < 0x12) && ((0x3061cUL >> (uVar17 & 0x3f) & 1) != 0)) && (1 < uVar21 - 7))
           goto LAB_010a96f6;
         }
         else if (((uint)uVar17 & 0xf00) == 0x200) {
 LAB_010a96f6:
           lVar14 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
           if (lVar14 != 0) {
-            lVar15 = *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 8);
-            plVar4 = *(long **)(lVar15 + 0x21f8);
-            lVar15 = *(long *)(lVar15 + 0x2200) - (long)plVar4 >> 3;
-            if (lVar15 != 0) {
+            lVar24 = *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 8);
+            plVar4 = *(long **)(lVar24 + 0x21f8);
+            lVar24 = *(long *)(lVar24 + 0x2200) - (long)plVar4 >> 3;
+            if (lVar24 != 0) {
               if (lVar14 != *plVar4) {
-                lVar23 = 1;
+                lVar18 = 1;
                 do {
-                  if (lVar23 == lVar15) goto LAB_010a9764;
-                  plVar1 = plVar4 + lVar23;
-                  lVar23 = lVar23 + 1;
+                  if (lVar18 == lVar24) goto LAB_010a9764;
+                  plVar1 = plVar4 + lVar18;
+                  lVar18 = lVar18 + 1;
                 } while (lVar14 != *plVar1);
               }
-              get_weapon_item(this,0);
-              Item_kind::get_weapon_frame();
+              iVar8 = get_weapon_item(this,0);
+              Item_kind::get_weapon_frame(&local_d8,(Item_kind *)((long)iVar8 * 0xd28 + lVar15));
               prVar6 = *(rglMeta_mesh **)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
-              piVar19 = *(int **)(*(long *)(this + 0xa38) + 0x338);
+              piVar20 = *(int **)(*(long *)(this + 0xa38) + 0x338);
               local_140 = prVar6;
               if (prVar6 == (rglMeta_mesh *)0x0) {
 LAB_010aa6f5:
-                lVar14 = *(long *)(piVar19 + 2);
+                lVar14 = *(long *)(piVar20 + 2);
               }
               else {
                 lVar14 = std::
                          __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
-                                   (*(undefined8 *)(piVar19 + 0x16),*(undefined8 *)(piVar19 + 0x18),
+                                   (*(undefined8 *)(piVar20 + 0x16),*(undefined8 *)(piVar20 + 0x18),
                                     &local_140);
-                if (lVar14 != *(long *)(piVar19 + 0x18)) {
+                if (lVar14 != *(long *)(piVar20 + 0x18)) {
                   std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
-                            ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar19 + 0x16)
+                            ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar20 + 0x16)
                             );
                   goto LAB_010aa6f5;
                 }
-                lVar14 = *(long *)(piVar19 + 2);
-                if (0 < *piVar19) {
+                lVar14 = *(long *)(piVar20 + 2);
+                if (0 < *piVar20) {
                   lVar15 = 0;
                   iVar8 = 0;
                   do {
-                    lVar23 = std::
+                    lVar24 = std::
                              __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
                                        (*(undefined8 *)(lVar14 + lVar15 + 0x208),
                                         *(undefined8 *)(lVar14 + lVar15 + 0x210),&local_140);
-                    lVar14 = *(long *)(piVar19 + 2);
-                    if (lVar23 != *(long *)(lVar14 + lVar15 + 0x210)) {
+                    lVar14 = *(long *)(piVar20 + 2);
+                    if (lVar24 != *(long *)(lVar14 + lVar15 + 0x210)) {
                       std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
                                 ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)
                                  (lVar14 + lVar15 + 0x208));
-                      lVar14 = *(long *)(piVar19 + 2);
+                      lVar14 = *(long *)(piVar20 + 2);
                       break;
                     }
                     iVar8 = iVar8 + 1;
                     lVar15 = lVar15 + 0x248;
-                  } while (iVar8 < *piVar19);
+                  } while (iVar8 < *piVar20);
                 }
               }
               *(ulong *)(prVar6 + 200) = CONCAT44(fStack_d4,local_d8);
@@ -197,9 +199,9 @@ LAB_010a9764:
     }
     this[0x860] = (Agent)0x0;
     lVar15 = lVar14 * 0xe0 + *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
-    fVar29 = *(float *)(lVar15 + 0x20);
-    fVar31 = fVar29 - *(float *)(lVar15 + 0x24);
-    if ((int)(fVar31 + 0.99) < (int)(fVar29 + 0.99)) {
+    fVar30 = *(float *)(lVar15 + 0x20);
+    fVar32 = fVar30 - *(float *)(lVar15 + 0x24);
+    if ((int)(fVar32 + 0.99) < (int)(fVar30 + 0.99)) {
       if (-1 < *(int *)(this + 0xa00)) {
         lVar14 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
         if (lVar14 != 0) {
@@ -208,17 +210,17 @@ LAB_010a9764:
           lVar15 = *(long *)(lVar15 + 0x2d68) - (long)plVar4 >> 3;
           if (lVar15 != 0) {
             if (lVar14 != *plVar4) {
-              lVar23 = 1;
+              lVar24 = 1;
               do {
-                if (lVar23 == lVar15) goto joined_r0x010a9e6e;
-                plVar1 = plVar4 + lVar23;
-                lVar23 = lVar23 + 1;
+                if (lVar24 == lVar15) goto joined_r0x010a9e6e;
+                plVar1 = plVar4 + lVar24;
+                lVar24 = lVar24 + 1;
               } while (*plVar1 != lVar14);
             }
             local_118 = *(undefined8 *)(lVar14 + 200);
             iVar8 = 0;
             this_00 = game_variables_ini;
-            puVar25 = game_variables_ini;
+            puVar26 = game_variables_ini;
             local_110 = *(ulong *)(lVar14 + 0xd0);
             local_108 = *(undefined8 *)(lVar14 + 0xd8);
             local_100 = *(ulong *)(lVar14 + 0xe0);
@@ -230,42 +232,42 @@ LAB_010a9764:
             if (0 < (int)game_variables_ini._1245184_4_) {
               do {
                     /* try { // try from 010a9f33 to 010a9f5a has its CatchHandler @ 010aafed */
-                cVar7 = rglString::same_as((rglString *)puVar25,(rglString *)&local_d8);
+                cVar7 = rglString::same_as((rglString *)puVar26,(rglString *)&local_d8);
                 if (cVar7 != '\0') {
                   pcVar12 = (char *)rglString::char_p((rglString *)
                                                       (game_variables_ini +
                                                       (long)iVar8 * 0x130 + 0x98));
-                  dVar28 = strtod(pcVar12,(char **)0x0);
-                  fVar29 = (float)dVar28;
+                  dVar29 = strtod(pcVar12,(char **)0x0);
+                  fVar30 = (float)dVar29;
                   goto LAB_010a9f73;
                 }
                 iVar8 = iVar8 + 1;
-                puVar25 = puVar25 + 0x130;
+                puVar26 = puVar26 + 0x130;
               } while (iVar8 < (int)game_variables_ini._1245184_4_);
             }
-            fVar29 = 0.0;
+            fVar30 = 0.0;
 LAB_010a9f73:
             iVar8 = 0;
-            puVar25 = game_variables_ini;
+            puVar26 = game_variables_ini;
             rglString::~rglString((rglString *)&local_d8);
             rglString::rglString((rglString *)&local_d8,"musket_left_hand_y_dif");
             if (0 < (int)game_variables_ini._1245184_4_) {
               do {
                     /* try { // try from 010a9fbb to 010a9fe2 has its CatchHandler @ 010aafeb */
-                cVar7 = rglString::same_as((rglString *)puVar25,(rglString *)&local_d8);
+                cVar7 = rglString::same_as((rglString *)puVar26,(rglString *)&local_d8);
                 if (cVar7 != '\0') {
                   pcVar12 = (char *)rglString::char_p((rglString *)
                                                       (game_variables_ini +
                                                       (long)iVar8 * 0x130 + 0x98));
-                  dVar28 = strtod(pcVar12,(char **)0x0);
-                  fVar31 = (float)dVar28;
+                  dVar29 = strtod(pcVar12,(char **)0x0);
+                  fVar32 = (float)dVar29;
                   goto LAB_010a9ffb;
                 }
                 iVar8 = iVar8 + 1;
-                puVar25 = puVar25 + 0x130;
+                puVar26 = puVar26 + 0x130;
               } while (iVar8 < (int)game_variables_ini._1245184_4_);
             }
-            fVar31 = 0.0;
+            fVar32 = 0.0;
 LAB_010a9ffb:
             iVar8 = 0;
             rglString::~rglString((rglString *)&local_d8);
@@ -278,65 +280,65 @@ LAB_010a9ffb:
                   pcVar12 = (char *)rglString::char_p((rglString *)
                                                       (game_variables_ini +
                                                       (long)iVar8 * 0x130 + 0x98));
-                  dVar28 = strtod(pcVar12,(char **)0x0);
-                  fVar34 = (float)dVar28;
+                  dVar29 = strtod(pcVar12,(char **)0x0);
+                  fVar35 = (float)dVar29;
                   goto LAB_010aa07b;
                 }
                 iVar8 = iVar8 + 1;
                 this_00 = this_00 + 0x130;
               } while (iVar8 < (int)game_variables_ini._1245184_4_);
             }
-            fVar34 = 0.0;
+            fVar35 = 0.0;
 LAB_010aa07b:
             rglString::~rglString((rglString *)&local_d8);
             prVar6 = *(rglMeta_mesh **)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
-            piVar19 = *(int **)(*(long *)(this + 0xa38) + 0x338);
+            piVar20 = *(int **)(*(long *)(this + 0xa38) + 0x338);
             local_160 = prVar6;
             if (prVar6 == (rglMeta_mesh *)0x0) {
 LAB_010aa0de:
-              lVar14 = *(long *)(piVar19 + 2);
+              lVar14 = *(long *)(piVar20 + 2);
             }
             else {
               lVar14 = std::
                        __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
-                                 (*(undefined8 *)(piVar19 + 0x16),*(undefined8 *)(piVar19 + 0x18),
+                                 (*(undefined8 *)(piVar20 + 0x16),*(undefined8 *)(piVar20 + 0x18),
                                   &local_160);
-              if (lVar14 != *(long *)(piVar19 + 0x18)) {
+              if (lVar14 != *(long *)(piVar20 + 0x18)) {
                 std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
-                          ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar19 + 0x16));
+                          ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar20 + 0x16));
                 goto LAB_010aa0de;
               }
-              lVar14 = *(long *)(piVar19 + 2);
-              if (0 < *piVar19) {
+              lVar14 = *(long *)(piVar20 + 2);
+              if (0 < *piVar20) {
                 lVar15 = 0;
                 local_18c = 0;
                 do {
-                  lVar23 = std::
+                  lVar24 = std::
                            __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
                                      (*(undefined8 *)(lVar14 + lVar15 + 0x208),
                                       *(undefined8 *)(lVar14 + lVar15 + 0x210),&local_160);
-                  lVar14 = *(long *)(piVar19 + 2);
-                  if (lVar23 != *(long *)(lVar14 + lVar15 + 0x210)) {
+                  lVar14 = *(long *)(piVar20 + 2);
+                  if (lVar24 != *(long *)(lVar14 + lVar15 + 0x210)) {
                     std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
                               ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)
                                (lVar14 + lVar15 + 0x208));
-                    lVar14 = *(long *)(piVar19 + 2);
+                    lVar14 = *(long *)(piVar20 + 2);
                     break;
                   }
                   local_18c = local_18c + 1;
                   lVar15 = lVar15 + 0x248;
-                } while (local_18c < *piVar19);
+                } while (local_18c < *piVar20);
               }
             }
-            local_e8 = CONCAT44(fVar31,fVar29);
-            local_e0 = CONCAT44(local_e0._4_4_,fVar34);
+            local_e8 = CONCAT44(fVar32,fVar30);
+            local_e0 = CONCAT44(local_e0._4_4_,fVar35);
             *(undefined8 *)(prVar6 + 200) = local_118;
             *(ulong *)(prVar6 + 0xd0) = local_110;
             *(undefined8 *)(prVar6 + 0xd8) = local_108;
             *(ulong *)(prVar6 + 0xe0) = local_100;
             *(undefined8 *)(prVar6 + 0xe8) = local_f8;
             *(undefined8 *)(prVar6 + 0xf0) = local_f0;
-            *(ulong *)(prVar6 + 0xf8) = CONCAT44(fVar31,fVar29);
+            *(ulong *)(prVar6 + 0xf8) = CONCAT44(fVar32,fVar30);
             *(undefined8 *)(prVar6 + 0x100) = local_e0;
             plVar4 = *(long **)(lVar14 + 0x2200);
             local_168 = prVar6;
@@ -361,62 +363,63 @@ joined_r0x010aaaa5:
       }
     }
     else if ((iVar8 != *(int *)(this + lVar14 * 0x30 + 0x7fc)) ||
-            ((int)(fVar31 + 0.01) < (int)(fVar29 + 0.01))) {
+            ((int)(fVar32 + 0.01) < (int)(fVar30 + 0.01))) {
       iVar8 = get_weapon_item(this,0);
+      lVar14 = item_kinds;
       if (-1 < iVar8) {
-        lVar14 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
-        if (lVar14 != 0) {
-          lVar15 = *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 8);
-          plVar4 = *(long **)(lVar15 + 0x21f8);
-          lVar15 = *(long *)(lVar15 + 0x2200) - (long)plVar4 >> 3;
-          if (lVar15 != 0) {
-            if (lVar14 != *plVar4) {
-              lVar23 = 1;
+        lVar15 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
+        if (lVar15 != 0) {
+          lVar24 = *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 8);
+          plVar4 = *(long **)(lVar24 + 0x21f8);
+          lVar24 = *(long *)(lVar24 + 0x2200) - (long)plVar4 >> 3;
+          if (lVar24 != 0) {
+            if (lVar15 != *plVar4) {
+              lVar18 = 1;
               do {
-                if (lVar15 == lVar23) goto joined_r0x010a9e6e;
-                plVar1 = plVar4 + lVar23;
-                lVar23 = lVar23 + 1;
-              } while (lVar14 != *plVar1);
+                if (lVar24 == lVar18) goto joined_r0x010a9e6e;
+                plVar1 = plVar4 + lVar18;
+                lVar18 = lVar18 + 1;
+              } while (lVar15 != *plVar1);
             }
-            get_weapon_item(this,0);
-            Item_kind::get_weapon_frame();
+            iVar8 = get_weapon_item(this,0);
+            Item_kind::get_weapon_frame(&local_d8,(Item_kind *)((long)iVar8 * 0xd28 + lVar14));
             prVar6 = *(rglMeta_mesh **)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870);
-            piVar19 = *(int **)(*(long *)(this + 0xa38) + 0x338);
+            piVar20 = *(int **)(*(long *)(this + 0xa38) + 0x338);
             local_150 = prVar6;
             if (prVar6 == (rglMeta_mesh *)0x0) {
 LAB_010aa9e8:
-              lVar14 = *(long *)(piVar19 + 2);
+              lVar14 = *(long *)(piVar20 + 2);
             }
             else {
               lVar14 = std::
                        __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
-                                 (*(undefined8 *)(piVar19 + 0x16),*(undefined8 *)(piVar19 + 0x18),
+                                 (*(undefined8 *)(piVar20 + 0x16),*(undefined8 *)(piVar20 + 0x18),
                                   &local_150);
-              if (lVar14 != *(long *)(piVar19 + 0x18)) {
+              if (lVar14 != *(long *)(piVar20 + 0x18)) {
                 std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
-                          ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar19 + 0x16));
+                          ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)(piVar20 + 0x16));
                 goto LAB_010aa9e8;
               }
-              lVar14 = *(long *)(piVar19 + 2);
-              if (0 < *piVar19) {
+              lVar14 = *(long *)(piVar20 + 2);
+              if (0 < *piVar20) {
                 lVar15 = 0;
                 iVar8 = 0;
                 do {
-                  lVar23 = std::
+                  lVar24 = std::
                            __remove_if<__gnu_cxx::__normal_iterator<rglMeta_mesh**,std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>>,__gnu_cxx::__ops::_Iter_equals_val<rglMeta_mesh*const>>
                                      (*(undefined8 *)(lVar14 + lVar15 + 0x208),
                                       *(undefined8 *)(lVar14 + lVar15 + 0x210),&local_150);
-                  lVar14 = *(long *)(piVar19 + 2);
-                  if (lVar23 != *(long *)(lVar14 + lVar15 + 0x210)) {
+                  lVar14 = *(long *)(piVar20 + 2);
+                  if (lVar24 != *(long *)(lVar14 + lVar15 + 0x210)) {
                     std::vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>>::_M_erase
                               ((vector<rglMeta_mesh*,std::allocator<rglMeta_mesh*>> *)
                                (lVar14 + lVar15 + 0x208));
-                    lVar14 = *(long *)(piVar19 + 2);
+                    lVar14 = *(long *)(piVar20 + 2);
                     break;
                   }
                   iVar8 = iVar8 + 1;
                   lVar15 = lVar15 + 0x248;
-                } while (iVar8 < *piVar19);
+                } while (iVar8 < *piVar20);
               }
             }
             *(ulong *)(prVar6 + 200) = CONCAT44(fStack_d4,local_d8);
@@ -450,25 +453,25 @@ joined_r0x010a9e6e:
     local_178 = local_178 + 1;
   } while (local_178 < 2);
   local_178 = 0;
-  fVar29 = 0.0;
+  fVar30 = 0.0;
   do {
     while( true ) {
       lVar14 = (long)local_178;
-      uVar20 = *(uint *)(this + lVar14 * 0x30 + 0x80c);
-      if ((uVar20 & 0x100000) != 0) {
+      uVar21 = *(uint *)(this + lVar14 * 0x30 + 0x80c);
+      if ((uVar21 & 0x100000) != 0) {
         uVar2 = *(undefined4 *)(this + lVar14 * 0x30 + 0x818);
         lVar15 = lVar14 * 0xe0 + *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
-        fVar31 = *(float *)(lVar15 + 0x20);
-        if (((*(int *)(lVar15 + 0xb4) != 0x14) && (1.0 <= fVar31)) &&
-           (fVar31 = 1.0, *(int *)(lVar15 + 0xb4) == 0x16)) {
+        fVar32 = *(float *)(lVar15 + 0x20);
+        if (((*(int *)(lVar15 + 0xb4) != 0x14) && (1.0 <= fVar32)) &&
+           (fVar32 = 1.0, *(int *)(lVar15 + 0xb4) == 0x16)) {
           *(undefined4 *)(lVar15 + 0xb8) = 0;
-          uVar20 = *(uint *)(this + lVar14 * 0x30 + 0x80c);
+          uVar21 = *(uint *)(this + lVar14 * 0x30 + 0x80c);
         }
         *(undefined4 *)(lVar15 + 0xac) = uVar2;
         *(undefined4 *)(lVar15 + 0x24) = 0;
-        *(float *)(lVar15 + 0x20) = fVar31;
+        *(float *)(lVar15 + 0x20) = fVar32;
       }
-      if ((uVar20 & 0x6000000) == 0) break;
+      if ((uVar21 & 0x6000000) == 0) break;
       lVar15 = lVar14 * 0xe0 + *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
       if (*(int *)(lVar15 + 0xb4) == 0x14) {
         local_1b0._0_1_ = *(float *)(lVar15 + 0x20) - *(float *)(lVar15 + 0x24) < 0.0;
@@ -476,14 +479,14 @@ joined_r0x010a9e6e:
       else if (*(int *)(lVar15 + 0xb4) - 0x15U < 2) {
         local_1b0._0_1_ = 0.999999 <= *(float *)(lVar15 + 0x20);
       }
-      if ((local_1b0._0_1_ != '\0') && ((uVar20 & 0x4000000) == 0)) break;
+      if ((local_1b0._0_1_ != '\0') && ((uVar21 & 0x4000000) == 0)) break;
 LAB_010a8a08:
       local_178 = local_178 + 1;
       if (1 < local_178) goto LAB_010a8b49;
     }
     if (*(int *)(this + lVar14 * 0x30 + 0x7fc) != *(int *)(this + lVar14 * 0x30 + 0x7f8))
     goto LAB_010a8a08;
-    if ((int)uVar20 < 0) {
+    if ((int)uVar21 < 0) {
       *(undefined4 *)(this + lVar14 * 0x30 + 0x80c) = 0;
       local_16c = (float)(*(int *)(this + lVar14 * 0x30 + 0x7f8) + 1);
       set_action_channel(this,&local_178,(int *)&local_16c);
@@ -508,52 +511,53 @@ LAB_010a8bbc:
                                (long)*(int *)(this + (long)pAVar11 * 0x30 + 0x7f8) * 0x148 + 0x98) +
                      (long)*(int *)(this + (long)pAVar11 * 0x30 + 0x800) * 0x148 + 7) & 4) == 0)) {
 LAB_010a8c12:
-        lVar23 = *(long *)(this + 0xa38);
-        piVar19 = *(int **)(lVar23 + 0x338);
+        lVar24 = *(long *)(this + 0xa38);
+        piVar20 = *(int **)(lVar24 + 0x338);
       }
       else {
         iVar10 = get_weapon_item(this,0);
+        lVar14 = item_kinds;
         if ((iVar10 < 0) ||
-           (lVar14 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870), lVar14 == 0))
+           (lVar15 = *(long *)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870), lVar15 == 0))
         {
           pAVar11 = (Anim_rec *)(long)local_178;
           goto LAB_010a8c12;
         }
-        lVar23 = *(long *)(this + 0xa38);
-        piVar19 = *(int **)(lVar23 + 0x338);
-        plVar4 = *(long **)(*(long *)(piVar19 + 2) + 0x21f8);
-        lVar15 = *(long *)(*(long *)(piVar19 + 2) + 0x2200) - (long)plVar4 >> 3;
-        if (lVar15 == 0) {
+        lVar24 = *(long *)(this + 0xa38);
+        piVar20 = *(int **)(lVar24 + 0x338);
+        plVar4 = *(long **)(*(long *)(piVar20 + 2) + 0x21f8);
+        lVar18 = *(long *)(*(long *)(piVar20 + 2) + 0x2200) - (long)plVar4 >> 3;
+        if (lVar18 == 0) {
 LAB_010aa574:
           pAVar11 = (Anim_rec *)(long)local_178;
         }
         else {
-          if (*plVar4 != lVar14) {
+          if (*plVar4 != lVar15) {
             lVar13 = 1;
             do {
-              if (lVar15 == lVar13) goto LAB_010aa574;
+              if (lVar18 == lVar13) goto LAB_010aa574;
               plVar1 = plVar4 + lVar13;
               lVar13 = lVar13 + 1;
-            } while (lVar14 != *plVar1);
+            } while (lVar15 != *plVar1);
           }
-          get_weapon_item(this,0);
-          Item_kind::get_weapon_frame();
+          iVar10 = get_weapon_item(this,0);
+          Item_kind::get_weapon_frame(&local_d8,(Item_kind *)((long)iVar10 * 0xd28 + lVar14));
           local_16c = 2.66247e-44;
           rglSkeleton::reloc_meta_mesh_to_bone
                     (*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338),(int *)&local_16c,
                      *(rglMeta_mesh **)(this + (long)(*(int *)(this + 0xa00) + 9) * 8 + 0x870),
                      (rglMatrix_frame *)&local_d8);
           pAVar11 = (Anim_rec *)(long)local_178;
-          lVar23 = *(long *)(this + 0xa38);
-          piVar19 = *(int **)(lVar23 + 0x338);
+          lVar24 = *(long *)(this + 0xa38);
+          piVar20 = *(int **)(lVar24 + 0x338);
         }
       }
       if (iVar8 == -1) {
-        lVar15 = *(long *)(piVar19 + 0x1c);
+        lVar15 = *(long *)(piVar20 + 0x1c);
         goto LAB_010a8dd3;
       }
-      uVar20 = *(uint *)(this + (long)pAVar11 * 0x30 + 0x7fc);
-      if (uVar20 != 0xffffffff) {
+      uVar21 = *(uint *)(this + (long)pAVar11 * 0x30 + 0x7fc);
+      if (uVar21 != 0xffffffff) {
         local_170 = 0.0;
         local_16c = 0.0;
         if ((*(int *)(this + (long)pAVar11 * 0x30 + 0x7f8) == -1) ||
@@ -568,19 +572,19 @@ LAB_010aa574:
           local_170 = *(float *)(lVar15 + 4);
           local_16c = *(float *)(lVar15 + 0x140);
         }
-        puVar21 = (uint *)((long)iVar8 * 0x148 +
-                          *(long *)(lVar14 + 0x98 + (long)(int)uVar20 * 0x148));
-        if ((long)*piVar19 !=
-            (*(long *)(*(long *)(puVar21 + 8) + 0xb8) - *(long *)(*(long *)(puVar21 + 8) + 0xb0) >>
+        puVar22 = (uint *)((long)iVar8 * 0x148 +
+                          *(long *)(lVar14 + 0x98 + (long)(int)uVar21 * 0x148));
+        if ((long)*piVar20 !=
+            (*(long *)(*(long *)(puVar22 + 8) + 0xb8) - *(long *)(*(long *)(puVar22 + 8) + 0xb0) >>
             3) * 0x6db6db6db6db6db7) {
-          rgl_error("Incorrect skeleton type for anim %d",(ulong)uVar20);
+          rgl_error("Incorrect skeleton type for anim %d",(ulong)uVar21);
           pAVar11 = (Anim_rec *)(long)local_178;
-          puVar21 = (uint *)((long)iVar8 * 0x148 +
+          puVar22 = (uint *)((long)iVar8 * 0x148 +
                             *(long *)(**(long **)(this + 0x858) +
                                       (long)*(int *)(this + (long)pAVar11 * 0x30 + 0x7fc) * 0x148 +
                                      0x98));
         }
-        setup_anim_parameters((int)this,pAVar11,puVar21,&local_170);
+        setup_anim_parameters((int)this,pAVar11,puVar22,&local_170);
         pAVar11 = (Anim_rec *)(long)local_178;
         lVar14 = **(long **)(this + 0x858);
         *(int *)(this + (long)pAVar11 * 0x30 + 0x800) = iVar8;
@@ -592,26 +596,26 @@ LAB_010aa574:
         }
         goto LAB_010a8dc1;
       }
-      fVar31 = *(float *)(this + (long)pAVar11 * 0x30 + 0x820);
+      fVar32 = *(float *)(this + (long)pAVar11 * 0x30 + 0x820);
       *(undefined4 *)(this + (long)pAVar11 * 0x30 + 0x7f8) = 0xffffffff;
-      if (0.0 <= fVar31) {
-        lVar15 = *(long *)(piVar19 + 0x1c);
+      if (0.0 <= fVar32) {
+        lVar15 = *(long *)(piVar20 + 0x1c);
         lVar14 = -1;
         goto LAB_010a8dfc;
       }
-      *(undefined1 *)((long)pAVar11 * 0xe0 + *(long *)(piVar19 + 0x1c) + 0x1d) = 0;
+      *(undefined1 *)((long)pAVar11 * 0xe0 + *(long *)(piVar20 + 0x1c) + 0x1d) = 0;
 LAB_010a8e73:
       local_178 = (int)pAVar11 + 1;
       if (1 < local_178) goto LAB_010a8e83;
     }
-    lVar23 = *(long *)(this + 0xa38);
-    lVar15 = *(long *)(*(long *)(lVar23 + 0x338) + 0x70);
-    lVar13 = lVar14 * 0xe0 + lVar15;
-    if (*(int *)(lVar13 + 0xb4) == 0x14) {
-      unaff_R14B = *(float *)(lVar13 + 0x20) - *(float *)(lVar13 + 0x24) < 0.0;
+    lVar24 = *(long *)(this + 0xa38);
+    lVar15 = *(long *)(*(long *)(lVar24 + 0x338) + 0x70);
+    lVar18 = lVar14 * 0xe0 + lVar15;
+    if (*(int *)(lVar18 + 0xb4) == 0x14) {
+      unaff_R14B = *(float *)(lVar18 + 0x20) - *(float *)(lVar18 + 0x24) < 0.0;
     }
-    else if (*(int *)(lVar13 + 0xb4) - 0x15U < 2) {
-      unaff_R14B = 0.999999 <= *(float *)(lVar13 + 0x20);
+    else if (*(int *)(lVar18 + 0xb4) - 0x15U < 2) {
+      unaff_R14B = 0.999999 <= *(float *)(lVar18 + 0x20);
     }
     if ((unaff_R14B == '\0') || (*(int *)(this + lVar14 * 0x30 + 0x7f8) == -1)) {
 LAB_010aa338:
@@ -628,31 +632,31 @@ LAB_010aa338:
       pAVar11 = (Anim_rec *)(long)local_178;
       if (iVar8 != *(int *)(this + (long)pAVar11 * 0x30 + 0x800)) goto LAB_010a8bbc;
 LAB_010a8dc1:
-      lVar23 = *(long *)(this + 0xa38);
-      lVar15 = *(long *)(*(long *)(lVar23 + 0x338) + 0x70);
+      lVar24 = *(long *)(this + 0xa38);
+      lVar15 = *(long *)(*(long *)(lVar24 + 0x338) + 0x70);
     }
 LAB_010a8dd3:
-    fVar31 = *(float *)(this + (long)pAVar11 * 0x30 + 0x820);
+    fVar32 = *(float *)(this + (long)pAVar11 * 0x30 + 0x820);
     lVar14 = (long)*(int *)(this + (long)pAVar11 * 0x30 + 0x7fc);
     *(int *)(this + (long)pAVar11 * 0x30 + 0x7f8) = *(int *)(this + (long)pAVar11 * 0x30 + 0x7fc);
-    if (fVar31 < 0.0) {
+    if (fVar32 < 0.0) {
       lVar15 = lVar15 + (long)pAVar11 * 0xe0;
     }
     else {
 LAB_010a8dfc:
-      if (fVar31 < 0.0) {
-        fVar31 = fVar29;
+      if (fVar32 < 0.0) {
+        fVar32 = fVar30;
       }
       else {
-        auVar35 = ZEXT812(0x3f800000);
-        if (fVar31 <= auVar35._0_4_) {
-          auVar35._4_8_ = auVar35._4_8_;
-          auVar35._0_4_ = fVar31;
+        auVar36 = ZEXT812(0x3f800000);
+        if (fVar32 <= auVar36._0_4_) {
+          auVar36._4_8_ = auVar36._4_8_;
+          auVar36._0_4_ = fVar32;
         }
-        fVar31 = auVar35._0_4_;
+        fVar32 = auVar36._0_4_;
       }
       lVar15 = (long)pAVar11 * 0xe0 + lVar15;
-      *(float *)(lVar15 + 0x20) = fVar31;
+      *(float *)(lVar15 + 0x20) = fVar32;
       *(undefined4 *)(lVar15 + 0x24) = 0;
       *(undefined4 *)(this + (long)pAVar11 * 0x30 + 0x820) = 0xbf800000;
     }
@@ -674,9 +678,9 @@ LAB_010a8e83:
     local_138[1] = *(int *)(this + 0x830) != -1;
   }
   pAVar16 = this + 0x7f8;
-  piVar19 = *(int **)(lVar23 + 0x338);
+  piVar20 = *(int **)(lVar24 + 0x338);
   lVar14 = 0;
-  uVar20 = 0xffffffff;
+  uVar21 = 0xffffffff;
   do {
     while (local_138[lVar14] == false) {
       local_128[lVar14] = 0;
@@ -687,66 +691,66 @@ LAB_010a8e83:
     uVar3 = *(uint *)(**(long **)(this + 0x858) + (long)*(int *)pAVar16 * 0x148 + 0xa4);
     if ((uVar3 & 0x100) == 0) {
       if ((uVar3 & 0x200) == 0) {
-        uVar18 = 0xffffffff;
+        uVar19 = 0xffffffff;
         uVar9 = 0;
         if ((uVar3 & 0x400) != 0) {
-          uVar18 = ~*(uint *)(*(long *)(piVar19 + 4) + 0xd8);
-          uVar9 = *(uint *)(*(long *)(piVar19 + 4) + 0xd8) & uVar20;
+          uVar19 = ~*(uint *)(*(long *)(piVar20 + 4) + 0xd8);
+          uVar9 = *(uint *)(*(long *)(piVar20 + 4) + 0xd8) & uVar21;
         }
       }
       else {
-        uVar18 = ~*(uint *)(*(long *)(piVar19 + 4) + 0xd4);
-        uVar9 = *(uint *)(*(long *)(piVar19 + 4) + 0xd4) & uVar20;
+        uVar19 = ~*(uint *)(*(long *)(piVar20 + 4) + 0xd4);
+        uVar9 = *(uint *)(*(long *)(piVar20 + 4) + 0xd4) & uVar21;
       }
     }
     else {
-      uVar18 = ~*(uint *)(*(long *)(piVar19 + 4) + 0xd0);
-      uVar9 = *(uint *)(*(long *)(piVar19 + 4) + 0xd0) & uVar20;
+      uVar19 = ~*(uint *)(*(long *)(piVar20 + 4) + 0xd0);
+      uVar9 = *(uint *)(*(long *)(piVar20 + 4) + 0xd0) & uVar21;
     }
     local_128[lVar14] = uVar9;
     lVar14 = lVar14 + 1;
-    uVar20 = uVar20 & uVar18;
+    uVar21 = uVar21 & uVar19;
     pAVar16 = pAVar16 + 0x30;
   } while (lVar14 != 2);
 LAB_010a8f54:
   if (local_138[1] != false) {
-    local_128[1] = local_128[1] | uVar20;
-    uVar20 = 0;
+    local_128[1] = local_128[1] | uVar21;
+    uVar21 = 0;
   }
   if (local_138[0] != false) {
-    local_128[0] = local_128[0] | uVar20;
+    local_128[0] = local_128[0] | uVar21;
   }
   pAVar16 = this + 0x804;
-  puVar21 = local_128;
+  puVar22 = local_128;
   iVar8 = 1;
-  puVar22 = (ulong *)(*(long *)(piVar19 + 0x1c) + 8);
+  puVar23 = (ulong *)(*(long *)(piVar20 + 0x1c) + 8);
   do {
-    uVar20 = *puVar21;
+    uVar21 = *puVar22;
     uVar3 = *(uint *)pAVar16;
-    iVar10 = *piVar19;
+    iVar10 = *piVar20;
     if (0 < iVar10) {
       lVar14 = 0;
       uVar9 = 1;
       do {
-        if (((uVar3 ^ uVar20) & uVar9) != 0) {
-          *(undefined4 *)(*(long *)(piVar19 + 2) + 0x238 + lVar14) = 0;
+        if (((uVar3 ^ uVar21) & uVar9) != 0) {
+          *(undefined4 *)(*(long *)(piVar20 + 2) + 0x238 + lVar14) = 0;
         }
         lVar14 = lVar14 + 0x248;
         uVar9 = uVar9 * 2;
       } while (lVar14 != ((ulong)(iVar10 - 1) + 1) * 0x248);
     }
-    *puVar22 = (ulong)uVar20;
-    *(uint *)pAVar16 = uVar20;
+    *puVar23 = (ulong)uVar21;
+    *(uint *)pAVar16 = uVar21;
     if (*(uint *)(pAVar16 + 4) != 0xffffffff) {
-      *(uint *)((long)puVar22 + 0x2c) = *(uint *)(pAVar16 + 4);
+      *(uint *)((long)puVar23 + 0x2c) = *(uint *)(pAVar16 + 4);
     }
     iVar8 = iVar8 + 1;
     pAVar16 = pAVar16 + 0x30;
-    puVar21 = puVar21 + 1;
-    puVar22 = puVar22 + 0x1c;
+    puVar22 = puVar22 + 1;
+    puVar23 = puVar23 + 0x1c;
   } while (iVar8 != 3);
   local_178 = 0;
-  uVar20 = 0;
+  uVar21 = 0;
 LAB_010a9054:
   do {
     lVar14 = (long)local_178;
@@ -754,26 +758,26 @@ LAB_010a9054:
       uVar3 = *(uint *)(**(long **)(this + 0x858) +
                         (long)*(int *)(this + lVar14 * 0x30 + 0x7f8) * 0x148 + 0xa4);
       if (((uVar3 & 1) != 0) && (uVar9 = *(uint *)(this + 0x120), -1 < (int)uVar9)) {
-        fVar31 = *(float *)((ulong)(uVar9 & 0xf) * 0x94c0 +
+        fVar32 = *(float *)((ulong)(uVar9 & 0xf) * 0x94c0 +
                             *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar9 >> 4) * 8) +
                            0x814);
-        if (fVar31 < 0.0) {
-          fVar31 = fVar29;
+        if (fVar32 < 0.0) {
+          fVar32 = fVar30;
         }
         else {
-          auVar36 = ZEXT812(0x3f800000);
-          if (fVar31 <= auVar36._0_4_) {
-            auVar36._4_8_ = auVar36._4_8_;
-            auVar36._0_4_ = fVar31;
+          auVar37 = ZEXT812(0x3f800000);
+          if (fVar32 <= auVar37._0_4_) {
+            auVar37._4_8_ = auVar37._4_8_;
+            auVar37._0_4_ = fVar32;
           }
-          fVar31 = auVar36._0_4_;
+          fVar32 = auVar37._0_4_;
         }
         lVar15 = lVar14 * 0xe0 + *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
-        *(float *)(lVar15 + 0x20) = fVar31;
+        *(float *)(lVar15 + 0x20) = fVar32;
         *(undefined4 *)(lVar15 + 0x24) = 0;
       }
       if ((uVar3 & 0x300000) != 0) {
-        uVar20 = uVar3 & 0x300000;
+        uVar21 = uVar3 & 0x300000;
       }
       if ((uVar3 & 0x1000) == 0) {
         lVar14 = lVar14 * 0xe0 + *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
@@ -781,43 +785,43 @@ LAB_010a9054:
         *(undefined4 *)(lVar14 + 0xcc) = 0x3f800000;
         goto LAB_010a9159;
       }
-      fVar31 = asinf(*(float *)(this + 0x9480) + *(float *)(this + 0x7c));
-      fVar31 = fVar31 + fVar31;
-      if (fVar31 < -1.3659099) {
-        fVar31 = 1.0;
+      fVar32 = asinf(*(float *)(this + 0x9480) + *(float *)(this + 0x7c));
+      fVar32 = fVar32 + fVar32;
+      if (fVar32 < -1.3659099) {
+        fVar32 = 1.0;
         lVar14 = (long)local_178 * 0xe0 +
                  *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
         *(int *)(lVar14 + 0xd8) = -*(int *)(this + (long)local_178 * 0x30 + 0x824);
 LAB_010aa5e0:
-        *(float *)(lVar14 + 0xd0) = fVar31;
-        *(float *)(lVar14 + 0xcc) = 1.0 - fVar31;
+        *(float *)(lVar14 + 0xd0) = fVar32;
+        *(float *)(lVar14 + 0xcc) = 1.0 - fVar32;
       }
       else {
-        if (1.2566371 < fVar31) {
-          fVar31 = 1.0;
+        if (1.2566371 < fVar32) {
+          fVar32 = 1.0;
           lVar14 = (long)local_178 * 0xe0 +
                    *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
           *(undefined4 *)(lVar14 + 0xd8) = *(undefined4 *)(this + (long)local_178 * 0x30 + 0x824);
           goto LAB_010aa5e0;
         }
-        if (fVar31 <= 0.0) {
-          fVar31 = fVar31 / -1.3659099;
+        if (fVar32 <= 0.0) {
+          fVar32 = fVar32 / -1.3659099;
           lVar14 = (long)local_178 * 0xe0 +
                    *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
           *(int *)(lVar14 + 0xd8) = -*(int *)(this + (long)local_178 * 0x30 + 0x824);
         }
         else {
-          fVar31 = fVar31 / 1.2566371;
+          fVar32 = fVar32 / 1.2566371;
           lVar14 = (long)local_178 * 0xe0 +
                    *(long *)(*(long *)(*(long *)(this + 0xa38) + 0x338) + 0x70);
           *(undefined4 *)(lVar14 + 0xd8) = *(undefined4 *)(this + (long)local_178 * 0x30 + 0x824);
         }
-        if (fVar31 < 0.0) {
+        if (fVar32 < 0.0) {
           *(undefined4 *)(lVar14 + 0xcc) = 0x3f800000;
           *(undefined4 *)(lVar14 + 0xd0) = 0;
         }
         else {
-          if (fVar31 <= 1.0) goto LAB_010aa5e0;
+          if (fVar32 <= 1.0) goto LAB_010aa5e0;
           *(undefined4 *)(lVar14 + 0xd0) = 0x3f800000;
           *(undefined4 *)(lVar14 + 0xcc) = 0;
         }
@@ -828,99 +832,99 @@ LAB_010a9159:
          (lVar14 = (long)local_178,
          (*(byte *)(**(long **)(this + 0x858) + (long)*(int *)(this + lVar14 * 0x30 + 0x7f8) * 0x148
                    + 0xa5) & 0x80) == 0)) {
-        fVar31 = *(float *)(this + 0x9244);
-        sincosf(-fVar31 * 0.5,&local_17c,&local_180);
-        fVar30 = local_17c;
-        fVar34 = local_180;
-        uVar24 = (ulong)(int)_rgl_two_to_the_power_table;
+        fVar32 = *(float *)(this + 0x9244);
+        sincosf(-fVar32 * 0.5,&local_17c,&local_180);
+        fVar31 = local_17c;
+        fVar35 = local_180;
+        uVar25 = (ulong)(int)_rgl_two_to_the_power_table;
         lVar15 = *(long *)(*(long *)(this + 0xa38) + 0x338);
         lVar14 = lVar14 * 0xe0;
-        lVar23 = lVar14 + *(long *)(lVar15 + 0x70);
-        pfVar5 = *(float **)(lVar23 + 0x68);
+        lVar24 = lVar14 + *(long *)(lVar15 + 0x70);
+        pfVar5 = *(float **)(lVar24 + 0x68);
         *pfVar5 = local_180;
         pfVar5[2] = 0.0;
         pfVar5[3] = 0.0;
         pfVar5[1] = local_17c;
-        uVar17 = *(ulong *)(lVar23 + 0x10);
-        if (fVar31 < 0.0) {
-          fVar32 = cosf(fVar31);
-          fVar32 = (1.0 - fVar32) * 1.59;
-          fVar31 = sinf(fVar31);
-          fVar31 = fVar31 * 0.79;
+        uVar17 = *(ulong *)(lVar24 + 0x10);
+        if (fVar32 < 0.0) {
+          fVar33 = cosf(fVar32);
+          fVar33 = (1.0 - fVar33) * 1.59;
+          fVar32 = sinf(fVar32);
+          fVar32 = fVar32 * 0.79;
         }
         else {
-          sincosf(fVar31,&local_17c,&local_180);
-          fVar31 = local_17c * 0.89;
-          fVar32 = -(1.0 - local_180) * 0.99;
+          sincosf(fVar32,&local_17c,&local_180);
+          fVar32 = local_17c * 0.89;
+          fVar33 = -(1.0 - local_180) * 0.99;
         }
-        *(undefined4 *)(lVar23 + 0x70) = 0;
-        *(float *)(lVar23 + 0x74) = fVar32;
-        *(float *)(lVar23 + 0x78) = fVar31;
+        *(undefined4 *)(lVar24 + 0x70) = 0;
+        *(float *)(lVar24 + 0x74) = fVar33;
+        *(float *)(lVar24 + 0x78) = fVar32;
         lVar14 = lVar14 + *(long *)(lVar15 + 0x70);
-        *(ulong *)(lVar23 + 0x10) = uVar24 | uVar17;
+        *(ulong *)(lVar24 + 0x10) = uVar25 | uVar17;
         local_178 = iVar8 + 1;
-        fVar30 = -fVar30;
-        uVar24 = (long)(int)DAT_019dc780 | *(ulong *)(lVar14 + 0x10);
+        fVar31 = -fVar31;
+        uVar25 = (long)(int)DAT_019dc780 | *(ulong *)(lVar14 + 0x10);
         lVar15 = *(long *)(lVar14 + 0x68);
-        *(float *)(lVar15 + 0x80) = fVar34;
+        *(float *)(lVar15 + 0x80) = fVar35;
         *(undefined4 *)(lVar15 + 0x88) = 0;
         *(undefined4 *)(lVar15 + 0x8c) = 0;
-        *(float *)(lVar15 + 0x84) = fVar30;
-        *(ulong *)(lVar14 + 0x10) = uVar24;
+        *(float *)(lVar15 + 0x84) = fVar31;
+        *(ulong *)(lVar14 + 0x10) = uVar25;
         uVar17 = (ulong)DAT_019dc7a8;
-        *(float *)(lVar15 + 0xd0) = fVar34;
+        *(float *)(lVar15 + 0xd0) = fVar35;
         *(undefined4 *)(lVar15 + 0xd8) = 0;
-        *(float *)(lVar15 + 0xd4) = fVar30;
+        *(float *)(lVar15 + 0xd4) = fVar31;
         *(undefined4 *)(lVar15 + 0xdc) = 0;
-        uVar24 = uVar24 | uVar17;
-        *(ulong *)(lVar14 + 0x10) = uVar24;
+        uVar25 = uVar25 | uVar17;
+        *(ulong *)(lVar14 + 0x10) = uVar25;
         uVar17 = (ulong)DAT_019dc7d0;
-        *(float *)(lVar15 + 0x120) = fVar34;
-        *(float *)(lVar15 + 0x124) = fVar30;
+        *(float *)(lVar15 + 0x120) = fVar35;
+        *(float *)(lVar15 + 0x124) = fVar31;
         *(undefined4 *)(lVar15 + 0x128) = 0;
         *(undefined4 *)(lVar15 + 300) = 0;
-        uVar24 = uVar24 | uVar17;
-        *(ulong *)(lVar14 + 0x10) = uVar24;
+        uVar25 = uVar25 | uVar17;
+        *(ulong *)(lVar14 + 0x10) = uVar25;
         uVar17 = (ulong)(int)PTR_Elf64_Ehdr_019dc7f0;
-        *(float *)(lVar15 + 0x160) = fVar34;
-        *(float *)(lVar15 + 0x164) = fVar30;
+        *(float *)(lVar15 + 0x160) = fVar35;
+        *(float *)(lVar15 + 0x164) = fVar31;
         *(undefined4 *)(lVar15 + 0x168) = 0;
         *(undefined4 *)(lVar15 + 0x16c) = 0;
-        *(ulong *)(lVar14 + 0x10) = uVar24 | uVar17;
+        *(ulong *)(lVar14 + 0x10) = uVar25 | uVar17;
         if (1 < local_178) break;
         goto LAB_010a9054;
       }
     }
     local_178 = local_178 + 1;
   } while (local_178 < 2);
-  if (uVar20 == 0) {
-    fVar34 = 1.0 - param_1 * 10.0;
-    fVar31 = fVar29;
-    if (0.0 <= fVar34) {
-      fVar31 = fVar34;
+  if (uVar21 == 0) {
+    fVar35 = 1.0 - param_1 * 10.0;
+    fVar32 = fVar30;
+    if (0.0 <= fVar35) {
+      fVar32 = fVar35;
     }
-    fVar31 = *(float *)(this + 0x9448) * fVar31;
-    *(float *)(this + 0x9448) = fVar31;
-    if (fVar31 < 0.0) goto LAB_010aa642;
+    fVar32 = *(float *)(this + 0x9448) * fVar32;
+    *(float *)(this + 0x9448) = fVar32;
+    if (fVar32 < 0.0) goto LAB_010aa642;
 LAB_010a93f5:
-    if (1.0 < fVar31) {
+    if (1.0 < fVar32) {
       *(undefined4 *)(this + 0x9448) = 0x3f800000;
     }
-    fVar31 = *(float *)(this + 0x944c);
-    if (0.0 <= fVar31) goto LAB_010a9419;
+    fVar32 = *(float *)(this + 0x944c);
+    if (0.0 <= fVar32) goto LAB_010a9419;
 LAB_010aa65d:
     *(undefined4 *)(this + 0x944c) = 0;
   }
   else {
-    fVar31 = (1.0 - *(float *)(this + 0x9448)) * 10.0 * param_1 + *(float *)(this + 0x9448);
-    *(float *)(this + 0x9448) = fVar31;
-    if (0.0 <= fVar31) goto LAB_010a93f5;
+    fVar32 = (1.0 - *(float *)(this + 0x9448)) * 10.0 * param_1 + *(float *)(this + 0x9448);
+    *(float *)(this + 0x9448) = fVar32;
+    if (0.0 <= fVar32) goto LAB_010a93f5;
 LAB_010aa642:
-    fVar31 = *(float *)(this + 0x944c);
+    fVar32 = *(float *)(this + 0x944c);
     *(undefined4 *)(this + 0x9448) = 0;
-    if (fVar31 < 0.0) goto LAB_010aa65d;
+    if (fVar32 < 0.0) goto LAB_010aa65d;
 LAB_010a9419:
-    if (1.0 < fVar31) {
+    if (1.0 < fVar32) {
       *(undefined4 *)(this + 0x944c) = 0x3f800000;
     }
   }
@@ -934,76 +938,76 @@ LAB_010a9419:
                  *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar3 >> 4) * 8),
        *(int *)(lVar14 + 8) == 0)) {
 LAB_010a9821:
-      fVar33 = *(float *)(this + 0x9238);
+      fVar34 = *(float *)(this + 0x9238);
     }
     else {
       if (*(int *)(this + 0x828) - 0x84U < 2) {
         if (-1 < (int)local_174) goto LAB_010a94fe;
-        fVar30 = 0.5;
-        fVar27 = -0.5;
-        fVar32 = 0.45;
-        fVar34 = -0.8;
-        fVar31 = 1.0;
+        fVar31 = 0.5;
+        fVar28 = -0.5;
+        fVar33 = 0.45;
+        fVar35 = -0.8;
+        fVar32 = 1.0;
       }
       else {
         if (1 < local_174) goto LAB_010a9821;
 LAB_010a94fe:
         if (local_170 == 4.2039e-45) {
-          fVar30 = 0.5;
-          fVar27 = -0.5;
-          fVar32 = 1.0;
+          fVar31 = 0.5;
+          fVar28 = -0.5;
+          fVar33 = 1.0;
         }
         else if (local_170 == 2.8026e-45) {
-          fVar30 = 1.3;
-          fVar27 = -1.4;
-          fVar32 = 0.55;
+          fVar31 = 1.3;
+          fVar28 = -1.4;
+          fVar33 = 0.55;
         }
         else if (local_170 == 1.4013e-45) {
-          fVar30 = 0.9;
-          fVar27 = -1.3;
-          fVar32 = 0.55;
+          fVar31 = 0.9;
+          fVar28 = -1.3;
+          fVar33 = 0.55;
         }
         else {
-          fVar30 = 0.5;
-          fVar27 = -0.5;
-          fVar32 = 0.67;
+          fVar31 = 0.5;
+          fVar28 = -0.5;
+          fVar33 = 0.67;
           if (local_170 != 0.0) {
-            fVar32 = 0.45;
+            fVar33 = 0.45;
           }
         }
         if (*(int *)(this + 0x828) - 0x84U < 2) {
-          fVar34 = -0.8;
-          fVar31 = 1.0;
+          fVar35 = -0.8;
+          fVar32 = 1.0;
         }
         else {
-          fVar34 = -1.3659099;
-          fVar31 = 1.2566371;
+          fVar35 = -1.3659099;
+          fVar32 = 1.2566371;
         }
       }
-      fVar33 = *(float *)(this + 0x9238);
-      fVar26 = (fVar33 - 0.2) - *(float *)(lVar14 + 0x2dc);
-      if ((0.0 < fVar26) || (fVar26 <= fVar27)) {
-        if ((0.0 <= fVar26) && (fVar26 < fVar30)) {
-          fVar30 = (fVar30 - fVar26) + (fVar30 - fVar26);
+      fVar34 = *(float *)(this + 0x9238);
+      fVar27 = (fVar34 - 0.2) - *(float *)(lVar14 + 0x2dc);
+      if ((0.0 < fVar27) || (fVar27 <= fVar28)) {
+        if ((0.0 <= fVar27) && (fVar27 < fVar31)) {
+          fVar31 = (fVar31 - fVar27) + (fVar31 - fVar27);
           goto joined_r0x010a959e;
         }
       }
       else {
-        fVar30 = (fVar26 - fVar27) + (fVar26 - fVar27);
+        fVar31 = (fVar27 - fVar28) + (fVar27 - fVar28);
 joined_r0x010a959e:
-        fVar27 = fVar29;
-        if ((1.0 < fVar30) || (fVar27 = 1.0 - fVar30, 0.0 <= fVar27)) {
-          fVar30 = *(float *)(lVar14 + 0x9244);
-          fVar27 = cosf(fVar27 * 3.1415927);
-          auVar37 = ZEXT812(0x3f800000);
-          fVar26 = (fVar27 + 1.0) * 4.0;
-          if (fVar26 <= auVar37._0_4_) {
-            auVar37._4_8_ = auVar37._4_8_;
-            auVar37._0_4_ = fVar26;
+        fVar28 = fVar30;
+        if ((1.0 < fVar31) || (fVar28 = 1.0 - fVar31, 0.0 <= fVar28)) {
+          fVar31 = *(float *)(lVar14 + 0x9244);
+          fVar28 = cosf(fVar28 * 3.1415927);
+          auVar38 = ZEXT812(0x3f800000);
+          fVar27 = (fVar28 + 1.0) * 4.0;
+          if (fVar27 <= auVar38._0_4_) {
+            auVar38._4_8_ = auVar38._4_8_;
+            auVar38._0_4_ = fVar27;
           }
-          fVar30 = (fVar27 + 1.0) * fVar32 + (fVar34 - fVar30 * auVar37._0_4_);
-          if (fVar34 <= fVar30) {
-            fVar34 = fVar30;
+          fVar31 = (fVar28 + 1.0) * fVar33 + (fVar35 - fVar31 * auVar38._0_4_);
+          if (fVar35 <= fVar31) {
+            fVar35 = fVar31;
           }
         }
       }
@@ -1011,58 +1015,58 @@ joined_r0x010a959e:
       {
         local_1b0 = local_1b0 - 0.5;
       }
-      if (local_1b0 < fVar34) {
-        local_1b0 = fVar34;
+      if (local_1b0 < fVar35) {
+        local_1b0 = fVar35;
       }
       else {
-        if (local_1b0 <= fVar31) {
-          fVar31 = local_1b0;
+        if (local_1b0 <= fVar32) {
+          fVar32 = local_1b0;
         }
-        local_1b0 = fVar31;
+        local_1b0 = fVar32;
       }
     }
-    sincosf(fVar33,&local_17c,&local_180);
+    sincosf(fVar34,&local_17c,&local_180);
     local_118 = 0x3f800000;
     local_110 = local_110 & 0xffffffff00000000;
     local_108 = 0x3f80000000000000;
     local_100 = local_100 & 0xffffffff00000000;
     local_f8 = 0;
     local_f0 = CONCAT44(local_f0._4_4_,0x3f800000);
-    fVar30 = local_180 - local_17c * 0.0;
-    fVar34 = local_180 * 0.0 + local_17c;
-    fVar31 = 0.33333;
-    if (uVar20 == 0x100000) {
-      fVar31 = 0.5;
+    fVar31 = local_180 - local_17c * 0.0;
+    fVar35 = local_180 * 0.0 + local_17c;
+    fVar32 = 0.33333;
+    if (uVar21 == 0x100000) {
+      fVar32 = 0.5;
     }
-    local_16c = fVar33 * fVar31;
+    local_16c = fVar34 * fVar32;
     rglMat3::rotate_about_up((rglMat3 *)&local_118,&local_16c);
-    sincosf(fVar31 * local_1b0 * *(float *)(this + 0x9448),&local_17c,&local_180);
+    sincosf(fVar32 * local_1b0 * *(float *)(this + 0x9448),&local_17c,&local_180);
     lVar14 = *(long *)(this + 0xa38);
-    fVar32 = 1.0 - local_180;
-    fVar33 = fVar30 * fVar34 * fVar32;
-    fVar26 = fVar30 * fVar30 * fVar32 + local_180;
-    fVar27 = fVar34 * fVar34 * fVar32 + local_180;
-    local_180 = fVar32 * 0.0 + local_180;
-    fVar38 = fVar33 + local_17c * 0.0;
-    fVar33 = fVar33 - local_17c * 0.0;
-    fVar31 = fVar30 * 0.0 * fVar32;
-    fVar39 = fVar31 - fVar34 * local_17c;
-    fVar31 = fVar34 * local_17c + fVar31;
-    fVar32 = fVar34 * 0.0 * fVar32;
-    fVar34 = fVar32 - local_17c * fVar30;
-    fVar32 = fVar32 + local_17c * fVar30;
+    fVar33 = 1.0 - local_180;
+    fVar34 = fVar31 * fVar35 * fVar33;
+    fVar27 = fVar31 * fVar31 * fVar33 + local_180;
+    fVar28 = fVar35 * fVar35 * fVar33 + local_180;
+    local_180 = fVar33 * 0.0 + local_180;
+    fVar39 = fVar34 + local_17c * 0.0;
+    fVar34 = fVar34 - local_17c * 0.0;
+    fVar32 = fVar31 * 0.0 * fVar33;
+    fVar40 = fVar32 - fVar35 * local_17c;
+    fVar32 = fVar35 * local_17c + fVar32;
+    fVar33 = fVar35 * 0.0 * fVar33;
+    fVar35 = fVar33 - local_17c * fVar31;
+    fVar33 = fVar33 + local_17c * fVar31;
     lVar15 = *(long *)(*(long *)(lVar14 + 0x338) + 8);
-    fStack_b4 = fVar27 * local_f8._4_4_ + fVar38 * (float)local_f8 + fVar34 * (float)local_f0;
-    local_b8 = local_f8._4_4_ * fVar33 + (float)local_f8 * fVar26 + (float)local_f0 * fVar31;
-    fStack_c4 = fVar34 * (float)local_100 + fVar27 * local_108._4_4_ + fVar38 * (float)local_108;
-    local_c8 = (float)local_100 * fVar31 + (float)local_108 * fVar26 + local_108._4_4_ * fVar33;
-    fStack_d4 = fVar38 * (float)local_118 + fVar27 * local_118._4_4_ + fVar34 * (float)local_110;
-    local_d8 = fVar31 * (float)local_110 + fVar33 * local_118._4_4_ + fVar26 * (float)local_118;
-    local_d0 = (ulong)(uint)(fVar39 * (float)local_118 + fVar32 * local_118._4_4_ +
+    fStack_b4 = fVar28 * local_f8._4_4_ + fVar39 * (float)local_f8 + fVar35 * (float)local_f0;
+    local_b8 = local_f8._4_4_ * fVar34 + (float)local_f8 * fVar27 + (float)local_f0 * fVar32;
+    fStack_c4 = fVar35 * (float)local_100 + fVar28 * local_108._4_4_ + fVar39 * (float)local_108;
+    local_c8 = (float)local_100 * fVar32 + (float)local_108 * fVar27 + local_108._4_4_ * fVar34;
+    fStack_d4 = fVar39 * (float)local_118 + fVar28 * local_118._4_4_ + fVar35 * (float)local_110;
+    local_d8 = fVar32 * (float)local_110 + fVar34 * local_118._4_4_ + fVar27 * (float)local_118;
+    local_d0 = (ulong)(uint)(fVar40 * (float)local_118 + fVar33 * local_118._4_4_ +
                             local_180 * (float)local_110);
-    local_c0 = (ulong)(uint)(fVar32 * local_108._4_4_ + fVar39 * (float)local_108 +
+    local_c0 = (ulong)(uint)(fVar33 * local_108._4_4_ + fVar40 * (float)local_108 +
                             local_180 * (float)local_100);
-    local_b0 = (ulong)(uint)(fVar32 * local_f8._4_4_ + fVar39 * (float)local_f8 +
+    local_b0 = (ulong)(uint)(fVar33 * local_f8._4_4_ + fVar40 * (float)local_f8 +
                             local_180 * (float)local_f0);
     *(ulong *)(lVar15 + 0x1110) = CONCAT44(fStack_d4,local_d8);
     *(ulong *)(lVar15 + 0x1118) = local_d0;
@@ -1078,7 +1082,7 @@ joined_r0x010a959e:
     *(ulong *)(lVar15 + 0x1378) = CONCAT44(fStack_b4,local_b8);
     *(undefined4 *)(lVar15 + 5000) = 1;
     *(ulong *)(lVar15 + 0x1380) = local_b0;
-    if (uVar20 != 0x200000) goto LAB_010a9ced;
+    if (uVar21 != 0x200000) goto LAB_010a9ced;
     *(ulong *)(lVar15 + 0x2350) = CONCAT44(fStack_d4,local_d8);
     *(ulong *)(lVar15 + 0x2358) = local_d0;
     *(ulong *)(lVar15 + 0x2360) = CONCAT44(fStack_c4,local_c8);
@@ -1104,38 +1108,38 @@ LAB_010a9ced:
     *(undefined4 *)(lVar15 + 0x15d0) = 0;
   }
   if (*(int *)(this + 0x2c) == 0) {
-    uVar20 = *(uint *)(this + 0x120);
-    fVar31 = fVar29;
-    if ((int)uVar20 < 0) {
-      fVar34 = fVar29;
+    uVar21 = *(uint *)(this + 0x120);
+    fVar32 = fVar30;
+    if ((int)uVar21 < 0) {
+      fVar35 = fVar30;
     }
     else {
-      lVar15 = (ulong)(uVar20 & 0xf) * 0x94c0 +
-               *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar20 >> 4) * 8);
-      fVar34 = (*(float *)(lVar15 + 0x2c0) * 1.6 - *(float *)(this + 0x2c0) * 1.6) + 0.0;
+      lVar15 = (ulong)(uVar21 & 0xf) * 0x94c0 +
+               *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar21 >> 4) * 8);
+      fVar35 = (*(float *)(lVar15 + 0x2c0) * 1.6 - *(float *)(this + 0x2c0) * 1.6) + 0.0;
       if ((*(float *)(lVar15 + 0x9244) <= -0.05) || (*(float *)(lVar15 + 0x2c0) <= 1.0)) {
       }
       else {
-        fVar30 = (*(float *)(lVar15 + 0x9244) + 0.05) * 0.35 * *(float *)(lVar15 + 0x2f8);
-        fVar31 = 0.16;
-        if (fVar30 <= 0.16) {
-          fVar31 = fVar30 + 0.0;
+        fVar31 = (*(float *)(lVar15 + 0x9244) + 0.05) * 0.35 * *(float *)(lVar15 + 0x2f8);
+        fVar32 = 0.16;
+        if (fVar31 <= 0.16) {
+          fVar32 = fVar31 + 0.0;
         }
       }
     }
     if ((-1 < *(int *)(this + 0x7f8)) &&
        (lVar15 = **(long **)(this + 0x858) + (long)*(int *)(this + 0x7f8) * 0x148,
        (*(byte *)(lVar15 + 0xa5) & 0x40) != 0)) {
-      fVar30 = *(float *)(this + 0x814);
+      fVar31 = *(float *)(this + 0x814);
       lVar15 = *(long *)(lVar15 + 0x98) + (long)*(int *)(this + 0x800) * 0x148;
-      fVar29 = 0.0 - *(float *)(lVar15 + 0x130) * fVar30;
-      fVar31 = fVar31 - *(float *)(lVar15 + 0x134) * fVar30;
-      fVar34 = fVar34 - fVar30 * *(float *)(lVar15 + 0x138);
+      fVar30 = 0.0 - *(float *)(lVar15 + 0x130) * fVar31;
+      fVar32 = fVar32 - *(float *)(lVar15 + 0x134) * fVar31;
+      fVar35 = fVar35 - fVar31 * *(float *)(lVar15 + 0x138);
     }
     lVar14 = *(long *)(*(long *)(lVar14 + 0x338) + 0x70);
-    *(float *)(lVar14 + 0x70) = fVar29;
-    *(float *)(lVar14 + 0x74) = fVar31;
-    *(float *)(lVar14 + 0x78) = fVar34;
+    *(float *)(lVar14 + 0x70) = fVar30;
+    *(float *)(lVar14 + 0x74) = fVar32;
+    *(float *)(lVar14 + 0x78) = fVar35;
     *(ulong *)(lVar14 + 0x10) = *(ulong *)(lVar14 + 0x10) | (long)(int)_rgl_two_to_the_power_table;
   }
 LAB_010a9e14:

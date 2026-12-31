@@ -5,7 +5,7 @@
    
    Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release */
 
-void __cdecl __dosmaperr(ulong param_1)
+int * __cdecl __dosmaperr(ulong param_1)
 
 {
   ulong *puVar1;
@@ -17,6 +17,6 @@ void __cdecl __dosmaperr(ulong param_1)
   iVar2 = __get_errno_from_oserr(param_1);
   piVar3 = __errno();
   *piVar3 = iVar2;
-  return;
+  return piVar3;
 }
 

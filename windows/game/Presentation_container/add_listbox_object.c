@@ -15,11 +15,12 @@ int __fastcall FUN_0054f2e0(int param_1)
   float local_130;
   float local_12c;
   float fStack_128;
-  undefined1 auStack_124 [140];
+  undefined1 auStack_124 [4];
+  undefined1 local_120 [136];
   undefined1 auStack_98 [4];
   undefined1 auStack_94 [148];
   
-  iVar2 = FUN_00624936();
+  iVar2 = FUN_00624936(0x3e0);
   if (iVar2 == 0) {
     piVar3 = (int *)0x0;
   }
@@ -27,15 +28,15 @@ int __fastcall FUN_0054f2e0(int param_1)
     piVar3 = (int *)FUN_0054d3f0();
   }
   FUN_00452e60();
-  iVar2 = FUN_0043d1e0();
+  iVar2 = FUN_0043d1e0(local_120);
   piVar3[0xe8] = iVar2;
   FUN_00452ed0();
   FUN_00452e60();
-  iVar2 = FUN_0043d1e0();
+  iVar2 = FUN_0043d1e0(local_120);
   piVar3[0xe7] = iVar2;
   FUN_00452ed0();
   FUN_00452e60();
-  iVar2 = FUN_0043d1e0();
+  iVar2 = FUN_0043d1e0(local_120);
   piVar3[0xe9] = iVar2;
   FUN_00452ed0();
   FUN_00452e60();

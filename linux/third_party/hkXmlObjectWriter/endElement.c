@@ -7,7 +7,7 @@ hkXmlObjectWriter::endElement(hkXmlObjectWriter *this,long *param_1,char *param_
 
 {
   code *pcVar1;
-  undefined4 uVar2;
+  ulong uVar2;
   
   adjustIndent(this,-1);
   if (param_4 != '\0') {
@@ -18,7 +18,7 @@ hkXmlObjectWriter::endElement(hkXmlObjectWriter *this,long *param_1,char *param_
   (**(code **)(*param_1 + 0x30))(param_1,&DAT_014348af,2);
   pcVar1 = *(code **)(*param_1 + 0x30);
   uVar2 = hkString::strLen(param_2);
-  (*pcVar1)(param_1,param_2,uVar2);
+  (*pcVar1)(param_1,param_2,uVar2 & 0xffffffff);
                     /* WARNING: Could not recover jumptable at 0x01374488. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*param_1 + 0x30))(param_1,">",1);

@@ -6,6 +6,7 @@ TurkceEkler * __thiscall TurkceEkler::ekle_ait(TurkceEkler *this,rglString *para
 
 {
   char cVar1;
+  undefined4 uVar2;
   long in_FS_OFFSET;
   TurkceEkler aTStack_518 [160];
   TurkceEkler local_478 [160];
@@ -40,14 +41,14 @@ TurkceEkler * __thiscall TurkceEkler::ekle_ait(TurkceEkler *this,rglString *para
                     /* try { // try from 00eaba1a to 00eaba1e has its CatchHandler @ 00eabb35 */
     rglString::rglString(local_158,"n");
                     /* try { // try from 00eaba35 to 00eaba39 has its CatchHandler @ 00eabb46 */
-    rglString::operator+(local_b8,(rglString *)this);
+    rglString::operator+(local_b8,(rglString *)this,local_158);
                     /* try { // try from 00eaba40 to 00eaba44 has its CatchHandler @ 00eabb58 */
     rglString::operator=((rglString *)this,local_b8);
     rglString::~rglString(local_b8);
     rglString::~rglString(local_158);
                     /* try { // try from 00eaba5d to 00eabadc has its CatchHandler @ 00eabb35 */
-    cVar1 = harfUnlu((rglString *)aTStack_518);
-    if (cVar1 == '\0') goto LAB_00eaba66;
+    uVar2 = harfUnlu((rglString *)aTStack_518);
+    if ((char)uVar2 == '\0') goto LAB_00eaba66;
     rglString::rglString(local_b8,"n");
                     /* try { // try from 00eabae3 to 00eabaf2 has its CatchHandler @ 00eabafd */
     rglString::append(local_b8,(rglString *)this);
@@ -67,14 +68,14 @@ TurkceEkler * __thiscall TurkceEkler::ekle_ait(TurkceEkler *this,rglString *para
                     /* try { // try from 00eab943 to 00eab947 has its CatchHandler @ 00eabb35 */
     rglString::rglString(local_338,"n");
                     /* try { // try from 00eab95b to 00eab95f has its CatchHandler @ 00eabb6a */
-    rglString::operator+(local_298,(rglString *)this);
+    rglString::operator+(local_298,(rglString *)this,local_338);
                     /* try { // try from 00eab96b to 00eab96f has its CatchHandler @ 00eabb7c */
     rglString::operator=((rglString *)this,local_298);
     rglString::~rglString(local_298);
     rglString::~rglString(local_338);
                     /* try { // try from 00eab98d to 00eab9ae has its CatchHandler @ 00eabb35 */
-    cVar1 = harfUnlu((rglString *)aTStack_518);
-    if (cVar1 == '\0') goto LAB_00eaba66;
+    uVar2 = harfUnlu((rglString *)aTStack_518);
+    if ((char)uVar2 == '\0') goto LAB_00eaba66;
     rglString::rglString(local_b8,"n");
                     /* try { // try from 00eab9b5 to 00eab9c4 has its CatchHandler @ 00eabb33 */
     rglString::append(local_b8,(rglString *)this);

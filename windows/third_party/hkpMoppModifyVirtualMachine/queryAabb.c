@@ -4,7 +4,7 @@ void __thiscall FUN_007325e0(undefined4 *param_1,int param_2,float *param_3,int 
 
 {
   float fVar1;
-  char *pcVar2;
+  byte *pbVar2;
   char local_61;
   float local_60;
   float local_5c;
@@ -53,9 +53,9 @@ void __thiscall FUN_007325e0(undefined4 *param_1,int param_2,float *param_3,int 
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
-  pcVar2 = *(char **)(param_1[0xc] + 0x20);
-  param_1[0x12] = (*pcVar2 != '\r') - 1;
-  FUN_00731d00(&local_61,&local_50,pcVar2,0);
+  pbVar2 = *(byte **)(param_1[0xc] + 0x20);
+  param_1[0x12] = (*pbVar2 != 0xd) - 1;
+  FUN_00731d00(param_1,&local_61,&local_50,pbVar2,0);
   if (local_61 != '\0') {
     (**(code **)(*param_4 + 8))((**(char **)(param_1[0xc] + 0x20) != '\r') - 1U & 5);
   }

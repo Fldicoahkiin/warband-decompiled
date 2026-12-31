@@ -11,7 +11,7 @@ void __thiscall Agent::copy_params_from_horse(Agent *this)
   hkpShapePhantom *this_00;
   long lVar4;
   long in_FS_OFFSET;
-  rglVec3 arStack_38 [8];
+  hkVector4f ahStack_38 [8];
   float local_30;
   long local_20;
   
@@ -55,13 +55,13 @@ void __thiscall Agent::copy_params_from_horse(Agent *this)
   *(undefined8 *)(this + 0x2ec) = uVar3;
   *(undefined8 *)(this + 0x2e4) = uVar2;
   if (*(long *)(this + 0x7f0) != 0) {
-    get_hk_vec(arStack_38);
+    get_hk_vec(ahStack_38,(rglVec3 *)(lVar4 + 0x44));
     local_30 = local_30 + 2.6;
     lVar4 = hkpCharacterProxy::getShapePhantom(*(hkpCharacterProxy **)(lVar4 + 0x7f0));
     this_00 = (hkpShapePhantom *)
               hkpCharacterProxy::getShapePhantom(*(hkpCharacterProxy **)(this + 0x7f0));
     hkpShapePhantom::setTransform(this_00,(hkTransformf *)(lVar4 + 0xf0));
-    hkpCharacterProxy::setPosition(*(hkpCharacterProxy **)(this + 0x7f0),(hkVector4f *)arStack_38);
+    hkpCharacterProxy::setPosition(*(hkpCharacterProxy **)(this + 0x7f0),ahStack_38);
   }
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */

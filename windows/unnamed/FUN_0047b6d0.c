@@ -1,6 +1,6 @@
 // FUN_0047b6d0  Windows 0x47b6d0
 
-undefined4 * __fastcall FUN_0047b6d0(undefined4 *param_1)
+int * __fastcall FUN_0047b6d0(int *param_1)
 
 {
   param_1[2] = 0;
@@ -10,8 +10,8 @@ undefined4 * __fastcall FUN_0047b6d0(undefined4 *param_1)
   param_1[0xc] = DAT_008b84c8;
   param_1[0xd] = DAT_008b84cc;
   FUN_0047add0();
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x3c1d);
+  FUN_00452e40(param_1 + 0x3c41);
   param_1[0x3c73] = 0;
   param_1[0x3c74] = 0;
   param_1[0x3c75] = 0;
@@ -54,7 +54,7 @@ undefined4 * __fastcall FUN_0047b6d0(undefined4 *param_1)
   param_1[0x3ce6] = 0;
   param_1[0x3ce7] = 0;
   *param_1 = 0;
-  FUN_0048b100();
+  FUN_0048b100(param_1);
   return param_1;
 }
 

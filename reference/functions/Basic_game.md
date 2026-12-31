@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Basic_game.zh-CN.md) · [All classes](README.md) · [Reference](../README.md)
 
-19 functions, of which 10 were found on macOS and 15 on Windows.
+19 functions, of which 9 were found on macOS and 15 on Windows.
 
 A cell gives the address, which links to the code, and the size in bytes. `?` marks a match that rests on one kind of evidence only. An empty cell means that no counterpart was found on that platform; most often the compiler wrote the function into its callers.
 
@@ -11,7 +11,7 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 | `_fill_local_application_filename(char*, int const&)` | [`0x10da1d0`](../../linux/game/Basic_game/fill_local_application_filename.c) 365 |  |  |
 | `_open_local_application_file(char*, char*)` | [`0x10da050`](../../linux/game/Basic_game/open_local_application_file.c) 373 | [`0x100ab47da`](../../mac/game/Basic_game/open_local_application_file.c) 367 | [`0x4dd220`](../../windows/game/Basic_game/open_local_application_file.c) 158 |
 | `Basic_game()` | [`0x10d93a0`](../../linux/game/Basic_game/Basic_game.c) 1,650 |  | [`0x4de640`](../../windows/game/Basic_game/Basic_game.c) 1,058 |
-| `fill_character_filename_old(char*, int const&)` | [`0x10da990`](../../linux/game/Basic_game/fill_character_filename_old.c) 5 | [`0x10096c12c`](../../mac/game/Basic_game/fill_character_filename_old.c) 98 ? | [`0x4dd580`](../../windows/game/Basic_game/fill_character_filename_old.c) 171 |
+| `fill_character_filename_old(char*, int const&)` | [`0x10da990`](../../linux/game/Basic_game/fill_character_filename_old.c) 5 |  | [`0x4dd580`](../../windows/game/Basic_game/fill_character_filename_old.c) 171 |
 | `fill_personal_characters_filename(char*, int const&)` | [`0x10da7f0`](../../linux/game/Basic_game/fill_personal_characters_filename.c) 406 |  | [`0x4dd630`](../../windows/game/Basic_game/fill_personal_characters_filename.c) 171 |
 | `fill_personal_common_filename(char*, int const&)` | [`0x10d9ed0`](../../linux/game/Basic_game/fill_personal_common_filename.c) 383 |  |  |
 | `fill_personal_savegames_filename(char*, int const&)` | [`0x10da340`](../../linux/game/Basic_game/fill_personal_savegames_filename.c) 383 | [`0x100ab4ac4`](../../mac/game/Basic_game/fill_personal_savegames_filename.c) 395 | [`0x4dd370`](../../windows/game/Basic_game/fill_personal_savegames_filename.c) 171 |

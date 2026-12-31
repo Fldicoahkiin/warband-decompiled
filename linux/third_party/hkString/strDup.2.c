@@ -2,12 +2,13 @@
 
 /* hkString::strDup(char const*) */
 
-void hkString::strDup(char *param_1)
+undefined8 hkString::strDup(char *param_1)
 
 {
+  undefined8 uVar1;
   undefined8 *in_FS_OFFSET;
   
-  strDup(param_1,*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58));
-  return;
+  uVar1 = strDup(param_1,*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58));
+  return uVar1;
 }
 

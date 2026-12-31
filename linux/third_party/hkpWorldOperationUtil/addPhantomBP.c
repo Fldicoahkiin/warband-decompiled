@@ -8,6 +8,7 @@ void hkpWorldOperationUtil::addPhantomBP(hkpWorld *param_1,hkpPhantom *param_2)
   hkpPhantom hVar1;
   hkLifoAllocator *phVar2;
   int iVar3;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX;
   hkpCollidableCollidableFilter *phVar4;
   uint uVar5;
   uint uVar6;
@@ -31,7 +32,8 @@ void hkpWorldOperationUtil::addPhantomBP(hkpWorld *param_1,hkpPhantom *param_2)
     local_48 = *(hkpTypedBroadPhaseHandlePair **)(phVar2 + 0x18);
     if ((*(int *)(phVar2 + 0x10) < (int)uVar6) ||
        (*(hkpTypedBroadPhaseHandlePair **)(phVar2 + 0x20) < local_48 + (int)uVar6)) {
-      local_48 = (hkpTypedBroadPhaseHandlePair *)hkLifoAllocator::allocateFromNewSlab(phVar2,uVar6);
+      hkLifoAllocator::allocateFromNewSlab(phVar2,uVar6);
+      local_48 = extraout_RAX;
     }
     else {
       *(hkpTypedBroadPhaseHandlePair **)(phVar2 + 0x18) = local_48 + (int)uVar6;

@@ -2,18 +2,16 @@
 
 /* TiXmlHandle::FirstChild() const */
 
-void TiXmlHandle::FirstChild(void)
+void * TiXmlHandle::FirstChild(void *result,TiXmlHandle *this)
 
 {
   long lVar1;
-  long *in_RSI;
-  long *in_RDI;
   
-  if ((*in_RSI == 0) || (lVar1 = *(long *)(*in_RSI + 0x28), lVar1 == 0)) {
-    *in_RDI = 0;
-    return;
+  if ((*(long *)this == 0) || (lVar1 = *(long *)(*(long *)this + 0x28), lVar1 == 0)) {
+    *(undefined8 *)result = 0;
+    return result;
   }
-  *in_RDI = lVar1;
-  return;
+  *(long *)result = lVar1;
+  return result;
 }
 

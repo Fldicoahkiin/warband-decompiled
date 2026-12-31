@@ -4,7 +4,7 @@
    hkpVehicleDriverInput::FilteredDriverInputOutput const&, hkpVehicleBrake::WheelBreakingOutput&)
     */
 
-void __thiscall
+long __thiscall
 hkpVehicleDefaultBrake::calcBreakingInfo
           (hkpVehicleDefaultBrake *this,float param_1,hkpVehicleInstance *param_2,
           FilteredDriverInputOutput *param_3,WheelBreakingOutput *param_4)
@@ -24,11 +24,12 @@ hkpVehicleDefaultBrake::calcBreakingInfo
   float fVar12;
   float fVar13;
   
+  lVar5 = *(long *)(param_2 + 0x38);
   fVar1 = *(float *)(param_3 + 4);
   FVar2 = param_3[0xc];
-  if (*(char *)(*(long *)(param_2 + 0x38) + 0x20) < '\x01') {
+  if (*(char *)(lVar5 + 0x20) < '\x01') {
     *(undefined4 *)(param_4 + 0xc0) = 0;
-    return;
+    return lVar5;
   }
   lVar9 = 0;
   lVar8 = 0;
@@ -63,7 +64,7 @@ hkpVehicleDefaultBrake::calcBreakingInfo
   if (bVar4) {
     if (*(float *)(param_4 + 0xc0) < *(float *)(this + 0x20)) {
       *(float *)(param_4 + 0xc0) = param_1 + *(float *)(param_4 + 0xc0);
-      return;
+      return lVar5;
     }
     lVar6 = 0;
     lVar5 = 0;
@@ -78,12 +79,12 @@ hkpVehicleDefaultBrake::calcBreakingInfo
         lVar6 = lVar6 + 0xc;
         lVar5 = lVar5 + 1;
       } while (iVar3 + 1 < (int)*(char *)(lVar7 + 0x20));
-      return;
+      return lVar5;
     }
   }
   else {
     *(undefined4 *)(param_4 + 0xc0) = 0;
   }
-  return;
+  return lVar5;
 }
 

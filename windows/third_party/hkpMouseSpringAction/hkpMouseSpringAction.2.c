@@ -7,10 +7,11 @@ FUN_00745b90(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefin
 {
   uint uVar1;
   code *pcVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
+  LPVOID pvVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
   int iVar6;
+  int iVar7;
   undefined4 local_150;
   undefined4 local_14c;
   undefined4 local_148;
@@ -58,56 +59,56 @@ FUN_00745b90(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefin
     uVar1 = param_1[0x17];
     if ((int)(uVar1 & 0x3fffffff) < param_8[1]) {
       if (-1 < (int)uVar1) {
-        TlsGetValue(DAT_02dad240);
-        FUN_00645b20(param_1[0x15],uVar1 * 4,0x18);
+        pvVar3 = TlsGetValue(DAT_02dad240);
+        FUN_00645b20(pvVar3,(undefined4 *)param_1[0x15],uVar1 * 4,0x18);
       }
-      TlsGetValue(DAT_02dad240);
-      uVar3 = FUN_00645ab0(param_8[1] * 4,0x18);
-      param_1[0x15] = uVar3;
+      pvVar3 = TlsGetValue(DAT_02dad240);
+      uVar4 = FUN_00645ab0(pvVar3,param_8[1] * 4,0x18);
+      param_1[0x15] = uVar4;
       param_1[0x17] = param_1[0x17] & 0x40000000 | param_8[1];
     }
-    iVar5 = param_8[1];
-    puVar4 = (undefined4 *)param_1[0x15];
-    param_1[0x16] = iVar5;
-    if (0 < iVar5) {
-      iVar6 = *param_8 - (int)puVar4;
+    iVar6 = param_8[1];
+    puVar5 = (undefined4 *)param_1[0x15];
+    param_1[0x16] = iVar6;
+    if (0 < iVar6) {
+      iVar7 = *param_8 - (int)puVar5;
       do {
-        *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
-        puVar4 = puVar4 + 1;
-        iVar5 = iVar5 + -1;
-      } while (iVar5 != 0);
+        *puVar5 = *(undefined4 *)(iVar7 + (int)puVar5);
+        puVar5 = puVar5 + 1;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != 0);
     }
   }
-  iVar5 = *(int *)(param_7 + 8);
+  iVar6 = *(int *)(param_7 + 8);
   param_1[0x14] = 0xffffffff;
-  if (iVar5 == 0) {
+  if (iVar6 == 0) {
     param_1[5] = s_hkpMouseSpringAction_0086ad64;
   }
   else {
-    FUN_0066c4e0(0x3f800000);
-    puVar4 = (undefined4 *)FUN_0064e160();
-    local_150 = *puVar4;
-    local_14c = puVar4[1];
-    local_148 = puVar4[2];
-    local_144 = puVar4[3];
-    local_140 = puVar4[4];
-    local_13c = puVar4[5];
-    local_138 = puVar4[6];
-    local_134 = puVar4[7];
-    local_130 = puVar4[8];
-    local_12c = puVar4[9];
-    local_128 = puVar4[10];
-    local_124 = puVar4[0xb];
+    FUN_0066c4e0(local_d0,0x3f800000);
+    puVar5 = (undefined4 *)FUN_0064e160();
+    local_150 = *puVar5;
+    local_14c = puVar5[1];
+    local_148 = puVar5[2];
+    local_144 = puVar5[3];
+    local_140 = puVar5[4];
+    local_13c = puVar5[5];
+    local_138 = puVar5[6];
+    local_134 = puVar5[7];
+    local_130 = puVar5[8];
+    local_12c = puVar5[9];
+    local_128 = puVar5[10];
+    local_124 = puVar5[0xb];
     local_120 = *param_3;
     local_11c = param_3[1];
     local_118 = param_3[2];
     local_114 = param_3[3];
     FUN_007454f0(local_d0,&local_150,0);
-    pcVar2 = *(code **)(*(int *)(iVar5 + 0x7c) + 0x9a8 +
+    pcVar2 = *(code **)(*(int *)(iVar6 + 0x7c) + 0x9a8 +
                        (uint)*(byte *)((local_c4 + 0xd) * 0x20 +
                                        *(int *)(*(int *)(param_7 + 0x10) + 0xc) +
-                                      *(int *)(iVar5 + 0x7c)) * 0x14);
-    FUN_00741190(*(undefined4 *)(iVar5 + 0x74));
+                                      *(int *)(iVar6 + 0x7c)) * 0x14);
+    FUN_00741190(*(undefined4 *)(iVar6 + 0x74));
     local_e4 = 0x7f7fffee;
     local_10c = 0x7f7fffee;
     local_110 = hkpClosestCdPointCollector::vftable;

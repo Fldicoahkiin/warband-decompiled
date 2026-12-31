@@ -1,6 +1,6 @@
 // FUN_00670510  Windows 0x670510
 
-void __fastcall FUN_00670510(undefined4 *param_1)
+undefined4 * __fastcall FUN_00670510(undefined4 *param_1)
 
 {
   *param_1 = hkpStorageExtendedMeshShape::MeshSubpartStorage::vftable;
@@ -26,6 +26,6 @@ void __fastcall FUN_00670510(undefined4 *param_1)
   param_1[0x14] = 0;
   param_1[0x15] = 0;
   param_1[0x16] = 0x80000000;
-  return;
+  return param_1;
 }
 

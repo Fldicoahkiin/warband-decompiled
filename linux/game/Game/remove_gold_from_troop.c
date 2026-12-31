@@ -33,7 +33,7 @@ void __thiscall Game::remove_gold_from_troop(Game *this,int param_1,int param_2)
   }
   *(int *)(lVar1 + 0x5f0) = iVar4;
   if (((param_2 == 0) && (*(int *)(this + 0x141e0) != 0)) && (param_1 != 0)) {
-    get_money_string((int)&local_2b8);
+    get_money_string(&local_2b8,this,param_1);
                     /* try { // try from 00eebe6c to 00eebe82 has its CatchHandler @ 00eebfb9 */
     uVar2 = rglString::char_p((rglString *)&local_2b8);
     rglString::rglString(local_358,"ui_you_lost_value");

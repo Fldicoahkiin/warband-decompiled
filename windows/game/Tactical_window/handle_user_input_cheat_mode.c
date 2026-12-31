@@ -69,7 +69,7 @@ undefined4 FUN_005a4d30(void)
         (*(int *)(*(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar10 >> 4) * 4) + 4 +
                  (uVar10 & 0xf) * 0x6200) != 0)))) {
       bVar3 = false;
-      local_98[0] = FUN_0040f7b0();
+      local_98[0] = FUN_0040f7b0(piVar1);
       if ((int)local_98[0] < *piVar1) {
         do {
           if (bVar3) break;
@@ -128,7 +128,7 @@ LAB_005a5010:
   }
   if ((DAT_008e2594 != 0) && (DAT_008e2994 == 0)) {
     bVar3 = false;
-    local_98[0] = FUN_0040f7b0();
+    local_98[0] = FUN_0040f7b0((int *)(iVar6 + 4));
     if ((int)local_98[0] < *(int *)(iVar6 + 4)) {
       do {
         if (bVar3) break;

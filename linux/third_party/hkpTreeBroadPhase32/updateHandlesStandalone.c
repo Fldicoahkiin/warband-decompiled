@@ -36,6 +36,12 @@ hkpTreeBroadPhase32::updateHandlesStandalone
   long *plVar23;
   undefined1 (*pauVar24) [16];
   float *pfVar25;
+  long extraout_RAX;
+  long extraout_RAX_00;
+  long extraout_RAX_01;
+  long extraout_RAX_02;
+  long extraout_RAX_03;
+  long extraout_RAX_04;
   long lVar26;
   undefined8 *puVar27;
   hkAabb *phVar28;
@@ -246,7 +252,8 @@ LAB_01302347:
           local_58 = auVar38;
           local_48 = auVar39;
           if ((*(int *)(phVar3 + 0x10) < 0x100) || (*(ulong *)(phVar3 + 0x20) < lVar26 + 0x100U)) {
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX_02;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;
@@ -293,7 +300,8 @@ LAB_01302347:
             uStack_80 = uVar17;
             local_58 = auVar38;
             local_48 = auVar39;
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX_03;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;
@@ -346,7 +354,8 @@ LAB_01302347:
             uStack_80 = uVar17;
             local_58 = auVar38;
             local_48 = auVar39;
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX_04;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;
@@ -382,7 +391,8 @@ LAB_01302347:
           phVar3 = *(hkLifoAllocator **)*in_FS_OFFSET;
           lVar26 = *(long *)(phVar3 + 0x18);
           if ((*(int *)(phVar3 + 0x10) < 0x100) || (*(ulong *)(phVar3 + 0x20) < lVar26 + 0x100U)) {
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;
@@ -427,7 +437,8 @@ LAB_01302347:
             uStack_90 = uVar15;
             local_88 = uVar16;
             uStack_80 = uVar17;
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX_00;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;
@@ -476,7 +487,8 @@ LAB_01302347:
             uStack_90 = uVar15;
             local_88 = uVar16;
             uStack_80 = uVar17;
-            lVar26 = hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            hkLifoAllocator::allocateFromNewSlab(phVar3,0x100);
+            lVar26 = extraout_RAX_01;
           }
           else {
             *(ulong *)(phVar3 + 0x18) = lVar26 + 0x100U;

@@ -1,6 +1,6 @@
 // FUN_00e52370  Linux 0xe52370
 
-void FUN_00e52370(ulong *param_1,undefined1 *param_2,long param_3)
+void FUN_00e52370(undefined8 *param_1,undefined1 *param_2,long param_3)
 
 {
   undefined1 *__dest;
@@ -27,8 +27,8 @@ void FUN_00e52370(ulong *param_1,undefined1 *param_2,long param_3)
     if (__n == 0) goto LAB_00e523ca;
   }
   else {
-    __dest = (undefined1 *)std::__cxx11::string::_M_create(param_1,(ulong)&local_28);
-    *param_1 = (ulong)__dest;
+    __dest = (undefined1 *)std::__cxx11::string::_M_create(param_1,&local_28,0);
+    *param_1 = __dest;
     param_1[2] = local_28;
   }
   memcpy(__dest,param_2,__n);

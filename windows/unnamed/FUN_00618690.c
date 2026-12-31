@@ -9,12 +9,13 @@ void FUN_00618690(undefined4 param_1,undefined4 param_2)
   undefined4 uVar4;
   int iVar5;
   int *piVar6;
+  undefined4 unaff_ESI;
   undefined1 *puVar7;
   undefined1 auStack_1c8 [4];
   undefined1 auStack_1c4 [4];
-  undefined **local_1c0;
+  undefined **local_1c0 [13];
   undefined4 *puStack_18c;
-  undefined1 auStack_178 [148];
+  undefined4 auStack_178 [37];
   int iStack_e4;
   int iStack_e0;
   undefined4 uStack_dc;
@@ -25,7 +26,7 @@ void FUN_00618690(undefined4 param_1,undefined4 param_2)
   FUN_00453740(param_2);
   uVar4 = FUN_00452f30();
   FUN_00467b70(uVar4);
-  cVar3 = FUN_00469170(0);
+  cVar3 = FUN_00469170(local_1c0,0);
   if (cVar3 == '\0') {
     uVar4 = FUN_00452f30();
     uVar4 = FUN_00467b70(uVar4);
@@ -36,10 +37,10 @@ void FUN_00618690(undefined4 param_1,undefined4 param_2)
     }
     FUN_00467640();
   }
-  while (cVar3 = FUN_00469170(0), cVar3 == '\0') {
+  while (cVar3 = FUN_00469170(local_1c0,0), cVar3 == '\0') {
     iVar5 = MessageBoxA((HWND)0x0,"Unable To Load Skeleton Body File!","skeleton_bodies.xml",0x15);
     if (iVar5 != 4) {
-      FUN_00455da0("Exiting...");
+      FUN_00455da0("Exiting...",(char)unaff_ESI);
     }
   }
   piVar6 = (int *)FUN_00468450(auStack_1c8);
@@ -53,7 +54,7 @@ void FUN_00618690(undefined4 param_1,undefined4 param_2)
         (iVar5 = (**(code **)(*(int *)*piVar6 + 0x14))(), iVar5 != 0)) &&
        (iVar5 = (**(code **)(*(int *)*piVar6 + 0x14))(), iVar5 != 0)) {
       do {
-        FUN_00452e40();
+        FUN_00452e40(auStack_178);
         iStack_e4 = 0;
         iStack_e0 = 0;
         uStack_dc = 0;
@@ -75,7 +76,7 @@ void FUN_00618690(undefined4 param_1,undefined4 param_2)
       } while (iVar5 != 0);
     }
   }
-  local_1c0 = TiXmlDocument::vftable;
+  local_1c0[0] = TiXmlDocument::vftable;
   if (puStack_18c != &DAT_0087c238) {
     FUN_00625b52(puStack_18c);
   }

@@ -61,7 +61,7 @@ hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,h
   if (*(long *)(this + 0x470) == 0) {
     local_478 = lVar8;
   }
-  locateVertex((Edge *)&local_468,(int)this,(int)&local_478);
+  locateVertex(&local_468,this,(Edge *)&local_478,0,0);
   uVar7 = (ulong)local_458 + CONCAT44(uStack_45c,local_460);
   if (local_440 == (local_43c & 0x3fffffff)) {
     hkArrayUtil::_reserveMore

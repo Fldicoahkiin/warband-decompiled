@@ -2,17 +2,18 @@
 
 /* hkpCollisionCallbackUtil::constraintRemovedCallback(hkpConstraintInstance*) */
 
-void hkpCollisionCallbackUtil::constraintRemovedCallback(hkpConstraintInstance *param_1)
+void __thiscall
+hkpCollisionCallbackUtil::constraintRemovedCallback
+          (hkpCollisionCallbackUtil *this,hkpConstraintInstance *param_1)
 
 {
   long lVar1;
   undefined8 *puVar2;
-  hkpSimpleContactConstraintData *this;
+  hkpSimpleContactConstraintData *this_00;
   hkpEntity *phVar3;
   hkpEntity *phVar4;
   undefined8 uVar5;
   int iVar6;
-  long in_RSI;
   undefined8 *in_FS_OFFSET;
   undefined4 local_38 [2];
   hkpEntity *local_30;
@@ -27,12 +28,12 @@ void hkpCollisionCallbackUtil::constraintRemovedCallback(hkpConstraintInstance *
     *(int *)(puVar2 + 1) = (int)uVar5;
     *(undefined8 **)(lVar1 + 8) = puVar2 + 2;
   }
-  this = *(hkpSimpleContactConstraintData **)(in_RSI + 0x18);
-  iVar6 = (**(code **)(*(long *)this + 0x28))(this);
+  this_00 = *(hkpSimpleContactConstraintData **)(param_1 + 0x18);
+  iVar6 = (**(code **)(*(long *)this_00 + 0x28))(this_00);
   if (iVar6 == 0xb) {
-    local_20 = hkpSimpleContactConstraintData::getSimpleConstraintContactMgr(this);
-    phVar3 = *(hkpEntity **)(in_RSI + 0x28);
-    phVar4 = *(hkpEntity **)(in_RSI + 0x30);
+    local_20 = hkpSimpleContactConstraintData::getSimpleConstraintContactMgr(this_00);
+    phVar3 = *(hkpEntity **)(param_1 + 0x28);
+    phVar4 = *(hkpEntity **)(param_1 + 0x30);
     local_38[0] = 2;
     local_30 = phVar3;
     local_28 = phVar4;

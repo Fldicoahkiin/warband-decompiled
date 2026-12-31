@@ -4,7 +4,7 @@
 /* hkLineSegmentUtil::capsuleCapsuleManifold(hkVector4f const*, float, hkVector4f const*, float,
    hkContactPoint*) */
 
-void hkLineSegmentUtil::capsuleCapsuleManifold
+byte hkLineSegmentUtil::capsuleCapsuleManifold
                (hkVector4f *param_1,float param_2,hkVector4f *param_3,float param_4,
                hkContactPoint *param_5)
 
@@ -15,8 +15,8 @@ void hkLineSegmentUtil::capsuleCapsuleManifold
   undefined4 uVar4;
   undefined1 auVar5 [16];
   bool bVar6;
-  uint uVar7;
-  uint uVar8;
+  byte bVar7;
+  byte bVar8;
   hkContactPoint *phVar9;
   float fVar10;
   float fVar11;
@@ -196,12 +196,12 @@ LAB_01388232:
     fVar43 = (float)0x3f800000;
     fVar46 = (float)0x3f800000;
     fVar47 = (float)0x3f800000;
-    uVar7 = 1;
+    bVar7 = 1;
   }
   else if (0.0 < fVar44) {
     if (fVar28 <= (ABS(fVar10) + fVar14 * fVar14) * 9.536743e-07) goto LAB_01388232;
     auVar69 = rcpps(in_XMM14,auVar39);
-    uVar7 = 0;
+    bVar7 = 0;
     fVar44 = ((float)0x40000000 - auVar69._0_4_ * fVar28) * auVar69._0_4_ * fVar44;
     fVar43 = ((float)0x40000000 - auVar69._4_4_ * fVar30) * auVar69._4_4_ * fVar43;
     fVar46 = ((float)0x40000000 - auVar69._8_4_ * auVar39._8_4_) * auVar69._8_4_ * fVar46;
@@ -212,7 +212,7 @@ LAB_01388232:
     fVar43 = 0.0;
     fVar46 = 0.0;
     fVar47 = 0.0;
-    uVar7 = 2;
+    bVar7 = 2;
   }
   fVar30 = fVar44 * fVar14 - fVar22;
   if (fVar30 < fVar23) {
@@ -235,16 +235,16 @@ LAB_01388232:
                (fVar47 * fVar17 - fVar49);
       goto LAB_0138827a;
     }
-    uVar8 = 9;
-    uVar7 = 8;
+    bVar8 = 9;
+    bVar7 = 8;
   }
   else {
     fVar41 = (float)0x3f800000;
     fVar63 = (float)0x3f800000;
     fVar40 = (float)0x3f800000;
     fVar42 = (float)0x3f800000;
-    uVar8 = 5;
-    uVar7 = 4;
+    bVar8 = 5;
+    bVar7 = 4;
   }
   fVar44 = 0.0;
   fVar43 = 0.0;
@@ -271,11 +271,11 @@ LAB_01388232:
       fVar43 = (float)0x3f800000;
       fVar46 = (float)0x3f800000;
       fVar47 = (float)0x3f800000;
-      uVar7 = uVar8;
+      bVar7 = bVar8;
     }
   }
   else {
-    uVar7 = uVar7 | 2;
+    bVar7 = bVar7 | 2;
   }
 LAB_0138827a:
   uVar4 = *(undefined4 *)(param_5 + 0x1c);
@@ -412,7 +412,7 @@ LAB_0138827a:
       auVar2._8_4_ = fVar12;
       auVar2._12_4_ = fVar13;
       auVar68 = rcpps(auVar54,auVar2);
-      uVar8 = 10;
+      bVar8 = 10;
       bVar6 = false;
       fVar22 = 0.0 - fVar22;
       fVar24 = 0.0 - fVar24;
@@ -435,7 +435,7 @@ LAB_0138827a:
       phVar1 = param_5;
       do {
         phVar9 = phVar1 + 0x20;
-        if ((uVar8 & uVar7) == 0) {
+        if ((bVar8 & bVar7) == 0) {
           if (fVar22 <= 0.0) {
             if (0.0 < fVar71) {
               if (fVar55 < fVar71) goto LAB_013885a0;
@@ -518,7 +518,7 @@ LAB_013884b8:
         }
 LAB_013885a0:
         if (bVar6) {
-          return;
+          return bVar7;
         }
         local_68 = CONCAT44(fStack_44,local_48);
         uStack_60 = CONCAT44(fStack_3c,fStack_40);
@@ -535,7 +535,7 @@ LAB_013885a0:
         fVar20 = -fVar20;
         fVar21 = -fVar21;
         bVar6 = true;
-        uVar8 = 5;
+        bVar8 = 5;
         fVar22 = (fVar23 - fVar22) - fVar14;
         fVar24 = (fVar25 - fVar24) - fVar15;
         fVar26 = (fVar27 - fVar26) - fVar16;
@@ -548,6 +548,6 @@ LAB_013885a0:
       } while( true );
     }
   }
-  return;
+  return bVar7;
 }
 

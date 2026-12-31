@@ -7,6 +7,7 @@ void __thiscall Agent::handle_combat_actions(Agent *this,float *param_1)
 {
   Agent *pAVar1;
   byte bVar2;
+  rglSkeleton *this_00;
   int iVar3;
   int iVar4;
   long lVar5;
@@ -78,10 +79,13 @@ void __thiscall Agent::handle_combat_actions(Agent *this,float *param_1)
   }
   iVar3 = get_weapon_item(this,0);
   if (*(int *)(this + 0x2c) == 0) {
-    if ((*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-      rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338));
+    this_00 = *(rglSkeleton **)(*(long *)(this + 0xa38) + 0x338);
+    if (this_00[0x8c] == (rglSkeleton)0x0) {
+      rglSkeleton::setup_frames(this_00);
     }
-    rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_98);
+    rglMatrix_frame::transform_to_parent
+              (&local_98,(rglMatrix_frame *)(this + 200),
+               (rglMatrix_frame *)(*(long *)(this_00 + 8) + 0x2be0));
     iVar4 = 0;
     if (-1 < iVar3) {
       iVar4 = iVar3;

@@ -39,8 +39,8 @@ LAB_0124ec68:
         }
       }
       iVar5 = hkSolveGetToiViolatingConstraintVelocity
-                        (*(undefined8 *)(param_1 + 8),*(undefined8 *)(phVar1 + 8),
-                         *(undefined8 *)(param_1 + 0x18),0x100,local_438);
+                        (*(undefined8 *)(param_1 + 8),*(char **)(phVar1 + 8),
+                         *(long *)(param_1 + 0x18),0x100,local_438);
       iVar5 = hkLs_areVelocitiesOk(*(float *)(*(long *)param_1 + 8),phVar1,local_438,iVar5,param_3);
       if (iVar5 < 0) goto LAB_0124ec68;
       if (param_4 == (hkArray *)0x0) {

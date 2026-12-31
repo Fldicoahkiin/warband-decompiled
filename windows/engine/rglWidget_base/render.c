@@ -7,7 +7,7 @@ void __thiscall FUN_00459ca0(int *param_1,undefined4 param_2,float *param_3)
   float fVar2;
   char cVar3;
   int iVar4;
-  undefined1 local_40 [48];
+  undefined4 local_40 [12];
   float local_10;
   int local_c;
   float local_8;

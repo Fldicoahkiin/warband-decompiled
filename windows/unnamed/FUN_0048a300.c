@@ -3,8 +3,8 @@
 undefined8 * __fastcall FUN_0048a300(undefined8 *param_1)
 
 {
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)((int)param_1 + 0xc));
+  FUN_00452e40((undefined4 *)((int)param_1 + 0x9c));
   *(undefined4 *)(param_1 + 0x26) = 0;
   *(undefined4 *)((int)param_1 + 0x134) = 0;
   *(undefined4 *)(param_1 + 0x27) = 0;

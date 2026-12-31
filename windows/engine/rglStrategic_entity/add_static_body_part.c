@@ -27,7 +27,7 @@ void __thiscall FUN_0044b2c0(int param_1,int *param_2)
     FUN_00438900(puVar2,1,&param_2);
   }
   (**(code **)(*piVar3 + 0x24))(param_1 + 8);
-  FUN_00410c90();
+  FUN_00410c90((float *)&param_2);
   uVar4 = FUN_0044ad20(piVar3,&param_2,in_stack_00000044);
   *(undefined4 *)(param_1 + 0x124) = uVar4;
   if ((piVar3[2] & 0x20000U) != 0) {

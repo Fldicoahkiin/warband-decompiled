@@ -220,7 +220,7 @@ void hkcdPlanarGeometryPredicates::computeIntersectionDeterminants
     hkSimdInt<256>::increment((hkSimdInt<256> *)param_4);
   }
   if (param_5 != (hkSimdInt *)0x0) {
-    hkInt128Vector4::dot<3>((hkInt64Vector4 *)&local_1d8);
+    hkInt128Vector4::dot<3>(&local_1d8,local_a8,(hkInt64Vector4 *)&local_188);
     *(undefined8 *)param_5 = local_1d8;
     *(undefined8 *)(param_5 + 8) = local_1d0;
     *(undefined8 *)(param_5 + 0x10) = local_1c8;

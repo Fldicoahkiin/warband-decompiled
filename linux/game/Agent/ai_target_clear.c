@@ -31,7 +31,7 @@ char __thiscall Agent::ai_target_clear(Agent *this,int param_1,int *param_2)
   
   *param_2 = -1;
   if (*(int *)(this + 0x120) != -1) {
-    fVar9 = (float)get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)(this + 0xa84));
+    fVar9 = get_move_look_angle_dif((rglVec2 *)(this + 0x14),(rglVec2 *)(this + 0xa84));
     iVar3 = *(int *)(this + 0x9094);
     if (iVar3 < 0) {
       return '\x03';

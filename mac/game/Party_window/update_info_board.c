@@ -384,7 +384,7 @@ LAB_1009c22e9:
     (**(code **)(**(long **)(param_1 + 0x1b8) + 0x1d0))();
     *(undefined1 *)(param_1 + 0xf2f0) = 0;
   }
-  FUN_100ab1754(local_370,local_d0);
+  FUN_100ab1754(local_370,(long)local_d0);
   (**(code **)(**(long **)(param_1 + 0x1b8) + 0x198))(*(long **)(param_1 + 0x1b8),local_370);
   local_608 = local_5f8;
   local_600 = 0x80;

@@ -17,7 +17,7 @@ FUN_00460b60(int *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *par
   float local_4c;
   float local_48;
   float local_44;
-  undefined1 local_40 [64];
+  undefined4 local_40 [16];
   
   uVar7 = param_4;
   FUN_0043d1e0(param_4);

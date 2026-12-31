@@ -3,7 +3,7 @@
 void __fastcall FUN_0045c7b0(int param_1)
 
 {
-  FUN_0045c160();
+  FUN_0045c160(param_1);
   *(undefined4 *)(param_1 + 0x3e5c) = 0;
   *(undefined4 *)(param_1 + 0x3e60) = 0xbcf5c28f;
   *(undefined4 *)(param_1 + 0x494c) = 0xffffffff;

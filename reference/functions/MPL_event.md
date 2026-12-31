@@ -8,5 +8,5 @@ A cell gives the address, which links to the code, and the size in bytes. `?` ma
 
 | Function | Linux | macOS | Windows |
 |---|---:|---:|---:|
-| `append_buffer(Network_buffer const&)` | [`0x1076730`](../../linux/game/MPL_event/append_buffer.c) 260 | [`0x10091a282`](../../mac/game/MPL_event/append_buffer.c) 283 | [`0x47d1b0`](../../windows/game/MPL_event/append_buffer.c) 55 ? |
+| `append_buffer(Network_buffer const&)` | [`0x1076730`](../../linux/game/MPL_event/append_buffer.c) 260 | [`0x10091a282`](../../mac/game/MPL_event/append_buffer.c) 283 | [`0x47d1b0`](../../windows/game/MPL_event/append_buffer.c) 55 |
 | `MPL_event()` | [`0x10766d0`](../../linux/game/MPL_event/MPL_event.c) 95 |  | [`0x47d160`](../../windows/game/MPL_event/MPL_event.c) 67 |

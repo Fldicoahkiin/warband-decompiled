@@ -94,10 +94,10 @@ void FUN_006fd010(int *param_1,undefined4 param_2,int *param_3,int *param_4,int 
   int iStack_d0c;
   int iStack_d00;
   int iStack_cfc;
-  undefined1 auStack_c70 [64];
+  int aiStack_c70 [16];
   undefined1 auStack_c30 [8];
   undefined4 local_c28;
-  undefined1 auStack_bd0 [64];
+  int aiStack_bd0 [16];
   int iStack_b90;
   int iStack_b8c;
   int iStack_b80;
@@ -502,8 +502,10 @@ LAB_006fd89d:
               uStack_e28 = uVar24;
             }
             uStack_e59 = 0;
-            local_e10[1] = (int *)FUN_00719070(local_e10[1],auStack_c70,auStack_590,4,&uStack_e59);
-            local_e10[0] = (int *)FUN_00719070(local_e10[0],auStack_bd0,auStack_2d0,4,&uStack_e59);
+            local_e10[1] = (int *)FUN_00719070(local_e10[1],aiStack_c70,(int)auStack_590,4,
+                                               &uStack_e59);
+            local_e10[0] = (int *)FUN_00719070(local_e10[0],aiStack_bd0,(int)auStack_2d0,4,
+                                               &uStack_e59);
             FUN_006450c0(local_e10[0][2],local_e10[1][2]);
             bVar4 = bVar4 & 0xf7;
             local_e63 = '\x01';
@@ -562,9 +564,11 @@ LAB_006fd55f:
               uStack_e28 = uVar24;
             }
             bStack_e6d = 0;
-            local_e10[1] = (int *)FUN_00719070(local_e10[1],auStack_c70,auStack_590,4,&bStack_e6d);
+            local_e10[1] = (int *)FUN_00719070(local_e10[1],aiStack_c70,(int)auStack_590,4,
+                                               &bStack_e6d);
             iVar16 = *local_e10[1];
-            local_e10[0] = (int *)FUN_00719070(local_e10[0],auStack_bd0,auStack_2d0,4,&bStack_e6d);
+            local_e10[0] = (int *)FUN_00719070(local_e10[0],aiStack_bd0,(int)auStack_2d0,4,
+                                               &bStack_e6d);
             iVar22 = *local_e10[0];
             FUN_006450c0(local_e10[0][2],local_e10[1][2]);
             iVar11 = local_e60;

@@ -8,7 +8,7 @@ hkpCollisionCallbackUtil::constraintRemovedCallback
           (hkpCollisionCallbackUtil *this,hkpConstraintInstance *param_1)
 
 {
-  constraintRemovedCallback((hkpConstraintInstance *)(this + -0x20));
+  constraintRemovedCallback(this + -0x20,param_1);
   return;
 }
 

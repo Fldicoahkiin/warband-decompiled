@@ -9,11 +9,10 @@ void __fastcall FUN_0047ea90(int param_1)
   longlong lVar2;
   int iVar3;
   int *piVar4;
-  undefined4 *puVar5;
-  float10 fVar6;
+  float10 fVar5;
   float10 extraout_ST0;
   float10 extraout_ST1;
-  longlong lVar7;
+  longlong lVar6;
   undefined1 local_21;
   undefined8 local_20;
   int local_14;
@@ -41,9 +40,9 @@ void __fastcall FUN_0047ea90(int param_1)
     } while (iVar3 < 0xfa);
     if (!bVar1) goto LAB_0047ebff;
   }
-  fVar6 = (float10)FUN_0040e890(5);
-  local_20 = (double)fVar6;
-  local_10 = (double)(fVar6 + (float10)1.5);
+  fVar5 = (float10)FUN_0040e890(5);
+  local_20 = (double)fVar5;
+  local_10 = (double)(fVar5 + (float10)1.5);
   do {
     local_21 = 0;
     FUN_0046e970(DAT_0087c36c,&local_21);
@@ -58,24 +57,24 @@ void __fastcall FUN_0047ea90(int param_1)
       FUN_0048dcd0();
     }
     Sleep(0x28);
-    fVar6 = (float10)FUN_0040e890(5);
-    local_20 = (double)CONCAT44(local_20._4_4_,(float)(fVar6 - (float10)local_20));
-    lVar7 = FUN_006248a6();
+    fVar5 = (float10)FUN_0040e890(5);
+    local_20 = (double)CONCAT44(local_20._4_4_,(float)(fVar5 - (float10)local_20));
+    lVar6 = FUN_006248a6();
     _DAT_008613a8 = (float)extraout_ST0;
-    lVar2 = lVar7 + CONCAT44(DAT_008b84cc,DAT_008b84c8);
+    lVar2 = lVar6 + CONCAT44(DAT_008b84cc,DAT_008b84c8);
     DAT_008b84c8 = (undefined4)lVar2;
     local_20 = (double)extraout_ST1;
     DAT_008b84cc = (undefined4)((ulonglong)lVar2 >> 0x20);
-    _DAT_008b84f0 = lVar7;
-    fVar6 = (float10)FUN_0040e890(5);
-  } while (fVar6 < (float10)local_10);
+    _DAT_008b84f0 = lVar6;
+    fVar5 = (float10)FUN_0040e890(5);
+  } while (fVar5 < (float10)local_10);
 LAB_0047ebff:
   FUN_00497760(*(undefined4 *)(param_1 + 0x8c));
-  puVar5 = &DAT_00dd9df0;
+  piVar4 = &DAT_00dd9df0;
   do {
-    FUN_0048b100();
-    puVar5 = puVar5 + 0x4084;
-  } while ((int)puVar5 < 0x1d9a190);
+    FUN_0048b100(piVar4);
+    piVar4 = piVar4 + 0x4084;
+  } while ((int)piVar4 < 0x1d9a190);
   _DAT_00dd9d90 = 0;
   DAT_00dd9d94 = 0;
   DAT_00dd9d8c = 0xffffffff;

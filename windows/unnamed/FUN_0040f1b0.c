@@ -1,6 +1,6 @@
 // FUN_0040f1b0  Windows 0x40f1b0
 
-void __fastcall FUN_0040f1b0(undefined4 *param_1)
+undefined4 * __fastcall FUN_0040f1b0(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -19,6 +19,6 @@ void __fastcall FUN_0040f1b0(undefined4 *param_1)
   uVar1 = param_1[3];
   unaff_ESI[2] = uVar2;
   unaff_ESI[3] = uVar1;
-  return;
+  return unaff_ESI;
 }
 

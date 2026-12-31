@@ -169,7 +169,7 @@ undefined4 * __fastcall FUN_005b7380(undefined4 *param_1)
   param_1[0x14249] = 0;
   param_1[0x15a4a] = 0;
   param_1[0x15a4b] = 0;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0x15a4c);
   uVar2 = FUN_005079b0();
   param_1[0x15a9f] = uVar2;
   local_4 = 0x3fc00000;

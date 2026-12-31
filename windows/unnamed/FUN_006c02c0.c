@@ -6,7 +6,6 @@ void FUN_006c02c0(int *param_1,int *param_2,undefined4 param_3,int param_4,undef
 {
   undefined4 *puVar1;
   int iVar2;
-  float10 fVar3;
   undefined4 local_30;
   undefined4 local_2c;
   undefined4 local_28;
@@ -24,8 +23,7 @@ void FUN_006c02c0(int *param_1,int *param_2,undefined4 param_3,int param_4,undef
   local_2c = *(undefined4 *)(iVar2 + 4);
   local_28 = *(undefined4 *)(iVar2 + 8);
   local_24 = *(undefined4 *)(iVar2 + 0xc);
-  fVar3 = (float10)FUN_006bf1b0();
-  local_18 = (float)fVar3;
+  local_18 = FUN_006bf1b0(*(int *)*param_1,param_4);
   puVar1 = (undefined4 *)*param_2;
   local_20 = *puVar1;
   *param_2 = (int)(puVar1 + 4);

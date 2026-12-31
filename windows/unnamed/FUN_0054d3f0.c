@@ -3,16 +3,16 @@
 undefined4 * __fastcall FUN_0054d3f0(undefined4 *param_1)
 
 {
-  undefined1 local_90 [144];
+  undefined4 local_90 [36];
   
   FUN_00452e60(&DAT_008137e8);
   FUN_004593b0();
   *param_1 = rglContainer_widget::vftable;
-  FUN_00452e40();
+  FUN_00452e40(param_1 + 0xb4);
   param_1[0xd9] = 0;
   param_1[0xda] = 0;
   param_1[0xdb] = 0;
-  FUN_00452fb0(local_90);
+  FUN_00452fb0(param_1 + 0xb4,local_90);
   param_1[0xdc] = 0;
   FUN_00452ed0();
   *param_1 = rglListbox::vftable;

@@ -2,10 +2,13 @@
 
 /* hkxAttributeGroup::findFloatAttributeByName(char const*) const */
 
-void __thiscall hkxAttributeGroup::findFloatAttributeByName(hkxAttributeGroup *this,char *param_1)
+undefined8 __thiscall
+hkxAttributeGroup::findFloatAttributeByName(hkxAttributeGroup *this,char *param_1)
 
 {
-  findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedFloatClass);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedFloatClass);
+  return uVar1;
 }
 

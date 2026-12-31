@@ -542,20 +542,24 @@ LAB_010ce868:
     uVar24 = *(uint *)(this + 0x938c);
     if ((int)uVar24 < 0) {
 LAB_010cf116:
+      lVar16 = *(long *)(this + 0xa38);
       this[0x93e0] = (Agent)0x0;
     }
     else {
       if ((((int)uVar24 < *(int *)((long)cur_mission + 0xc)) &&
           (lVar16 = (ulong)(uVar24 & 0xf) * 0x94c0 +
                     *(long *)(cur_mission[5] + (ulong)(uVar24 >> 4) * 8), *(int *)(lVar16 + 8) != 0)
-          ) && (*(long *)(lVar16 + 0xa38) != 0)) {
+          ) && (lVar25 = *(long *)(lVar16 + 0xa38), lVar25 != 0)) {
         if ((*(int *)(lVar16 + 0x34) != 1) && (*(int *)(*(long *)(this + 0x9390) + 0x4c) != 10)) {
           rglPhysicsManager::set_collidable_filter
                     ((rglPhysicsManager *)rgl_physics_manager,*(long *)(this + 0x9390) + 0x20,10);
           hkpWorld::updateCollisionFilterOnEntity
                     ((hkpWorld *)rgl_physics_manager._48_8_,*(undefined8 *)(this + 0x9390),0,1);
+          lVar25 = *(long *)(lVar16 + 0xa38);
         }
-        rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_8e8);
+        rglMatrix_frame::transform_to_parent
+                  (&local_8e8,(rglMatrix_frame *)(lVar16 + 200),
+                   (rglMatrix_frame *)(*(long *)(*(long *)(lVar25 + 0x338) + 8) + 0x88));
         rglVec3::normalize((rglVec3 *)&local_8e8);
         rglVec3::normalize((rglVec3 *)&local_8d8);
         rglVec3::normalize((rglVec3 *)local_8c8);
@@ -653,7 +657,7 @@ LAB_010cf116:
     }
   }
 LAB_010cde17:
-  get_quick_body_obj_space((rglCapsule *)this);
+  get_quick_body_obj_space(this,*(rglCapsule **)(lVar16 + 0xa8));
   uVar24 = *(uint *)(this + 0x120);
   if ((int)uVar24 < 0) {
     plVar10 = *(long **)(this + 0xa38);

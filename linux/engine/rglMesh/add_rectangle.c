@@ -12,14 +12,14 @@ rglMesh::add_rectangle
   vector<rglMesh_face,std::allocator<rglMesh_face>> *this_00;
   undefined2 *puVar1;
   rglMesh rVar2;
-  undefined2 uVar3;
-  undefined2 uVar4;
-  undefined2 uVar5;
-  undefined2 uVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
   long lVar11;
   ulong uVar12;
   long lVar13;
@@ -37,40 +37,40 @@ rglMesh::add_rectangle
   local_54 = *(float *)(param_1 + 4);
   local_50 = *(undefined4 *)(param_1 + 8);
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
-  iVar7 = add_vertex(this,(rglTrueVec3 *)&local_58);
+  iVar3 = add_vertex(this,(rglTrueVec3 *)&local_58);
   local_58 = *(float *)param_1 + *(float *)param_2;
   local_54 = *(float *)(param_1 + 4);
   local_50 = *(undefined4 *)(param_1 + 8);
-  iVar8 = add_vertex(this,(rglTrueVec3 *)&local_58);
+  iVar4 = add_vertex(this,(rglTrueVec3 *)&local_58);
   local_54 = *(float *)(param_1 + 4) + *(float *)(param_2 + 4);
   local_58 = *(float *)param_1 + *(float *)param_2;
   local_50 = *(undefined4 *)(param_1 + 8);
-  iVar9 = add_vertex(this,(rglTrueVec3 *)&local_58);
+  iVar5 = add_vertex(this,(rglTrueVec3 *)&local_58);
   local_54 = *(float *)(param_1 + 4) + *(float *)(param_2 + 4);
   local_58 = *(float *)param_1;
   local_50 = *(undefined4 *)(param_1 + 8);
-  iVar10 = add_vertex(this,(rglTrueVec3 *)&local_58);
+  iVar6 = add_vertex(this,(rglTrueVec3 *)&local_58);
   local_64 = *(float *)(param_3 + 4) - *(float *)(param_4 + 4);
   local_68 = *(float *)param_3;
   local_58 = 0.0;
   local_54 = 0.0;
   local_50 = 0x3f800000;
   local_6c = 0;
-  uVar3 = add_face_corner(this,iVar7,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
+  uVar7 = add_face_corner(this,iVar3,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
                          );
   local_64 = *(float *)(param_3 + 4) - *(float *)(param_4 + 4);
   local_68 = *(float *)param_3 + *(float *)param_4;
   local_6c = 0;
-  uVar4 = add_face_corner(this,iVar8,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
+  uVar8 = add_face_corner(this,iVar4,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
                          );
   local_68 = *(float *)param_3 + *(float *)param_4;
   local_6c = 0;
   local_64 = *(float *)(param_3 + 4);
-  uVar5 = add_face_corner(this,iVar9,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
+  uVar9 = add_face_corner(this,iVar5,(rglVec2 *)&local_68,param_5,(rglTrueVec3 *)&local_58,&local_6c
                          );
   local_6c = 0;
   this_00 = (vector<rglMesh_face,std::allocator<rglMesh_face>> *)(this + 0x218);
-  uVar6 = add_face_corner(this,iVar10,param_3,param_5,(rglTrueVec3 *)&local_58,&local_6c);
+  uVar10 = add_face_corner(this,iVar6,param_3,param_5,(rglTrueVec3 *)&local_58,&local_6c);
   if (this[0x230] == (rglMesh)0x0) {
     std::vector<rglMesh_face,std::allocator<rglMesh_face>>::operator=
               (this_00,(vector *)(*(long *)(this + 0xb0) + 0x218));
@@ -90,9 +90,9 @@ rglMesh::add_rectangle
   }
   rVar2 = this[0x230];
   puVar1 = (undefined2 *)(lVar13 + (long)(int)uVar12 * 6);
-  *puVar1 = uVar3;
-  puVar1[1] = uVar4;
-  puVar1[2] = uVar5;
+  *puVar1 = (short)uVar7;
+  puVar1[1] = (short)uVar8;
+  puVar1[2] = (short)uVar9;
   if (rVar2 == (rglMesh)0x0) {
     std::vector<rglMesh_face,std::allocator<rglMesh_face>>::operator=
               (this_00,(vector *)(*(long *)(this + 0xb0) + 0x218));
@@ -111,9 +111,9 @@ rglMesh::add_rectangle
     *(ulong *)(this + 0x220) = lVar13 + uVar12 * 6;
   }
   puVar1 = (undefined2 *)(lVar13 + (long)(int)uVar14 * 6);
-  *puVar1 = uVar3;
-  puVar1[1] = uVar5;
-  puVar1[2] = uVar6;
+  *puVar1 = (short)uVar7;
+  puVar1[1] = (short)uVar9;
+  puVar1[2] = (short)uVar10;
   this[0x2cc] = (rglMesh)0x1;
   lVar13 = *(long *)(in_FS_OFFSET + 0x28);
   this[0x2ec] = (rglMesh)0x1;

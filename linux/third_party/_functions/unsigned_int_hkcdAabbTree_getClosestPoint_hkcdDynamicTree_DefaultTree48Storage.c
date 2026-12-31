@@ -11,6 +11,7 @@ uint hkcdAabbTree_getClosestPoint<hkcdDynamicTree::DefaultTree48Storage>
 {
   hkLifoAllocator *phVar1;
   undefined4 uVar2;
+  void *extraout_RAX;
   uint uVar3;
   undefined8 *in_FS_OFFSET;
   void *local_a8;
@@ -58,7 +59,8 @@ uint hkcdAabbTree_getClosestPoint<hkcdDynamicTree::DefaultTree48Storage>
   uStack_40 = uStack_70;
   fStack_2c = fStack_6c;
   if ((*(int *)(phVar1 + 0x10) < 0x100) || (*(ulong *)(phVar1 + 0x20) < (long)local_98 + 0x100U)) {
-    local_98 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    hkLifoAllocator::allocateFromNewSlab(phVar1,0x100);
+    local_98 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar1 + 0x18) = (long)local_98 + 0x100U;

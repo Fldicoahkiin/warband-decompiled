@@ -28,13 +28,13 @@ rglSkel_body_manager::read_data(rglSkel_body_manager *this,rglString *param_1,rg
   rglString *local_540;
   int local_530;
   int local_52c;
-  undefined ***local_528;
-  long local_518;
-  TiXmlElement *local_508;
-  char local_4f8 [16];
-  long *local_4e8;
-  TiXmlElement *local_4d8;
-  char local_4c8 [16];
+  undefined ***local_528 [2];
+  long local_518 [2];
+  TiXmlElement *local_508 [2];
+  TiXmlHandle local_4f8 [16];
+  long *local_4e8 [2];
+  TiXmlElement *local_4d8 [2];
+  TiXmlHandle local_4c8 [16];
   long *local_4b8;
   double local_4b0;
   double local_4a8;
@@ -140,9 +140,9 @@ rglSkel_body_manager::read_data(rglSkel_body_manager *this,rglString *param_1,rg
     __printf_chk(1,"Error: %s\n","Unable To Load Skeleton Body File!");
     rgl_error("Exiting...");
   }
-  local_528 = local_3d8;
-  local_518 = 0;
-  TiXmlHandle::FirstChildElement();
+  local_528[0] = local_3d8;
+  local_518[0] = 0;
+  TiXmlHandle::FirstChildElement(local_368,(TiXmlHandle *)local_528);
                     /* try { // try from 00f2ab98 to 00f2abf4 has its CatchHandler @ 00f2ab21 */
   if ((((local_368[0] == (undefined **)0x0) ||
        (*(code **)(*local_368[0] + 0x58) == TiXmlNode::ToElement)) ||
@@ -153,9 +153,9 @@ rglSkel_body_manager::read_data(rglSkel_body_manager *this,rglString *param_1,rg
     rglString::~rglString(local_2c8);
   }
   else {
-    local_518 = lVar5;
-    TiXmlHandle::FirstChild((char *)local_3e8);
-    TiXmlHandle::FirstChild();
+    local_518[0] = lVar5;
+    TiXmlHandle::FirstChild(local_3e8,(TiXmlHandle *)local_518,"Skeletons");
+    TiXmlHandle::FirstChild(local_368,(TiXmlHandle *)local_3e8);
                     /* try { // try from 00f2ac86 to 00f2aca9 has its CatchHandler @ 00f2ab21 */
     if (((local_368[0] != (undefined **)0x0) &&
         (*(code **)(*local_368[0] + 0x58) != TiXmlNode::ToElement)) &&
@@ -227,14 +227,15 @@ rglSkel_body_manager::read_data(rglSkel_body_manager *this,rglString *param_1,rg
         if (pcVar4 != (char *)0x0) {
           rglString::operator=(prVar12,pcVar4);
         }
-        local_508 = local_550;
-        TiXmlHandle::FirstChild(local_4f8);
-        TiXmlHandle::FirstChild();
+        local_508[0] = local_550;
+        TiXmlHandle::FirstChild(local_4f8,(TiXmlHandle *)local_508,"Bones");
+        TiXmlHandle::FirstChild(local_4e8,local_4f8);
                     /* try { // try from 00f2af05 to 00f2af48 has its CatchHandler @ 00f2ab21 */
-        if ((((local_4e8 != (long *)0x0) && (*(code **)(*local_4e8 + 0x58) != TiXmlNode::ToElement))
-            && (lVar5 = (**(code **)(*local_4e8 + 0x58))(), lVar5 != 0)) &&
-           (*(code **)(*local_4e8 + 0x58) != TiXmlNode::ToElement)) {
-          for (this_00 = (TiXmlElement *)(**(code **)(*local_4e8 + 0x58))();
+        if ((((local_4e8[0] != (long *)0x0) &&
+             (*(code **)(*local_4e8[0] + 0x58) != TiXmlNode::ToElement)) &&
+            (lVar5 = (**(code **)(*local_4e8[0] + 0x58))(), lVar5 != 0)) &&
+           (*(code **)(*local_4e8[0] + 0x58) != TiXmlNode::ToElement)) {
+          for (this_00 = (TiXmlElement *)(**(code **)(*local_4e8[0] + 0x58))();
               this_00 != (TiXmlElement *)0x0;
               this_00 = (TiXmlElement *)TiXmlNode::NextSiblingElement((TiXmlNode *)this_00)) {
             rglString::rglString(local_178);
@@ -468,9 +469,9 @@ LAB_00f2b92f:
               *(uint *)(prVar9 + 0xe0) = *(uint *)(prVar9 + 0xdc);
               *(uint *)(prVar9 + 0xdc) = *(uint *)(prVar9 + 0xdc) ^ 0x80000000;
             }
-            local_4d8 = this_00;
-            TiXmlHandle::FirstChild(local_4c8);
-            TiXmlHandle::FirstChild();
+            local_4d8[0] = this_00;
+            TiXmlHandle::FirstChild(local_4c8,(TiXmlHandle *)local_4d8,"Bodies");
+            TiXmlHandle::FirstChild(&local_4b8,local_4c8);
             if (((local_4b8 != (long *)0x0) &&
                 (*(code **)(*local_4b8 + 0x58) != TiXmlNode::ToElement)) &&
                ((lVar5 = (**(code **)(*local_4b8 + 0x58))(), lVar5 != 0 &&

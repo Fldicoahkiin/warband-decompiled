@@ -11,15 +11,16 @@ Mission::check_parry
 {
   short sVar1;
   uint uVar2;
+  rglSkeleton *this_00;
   char cVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   long lVar7;
-  Agent *this_00;
+  Agent *this_01;
   bool bVar8;
   ulong unaff_RBP;
-  Agent *this_01;
+  Agent *this_02;
   ulong uVar9;
   long in_FS_OFFSET;
   uint uVar10;
@@ -119,11 +120,11 @@ Mission::check_parry
   uVar2 = *param_2;
   *param_8 = 1.0;
   *param_7 = 1.0;
-  this_01 = (Agent *)((ulong)(uVar10 & 0xf) * 0x94c0 +
+  this_02 = (Agent *)((ulong)(uVar10 & 0xf) * 0x94c0 +
                      *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar10 >> 4) * 8));
-  this_00 = (Agent *)((ulong)(uVar2 & 0xf) * 0x94c0 +
+  this_01 = (Agent *)((ulong)(uVar2 & 0xf) * 0x94c0 +
                      *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar2 >> 4) * 8));
-  cVar3 = Agent::is_charging(this_01);
+  cVar3 = Agent::is_charging(this_02);
   if ((param_3 == (Missile *)0x0) && (cVar3 == '\0')) {
     local_2b8 = *(int *)param_6;
   }
@@ -131,17 +132,17 @@ Mission::check_parry
     local_2b8 = 0;
   }
   sVar1 = -1;
-  if (*(int *)(this_00 + 0x828) - 0x136U < 0x4a) {
-    sVar1 = *(short *)(&DAT_014343c0 + (ulong)(*(int *)(this_00 + 0x828) - 0x136U) * 2);
+  if (*(int *)(this_01 + 0x828) - 0x136U < 0x4a) {
+    sVar1 = *(short *)(&DAT_014343c0 + (ulong)(*(int *)(this_01 + 0x828) - 0x136U) * 2);
   }
-  local_254 = *(float *)(this_01 + 0x48) - *(float *)(this_00 + 0x48);
-  local_258 = *(float *)(this_01 + 0x44) - *(float *)(this_00 + 0x44);
+  local_254 = *(float *)(this_02 + 0x48) - *(float *)(this_01 + 0x48);
+  local_258 = *(float *)(this_02 + 0x44) - *(float *)(this_01 + 0x44);
   rglVec2::normalize((rglVec2 *)&local_258);
-  local_d8 = *(undefined ***)(this_00 + 0x14);
+  local_d8 = *(undefined ***)(this_01 + 0x14);
   rglVec2::normalize((rglVec2 *)&local_d8);
-  if (((*(int *)(this_00 + 0x2c) == 0) && (*(int *)(this_00 + 0x120) != -1)) &&
-     ((*(int *)(this_00 + 0x909c) != 0 || (*(int *)(this_00 + 0x90a0) != 0)))) {
-    sincosf(*(float *)(this_00 + 0x9238),&local_27c,&local_280);
+  if (((*(int *)(this_01 + 0x2c) == 0) && (*(int *)(this_01 + 0x120) != -1)) &&
+     ((*(int *)(this_01 + 0x909c) != 0 || (*(int *)(this_01 + 0x90a0) != 0)))) {
+    sincosf(*(float *)(this_01 + 0x9238),&local_27c,&local_280);
     local_d8 = (undefined **)
                CONCAT44(local_27c * (float)local_d8 + local_280 * local_d8._4_4_,
                         (float)local_d8 * local_280 - local_d8._4_4_ * local_27c);
@@ -150,27 +151,27 @@ Mission::check_parry
   if (param_3 == (Missile *)0x0) {
     local_270 = -1;
     local_26c = -1;
-    Agent::get_defend_action_info((int *)(this_00 + 0x828),&local_274,(int *)&local_278);
+    Agent::get_defend_action_info((int *)(this_01 + 0x828),&local_274,(int *)&local_278);
     if ((local_274 < 0) &&
-       ((Agent::get_attack_action_info((int *)(this_00 + 0x828),&local_270,&local_26c),
-        *(int *)(this_00 + 0x7f8) - 0x14U < 5 || (local_270 != 0)))) {
+       ((Agent::get_attack_action_info((int *)(this_01 + 0x828),&local_270,&local_26c),
+        *(int *)(this_01 + 0x7f8) - 0x14U < 5 || (local_270 != 0)))) {
       local_270 = -1;
       local_26c = -1;
     }
     fVar16 = atan2f(-(local_248._4_4_ * local_258 - local_254 * (float)local_248),
                     local_248._4_4_ * local_254 + (float)local_248 * local_258);
     fVar16 = fmodf(fVar16 + 3.1415927,6.2831855);
-    iVar4 = Agent::get_weapon_item(this_01,0);
+    iVar4 = Agent::get_weapon_item(this_02,0);
     lVar7 = item_kinds;
     if (iVar4 < 0) {
       bVar8 = false;
     }
     else {
-      iVar4 = Agent::get_weapon_item(this_01,0);
+      iVar4 = Agent::get_weapon_item(this_02,0);
       bVar8 = (bool)((byte)((ulong)*(undefined8 *)(lVar7 + 0xcb0 + (long)iVar4 * 0xd28) >> 0x35) & 1
                     );
     }
-    fVar12 = (float)get_swing_power(this,param_1,param_2,bVar8);
+    fVar12 = get_swing_power(this,param_1,param_2,bVar8);
     fVar17 = 2.0;
     if ((0.5 <= fVar12) && (fVar17 = 0.6666667, fVar12 < 1.5)) {
       fVar17 = 1.0 / fVar12;
@@ -222,29 +223,29 @@ Mission::check_parry
     }
 LAB_00fe6558:
     if ((fVar12 <= fVar16 - 3.1415927) && (fVar16 - 3.1415927 < fVar17)) {
-      cVar3 = Agent::is_charging(this_01);
-      if ((cVar3 != '\0') && (iVar4 = Agent::get_weapon_item(this_00,1), iVar4 < 0)) {
+      cVar3 = Agent::is_charging(this_02);
+      if ((cVar3 != '\0') && (iVar4 = Agent::get_weapon_item(this_01,1), iVar4 < 0)) {
         cVar3 = '\0';
         goto LAB_00fe5877;
       }
-      iVar4 = Agent::get_weapon_item(this_00,1);
+      iVar4 = Agent::get_weapon_item(this_01,1);
       if (iVar4 < 0) {
-        iVar4 = Agent::get_weapon_item(this_00,0);
+        iVar4 = Agent::get_weapon_item(this_01,0);
         fVar16 = 0.05;
         if (-1 < iVar4) {
-          local_268[0] = Agent::get_weapon_item(this_00,0);
+          local_268[0] = Agent::get_weapon_item(this_01,0);
           iVar4 = Item::speed_rating((Item *)local_268);
           fVar16 = (100.0 / (float)iVar4) * 0.05;
         }
       }
       else {
-        local_268[0] = Agent::get_weapon_item(this_00,1);
+        local_268[0] = Agent::get_weapon_item(this_01,1);
         iVar4 = Item::speed_rating((Item *)local_268);
         fVar16 = (100.0 / (float)iVar4) * 0.05;
       }
       if (basic_game._32304_4_ - 2 < 2) {
         fVar12 = fVar16 - (float)*(ushort *)
-                                  (&DAT_0312748e + (long)*(int *)(this_00 + 0x3c) * 0x103c8) * 0.001
+                                  (&DAT_0312748e + (long)*(int *)(this_01 + 0x3c) * 0x103c8) * 0.001
                           * 0.8;
         if (fVar12 < 0.0) {
           fVar16 = 0.0;
@@ -258,7 +259,7 @@ LAB_00fe6558:
         if (sVar1 != 0x136) {
 LAB_00fe690f:
           if (local_270 == 0) {
-            fVar16 = *(float *)(this_00 + 0x844);
+            fVar16 = *(float *)(this_01 + 0x844);
             if (local_2b8 == 3) {
               if (local_26c != 3) {
                 cVar3 = '\0';
@@ -302,15 +303,15 @@ LAB_00fe694e:
           goto LAB_00fe6300;
         }
 LAB_00fe68e9:
-        iVar4 = Agent::get_weapon_item(this_01,0);
+        iVar4 = Agent::get_weapon_item(this_02,0);
         cVar3 = '\x05';
         if (iVar4 < 0) goto LAB_00fe5877;
         if (local_274 < 0) goto LAB_00fe690f;
-        lVar7 = Agent::get_weapon_item_ref(this_01,0);
+        lVar7 = Agent::get_weapon_item_ref(this_02,0);
         if (lVar7 != 0) goto LAB_00fe6300;
       }
       else {
-        if ((float)((&rgl_cur_msec)[*(int *)(this_00 + 0x340)] - *(long *)(this_00 + 0x348)) /
+        if ((float)((&rgl_cur_msec)[*(int *)(this_01 + 0x340)] - *(long *)(this_01 + 0x348)) /
             100000.0 < fVar16) goto LAB_00fe6300;
         if (sVar1 == 0x136) goto LAB_00fe68e9;
         if (sVar1 != 0x13f) {
@@ -357,7 +358,7 @@ LAB_00fe69d9:
         if (local_278 != 5) goto LAB_00fe6644;
 LAB_00fe69dd:
         cVar3 = '\x05';
-        if ((*(float *)(this_00 + 0x844) < 0.2) || (0.9 <= *(float *)(this_00 + 0x844)))
+        if ((*(float *)(this_01 + 0x844) < 0.2) || (0.9 <= *(float *)(this_01 + 0x844)))
         goto LAB_00fe5877;
       }
       cVar3 = '\x06';
@@ -369,7 +370,7 @@ LAB_00fe69dd:
     local_214 = *(float *)(param_5 + 4) - *(float *)(param_4 + 4);
     local_218 = *(float *)param_5 - *(float *)param_4;
     rglVec3::normalize((rglVec3 *)&local_218);
-    iVar4 = Agent::get_weapon_item(this_00,1);
+    iVar4 = Agent::get_weapon_item(this_01,1);
     cVar3 = '\0';
     if ((iVar4 < 0) || (*(char *)((long)iVar4 * 0xd28 + item_kinds + 0xcb0) != '\a'))
     goto LAB_00fe5877;
@@ -403,7 +404,7 @@ LAB_00fe69dd:
     local_90 = 0;
     local_b0 = 0;
     local_d8 = &PTR__rglCapsule_01419a20;
-    Agent::get_body_capsule(this_00,(rglCapsule *)&local_d8);
+    Agent::get_body_capsule(this_01,(rglCapsule *)&local_d8);
     fVar16 = *(float *)(param_5 + 4);
     fVar17 = *(float *)(param_4 + 8) - local_210 * 0.5;
     fVar12 = *(float *)(param_5 + 8);
@@ -445,14 +446,14 @@ LAB_00fe69dd:
                         (fVar16 - fVar18) * (fVar16 - fVar18) +
                         (fVar15 - fVar19) * (fVar15 - fVar19)) && (fVar14 = fVar15, iVar4 < 0x14));
     }
-    local_234 = fVar18 - *(float *)(this_00 + 0x48);
-    local_238 = fVar19 - *(float *)(this_00 + 0x44);
+    local_234 = fVar18 - *(float *)(this_01 + 0x48);
+    local_238 = fVar19 - *(float *)(this_01 + 0x44);
     local_208 = CONCAT44(fVar18,fVar19);
     local_200 = uVar9 & 0xffffffff00000000 | (ulong)(uint)fVar17;
     rglVec2::normalize((rglVec2 *)&local_238);
     local_268[0] = CONCAT44(local_268[0]._4_4_,0x1a);
-    iVar4 = Game::troop_get_skill_level(cur_game,(int *)(this_00 + 0x2d0),(int *)local_268,true);
-    iVar5 = Agent::get_weapon_item(this_00,1);
+    iVar4 = Game::troop_get_skill_level(cur_game,(int *)(this_01 + 0x2d0),(int *)local_268,true);
+    iVar5 = Agent::get_weapon_item(this_01,1);
     fVar16 = 0.1;
     if (-1 < iVar5) {
       fVar16 = (float)*(int *)((long)iVar5 * 0xd28 + item_kinds + 0xcf0) * 0.01;
@@ -462,13 +463,16 @@ LAB_00fe69dd:
     local_228 = -local_218;
     local_224 = -local_214;
     rglVec2::normalize((rglVec2 *)&local_228);
+    this_00 = *(rglSkeleton **)(*(long *)(this_01 + 0xa38) + 0x338);
     fVar12 = local_224 * local_248._4_4_ + (float)local_248 * local_228;
     fVar12 = fVar12 * fVar12 * fVar12;
     fVar12 = (float)(~-(uint)(fVar12 < 0.0) & (uint)fVar12);
-    if ((*(rglSkeleton **)(*(long *)(this_00 + 0xa38) + 0x338))[0x8c] == (rglSkeleton)0x0) {
-      rglSkeleton::setup_frames(*(rglSkeleton **)(*(long *)(this_00 + 0xa38) + 0x338));
+    if (this_00[0x8c] == (rglSkeleton)0x0) {
+      rglSkeleton::setup_frames(this_00);
     }
-    rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&local_1f8);
+    rglMatrix_frame::transform_to_parent
+              (&local_1f8,(rglMatrix_frame *)(this_01 + 200),
+               (rglMatrix_frame *)(*(long *)(this_00 + 8) + 0x1be8));
     fVar14 = local_1e0 * 0.2 + local_1c0;
     local_198 = local_1f8 + local_1e8;
     local_194 = local_1f4 + local_1e4;
@@ -508,7 +512,7 @@ LAB_00fe69dd:
     else {
       fVar18 = 0.33;
       local_248 = (undefined **)
-                  CONCAT44(fVar11 - *(float *)(this_00 + 0x48),fVar15 - *(float *)(this_00 + 0x44));
+                  CONCAT44(fVar11 - *(float *)(this_01 + 0x48),fVar15 - *(float *)(this_01 + 0x44));
     }
     rglVec2::normalize((rglVec2 *)&local_248);
     fVar18 = 1.0 / ((fVar16 / fVar18) * (fVar16 / fVar18) + 1.0);
@@ -531,9 +535,9 @@ LAB_00fe69dd:
       fVar18 = (float)((uint)fVar11 & -(uint)(fVar11 <= 0.3) | ~-(uint)(fVar11 <= 0.3) & 0x3e99999a)
       ;
     }
-    if (-1 < *(int *)(this_00 + 0x2d0)) {
+    if (-1 < *(int *)(this_01 + 0x2d0)) {
       local_268[0] = CONCAT44(local_268[0]._4_4_,0x1a);
-      iVar6 = Game::troop_get_skill_level(cur_game,(int *)(this_00 + 0x2d0),(int *)local_268,true);
+      iVar6 = Game::troop_get_skill_level(cur_game,(int *)(this_01 + 0x2d0),(int *)local_268,true);
       fVar13 = (float)iVar6 * 0.1;
       fVar11 = (float)iVar6 * 0.02 + 1.0;
       fVar18 = fVar18 * fVar11 + fVar13;

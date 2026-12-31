@@ -360,14 +360,14 @@ LAB_1005a3ca9:
           if (lVar14 != 0) {
             local_3b0 = (char *)FUN_10080c460(lVar14);
           }
-          lVar14 = FUN_100863710(plVar18,"classversion",0);
-          if (lVar14 == 0) {
+          pcVar7 = (char *)FUN_100863710(plVar18,"classversion",0);
+          if (pcVar7 == (char *)0x0) {
             pcVar7 = "Havok-3.0.0";
 LAB_1005a36a5:
             uVar20 = FUN_10080c460(pcVar7);
           }
           else {
-            local_3bc = FUN_10080c3b0(lVar14,0);
+            local_3bc = FUN_10080c3b0(pcVar7,0);
             if (local_3bc - 2U < 10) {
               pcVar7 = (char *)FUN_100863710(plVar18,"contentsversion",0);
               if (pcVar7 == (char *)0x0) {

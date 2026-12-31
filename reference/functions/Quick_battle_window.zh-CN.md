@@ -8,7 +8,7 @@
 
 | 函数 | Linux | macOS | Windows |
 |---|---:|---:|---:|
-| `activate()` | [`0xfa4420`](../../linux/game/Quick_battle_window/activate.c) 5 |  | [`0x5dc0e0`](../../windows/game/Quick_battle_window/activate.c) 5 |
+| `activate()` | [`0xfa4420`](../../linux/game/Quick_battle_window/activate.c) 5 |  | [`0x5dc0e0`](../../windows/game/Quick_battle_window/activate.c) 5 ? |
 | `check(float)` | [`0xfc8710`](../../linux/game/Quick_battle_window/check.c) 561 | [`0x100939256`](../../mac/game/Quick_battle_window/check.c) 442 | [`0x6107f0`](../../windows/game/Quick_battle_window/check.c) 521 |
 | `create_window()` | [`0xfa40b0`](../../linux/game/Quick_battle_window/create_window.c) 792 |  | [`0x5cf0f0`](../../windows/game/Quick_battle_window/create_window.c) 204 |
 | `deactivate()` | [`0xed0b10`](../../linux/game/Quick_battle_window/deactivate.c) 10 | [`0x100939058`](../../mac/game/Quick_battle_window/deactivate.c) 17 |  |

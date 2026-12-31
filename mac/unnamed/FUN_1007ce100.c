@@ -1,6 +1,6 @@
 // FUN_1007ce100  macOS 0x1007ce100
 
-void FUN_1007ce100(int param_1,int param_2,int param_3,undefined2 param_4)
+undefined2 * FUN_1007ce100(int param_1,int param_2,int param_3,undefined2 param_4)
 
 {
   int iVar1;
@@ -42,6 +42,6 @@ void FUN_1007ce100(int param_1,int param_2,int param_3,undefined2 param_4)
   *(undefined8 *)(puVar3 + 10) = 0;
   *puVar3 = 0x1e;
   puVar3[2] = 0;
-  return;
+  return puVar3;
 }
 

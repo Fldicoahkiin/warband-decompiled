@@ -27,7 +27,7 @@ void FUN_005a30c0(undefined1 *param_1,float *param_2)
   float local_80d8;
   undefined4 local_80d4;
   undefined1 local_80c8 [136];
-  undefined1 local_8040 [64];
+  undefined4 local_8040 [16];
   undefined4 local_8000 [8191];
   undefined4 uStack_4;
   

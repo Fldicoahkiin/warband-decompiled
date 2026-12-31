@@ -1,6 +1,6 @@
 // FUN_006d4370  Windows 0x6d4370
 
-void FUN_006d4370(undefined1 *param_1,int *param_2)
+undefined1 * FUN_006d4370(undefined1 *param_1,int *param_2)
 
 {
   undefined4 uVar1;
@@ -19,10 +19,10 @@ void FUN_006d4370(undefined1 *param_1,int *param_2)
   case 0xe:
   case 0xf:
     *param_1 = 1;
-    return;
+    return param_1;
   default:
     *param_1 = 0;
-    return;
+    return param_1;
   }
 }
 

@@ -42,7 +42,7 @@ void __thiscall FUN_00514840(int param_1,int param_2,int param_3,undefined4 para
             puVar3 = (undefined4 *)FUN_0041c030();
           }
           local_4 = puVar3;
-          FUN_00419c10(*(undefined4 *)(*(int *)(*(int *)(param_2 + 4) + uVar5 * 4) + 0x134));
+          FUN_00419c10(puVar3,*(int *)(*(int *)(*(int *)(param_2 + 4) + uVar5 * 4) + 0x134));
           iVar2 = *(int *)(param_1 + 4);
           if (iVar2 == 0) {
             uVar4 = 0;

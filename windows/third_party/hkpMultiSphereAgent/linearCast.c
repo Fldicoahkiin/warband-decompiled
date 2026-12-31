@@ -42,7 +42,7 @@ FUN_0069bcb0(int param_1,int *param_2,undefined4 param_3,undefined4 param_4,unde
   
   iVar4 = *param_2;
   FUN_0069a990(param_2[2]);
-  FUN_0066c4e0(0);
+  FUN_0066c4e0(local_30,0);
   piVar8 = *(int **)(param_1 + 0xc);
   iVar5 = *(int *)(param_1 + 0x10);
   local_e8 = &local_e0;

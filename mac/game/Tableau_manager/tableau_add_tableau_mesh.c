@@ -9,7 +9,7 @@ void FUN_100ae7136(undefined4 param_1,undefined4 param_2,undefined8 *param_3,flo
   undefined4 local_34;
   
   _local_38 = CONCAT44(param_2,param_1);
-  lVar1 = FUN_100a45afc(*(undefined8 *)(DAT_101846c90 + -8),9);
+  lVar1 = FUN_100a45afc(*(long *)(DAT_101846c90 + -8),9);
   uVar2 = FUN_10095e87c(&DAT_101846c70,&local_38,&local_34);
   if ((((*param_4 < 0.99999) || (1.00001 <= *param_4)) || (param_4[1] < 0.99999)) ||
      (((1.00001 <= param_4[1] || (param_4[2] < 0.99999)) || (1.00001 <= param_4[2])))) {

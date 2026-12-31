@@ -34,7 +34,7 @@ void __thiscall Game::add_gold_to_troop(Game *this,int param_1,int param_2)
   *(int *)(lVar1 + 0x5f0) = iVar4;
   if (param_2 == 0) {
     if ((*(int *)(this + 0x141e0) != 0) && (param_1 != 0)) {
-      get_money_string((int)&local_2c8);
+      get_money_string(&local_2c8,this,param_1);
                     /* try { // try from 00eec0c2 to 00eec0d8 has its CatchHandler @ 00eec213 */
       uVar2 = rglString::char_p((rglString *)&local_2c8);
       rglString::rglString(local_368,"ui_you_got_value");

@@ -13,7 +13,7 @@ void __fastcall FUN_00597c30(undefined4 *param_1)
   undefined4 *puVar3;
   float10 fVar4;
   undefined4 local_34;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   *param_1 = 0xffffffff;
   FUN_00453000(&DAT_007c0dd8);

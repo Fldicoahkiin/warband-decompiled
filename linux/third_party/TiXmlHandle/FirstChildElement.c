@@ -2,21 +2,19 @@
 
 /* TiXmlHandle::FirstChildElement() const */
 
-void TiXmlHandle::FirstChildElement(void)
+void * TiXmlHandle::FirstChildElement(void *result,TiXmlHandle *this)
 
 {
   long lVar1;
-  undefined8 *in_RSI;
-  long *in_RDI;
   
-  if ((TiXmlNode *)*in_RSI != (TiXmlNode *)0x0) {
-    lVar1 = TiXmlNode::FirstChildElement((TiXmlNode *)*in_RSI);
+  if (*(TiXmlNode **)this != (TiXmlNode *)0x0) {
+    lVar1 = TiXmlNode::FirstChildElement(*(TiXmlNode **)this);
     if (lVar1 != 0) {
-      *in_RDI = lVar1;
-      return;
+      *(long *)result = lVar1;
+      return result;
     }
   }
-  *in_RDI = 0;
-  return;
+  *(undefined8 *)result = 0;
+  return result;
 }
 

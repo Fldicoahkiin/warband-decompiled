@@ -15,7 +15,7 @@ void __fastcall FUN_005f7da0(int param_1)
   *(undefined4 *)(param_1 + 0x164) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x168) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x16c) = 0xffffffff;
-  FUN_0045c160();
+  FUN_0045c160(0x86c2a8);
   FUN_00452e60("profile");
   uVar1 = FUN_005beb10(local_120,0);
   *(undefined4 *)(param_1 + 0x13c) = uVar1;

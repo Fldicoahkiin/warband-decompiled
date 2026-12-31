@@ -2,10 +2,13 @@
 
 /* hkxAttributeGroup::findVectorAttributeByName(char const*) const */
 
-void __thiscall hkxAttributeGroup::findVectorAttributeByName(hkxAttributeGroup *this,char *param_1)
+undefined8 __thiscall
+hkxAttributeGroup::findVectorAttributeByName(hkxAttributeGroup *this,char *param_1)
 
 {
-  findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedVectorClass);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = findAttributeObjectByName(this,param_1,(hkClass *)::hkxAnimatedVectorClass);
+  return uVar1;
 }
 

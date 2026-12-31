@@ -1,6 +1,6 @@
 // FUN_10080bdf0  macOS 0x10080bdf0
 
-void FUN_10080bdf0(long *param_1)
+float FUN_10080bdf0(long *param_1)
 
 {
   undefined *puVar1;
@@ -8,7 +8,7 @@ void FUN_10080bdf0(long *param_1)
   byte bVar3;
   int iVar4;
   long lVar5;
-  undefined4 uVar6;
+  float fVar6;
   byte local_128 [256];
   long local_28;
   
@@ -35,7 +35,7 @@ LAB_10080be8e:
   if ((iVar2 == 0) || ((9 < (byte)(local_128[0] - 0x30) && (3 < (byte)(local_128[0] - 0x2b))))) {
     (**(code **)(*param_1 + 0x38))(param_1,1);
     local_128[0] = 0;
-    uVar6 = 0xbf800000;
+    fVar6 = -1.0;
   }
   else {
     iVar4 = 1;
@@ -57,16 +57,16 @@ LAB_10080be8e:
     (**(code **)(*param_1 + 0x38))(param_1,iVar4);
     local_128[iVar4] = 0;
     if (iVar4 < 1) {
-      uVar6 = 0xbf800000;
+      fVar6 = -1.0;
     }
     else {
-      uVar6 = FUN_10080c3c0(local_128);
+      fVar6 = (float)FUN_10080c3c0(local_128);
     }
   }
   if (*(long *)puVar1 != local_28) {
                     /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(uVar6);
+    ___stack_chk_fail();
   }
-  return;
+  return fVar6;
 }
 

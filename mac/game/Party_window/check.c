@@ -627,21 +627,21 @@ LAB_1009bfd6f:
         (**(code **)(*plVar22 + 0xe8))(plVar22);
         pcVar5 = *(code **)(*plVar22 + 0x208);
         FUN_100ab16ee(&local_d0,"button_drop_child");
-        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
         (*pcVar5)(plVar22,4,uVar16);
         if (local_c8 != local_b8) {
           _free(local_c8);
         }
         pcVar5 = *(code **)(*plVar22 + 0x208);
         FUN_100ab16ee(&local_d0,"button_drop_child_clicked");
-        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
         (*pcVar5)(plVar22,3,uVar16);
         if (local_c8 != local_b8) {
           _free(local_c8);
         }
         pcVar5 = *(code **)(*plVar22 + 0x208);
         FUN_100ab16ee(&local_d0,"button_drop_child_hl");
-        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+        uVar16 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
         (*pcVar5)(plVar22,5,uVar16);
         if (local_c8 != local_b8) {
           _free(local_c8);

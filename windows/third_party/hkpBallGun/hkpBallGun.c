@@ -34,7 +34,7 @@ undefined4 * __thiscall FUN_00748690(undefined4 *param_1,undefined4 param_2)
     FUN_00746350(param_2);
     return param_1;
   }
-  uVar3 = FUN_00748570();
+  uVar3 = FUN_00748570(puVar2);
   param_1[0x14] = uVar3;
   FUN_00746350(param_2);
   return param_1;

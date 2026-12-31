@@ -6,11 +6,12 @@ void __thiscall hkpVehicleInstance::stepVehicle(hkpVehicleInstance *this,hkStepI
 
 {
   hkLifoAllocator *phVar1;
+  CollisionDetectionWheelOutput *extraout_RAX;
   CollisionDetectionWheelOutput *pCVar2;
   uint uVar3;
   undefined8 *in_FS_OFFSET;
   
-  updateBeforeCollisionDetection();
+  updateBeforeCollisionDetection(this);
   if (*(char *)(*(long *)(this + 0x38) + 0x20) == 0) {
     uVar3 = 0;
     pCVar2 = (CollisionDetectionWheelOutput *)0x0;
@@ -21,7 +22,8 @@ void __thiscall hkpVehicleInstance::stepVehicle(hkpVehicleInstance *this,hkStepI
     pCVar2 = *(CollisionDetectionWheelOutput **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar3) ||
        (*(CollisionDetectionWheelOutput **)(phVar1 + 0x20) < pCVar2 + (int)uVar3)) {
-      pCVar2 = (CollisionDetectionWheelOutput *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar3);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar3);
+      pCVar2 = extraout_RAX;
     }
     else {
       *(CollisionDetectionWheelOutput **)(phVar1 + 0x18) = pCVar2 + (int)uVar3;

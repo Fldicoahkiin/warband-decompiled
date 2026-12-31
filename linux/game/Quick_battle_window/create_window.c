@@ -35,7 +35,7 @@ void __thiscall Quick_battle_window::create_window(Quick_battle_window *this)
     *(int *)(this + 0x170) = iVar4;
     rglString::rglString(local_c8,"_presentation");
                     /* try { // try from 00fa416b to 00fa416f has its CatchHandler @ 00fa43e1 */
-    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99));
+    rglString::operator+(arStack_168,(rglString *)(plVar8 + 99),local_c8);
                     /* try { // try from 00fa4175 to 00fa4179 has its CatchHandler @ 00fa43e3 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa4183 to 00fa4187 has its CatchHandler @ 00fa43d7 */

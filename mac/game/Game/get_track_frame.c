@@ -1,6 +1,6 @@
 // Game::get_track_frame(Track&)  macOS 0x10090f0d4
 
-void FUN_10090f0d4(undefined8 param_1,undefined8 *param_2)
+uint FUN_10090f0d4(undefined8 param_1,undefined8 *param_2)
 
 {
   long lVar1;
@@ -125,6 +125,6 @@ void FUN_10090f0d4(undefined8 param_1,undefined8 *param_2)
   *(float *)((long)param_2 + 0x3c) = fVar13 * fVar7;
   *(float *)(param_2 + 8) = (float)uVar14 * fVar7;
   *(float *)((long)param_2 + 0x44) = fVar7 * fVar12;
-  return;
+  return (uint)*(byte *)(param_2 + 3);
 }
 

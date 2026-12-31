@@ -13,8 +13,8 @@ hkpCapsuleShape * __thiscall Agent::get_agent_current_shape(Agent *this,bool par
   float fVar4;
   float fVar5;
   float fVar6;
-  rglVec3 local_d8 [16];
-  rglVec3 local_c8 [16];
+  hkVector4f local_d8 [16];
+  hkVector4f local_c8 [16];
   undefined **local_b8;
   undefined4 local_b0;
   undefined4 local_ac;
@@ -90,15 +90,15 @@ hkpCapsuleShape * __thiscall Agent::get_agent_current_shape(Agent *this,bool par
   local_48 = CONCAT44(fVar1,fVar2);
   local_30 = (ulong)(uint)fVar5;
   local_38 = CONCAT44(fVar4,fVar2);
-  get_hk_vec(local_d8);
-  get_hk_vec(local_c8);
+  get_hk_vec(local_d8,(rglVec3 *)&local_48);
+  get_hk_vec(local_c8,(rglVec3 *)&local_38);
   fVar3 = local_28;
   if (*(int *)(this + 0x2c) == 0) {
     this_00 = (hkpCapsuleShape *)
               (**(code **)(**(long **)(*in_FS_OFFSET + 0x58) + 0x10))
                         (*(long **)(*in_FS_OFFSET + 0x58),0x40);
                     /* try { // try from 010a0db9 to 010a0dbd has its CatchHandler @ 010a0f2f */
-    hkpCapsuleShape::hkpCapsuleShape(this_00,(hkVector4f *)local_d8,(hkVector4f *)local_c8,fVar3);
+    hkpCapsuleShape::hkpCapsuleShape(this_00,local_d8,local_c8,fVar3);
   }
   else {
     fVar3 = local_28 * 0.75;
@@ -106,7 +106,7 @@ hkpCapsuleShape * __thiscall Agent::get_agent_current_shape(Agent *this,bool par
               (**(code **)(**(long **)(*in_FS_OFFSET + 0x58) + 0x10))
                         (*(long **)(*in_FS_OFFSET + 0x58),0x40);
                     /* try { // try from 010a0ed8 to 010a0edc has its CatchHandler @ 010a0f00 */
-    hkpCapsuleShape::hkpCapsuleShape(this_00,(hkVector4f *)local_d8,(hkVector4f *)local_c8,fVar3);
+    hkpCapsuleShape::hkpCapsuleShape(this_00,local_d8,local_c8,fVar3);
   }
   *(Agent **)(this_00 + 0x10) = this;
   if (local_20 != in_FS_OFFSET[5]) {

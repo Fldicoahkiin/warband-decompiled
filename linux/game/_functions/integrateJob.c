@@ -28,10 +28,12 @@ integrateJob(hkpMtThreadStructure *param_1,hkJobQueue *param_2,JobQueueEntry *pa
   void *pvVar19;
   hkMapBase<unsigned_long,unsigned_long,hkMapOperations<unsigned_long>> *this;
   ulong *puVar20;
+  long *extraout_RAX;
   undefined4 *puVar21;
   long *plVar22;
   undefined8 *puVar23;
   long *plVar24;
+  undefined8 *extraout_RAX_00;
   undefined8 *puVar25;
   undefined1 (*pauVar26) [16];
   long *plVar27;
@@ -339,8 +341,9 @@ LAB_0128b4bc:
         local_4c0 = *(undefined8 **)(phVar39 + 0x18);
         if ((*(int *)(phVar39 + 0x10) < (int)local_460) ||
            (*(ulong *)(phVar39 + 0x20) < (ulong)((long)(int)local_460 + (long)local_4c0))) {
-          local_4c0 = (undefined8 *)hkLifoAllocator::allocateFromNewSlab(phVar39,local_460);
+          hkLifoAllocator::allocateFromNewSlab(phVar39,local_460);
           phVar39 = *(hkLifoAllocator **)*in_FS_OFFSET;
+          local_4c0 = extraout_RAX_00;
         }
         else {
           *(long *)(phVar39 + 0x18) = (long)(int)local_460 + (long)local_4c0;
@@ -471,8 +474,9 @@ LAB_0128aa4a:
       phVar39 = *(hkLifoAllocator **)*in_FS_OFFSET;
       local_4f0 = *(long **)(phVar39 + 0x18);
       if ((*(int *)(phVar39 + 0x10) < 0x500) || (*(long **)(phVar39 + 0x20) < local_4f0 + 0xa0)) {
-        local_4f0 = (long *)hkLifoAllocator::allocateFromNewSlab(phVar39,0x500);
+        hkLifoAllocator::allocateFromNewSlab(phVar39,0x500);
         phVar39 = *(hkLifoAllocator **)*in_FS_OFFSET;
+        local_4f0 = extraout_RAX;
       }
       else {
         *(long **)(phVar39 + 0x18) = local_4f0 + 0xa0;

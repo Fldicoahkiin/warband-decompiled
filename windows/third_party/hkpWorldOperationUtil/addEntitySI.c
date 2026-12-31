@@ -5,6 +5,8 @@ void FUN_006c6250(int param_1,int param_2,int param_3)
 {
   int iVar1;
   int iVar2;
+  LPVOID this;
+  void *this_00;
   int *piVar3;
   bool bVar4;
   
@@ -29,10 +31,10 @@ void FUN_006c6250(int param_1,int param_2,int param_3)
     else {
       piVar3 = (int *)(param_1 + 0x34);
     }
-    TlsGetValue(DAT_02dad240);
-    iVar2 = FUN_00645ab0(0x6c,0x32);
-    *(undefined2 *)(iVar2 + 4) = 0x6c;
-    iVar2 = FUN_006d1eb0(param_1);
+    this = TlsGetValue(DAT_02dad240);
+    this_00 = (void *)FUN_00645ab0(this,0x6c,0x32);
+    *(undefined2 *)((int)this_00 + 4) = 0x6c;
+    iVar2 = FUN_006d1eb0(this_00,param_1);
     *(byte *)(iVar2 + 0x26) = *(byte *)(iVar2 + 0x26) & 0xf0 | bVar4 * '\x04' | bVar4;
     iVar1 = piVar3[1];
     *(short *)(iVar2 + 0x20) = (short)iVar1;

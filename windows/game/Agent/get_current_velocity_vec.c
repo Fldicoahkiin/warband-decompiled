@@ -1,6 +1,6 @@
 // Agent::get_current_velocity_vec() const  Windows 0x4a6e10
 
-void __thiscall FUN_004a6e10(int param_1,float *param_2)
+float * __thiscall FUN_004a6e10(void *this,float *param_1)
 
 {
   uint uVar1;
@@ -10,10 +10,10 @@ void __thiscall FUN_004a6e10(int param_1,float *param_2)
   float fVar5;
   float local_4;
   
-  uVar1 = *(uint *)(param_1 + 0x114);
+  uVar1 = *(uint *)((int)this + 0x114);
   if ((int)uVar1 < 0) {
-    fVar5 = *(float *)(param_1 + 700);
-    fVar4 = *(float *)(param_1 + 0x2c0);
+    fVar5 = *(float *)((int)this + 700);
+    fVar4 = *(float *)((int)this + 0x2c0);
   }
   else {
     iVar2 = *(int *)(*(int *)(DAT_008b829c + 0x20) + (uVar1 >> 4) * 4);
@@ -21,19 +21,19 @@ void __thiscall FUN_004a6e10(int param_1,float *param_2)
     fVar5 = *(float *)(iVar2 + 700 + iVar3);
     fVar4 = *(float *)(iVar2 + 0x2c0 + iVar3);
   }
-  if (*(int *)(param_1 + 0x868) == 0) {
-    *param_2 = fVar5;
-    param_2[1] = fVar4;
-    param_2[2] = 0.0;
-    param_2[3] = local_4;
-    return;
+  if (*(int *)((int)this + 0x868) == 0) {
+    *param_1 = fVar5;
+    param_1[1] = fVar4;
+    param_1[2] = 0.0;
+    param_1[3] = local_4;
+    return param_1;
   }
-  *param_2 = fVar4 * *(float *)(param_1 + 0x94) + fVar5 * *(float *)(param_1 + 0x84) +
-             *(float *)(param_1 + 0xa4) * 0.0;
-  param_2[1] = *(float *)(param_1 + 0xa8) * 0.0 +
-               *(float *)(param_1 + 0x98) * fVar4 + *(float *)(param_1 + 0x88) * fVar5;
-  param_2[2] = *(float *)(param_1 + 0x8c) * fVar5 + *(float *)(param_1 + 0x9c) * fVar4 +
-               *(float *)(param_1 + 0xac) * 0.0;
-  return;
+  *param_1 = fVar4 * *(float *)((int)this + 0x94) + fVar5 * *(float *)((int)this + 0x84) +
+             *(float *)((int)this + 0xa4) * 0.0;
+  param_1[1] = *(float *)((int)this + 0xa8) * 0.0 +
+               *(float *)((int)this + 0x98) * fVar4 + *(float *)((int)this + 0x88) * fVar5;
+  param_1[2] = *(float *)((int)this + 0x8c) * fVar5 + *(float *)((int)this + 0x9c) * fVar4 +
+               *(float *)((int)this + 0xac) * 0.0;
+  return param_1;
 }
 

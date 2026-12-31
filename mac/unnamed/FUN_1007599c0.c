@@ -1,6 +1,6 @@
 // FUN_1007599c0  macOS 0x1007599c0
 
-undefined8 FUN_1007599c0(long param_1,undefined8 *param_2,float *param_3)
+undefined8 FUN_1007599c0(long param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -55,14 +55,14 @@ undefined8 FUN_1007599c0(long param_1,undefined8 *param_2,float *param_3)
     *(undefined8 **)((long)pvVar11 + 8) = puVar4 + 2;
   }
   local_d0[0] = param_3[4];
-  uVar6 = *param_2;
-  uVar7 = param_2[1];
-  uVar8 = param_2[2];
-  uVar9 = param_2[3];
-  local_98 = param_2[4];
-  uStack_90 = param_2[5];
-  local_88 = param_2[6];
-  uStack_80 = param_2[7];
+  uVar6 = *(undefined8 *)param_2;
+  uVar7 = *(undefined8 *)(param_2 + 2);
+  uVar8 = *(undefined8 *)(param_2 + 4);
+  uVar9 = *(undefined8 *)(param_2 + 6);
+  local_98 = *(undefined8 *)(param_2 + 8);
+  uStack_90 = *(undefined8 *)(param_2 + 10);
+  local_88 = *(undefined8 *)(param_2 + 0xc);
+  uStack_80 = *(undefined8 *)(param_2 + 0xe);
   local_58 = -1;
   local_48 = 0;
   local_50 = 0;
@@ -84,7 +84,7 @@ undefined8 FUN_1007599c0(long param_1,undefined8 *param_2,float *param_3)
   uStack_b0 = uVar7;
   local_78 = param_3;
   local_70 = local_d0[0];
-  FUN_10075a9a0(param_1 + 0x60,param_2,param_2 + 2,local_c8,local_d0);
+  FUN_10075a9a0((DefaultTreeStorage6 *)(param_1 + 0x60),param_2,param_2 + 4,local_c8,local_d0);
   if (local_78 == (float *)0x0) {
     uVar17 = 0;
   }

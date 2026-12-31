@@ -7,7 +7,7 @@
    hkContainerHeapAllocator>, -1, 4, 15, false>::Vertex, 32,
    hkContainerHeapAllocator>::allocateNewPool() */
 
-void __thiscall
+long __thiscall
 hkGeometryProcessing::
 PoolAllocator<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,false>::Vertex,32,hkContainerHeapAllocator>
 ::allocateNewPool(PoolAllocator<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,_1,4,15,false>::Vertex,32,hkContainerHeapAllocator>
@@ -40,6 +40,6 @@ PoolAllocator<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase
       *(long *)(*(long *)(lVar1 + 0x610) + 0x608) = lVar1;
     }
   }
-  return;
+  return lVar1;
 }
 

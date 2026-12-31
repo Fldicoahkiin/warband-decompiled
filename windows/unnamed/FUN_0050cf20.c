@@ -70,7 +70,7 @@ int __thiscall FUN_0050cf20(int param_1,int param_2)
   *(undefined4 *)(param_1 + 0x1a8) = *(undefined4 *)(param_2 + 0x1a8);
   *(undefined4 *)(param_1 + 0x1ac) = *(undefined4 *)(param_2 + 0x1ac);
   *(undefined4 *)(param_1 + 0x1b0) = *(undefined4 *)(param_2 + 0x1b0);
-  FUN_00452fb0(param_2 + 0x1b4);
+  FUN_00452fb0((void *)(param_1 + 0x1b4),(undefined4 *)(param_2 + 0x1b4));
   *(undefined4 *)(param_1 + 0x244) = *(undefined4 *)(param_2 + 0x244);
   *(undefined4 *)(param_1 + 0x248) = *(undefined4 *)(param_2 + 0x248);
   *(undefined4 *)(param_1 + 0x24c) = *(undefined4 *)(param_2 + 0x24c);

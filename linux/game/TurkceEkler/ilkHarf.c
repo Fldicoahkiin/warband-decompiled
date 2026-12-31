@@ -7,16 +7,21 @@ TurkceEkler * __thiscall TurkceEkler::ilkHarf(TurkceEkler *this,rglString *param
 {
   char cVar1;
   long in_FS_OFFSET;
+  int local_d0 [2];
   rglString local_c8 [152];
   long local_30;
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   if (*(int *)(param_1 + 0x14) < 2) {
 LAB_00eac2c8:
-    rglString::get_substring((int *)this,(int *)param_1);
+    local_d0[1] = 1;
+    local_d0[0] = 0;
+    rglString::get_substring(this,param_1,local_d0,local_d0 + 1);
   }
   else {
-    rglString::get_substring((int *)local_c8,(int *)param_1);
+    local_d0[1] = 2;
+    local_d0[0] = 0;
+    rglString::get_substring(local_c8,param_1,local_d0,local_d0 + 1);
                     /* try { // try from 00eac22e to 00eac2b2 has its CatchHandler @ 00eac386 */
     cVar1 = rglString::same_as(local_c8,(rglString *)c_);
     if (cVar1 == '\0') {

@@ -25,35 +25,37 @@ hkpTreeBroadPhase::updateAabbsUint32
   float fVar13;
   float fVar14;
   float fVar15;
-  hkAabb *phVar16;
-  hkAabbUint32 *phVar17;
+  hkAabb *extraout_RAX;
+  hkAabbUint32 *phVar16;
+  hkAabb *phVar17;
   hkAabb *phVar18;
   uint uVar19;
   undefined8 *in_FS_OFFSET;
   
   uVar19 = param_3 * 0x20 + 0x7fU & 0xffffff80;
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
-  phVar16 = *(hkAabb **)(phVar1 + 0x18);
+  phVar17 = *(hkAabb **)(phVar1 + 0x18);
   if ((*(int *)(phVar1 + 0x10) < (int)uVar19) ||
-     (*(hkAabb **)(phVar1 + 0x20) < phVar16 + (int)uVar19)) {
-    phVar16 = (hkAabb *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar19);
+     (*(hkAabb **)(phVar1 + 0x20) < phVar17 + (int)uVar19)) {
+    hkLifoAllocator::allocateFromNewSlab(phVar1,uVar19);
+    phVar17 = extraout_RAX;
   }
   else {
-    *(hkAabb **)(phVar1 + 0x18) = phVar16 + (int)uVar19;
+    *(hkAabb **)(phVar1 + 0x18) = phVar17 + (int)uVar19;
   }
   if (0 < param_3) {
-    phVar17 = param_2;
-    phVar18 = phVar16;
+    phVar16 = param_2;
+    phVar18 = phVar17;
     do {
-      iVar2 = *(int *)phVar17;
-      iVar3 = *(int *)(phVar17 + 4);
-      iVar4 = *(int *)(phVar17 + 8);
-      iVar5 = *(int *)(phVar17 + 0xc);
-      iVar6 = *(int *)(phVar17 + 0x10);
-      iVar7 = *(int *)(phVar17 + 0x14);
-      iVar8 = *(int *)(phVar17 + 0x18);
-      iVar9 = *(int *)(phVar17 + 0x1c);
-      phVar17 = phVar17 + 0x20;
+      iVar2 = *(int *)phVar16;
+      iVar3 = *(int *)(phVar16 + 4);
+      iVar4 = *(int *)(phVar16 + 8);
+      iVar5 = *(int *)(phVar16 + 0xc);
+      iVar6 = *(int *)(phVar16 + 0x10);
+      iVar7 = *(int *)(phVar16 + 0x14);
+      iVar8 = *(int *)(phVar16 + 0x18);
+      iVar9 = *(int *)(phVar16 + 0x1c);
+      phVar16 = phVar16 + 0x20;
       fVar10 = *(float *)(this + 0x184);
       fVar11 = *(float *)(this + 0x188);
       fVar12 = *(float *)(this + 0x18c);
@@ -76,17 +78,17 @@ hkpTreeBroadPhase::updateAabbsUint32
       *(float *)(phVar18 + 0x18) = (float)iVar8 * fVar11 + fVar14;
       *(float *)(phVar18 + 0x1c) = (float)iVar9 * fVar12 + fVar15;
       phVar18 = phVar18 + 0x20;
-    } while (phVar17 != param_2 + (ulong)(param_3 - 1) * 0x20 + 0x20);
+    } while (phVar16 != param_2 + (ulong)(param_3 - 1) * 0x20 + 0x20);
   }
-  updateAabbs(this,param_1,phVar16,param_2,param_3,param_4,param_5);
+  updateAabbs(this,param_1,phVar17,param_2,param_3,param_4,param_5);
   phVar1 = *(hkLifoAllocator **)*in_FS_OFFSET;
   if (((*(int *)(phVar1 + 0x10) < (int)uVar19) ||
-      (*(hkAabb **)(phVar1 + 0x18) != phVar16 + (int)uVar19)) ||
-     (phVar16 == *(hkAabb **)(phVar1 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar1,phVar16,uVar19);
+      (*(hkAabb **)(phVar1 + 0x18) != phVar17 + (int)uVar19)) ||
+     (phVar17 == *(hkAabb **)(phVar1 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar1,phVar17,uVar19);
     return;
   }
-  *(hkAabb **)(phVar1 + 0x18) = phVar16;
+  *(hkAabb **)(phVar1 + 0x18) = phVar17;
   return;
 }
 

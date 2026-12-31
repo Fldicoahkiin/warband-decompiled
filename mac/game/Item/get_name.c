@@ -11,7 +11,7 @@ void FUN_1009b8738(int *param_1,char *param_2)
   char *pcVar6;
   long lVar7;
   undefined4 *puVar8;
-  undefined1 local_c8 [8];
+  undefined4 local_c8 [2];
   undefined8 ****local_c0;
   int local_b4;
   undefined8 ***local_b0 [16];

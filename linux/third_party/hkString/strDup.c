@@ -5,11 +5,11 @@
 char * hkString::strDup(char *param_1,hkMemoryAllocator *param_2)
 
 {
-  int iVar1;
+  undefined8 uVar1;
   char *pcVar2;
   
-  iVar1 = strLen(param_1);
-  pcVar2 = (char *)hkMemoryRouter::easyAlloc(param_2,iVar1 + 1);
+  uVar1 = strLen(param_1);
+  pcVar2 = (char *)hkMemoryRouter::easyAlloc(param_2,(int)uVar1 + 1);
   strCpy(pcVar2,param_1);
   return pcVar2;
 }

@@ -45,7 +45,7 @@ rglWindow_manager::post_message_line
     rglString::rglString(local_2b8);
     if ((DAT_044de0e8 == '\0') || (*param_3 != false)) {
                     /* try { // try from 00dd5eb2 to 00dd5eb6 has its CatchHandler @ 00dd63a8 */
-      rglString::remove_capped_parts();
+      rglString::remove_capped_parts(local_178,param_1);
                     /* try { // try from 00dd5ec1 to 00dd5ec5 has its CatchHandler @ 00dd63ad */
       rglString::operator=(local_2b8,local_178);
       rglString::~rglString(local_178);
@@ -54,7 +54,7 @@ rglWindow_manager::post_message_line
                     /* try { // try from 00dd602d to 00dd6055 has its CatchHandler @ 00dd63a8 */
       rglString::operator=(local_2b8,param_1);
       Basic_game::subprocess_text_for_ru((rglString *)basic_game);
-      rglString::remove_capped_parts();
+      rglString::remove_capped_parts(local_218,local_2b8);
                     /* try { // try from 00dd6064 to 00dd6068 has its CatchHandler @ 00dd638a */
       rglString::operator=(local_2b8,local_218);
       rglString::~rglString(local_218);
@@ -74,11 +74,12 @@ rglWindow_manager::post_message_line
       } while (uVar1 < 0x50);
       if (0 < (int)local_2d4) {
         local_2cc = 0.0;
-        rglString::get_substring((int *)local_178,(int *)local_2b8);
+        rglString::get_substring(local_178,local_2b8,(int *)&local_2cc,(int *)&local_2d4);
         local_2cc = local_2a4;
         local_2d0 = (float)(local_2d4 + 1);
                     /* try { // try from 00dd5fcd to 00dd5fd1 has its CatchHandler @ 00dd6385 */
-        rglString::get_substring((int *)&local_d8,(int *)local_2b8);
+        rglString::get_substring
+                  ((rglString *)&local_d8,local_2b8,(int *)&local_2d0,(int *)&local_2cc);
         local_2cc = (float)((uint)local_2cc & 0xffffff00);
                     /* try { // try from 00dd5fe5 to 00dd6001 has its CatchHandler @ 00dd635e */
         post_message_line(this,local_178,param_2,(bool *)&local_2cc);

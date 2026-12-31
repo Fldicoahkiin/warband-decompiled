@@ -6,7 +6,7 @@ void __thiscall Missile::stick_make_invisible(Missile *this)
 
 {
   *(undefined4 *)(this + 0x20) = 1;
-  update_entity_frame();
+  update_entity_frame(this);
   return;
 }
 

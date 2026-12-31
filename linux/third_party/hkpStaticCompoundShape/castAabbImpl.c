@@ -16,6 +16,7 @@ hkpStaticCompoundShape::castAabbImpl
   undefined8 uVar5;
   uint uVar6;
   undefined4 uVar7;
+  void *extraout_RAX;
   undefined8 *in_FS_OFFSET;
   undefined1 auVar8 [16];
   ulong uStack_120;
@@ -113,7 +114,8 @@ hkpStaticCompoundShape::castAabbImpl
   local_50 = this;
   local_40 = param_3;
   if ((*(int *)(phVar4 + 0x10) < 0xc00) || (*(ulong *)(phVar4 + 0x20) < (long)local_108 + 0xc00U)) {
-    local_108 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar4,0xc00);
+    hkLifoAllocator::allocateFromNewSlab(phVar4,0xc00);
+    local_108 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar4 + 0x18) = (long)local_108 + 0xc00U;

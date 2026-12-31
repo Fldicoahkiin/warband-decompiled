@@ -1,6 +1,6 @@
 // hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(hkpEntity*)  Windows 0x6afb10
 
-void FUN_006afb10(int param_1)
+void FUN_006afb10(void *param_1)
 
 {
   int *piVar1;
@@ -8,11 +8,11 @@ void FUN_006afb10(int param_1)
   char *pcVar3;
   int iStack_1c;
   undefined1 *puStack_18;
-  int local_c;
+  void *local_c;
   undefined1 local_8 [4];
-  int local_4;
+  void *local_4;
   
-  iVar2 = *(int *)(param_1 + 8);
+  iVar2 = *(int *)((int)param_1 + 8);
   if (iVar2 != 0) {
     if (*(int *)(iVar2 + 0x90) != 0) {
       puStack_18 = local_8;
@@ -27,12 +27,12 @@ void FUN_006afb10(int param_1)
     local_c = param_1;
     iStack_1c = iVar2;
     (**(code **)(**(int **)(iVar2 + 8) + 0x20))(&local_c,1);
-    if (*(int *)(param_1 + 0x10) != 0) {
+    if (*(int *)((int)param_1 + 0x10) != 0) {
       FUN_006bc0f0(&iStack_1c,1,iVar2);
     }
-    pcVar3 = (char *)FUN_006a37d0(&local_c);
+    pcVar3 = (char *)FUN_006a37d0(param_1,(byte *)&local_c);
     if (*pcVar3 == '\0') {
-      if ((*(char *)(iVar2 + 0xd2) != '\0') && (*(char *)(param_1 + 0xe8) != '\x05')) {
+      if ((*(char *)(iVar2 + 0xd2) != '\0') && (*(char *)((int)param_1 + 0xe8) != '\x05')) {
         FUN_006a39a0();
       }
       FUN_006d0a20(iVar2,param_1);

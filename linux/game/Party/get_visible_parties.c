@@ -17,7 +17,7 @@ void __thiscall Party::get_visible_parties(Party *this,int *param_1,int *param_2
   float fVar9;
   
   *param_3 = 0;
-  fVar6 = (float)seeing_range(this);
+  fVar6 = seeing_range(this);
   if ((int)*(uint *)(cur_game + 0x1412c) < 1) goto LAB_00e6dc96;
   uVar1 = 0;
   lVar4 = **(long **)(cur_game + 0x14148);

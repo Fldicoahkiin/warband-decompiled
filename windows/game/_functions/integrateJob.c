@@ -9,8 +9,8 @@ undefined4 FUN_006de620(int *param_1,undefined4 param_2,undefined1 *param_3)
   LPVOID pvVar4;
   int *piVar5;
   undefined4 *puVar6;
-  undefined4 uVar7;
-  uint uVar8;
+  uint uVar7;
+  undefined4 uVar8;
   int iVar9;
   int iVar10;
   int *piVar11;
@@ -166,11 +166,11 @@ LAB_006de83f:
     puVar6 = puStack_94;
   }
   else {
-    uVar8 = *(uint *)(iVar9 + 0x4c);
+    uVar7 = *(uint *)(iVar9 + 0x4c);
     if ((int)*(uint *)(iVar9 + 0x4c) < (int)*(uint *)(iVar9 + 0x1c)) {
-      uVar8 = *(uint *)(iVar9 + 0x1c);
+      uVar7 = *(uint *)(iVar9 + 0x1c);
     }
-    if (*(uint *)(param_1[0x38] + 0xcc) <= uVar8) {
+    if (*(uint *)(param_1[0x38] + 0xcc) <= uVar7) {
       puStack_94 = TlsGetValue(DAT_02dad244);
       puVar6 = *(undefined4 **)((int)puStack_94 + 4);
       if (puVar6 < *(undefined4 **)((int)puStack_94 + 0xc)) {
@@ -181,22 +181,22 @@ LAB_006de83f:
         *(undefined4 **)((int)puStack_94 + 4) = puVar6 + 3;
       }
       puStack_94 = (undefined4 *)FUN_006d75e0(iVar9);
-      uVar7 = (**(code **)(*DAT_02dad1f0 + 0x14))(puStack_94,0x2c);
-      FUN_006d6cd0(iVar9,uVar7,local_9c,piVar11);
+      iVar10 = (**(code **)(*DAT_02dad1f0 + 0x14))(puStack_94,0x2c);
+      FUN_006d6cd0(iVar9,iVar10,local_9c,(int)piVar11);
       piVar11[0x11] = *(int *)(iVar9 + 0x10);
       piVar11[0x12] = *(int *)(iVar9 + 0x14);
       piVar11[0x13] = (int)(param_1 + 4);
       *(char *)((int)piVar11 + 0x1d) = (char)puStack_94;
       *(undefined1 *)(piVar11 + 7) = 0;
-      uVar8 = iStack_a4 - 1U >> 7;
-      piVar11[1] = uVar8 + 1 + (int)puStack_94;
+      uVar7 = iStack_a4 - 1U >> 7;
+      piVar11[1] = uVar7 + 1 + (int)puStack_94;
       *(undefined4 *)(param_3 + 0x20) = uStack_a0;
       *(undefined2 *)(param_3 + 0x26) = (undefined2)iStack_a4;
       *param_3 = 1;
       *(int **)(param_3 + 0x18) = piVar11;
       *(undefined2 *)(param_3 + 0x24) = 0;
       param_3[2] = 1;
-      *piVar11 = uVar8 + 2;
+      *piVar11 = uVar7 + 2;
       FUN_007593a0(param_3,0);
       local_88 = 0;
       local_84 = 0;
@@ -228,8 +228,8 @@ LAB_006de83f:
       uStack_77 = 0;
       uStack_76 = 1;
       piStack_60 = piVar11;
-      uVar7 = FUN_007596b0(&uStack_78,param_3,0);
-      return uVar7;
+      uVar8 = FUN_007596b0(&uStack_78,param_3,0);
+      return uVar8;
     }
     pvVar4 = TlsGetValue(DAT_02dad244);
     puVar6 = *(undefined4 **)((int)pvVar4 + 4);

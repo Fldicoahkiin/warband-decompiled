@@ -3,15 +3,15 @@
 /* hkpVehicleInstance::updateWheels(float, hkpVehicleWheelCollide::CollisionDetectionWheelOutput
    const*) */
 
-float hkpVehicleInstance::updateWheels(float param_1,CollisionDetectionWheelOutput *param_2)
+float hkpVehicleInstance::updateWheels
+                (void *result,float param_2,CollisionDetectionWheelOutput *param_3)
 
 {
-  undefined4 *puVar1;
+  CollisionDetectionWheelOutput *pCVar1;
   long lVar2;
   long lVar3;
   undefined8 uVar4;
   undefined8 *puVar5;
-  undefined8 *in_RSI;
   long lVar6;
   int iVar7;
   long lVar8;
@@ -29,39 +29,45 @@ float hkpVehicleInstance::updateWheels(float param_1,CollisionDetectionWheelOutp
   float fVar20;
   hkVector4f local_48 [24];
   
-  lVar3 = *(long *)(param_2 + 0x30);
-  if ('\0' < *(char *)(*(long *)(param_2 + 0x38) + 0x20)) {
+  lVar3 = *(long *)((long)result + 0x30);
+  if ('\0' < *(char *)(*(long *)((long)result + 0x38) + 0x20)) {
     iVar7 = 0;
     lVar6 = 0;
     do {
       lVar2 = lVar6 * 0x38;
       iVar7 = iVar7 + 1;
-      lVar8 = *(long *)(param_2 + 0x98) + lVar2;
-      *(undefined4 *)(lVar8 + 0x70) = *(undefined4 *)(in_RSI + 10);
-      uVar4 = in_RSI[1];
-      puVar5 = (undefined8 *)(*(long *)(param_2 + 0x98) + lVar2);
-      *puVar5 = *in_RSI;
+      lVar8 = *(long *)((long)result + 0x98) + lVar2;
+      *(undefined4 *)(lVar8 + 0x70) = *(undefined4 *)(param_3 + 0x50);
+      uVar4 = *(undefined8 *)(param_3 + 8);
+      puVar5 = (undefined8 *)(*(long *)((long)result + 0x98) + lVar2);
+      *puVar5 = *(undefined8 *)param_3;
       puVar5[1] = uVar4;
-      uVar4 = in_RSI[3];
-      puVar5[2] = in_RSI[2];
+      uVar4 = *(undefined8 *)(param_3 + 0x18);
+      puVar5[2] = *(undefined8 *)(param_3 + 0x10);
       puVar5[3] = uVar4;
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x20 + lVar2) = *(undefined4 *)(in_RSI + 4);
-      *(undefined8 *)(*(long *)(param_2 + 0x98) + 0x28 + lVar2) = in_RSI[5];
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x30 + lVar2) = *(undefined4 *)(in_RSI + 6);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x34 + lVar2) =
-           *(undefined4 *)((long)in_RSI + 0x34);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x38 + lVar2) = *(undefined4 *)(in_RSI + 7);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x3c + lVar2) =
-           *(undefined4 *)((long)in_RSI + 0x3c);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x40 + lVar2) = *(undefined4 *)(in_RSI + 8);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x44 + lVar2) =
-           *(undefined4 *)((long)in_RSI + 0x44);
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x48 + lVar2) = *(undefined4 *)(in_RSI + 9);
-      puVar1 = (undefined4 *)((long)in_RSI + 0x4c);
-      in_RSI = in_RSI + 0xc;
-      *(undefined4 *)(*(long *)(param_2 + 0x98) + 0x4c + lVar2) = *puVar1;
-      fVar9 = *(float *)(*(long *)(param_2 + 0xd8) + lVar6) * 0.5;
-      lVar2 = *(long *)(*(long *)(param_2 + 0x68) + 0x10) + lVar6 * 0xc;
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x20 + lVar2) =
+           *(undefined4 *)(param_3 + 0x20);
+      *(undefined8 *)(*(long *)((long)result + 0x98) + 0x28 + lVar2) =
+           *(undefined8 *)(param_3 + 0x28);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x30 + lVar2) =
+           *(undefined4 *)(param_3 + 0x30);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x34 + lVar2) =
+           *(undefined4 *)(param_3 + 0x34);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x38 + lVar2) =
+           *(undefined4 *)(param_3 + 0x38);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x3c + lVar2) =
+           *(undefined4 *)(param_3 + 0x3c);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x40 + lVar2) =
+           *(undefined4 *)(param_3 + 0x40);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x44 + lVar2) =
+           *(undefined4 *)(param_3 + 0x44);
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x48 + lVar2) =
+           *(undefined4 *)(param_3 + 0x48);
+      pCVar1 = param_3 + 0x4c;
+      param_3 = param_3 + 0x60;
+      *(undefined4 *)(*(long *)((long)result + 0x98) + 0x4c + lVar2) = *(undefined4 *)pCVar1;
+      fVar9 = *(float *)(*(long *)((long)result + 0xd8) + lVar6) * 0.5;
+      lVar2 = *(long *)(*(long *)((long)result + 0x68) + 0x10) + lVar6 * 0xc;
       fVar10 = fVar9 * *(float *)(lVar2 + 0x10);
       fVar11 = fVar9 * *(float *)(lVar2 + 0x14);
       fVar9 = fVar9 * *(float *)(lVar2 + 0x18);
@@ -94,17 +100,17 @@ float hkpVehicleInstance::updateWheels(float param_1,CollisionDetectionWheelOutp
       *(float *)(lVar8 + 0xbc) =
            (float)(~-(uint)(fVar14 <= 0.0) & (uint)(fVar20 * 0.5 * (3.0 - fVar14 * fVar20 * fVar20))
                   ) * 1.0;
-      uVar4 = *(undefined8 *)(*(long *)(param_2 + 0x38) + 0x58);
-      *(undefined8 *)(lVar8 + 0x90) = *(undefined8 *)(*(long *)(param_2 + 0x38) + 0x50);
+      uVar4 = *(undefined8 *)(*(long *)((long)result + 0x38) + 0x58);
+      *(undefined8 *)(lVar8 + 0x90) = *(undefined8 *)(*(long *)((long)result + 0x38) + 0x50);
       *(undefined8 *)(lVar8 + 0x98) = uVar4;
       hkVector4f::setRotatedDir
                 (local_48,(hkQuaternionf *)(lVar8 + 0xb0),(hkVector4f *)(lVar8 + 0x90));
-      param_1 = (float)hkVector4f::setRotatedDir
+      param_2 = (float)hkVector4f::setRotatedDir
                                  ((hkVector4f *)(lVar8 + 0xa0),(hkMatrix3f *)(lVar3 + 0x170),
                                   local_48);
       lVar6 = lVar6 + 4;
-    } while (iVar7 < *(char *)(*(long *)(param_2 + 0x38) + 0x20));
+    } while (iVar7 < *(char *)(*(long *)((long)result + 0x38) + 0x20));
   }
-  return param_1;
+  return param_2;
 }
 

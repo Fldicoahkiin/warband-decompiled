@@ -5,7 +5,7 @@ int __thiscall FUN_005567d0(int param_1,undefined4 param_2,undefined1 param_3)
 {
   undefined4 *puVar1;
   int *piVar2;
-  undefined4 uVar3;
+  void *pvVar3;
   int iVar4;
   undefined4 uVar5;
   int *piVar6;
@@ -43,19 +43,19 @@ int __thiscall FUN_005567d0(int param_1,undefined4 param_2,undefined1 param_3)
     (**(code **)(iVar4 + 0x94))(3,uVar5);
   }
   else {
-    uVar3 = FUN_00555be0(_uStack00000000);
+    pvVar3 = (void *)FUN_00555be0(_uStack00000000);
     FUN_0050ea30();
     uVar5 = param_2;
     iVar4 = FUN_0050e8a0(&param_3);
     *(undefined4 *)(iVar4 + 0x164) = uVar5;
-    FUN_00419c10(iVar4);
-    (**(code **)(*piVar2 + 0x94))(4,uVar3);
-    uVar3 = FUN_00555be0(local_8);
+    FUN_00419c10(pvVar3,iVar4);
+    (**(code **)(*piVar2 + 0x94))(4,pvVar3);
+    pvVar3 = (void *)FUN_00555be0(local_8);
     FUN_0050ea30();
     iVar4 = FUN_0050e8a0(&uStack00000000);
     *(undefined4 *)(iVar4 + 0x164) = uVar5;
-    FUN_00419c10(iVar4);
-    (**(code **)(*piVar2 + 0x94))(3,uVar3);
+    FUN_00419c10(pvVar3,iVar4);
+    (**(code **)(*piVar2 + 0x94))(3,pvVar3);
     param_1 = unaff_EDI;
   }
   (**(code **)(*piVar2 + 0x20))();

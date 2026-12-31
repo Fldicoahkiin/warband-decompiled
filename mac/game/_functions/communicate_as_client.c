@@ -182,7 +182,7 @@ LAB_1008e66be:
   }
   else {
     FUN_100ab16ee(&local_9d8,"chkserial");
-    FUN_100ab1754(&local_6e0,&DAT_10145cf10);
+    FUN_100ab1754((undefined4 *)&local_6e0,0x10145cf10);
     FUN_100ab16ee(&local_648,"handlerservers.ashx?type=");
     FUN_100ab192e(&local_6e0,&local_648);
     if ((undefined1 *)local_648.tv_nsec != local_630) {

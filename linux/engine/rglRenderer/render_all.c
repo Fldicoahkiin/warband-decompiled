@@ -57,6 +57,7 @@ undefined8 __thiscall rglRenderer::render_all(rglRenderer *this,rglRender_contex
   undefined8 local_1f0;
   undefined8 local_1e8;
   undefined8 local_1e0;
+  char local_1c9;
   uint local_1c8;
   float local_1c4;
   longlong local_1c0 [3];
@@ -124,6 +125,7 @@ undefined8 __thiscall rglRenderer::render_all(rglRenderer *this,rglRender_contex
     }
   }
   local_1c4 = rgl_dt;
+  local_1c9 = '\x01';
   rglCritical_section::enter((rglCritical_section *)directx_buffer_cs,true);
   neosmart::ResetEvent(hEvent_directxcopy_end);
   if (param_1 == (rglRender_context *)0x0) {
@@ -167,7 +169,7 @@ undefined8 __thiscall rglRenderer::render_all(rglRenderer *this,rglRender_contex
       }
       *(undefined8 *)(prVar21 + 0x128) = *(undefined8 *)(lVar18 + 0x68);
       if (*(long *)(lVar18 + 0x68) != 0) {
-        rglCamera::get_projection_matrix();
+        rglCamera::get_projection_matrix(&local_218,(rglCamera *)(*(long *)(lVar18 + 0x68) + 0xb8));
         *(undefined8 *)(prVar21 + 0x360) = local_218;
         *(undefined8 *)(prVar21 + 0x368) = local_210;
         *(undefined8 *)(prVar21 + 0x370) = local_208;
@@ -305,7 +307,7 @@ undefined8 __thiscall rglRenderer::render_all(rglRenderer *this,rglRender_contex
     }
     *(undefined8 *)(this + 0x128) = uVar25;
     if (*(long *)(param_1 + 0x68) != 0) {
-      rglCamera::get_projection_matrix();
+      rglCamera::get_projection_matrix(&local_218,(rglCamera *)(*(long *)(param_1 + 0x68) + 0xb8));
       *(undefined8 *)(this + 0x360) = local_218;
       *(undefined8 *)(this + 0x368) = local_210;
       *(undefined8 *)(this + 0x370) = local_208;
@@ -413,10 +415,13 @@ undefined8 __thiscall rglRenderer::render_all(rglRenderer *this,rglRender_contex
 LAB_00e2f7c5:
   prepare_render_contexts(this,&local_1c8);
   cVar12 = fill_buffers((uint *)this,(bool *)&local_1c8);
+  if (cVar12 == '\0') {
+    local_1c9 = '\0';
+  }
   apply_shader_parameters_from_scripts_render_thread();
   rglCritical_section::leave((rglCritical_section *)directx_buffer_cs,true);
   neosmart::SetEvent(hEvent_directxcopy_end);
-  if (cVar12 == '\0') goto LAB_00e2f827;
+  if (local_1c9 == '\0') goto LAB_00e2f827;
   *(undefined8 *)(this + 0x38) = 0;
   *(undefined8 *)(this + 0x48) = 0;
   DAT_04490bb8 = 1;
@@ -426,15 +431,15 @@ LAB_00e2f7c5:
   if (DAT_0448fe70 != DAT_0448fe28) {
     if (*(char *)(DAT_0448fe28 + 1) == '\0') {
       glDisable();
-      if (*(char *)((long)puVar24 + 5) != '\0') goto LAB_00e2f95d;
-LAB_00e306ea:
-      glDepthMask(0);
-    }
-    else {
-      glEnable(0xb71);
       if (*(char *)((long)puVar24 + 5) == '\0') goto LAB_00e306ea;
 LAB_00e2f95d:
       glDepthMask(1);
+    }
+    else {
+      glEnable(0xb71);
+      if (*(char *)((long)puVar24 + 5) != '\0') goto LAB_00e2f95d;
+LAB_00e306ea:
+      glDepthMask(0);
     }
     uVar13 = d3d_comp_func_to_gl_comp_func(*puVar24);
     glDepthFunc(uVar13);
@@ -505,15 +510,15 @@ LAB_00e2f95d:
       if (DAT_0448fe70 != DAT_0448fe28) {
         if (*(char *)(DAT_0448fe28 + 1) == '\0') {
           glDisable();
-          if (*(char *)((long)puVar24 + 5) == '\0') goto LAB_00e2fcf9;
-LAB_00e2fac0:
-          glDepthMask(1);
-        }
-        else {
-          glEnable(0xb71);
           if (*(char *)((long)puVar24 + 5) != '\0') goto LAB_00e2fac0;
 LAB_00e2fcf9:
           glDepthMask(0);
+        }
+        else {
+          glEnable(0xb71);
+          if (*(char *)((long)puVar24 + 5) == '\0') goto LAB_00e2fcf9;
+LAB_00e2fac0:
+          glDepthMask(1);
         }
         uVar13 = d3d_comp_func_to_gl_comp_func(*puVar24);
         glDepthFunc(uVar13);

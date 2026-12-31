@@ -2,10 +2,10 @@
 
 /* hkSubString::getInt() const */
 
-undefined8 __thiscall hkSubString::getInt(hkSubString *this)
+undefined4 __thiscall hkSubString::getInt(hkSubString *this)
 
 {
-  undefined8 uVar1;
+  undefined4 uVar1;
   int iVar2;
   long in_FS_OFFSET;
   char acStack_28 [24];

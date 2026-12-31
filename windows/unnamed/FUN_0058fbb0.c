@@ -1,6 +1,6 @@
 // FUN_0058fbb0  Windows 0x58fbb0
 
-void FUN_0058fbb0(void)
+undefined4 * FUN_0058fbb0(void)
 
 {
   undefined4 *puVar1;
@@ -25,6 +25,6 @@ void FUN_0058fbb0(void)
   *(undefined1 *)(puVar1 + 0x1a) = 1;
   *(undefined1 *)((int)puVar1 + 0x69) = 0;
   ExceptionList = local_10;
-  return;
+  return puVar1;
 }
 

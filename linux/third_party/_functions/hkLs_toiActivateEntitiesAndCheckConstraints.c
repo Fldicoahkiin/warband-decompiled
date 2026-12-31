@@ -21,6 +21,7 @@ void hkLs_toiActivateEntitiesAndCheckConstraints
   hkpEntity *phVar9;
   hkpEntity **pphVar10;
   undefined4 uVar11;
+  void *extraout_RAX;
   char *pcVar12;
   long lVar13;
   ushort uVar14;
@@ -59,7 +60,8 @@ void hkLs_toiActivateEntitiesAndCheckConstraints
   local_48 = *(void **)(phVar6 + 0x18);
   if ((*(int *)(phVar6 + 0x10) < 0x1f80) || (*(ulong *)(phVar6 + 0x20) < (long)local_48 + 0x1f80U))
   {
-    local_48 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar6,0x1f80);
+    hkLifoAllocator::allocateFromNewSlab(phVar6,0x1f80);
+    local_48 = extraout_RAX;
   }
   else {
     *(ulong *)(phVar6 + 0x18) = (long)local_48 + 0x1f80U;

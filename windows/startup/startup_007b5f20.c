@@ -5,8 +5,8 @@
 void FUN_007b5f20(void)
 
 {
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40((undefined4 *)&DAT_008617a4);
+  FUN_00452e40((undefined4 *)&DAT_00861844);
   DAT_00861838 = 0;
   _DAT_0086183c = 0;
   DAT_008618d8 = 1;

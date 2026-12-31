@@ -2,10 +2,12 @@
 
 /* hkString::atoull(char const*, int) */
 
-void hkString::atoull(char *param_1,int param_2)
+undefined4 hkString::atoull(char *param_1,int param_2)
 
 {
-  strtoull(param_1,(char **)0x0,param_2);
-  return;
+  ulonglong uVar1;
+  
+  uVar1 = strtoull(param_1,(char **)0x0,param_2);
+  return (int)uVar1;
 }
 

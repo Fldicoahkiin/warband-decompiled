@@ -2,7 +2,7 @@
 
 /* Missile::update_entity_frame() */
 
-void Missile::update_entity_frame(void)
+void __thiscall Missile::update_entity_frame(Missile *this)
 
 {
   float fVar1;
@@ -16,7 +16,7 @@ void Missile::update_entity_frame(void)
   float fVar9;
   uint uVar10;
   undefined8 *puVar11;
-  rglSkeleton *this;
+  rglSkeleton *this_00;
   char cVar12;
   int iVar13;
   undefined8 uVar14;
@@ -30,7 +30,6 @@ void Missile::update_entity_frame(void)
   ulong unaff_RBP;
   long lVar20;
   ulong in_RSI;
-  Missile *in_RDI;
   ulong in_R8;
   long lVar21;
   int iVar22;
@@ -129,15 +128,15 @@ void Missile::update_entity_frame(void)
   rglString local_d8 [152];
   long local_40;
   
-  lVar21 = *(long *)(in_RDI + 0x2020);
+  lVar21 = *(long *)(this + 0x2020);
   local_40 = *(long *)(in_FS_OFFSET + 0x28);
   if (lVar21 == 0) goto LAB_00eaf810;
-  iVar22 = *(int *)(in_RDI + 0x20);
+  iVar22 = *(int *)(this + 0x20);
   if (iVar22 == 0) {
-    uVar14 = get_movement_dir(in_RDI);
+    uVar14 = get_movement_dir(this);
     *(undefined8 *)(lVar21 + 0x78) = uVar14;
     *(undefined8 *)(lVar21 + 0x80) = extraout_XMM1_Qa;
-    lVar21 = *(long *)(in_RDI + 0x2020);
+    lVar21 = *(long *)(this + 0x2020);
     *(undefined4 *)(lVar21 + 0x88) = 0;
     *(undefined4 *)(lVar21 + 0x8c) = 0;
     *(undefined4 *)(lVar21 + 0x90) = 0x3f800000;
@@ -200,7 +199,7 @@ void Missile::update_entity_frame(void)
          fVar23 * *(float *)(lVar21 + 0x78) - *(float *)(lVar21 + 0x80) * fVar24;
     *(float *)(lVar21 + 0x90) =
          fVar24 * *(float *)(lVar21 + 0x7c) - *(float *)(lVar21 + 0x78) * fVar27;
-    lVar21 = *(long *)(in_RDI + 0x2020);
+    lVar21 = *(long *)(this + 0x2020);
     if ((*(long *)(lVar21 + 0x110) - (long)*(long **)(lVar21 + 0x108) >> 3 != 0) &&
        (lVar20 = **(long **)(lVar21 + 0x108), 0 < *(int *)(lVar20 + 0xc0))) {
       plVar17 = (long *)(lVar20 + 0x48);
@@ -226,7 +225,7 @@ void Missile::update_entity_frame(void)
           *(ulong *)(lVar21 + 0x278) =
                CONCAT44(*(float *)(lVar21 + 0x27c) * -4.371139e-08 - *(float *)(lVar21 + 0x29c),
                         fVar23 * -4.371139e-08 - *(float *)(lVar21 + 0x298));
-          fVar24 = *(float *)(in_RDI + 0x205c);
+          fVar24 = *(float *)(this + 0x205c);
           unaff_R13 = unaff_R13 & 0xffffffff00000000 |
                       (ulong)(uint)(fVar27 * -4.371139e-08 - *(float *)(lVar21 + 0x2a0));
           *(ulong *)(lVar21 + 0x280) = unaff_R13;
@@ -237,9 +236,9 @@ void Missile::update_entity_frame(void)
                       (ulong)(uint)(*(float *)(lVar21 + 0x2a0) * -4.371139e-08 + fVar27);
           *(ulong *)(lVar21 + 0x2a0) = unaff_RBP;
           if (0.0 < fVar24) {
-            if ((basic_game._32304_4_ != 1) || (fVar23 = fVar31, *(int *)(in_RDI + 0x20) == 0)) {
-              fVar23 = (float)((&rgl_cur_msec)[*(int *)(in_RDI + 0x2038)] -
-                              *(long *)(in_RDI + 0x2040)) / 100000.0;
+            if ((basic_game._32304_4_ != 1) || (fVar23 = fVar31, *(int *)(this + 0x20) == 0)) {
+              fVar23 = (float)((&rgl_cur_msec)[*(int *)(this + 0x2038)] - *(long *)(this + 0x2040))
+                       / 100000.0;
             }
             sincosf(1.5 - fVar24 * fVar23,&local_22c,&local_230);
             fVar23 = *(float *)(lVar21 + 0x278);
@@ -263,38 +262,38 @@ void Missile::update_entity_frame(void)
         iVar22 = iVar22 + 1;
         plVar17 = plVar17 + 3;
       } while (iVar22 < *(int *)(lVar20 + 0xc0));
-      lVar21 = *(long *)(in_RDI + 0x2020);
+      lVar21 = *(long *)(this + 0x2020);
     }
-    uVar14 = *(undefined8 *)(in_RDI + 0x98);
-    *(undefined8 *)(lVar21 + 0x98) = *(undefined8 *)(in_RDI + 0x90);
+    uVar14 = *(undefined8 *)(this + 0x98);
+    *(undefined8 *)(lVar21 + 0x98) = *(undefined8 *)(this + 0x90);
     *(undefined8 *)(lVar21 + 0xa0) = uVar14;
 LAB_00eaf7eb:
     if ((*(long *)(lVar21 + 0x128) - *(long *)(lVar21 + 0x120) >> 3 == 0) ||
-       (*(int *)(in_RDI + 0x20) == 0)) goto LAB_00eaf810;
+       (*(int *)(this + 0x20) == 0)) goto LAB_00eaf810;
   }
   else {
-    if (in_RDI[0x1c] != (Missile)0x0) goto LAB_00eaf6bc;
+    if (this[0x1c] != (Missile)0x0) goto LAB_00eaf6bc;
     if (iVar22 == 2) {
-      *(undefined8 *)(lVar21 + 0x68) = *(undefined8 *)(in_RDI + 0x30);
-      *(undefined8 *)(lVar21 + 0x70) = *(undefined8 *)(in_RDI + 0x38);
-      *(undefined8 *)(lVar21 + 0x78) = *(undefined8 *)(in_RDI + 0x40);
-      *(undefined8 *)(lVar21 + 0x80) = *(undefined8 *)(in_RDI + 0x48);
-      *(undefined8 *)(lVar21 + 0x88) = *(undefined8 *)(in_RDI + 0x50);
-      *(undefined8 *)(lVar21 + 0x90) = *(undefined8 *)(in_RDI + 0x58);
-      *(undefined8 *)(lVar21 + 0x98) = *(undefined8 *)(in_RDI + 0x60);
-      *(undefined8 *)(lVar21 + 0xa0) = *(undefined8 *)(in_RDI + 0x68);
+      *(undefined8 *)(lVar21 + 0x68) = *(undefined8 *)(this + 0x30);
+      *(undefined8 *)(lVar21 + 0x70) = *(undefined8 *)(this + 0x38);
+      *(undefined8 *)(lVar21 + 0x78) = *(undefined8 *)(this + 0x40);
+      *(undefined8 *)(lVar21 + 0x80) = *(undefined8 *)(this + 0x48);
+      *(undefined8 *)(lVar21 + 0x88) = *(undefined8 *)(this + 0x50);
+      *(undefined8 *)(lVar21 + 0x90) = *(undefined8 *)(this + 0x58);
+      *(undefined8 *)(lVar21 + 0x98) = *(undefined8 *)(this + 0x60);
+      *(undefined8 *)(lVar21 + 0xa0) = *(undefined8 *)(this + 0x68);
     }
     else if (iVar22 == 4) {
-      lVar20 = *(long *)((ulong)(*(uint *)(in_RDI + 0x24) & 0xf) * 0x2b8 +
+      lVar20 = *(long *)((ulong)(*(uint *)(this + 0x24) & 0xf) * 0x2b8 +
                          *(long *)(*(long *)(cur_mission + 0xd9b0) +
-                                  (ulong)(*(uint *)(in_RDI + 0x24) >> 4) * 8) + 0x268);
+                                  (ulong)(*(uint *)(this + 0x24) >> 4) * 8) + 0x268);
       if (lVar20 != 0) {
         fVar23 = *(float *)(lVar20 + 0x70);
         fVar27 = *(float *)(lVar20 + 0x80);
-        fVar31 = *(float *)(in_RDI + 0x60);
-        fVar24 = *(float *)(in_RDI + 100);
+        fVar31 = *(float *)(this + 0x60);
+        fVar24 = *(float *)(this + 100);
         fVar26 = *(float *)(lVar20 + 0x90);
-        fVar1 = *(float *)(in_RDI + 0x68);
+        fVar1 = *(float *)(this + 0x68);
         fVar2 = *(float *)(lVar20 + 0x6c);
         fVar3 = *(float *)(lVar20 + 0x7c);
         fVar4 = *(float *)(lVar20 + 0x68);
@@ -302,23 +301,23 @@ LAB_00eaf7eb:
         fVar6 = *(float *)(lVar20 + 0x88);
         fVar25 = *(float *)(lVar20 + 0xa0);
         fVar7 = *(float *)(lVar20 + 0x8c);
-        fVar38 = *(float *)(in_RDI + 0x58);
+        fVar38 = *(float *)(this + 0x58);
         fStack_164 = fVar24 * fVar3 + fVar31 * fVar2 + fVar1 * fVar7 + *(float *)(lVar20 + 0x9c);
         local_168 = *(float *)(lVar20 + 0x98) + fVar24 * fVar5 + fVar31 * fVar4 + fVar1 * fVar6;
-        fVar40 = *(float *)(in_RDI + 0x50);
-        fVar8 = *(float *)(in_RDI + 0x54);
+        fVar40 = *(float *)(this + 0x50);
+        fVar8 = *(float *)(this + 0x54);
         fVar32 = fVar27 * fVar8 + fVar23 * fVar40 + fVar26 * fVar38;
-        fVar30 = *(float *)(in_RDI + 0x40);
+        fVar30 = *(float *)(this + 0x40);
         local_204 = fVar3 * fVar8 + fVar2 * fVar40 + fVar7 * fVar38;
         local_208 = fVar40 * fVar4 + fVar8 * fVar5 + fVar38 * fVar6;
-        fVar38 = *(float *)(in_RDI + 0x44);
-        fVar40 = *(float *)(in_RDI + 0x48);
+        fVar38 = *(float *)(this + 0x44);
+        fVar40 = *(float *)(this + 0x48);
         fVar29 = fVar27 * fVar38 + fVar23 * fVar30 + fVar26 * fVar40;
-        fVar8 = *(float *)(in_RDI + 0x38);
+        fVar8 = *(float *)(this + 0x38);
         local_214 = fVar2 * fVar30 + fVar3 * fVar38 + fVar7 * fVar40;
-        fVar28 = *(float *)(in_RDI + 0x30);
+        fVar28 = *(float *)(this + 0x30);
         local_218 = fVar30 * fVar4 + fVar38 * fVar5 + fVar40 * fVar6;
-        fVar38 = *(float *)(in_RDI + 0x34);
+        fVar38 = *(float *)(this + 0x34);
         fVar40 = fVar27 * fVar38 + fVar23 * fVar28 + fVar26 * fVar8;
         local_224 = fVar2 * fVar28 + fVar3 * fVar38 + fVar7 * fVar8;
         local_228 = fVar8 * fVar6 + fVar38 * fVar5 + fVar28 * fVar4;
@@ -346,23 +345,23 @@ LAB_00eaf7eb:
       }
     }
     else if (iVar22 == 3) {
-      uVar10 = *(uint *)(in_RDI + 0x28);
+      uVar10 = *(uint *)(this + 0x28);
       if ((((-1 < (int)uVar10) && ((int)uVar10 < *(int *)(cur_mission + 0xc))) &&
           (lVar20 = (ulong)(uVar10 & 0xf) * 0x94c0 +
                     *(long *)(*(long *)(cur_mission + 0x28) + (ulong)(uVar10 >> 4) * 8),
           *(int *)(lVar20 + 8) != 0)) && (lVar15 = *(long *)(lVar20 + 0xa38), lVar15 != 0)) {
-        this = *(rglSkeleton **)(lVar15 + 0x338);
-        iVar22 = *(int *)(in_RDI + 0x2c);
-        if (iVar22 < *(int *)this) {
-          if (this[0x8c] == (rglSkeleton)0x0) {
-            if (*(int *)(this + 0xa4) == 0) {
-              rglSkeleton::setup_frames_dynamic(this);
+        this_00 = *(rglSkeleton **)(lVar15 + 0x338);
+        iVar22 = *(int *)(this + 0x2c);
+        if (iVar22 < *(int *)this_00) {
+          if (this_00[0x8c] == (rglSkeleton)0x0) {
+            if (*(int *)(this_00 + 0xa4) == 0) {
+              rglSkeleton::setup_frames_dynamic(this_00);
               lVar15 = *(long *)(lVar20 + 0xa38);
-              iVar22 = *(int *)(in_RDI + 0x2c);
+              iVar22 = *(int *)(this + 0x2c);
               goto LAB_00eb037a;
             }
-            lVar21 = *(long *)(this + 8);
-            if (0 < *(int *)this) {
+            lVar21 = *(long *)(this_00 + 8);
+            if (0 < *(int *)this_00) {
               pfVar16 = (float *)(lVar21 + 0x48);
               iVar22 = 0;
               do {
@@ -445,15 +444,15 @@ LAB_00eaf7eb:
                 }
                 iVar22 = iVar22 + 1;
                 pfVar16 = pfVar16 + 0x92;
-              } while (iVar22 < *(int *)this);
+              } while (iVar22 < *(int *)this_00);
             }
-            *(undefined4 *)(this + 0x90) = 0;
-            this[0x8c] = (rglSkeleton)0x1;
-            iVar22 = *(int *)(in_RDI + 0x2c);
+            *(undefined4 *)(this_00 + 0x90) = 0;
+            this_00[0x8c] = (rglSkeleton)0x1;
+            iVar22 = *(int *)(this + 0x2c);
           }
           else {
 LAB_00eb037a:
-            lVar21 = *(long *)(this + 8);
+            lVar21 = *(long *)(this_00 + 8);
           }
           fVar23 = *(float *)(lVar15 + 0x70);
           fVar27 = *(float *)(lVar15 + 0x80);
@@ -518,32 +517,32 @@ LAB_00eb037a:
             fVar25 = fVar32 * fVar33;
             fVar32 = fVar41 * fVar32;
           }
-          lVar21 = *(long *)(in_RDI + 0x2020);
-          fVar33 = *(float *)(in_RDI + 0x60);
-          fVar39 = *(float *)(in_RDI + 100);
+          lVar21 = *(long *)(this + 0x2020);
+          fVar33 = *(float *)(this + 0x60);
+          fVar39 = *(float *)(this + 100);
           fVar37 = fVar30 * fVar35 - fVar29 * fVar25;
           fVar36 = fVar28 * fVar25 - fVar30 * fVar32;
           fVar34 = fVar29 * fVar32 - fVar28 * fVar35;
-          fVar41 = *(float *)(in_RDI + 0x68);
-          fVar9 = *(float *)(in_RDI + 0x50);
+          fVar41 = *(float *)(this + 0x68);
+          fVar9 = *(float *)(this + 0x50);
           fStack_e4 = fVar36 * fVar41 + fVar33 * fVar35 + fVar39 * fVar29 +
                       fVar2 * fVar26 + fVar1 * fVar24 + fVar3 * fVar4 + fVar38;
           local_e8 = fVar41 * fVar37 + fVar39 * fVar28 + fVar33 * fVar32 +
                      fVar8 + fVar2 * fVar5 + fVar1 * fVar40 + fVar3 * fVar6;
-          fVar24 = *(float *)(in_RDI + 0x54);
-          fVar26 = *(float *)(in_RDI + 0x58);
+          fVar24 = *(float *)(this + 0x54);
+          fVar26 = *(float *)(this + 0x58);
           fVar38 = fVar24 * fVar30 + fVar9 * fVar25 + fVar34 * fVar26;
-          fVar4 = *(float *)(in_RDI + 0x40);
+          fVar4 = *(float *)(this + 0x40);
           local_1a4 = fVar24 * fVar29 + fVar9 * fVar35 + fVar36 * fVar26;
           local_1a8 = fVar9 * fVar32 + fVar24 * fVar28 + fVar26 * fVar37;
-          fVar24 = *(float *)(in_RDI + 0x44);
-          fVar26 = *(float *)(in_RDI + 0x48);
+          fVar24 = *(float *)(this + 0x44);
+          fVar26 = *(float *)(this + 0x48);
           fVar40 = fVar24 * fVar30 + fVar4 * fVar25 + fVar34 * fVar26;
-          fVar5 = *(float *)(in_RDI + 0x38);
+          fVar5 = *(float *)(this + 0x38);
           local_1b4 = fVar24 * fVar29 + fVar4 * fVar35 + fVar36 * fVar26;
-          fVar6 = *(float *)(in_RDI + 0x34);
+          fVar6 = *(float *)(this + 0x34);
           local_1b8 = fVar4 * fVar32 + fVar24 * fVar28 + fVar26 * fVar37;
-          fVar24 = *(float *)(in_RDI + 0x30);
+          fVar24 = *(float *)(this + 0x30);
           fVar26 = fVar25 * fVar24 + fVar30 * fVar6 + fVar34 * fVar5;
           local_1c4 = fVar35 * fVar24 + fVar29 * fVar6 + fVar36 * fVar5;
           local_1c8 = fVar28 * fVar6 + fVar32 * fVar24 + fVar5 * fVar37;
@@ -578,18 +577,18 @@ LAB_00eaf6bc:
     else if (iVar22 == 1) goto LAB_00eaf6bc;
     if (*(long *)(lVar21 + 0x128) - *(long *)(lVar21 + 0x120) >> 3 == 0) goto LAB_00eaf810;
   }
-  iVar22 = *(int *)(in_RDI + 0x2048);
+  iVar22 = *(int *)(this + 0x2048);
   if (iVar22 < 0) {
 LAB_00eb01b8:
     rglString::rglString(local_d8,"Error: Invalid item");
   }
   else {
     if (*(char *)(item_kinds + 0xcb0 + (long)iVar22 * 0xd28) == '\n') {
-      bVar18 = (byte)((uint)*(undefined4 *)(in_RDI + 0x204c) >> 0x18);
+      bVar18 = (byte)((uint)*(undefined4 *)(this + 0x204c) >> 0x18);
     }
     else {
-      iVar22 = *(int *)(in_RDI + 0x2050);
-      bVar18 = (byte)((uint)*(undefined4 *)(in_RDI + 0x2054) >> 0x18);
+      iVar22 = *(int *)(this + 0x2050);
+      bVar18 = (byte)((uint)*(undefined4 *)(this + 0x2054) >> 0x18);
       if (iVar22 < 0) goto LAB_00eb01b8;
     }
     if (num_item_kinds <= iVar22) goto LAB_00eb01b8;
@@ -619,17 +618,17 @@ LAB_00eb02e0:
     }
   }
                     /* try { // try from 00eb01e5 to 00eb01e9 has its CatchHandler @ 00eb0fd5 */
-  cVar12 = rglString::same_as((rglString *)(**(long **)(*(long *)(in_RDI + 0x2020) + 0x120) + 8),
+  cVar12 = rglString::same_as((rglString *)(**(long **)(*(long *)(this + 0x2020) + 0x120) + 8),
                               local_d8);
   rglString::~rglString(local_d8);
   if (cVar12 == '\0') {
-    lVar21 = *(long *)(in_RDI + 0x2020);
+    lVar21 = *(long *)(this + 0x2020);
     if ((long *)**(long **)(lVar21 + 0x120) != (long *)0x0) {
       (**(code **)(*(long *)**(long **)(lVar21 + 0x120) + 8))();
-      lVar21 = *(long *)(in_RDI + 0x2020);
+      lVar21 = *(long *)(this + 0x2020);
     }
     puVar11 = *(undefined8 **)(lVar21 + 0x108);
-    uVar14 = create_missile_meta_mesh(in_RDI);
+    uVar14 = create_missile_meta_mesh(this);
     *puVar11 = uVar14;
   }
 LAB_00eaf810:

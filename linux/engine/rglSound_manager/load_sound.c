@@ -6,9 +6,9 @@ ulong __thiscall
 rglSound_manager::load_sound(rglSound_manager *this,rglString *param_1,bool param_2)
 
 {
-  long *plVar1;
-  uint uVar2;
-  int iVar3;
+  undefined8 *puVar1;
+  int iVar2;
+  char *pcVar3;
   long lVar4;
   ulong uVar5;
   long in_FS_OFFSET;
@@ -17,17 +17,16 @@ rglSound_manager::load_sound(rglSound_manager *this,rglString *param_1,bool para
   
   local_30 = *(long *)(in_FS_OFFSET + 0x28);
   local_38 = (Sound *)0x0;
-  uVar2 = rglString::char_p(param_1);
-  iVar3 = FMOD::System::createSound
-                    (*(char **)(this + 0x1018),uVar2,
-                     (FMOD_CREATESOUNDEXINFO *)(ulong)((-(uint)!param_2 & 0xfffffff8) + 0x110),
-                     (Sound **)0x0);
-  if ((iVar3 == 0) && (local_38 != (Sound *)0x0)) {
+  pcVar3 = (char *)rglString::char_p(param_1);
+  iVar2 = FMOD::System::createSound
+                    (*(void **)(this + 0x1018),pcVar3,(-(uint)!param_2 & 0xfffffff8) + 0x110,
+                     (FMOD_CREATESOUNDEXINFO *)0x0,&local_38);
+  if ((iVar2 == 0) && (local_38 != (Sound *)0x0)) {
     if (param_2) {
-      FMOD::Sound::set3DMinMaxDistance(2.0,80.0);
+      FMOD::Sound::set3DMinMaxDistance(local_38,2.0,80.0);
     }
-    plVar1 = *(long **)(this + 0x1028);
-    if (plVar1 == *(long **)(this + 0x1030)) {
+    puVar1 = *(undefined8 **)(this + 0x1028);
+    if (puVar1 == *(undefined8 **)(this + 0x1030)) {
       std::vector<FMOD::Sound*,std::allocator<FMOD::Sound*>>::
       _M_emplace_back_aux<FMOD::Sound*const&>
                 ((vector<FMOD::Sound*,std::allocator<FMOD::Sound*>> *)(this + 0x1020),&local_38);
@@ -35,8 +34,8 @@ rglSound_manager::load_sound(rglSound_manager *this,rglString *param_1,bool para
     }
     else {
       lVar4 = 0;
-      if (plVar1 != (long *)0x0) {
-        *plVar1 = (long)local_38;
+      if (puVar1 != (undefined8 *)0x0) {
+        *puVar1 = local_38;
         lVar4 = *(long *)(this + 0x1028);
       }
       lVar4 = lVar4 + 8;

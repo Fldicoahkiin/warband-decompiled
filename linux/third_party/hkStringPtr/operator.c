@@ -6,7 +6,7 @@ hkStringPtr * __thiscall hkStringPtr::operator=(hkStringPtr *this,char *param_1)
 
 {
   ulong uVar1;
-  int iVar2;
+  undefined8 uVar2;
   char *pcVar3;
   undefined8 *in_FS_OFFSET;
   
@@ -20,9 +20,10 @@ hkStringPtr * __thiscall hkStringPtr::operator=(hkStringPtr *this,char *param_1)
       *(undefined8 *)this = 0;
     }
     else {
-      iVar2 = hkString::strLen(param_1);
+      uVar2 = hkString::strLen(param_1);
       pcVar3 = (char *)hkMemoryRouter::easyAlloc
-                                 (*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58),iVar2 + 1);
+                                 (*(hkMemoryAllocator **)(*(long *)*in_FS_OFFSET + 0x58),
+                                  (int)uVar2 + 1);
       hkString::strCpy(pcVar3,param_1);
       *(char **)this = pcVar3 + 1;
     }

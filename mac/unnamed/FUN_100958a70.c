@@ -1,6 +1,6 @@
 // FUN_100958a70  macOS 0x100958a70
 
-void FUN_100958a70(long *param_1,undefined8 param_2)
+void FUN_100958a70(long *param_1,long param_2)
 
 {
   long lVar1;
@@ -24,12 +24,12 @@ void FUN_100958a70(long *param_1,undefined8 param_2)
     local_2024 = fVar2;
     (**(code **)(*param_1 + 0x100))(param_1);
   }
-  if (param_1[0x66] == param_1[0x67]) {
+  if ((undefined4 *)param_1[0x66] == (undefined4 *)param_1[0x67]) {
     FUN_1008eacfa(param_1 + 0x65,param_2);
     lVar1 = param_1[0x66];
   }
   else {
-    FUN_100ab1754(param_1[0x66],param_2);
+    FUN_100ab1754((undefined4 *)param_1[0x66],param_2);
     lVar1 = param_1[0x66] + 0x98;
     param_1[0x66] = lVar1;
   }

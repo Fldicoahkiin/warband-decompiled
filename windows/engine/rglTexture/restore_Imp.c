@@ -27,7 +27,7 @@ undefined4 __fastcall FUN_004551b0(int param_1)
   if (iVar5 == 1) {
     if (*(int *)(param_1 + 0xcc) == 0) {
       *(undefined4 *)(param_1 + 0xb0) = 1;
-      puVar6 = (undefined4 *)FUN_00623e32(4);
+      puVar6 = (undefined4 *)FUN_00623e32();
       *(undefined4 **)(param_1 + 0xcc) = puVar6;
       *puVar6 = 0;
     }
@@ -79,8 +79,9 @@ undefined4 __fastcall FUN_004551b0(int param_1)
           }
         }
         if ((iVar7 != iVar3) &&
-           (iVar5 = FUN_00455ac0(*(undefined4 *)(param_1 + 0xb4),*(undefined4 *)(param_1 + 0xb8),
-                                 iVar7,0,0,1,puVar6,0), -1 < iVar5)) {
+           (iVar5 = FUN_00455ac0(&DAT_00a6ec00,*(undefined4 *)(param_1 + 0xb4),
+                                 *(undefined4 *)(param_1 + 0xb8),iVar7,0,0,1,puVar6,0), -1 < iVar5))
+        {
           *(int *)(param_1 + 0xc4) = iVar7;
         }
       }

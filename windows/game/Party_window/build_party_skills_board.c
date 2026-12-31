@@ -91,7 +91,7 @@ void __fastcall FUN_005e1710(int param_1)
   iVar2 = DAT_008b82a0;
   uVar5 = *(uint *)(DAT_008b82a0 + 0x6cc);
   if (*(uint *)(DAT_008b82a0 + 0x140c4) <= uVar5) {
-    FUN_00455da0("Hash vector failed at index %d",uVar5);
+    FUN_00455da0("Hash vector failed at index %d",(char)uVar5);
   }
   uVar5 = FUN_004a1f70(uVar5);
   iVar2 = (uVar5 & 0xf) * 0x5d28 + *(int *)(*(int *)(iVar2 + 0x140b8) + ((int)uVar5 >> 4) * 4);

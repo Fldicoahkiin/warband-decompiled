@@ -18,7 +18,7 @@ void __thiscall FUN_0057b170(int param_1,char param_2)
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
-  undefined1 local_30 [48];
+  undefined4 local_30 [12];
   
   iVar8 = 0;
   if (-1 < *(int *)(param_1 + 0x9fc)) {

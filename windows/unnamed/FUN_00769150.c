@@ -1,11 +1,11 @@
 // FUN_00769150  Windows 0x769150
 
-int __fastcall FUN_00769150(int param_1)
+undefined1 * __fastcall FUN_00769150(undefined1 *param_1)
 
 {
   LONG LVar1;
   
-  FUN_00761370();
+  FUN_00761370(param_1);
   *(undefined ***)(param_1 + 0x10) =
        hkgpTopology::
        Mesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle>::

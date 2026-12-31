@@ -27,6 +27,7 @@ hkpBvCompressedMeshShape::hkpBvCompressedMeshShape
   undefined4 uVar18;
   undefined8 *puVar19;
   undefined1 (*pauVar20) [16];
+  void *extraout_RAX;
   void *pvVar21;
   Dummy *pDVar22;
   uint uVar23;
@@ -845,7 +846,8 @@ LAB_012a4b9e:
         pvVar21 = *(void **)(phVar7 + 0x18);
         if ((*(int *)(phVar7 + 0x10) < 0x100) ||
            (*(ulong *)(phVar7 + 0x20) < (long)pvVar21 + 0x100U)) {
-          pvVar21 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar7,0x100);
+          hkLifoAllocator::allocateFromNewSlab(phVar7,0x100);
+          pvVar21 = extraout_RAX;
         }
         else {
           *(ulong *)(phVar7 + 0x18) = (long)pvVar21 + 0x100U;

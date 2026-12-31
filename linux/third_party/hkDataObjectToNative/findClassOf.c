@@ -2,7 +2,8 @@
 
 /* hkDataObjectToNative::findClassOf(hkDataObject const&) */
 
-void __thiscall hkDataObjectToNative::findClassOf(hkDataObjectToNative *this,hkDataObject *param_1)
+undefined8 __thiscall
+hkDataObjectToNative::findClassOf(hkDataObjectToNative *this,hkDataObject *param_1)
 
 {
   code *UNRECOVERED_JUMPTABLE;
@@ -14,7 +15,7 @@ void __thiscall hkDataObjectToNative::findClassOf(hkDataObjectToNative *this,hkD
   UNRECOVERED_JUMPTABLE = *(code **)(**(long **)this + 0x30);
                     /* WARNING: Could not recover jumptable at 0x01378044. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(*(long **)this,uVar2,UNRECOVERED_JUMPTABLE);
-  return;
+  uVar2 = (*UNRECOVERED_JUMPTABLE)(*(long **)this,uVar2,UNRECOVERED_JUMPTABLE);
+  return uVar2;
 }
 

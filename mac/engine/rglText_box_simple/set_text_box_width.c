@@ -38,7 +38,7 @@ void FUN_10095ab62(long *param_1,float *param_2)
   (**(code **)(*param_1 + 0xf0))(param_1,&local_d0);
   pcVar2 = *(code **)(*param_1 + 0x128);
   FUN_100ab16ee(&local_d0,"text_box_border_l");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar3 = FUN_1008d7db0(uVar3);
   (*pcVar2)(param_1,1,uVar3);
   if (local_c8 != local_b8) {
@@ -46,7 +46,7 @@ void FUN_10095ab62(long *param_1,float *param_2)
   }
   pcVar2 = *(code **)(*param_1 + 0x128);
   FUN_100ab16ee(&local_d0,"text_box_border_r");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar3 = FUN_1008d7db0(uVar3);
   (*pcVar2)(param_1,2,uVar3);
   if (local_c8 != local_b8) {
@@ -54,7 +54,7 @@ void FUN_10095ab62(long *param_1,float *param_2)
   }
   pcVar2 = *(code **)(*param_1 + 0x138);
   FUN_100ab16ee(&local_d0,"text_box_border_m");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar3 = FUN_1008d7db0(uVar3);
   (*pcVar2)(param_1,0,uVar3);
   if (local_c8 != local_b8) {
@@ -62,7 +62,7 @@ void FUN_10095ab62(long *param_1,float *param_2)
   }
   pcVar2 = *(code **)(*param_1 + 0x128);
   FUN_100ab16ee(&local_d0,"text_box_cursor");
-  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar3 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar3 = FUN_1008d7db0(uVar3);
   (*pcVar2)(param_1,8,uVar3);
   if (local_c8 != local_b8) {

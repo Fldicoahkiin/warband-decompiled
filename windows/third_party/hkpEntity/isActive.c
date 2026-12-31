@@ -1,13 +1,13 @@
 // hkpEntity::isActive() const  Windows 0x6a37d0
 
-void __thiscall FUN_006a37d0(int param_1,byte *param_2)
+byte * __thiscall FUN_006a37d0(void *this,byte *param_1)
 
 {
-  if (*(int *)(param_1 + 200) == 0) {
-    *param_2 = 0;
-    return;
+  if (*(int *)((int)this + 200) == 0) {
+    *param_1 = 0;
+    return param_1;
   }
-  *param_2 = *(byte *)(*(int *)(param_1 + 200) + 0x26) >> 2 & 3;
-  return;
+  *param_1 = *(byte *)(*(int *)((int)this + 200) + 0x26) >> 2 & 3;
+  return param_1;
 }
 

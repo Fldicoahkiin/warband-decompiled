@@ -15,7 +15,8 @@ undefined4 __fastcall FUN_00671480(int *param_1)
     return 0xffffffff;
   }
   iVar1 = (**(code **)(*param_1 + 0x14))(0,local_210);
-  pcVar2 = (char *)FUN_00683e60(auStack_219,iVar1 + 0x20,iVar1 + 0x30,iVar1 + 0x40,_DAT_00867490);
+  pcVar2 = (char *)FUN_00683e60(auStack_219,(float *)(iVar1 + 0x20),(float *)(iVar1 + 0x30),
+                                (float *)(iVar1 + 0x40),_DAT_00867490);
   if (*pcVar2 == '\0') {
     return 0;
   }

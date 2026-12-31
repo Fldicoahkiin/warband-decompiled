@@ -15,6 +15,7 @@ hkgpMesh::generateSurfaceSamples
   uint uVar5;
   hkgpConvexHull *phVar6;
   ulong uVar7;
+  undefined7 extraout_var;
   byte bVar8;
   int iVar9;
   long lVar10;
@@ -375,13 +376,15 @@ LAB_013e567b:
                       uVar7 = computeOffsetPoint(this,(hkSimdFloat32 *)param_1,
                                                  (hkVector4f *)local_288,(hkVector4f *)local_278,8,
                                                  true);
-                      if (((char)uVar7 != '\0') &&
-                         (uVar7 = hkgpConvexHull::isPointInside(phVar6,local_278,0),
-                         (char)uVar7 != '\0')) {
-                        uVar7 = hkArrayBase<hkVector4f>::_pushBack
-                                          ((hkArrayBase<hkVector4f> *)param_2,
-                                           (hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc,
-                                           (hkVector4f *)local_278);
+                      if ((char)uVar7 != '\0') {
+                        cVar4 = hkgpConvexHull::isPointInside(phVar6,local_278,0);
+                        uVar7 = CONCAT71(extraout_var,cVar4);
+                        if (cVar4 != '\0') {
+                          uVar7 = hkArrayBase<hkVector4f>::_pushBack
+                                            ((hkArrayBase<hkVector4f> *)param_2,
+                                             (hkMemoryAllocator *)&hkContainerHeapAllocator::s_alloc
+                                             ,(hkVector4f *)local_278);
+                        }
                       }
                       if (*(int *)(param_1 + 0x3c) != 0) break;
                       puVar15 = g_vectorfConstants;

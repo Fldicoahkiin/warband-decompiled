@@ -43,7 +43,7 @@ void FUN_1009f1762(long param_1)
   (**(code **)(*plVar1 + 0xe8))(plVar1);
   (**(code **)(**(long **)(param_1 + 0x150) + 0xf0))(*(long **)(param_1 + 0x150),&local_180);
   FUN_100ab16ee(&local_d0,"message_window");
-  uVar2 = FUN_100a5d7b0(&DAT_10384ba20,&local_d0);
+  uVar2 = FUN_100a5d7b0(&DAT_10384ba20,(long)&local_d0);
   uVar2 = FUN_1008d7db0(uVar2);
   if (local_c8 != local_b8) {
     _free(local_c8);

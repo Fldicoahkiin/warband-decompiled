@@ -46,7 +46,7 @@ void FUN_100a52294(int *param_1,int param_2)
   undefined1 *local_360;
   undefined4 auStack_358 [2];
   undefined1 local_350 [232];
-  undefined1 local_268 [8];
+  undefined4 local_268 [2];
   undefined1 *local_260;
   undefined1 local_250 [128];
   undefined4 local_1d0 [2];
@@ -163,7 +163,7 @@ switchD_100a52310_default:
         local_1b8[0] = 0;
         local_1d0[0] = 0;
         if (DAT_1038396f0 == '\x01') {
-          FUN_100ab1754(local_268,&DAT_103839528);
+          FUN_100ab1754(local_268,0x103839528);
           FUN_1008effd4(&local_368,local_268);
           FUN_100ab1816(local_1d0,&local_368);
           if (local_360 != local_350) {

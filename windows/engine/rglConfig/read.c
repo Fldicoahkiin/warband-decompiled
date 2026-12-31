@@ -8,12 +8,12 @@ void __thiscall FUN_004162f0(int param_1,FILE *param_2)
   int iVar3;
   int iVar4;
   int iVar5;
-  undefined1 local_220 [144];
-  undefined1 local_190 [144];
+  undefined4 local_220 [36];
+  undefined4 local_190 [36];
   char local_100 [256];
   
-  FUN_00452e40();
-  FUN_00452e40();
+  FUN_00452e40(local_190);
+  FUN_00452e40(local_220);
   iVar3 = _feof(param_2);
   do {
     if (iVar3 != 0) {

@@ -2,10 +2,13 @@
 
 /* hkxAttributeGroup::findIntAttributeByName(char const*) const */
 
-void __thiscall hkxAttributeGroup::findIntAttributeByName(hkxAttributeGroup *this,char *param_1)
+undefined8 __thiscall
+hkxAttributeGroup::findIntAttributeByName(hkxAttributeGroup *this,char *param_1)
 
 {
-  findAttributeObjectByName(this,param_1,(hkClass *)::hkxSparselyAnimatedIntClass);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = findAttributeObjectByName(this,param_1,(hkClass *)::hkxSparselyAnimatedIntClass);
+  return uVar1;
 }
 

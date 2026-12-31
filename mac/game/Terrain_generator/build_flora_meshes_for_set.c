@@ -160,7 +160,7 @@ void FUN_10097719a(long param_1,int *param_2)
           local_4a8 = lVar9;
           local_4a0 = lVar20;
           if ((char)local_460[0x2d] == '\0') {
-            lVar9 = FUN_100a45d54(*(undefined8 *)(local_490 + 0xf921a8));
+            lVar9 = FUN_100a45d54(*(long *)(local_490 + 0xf921a8));
             uVar10 = FUN_1008dc33c(*(undefined8 *)
                                     (*(long *)(local_4a8 + 0xb0 + local_4a0) + 0x98 +
                                     (long)local_460[0x19] * 0xd0),0);
@@ -440,7 +440,7 @@ LAB_100977ac2:
   }
   if (DAT_102822d78 == 1) {
     *(undefined8 *)(lVar9 + 0xfb7388) = 0;
-    plVar13 = (long *)FUN_100a45afc(*(undefined8 *)(lVar9 + 0xf921a8),9);
+    plVar13 = (long *)FUN_100a45afc(*(long *)(lVar9 + 0xf921a8),9);
     *(long **)(lVar9 + 0xfb7388) = plVar13;
     *(long **)(*(long *)(lVar9 + 0xf921a8) + 0xd0) = plVar13;
     if (puStack_480 != local_488) {

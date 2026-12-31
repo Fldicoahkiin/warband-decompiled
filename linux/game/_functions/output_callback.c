@@ -24,7 +24,7 @@ long output_callback(char *param_1,ulong param_2,ulong param_3,void *param_4)
       }
       uVar1 = DAT_044df0c8 + 1;
       if (uVar5 < uVar1) {
-        std::__cxx11::string::_M_mutate(0x44df0c0,DAT_044df0c8,(char *)0x0,0);
+        std::__cxx11::string::_M_mutate(&curl_return_data_abi_cxx11_,DAT_044df0c8,0,(char *)0x0,1);
       }
       *(char *)((long)curl_return_data_abi_cxx11_ + uVar4) = cVar3;
       param_1 = param_1 + 1;

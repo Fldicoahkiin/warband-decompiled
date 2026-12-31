@@ -1,27 +1,27 @@
 // hkp3AxisSweep::querySingleAabbSub(hkpBroadPhaseHandle*, unsigned int const*, hkp3AxisSweep::hkpBpNode&, hkp3AxisSweep::hkpBpQuerySingleType, hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator>*, hkArrayBase<hkp3AxisSweep::hkpBpNode const*>*, hkpBroadPhaseCastCollector*) const  macOS 0x1008746b0
 
-void FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,int param_5,
-                  long *param_6,long *param_7,long *param_8)
+int * FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,int param_5,
+                   long *param_6,long *param_7,long *param_8)
 
 {
   uint *puVar1;
   ulong uVar2;
   long lVar3;
-  int iVar4;
+  uint uVar4;
   uint uVar5;
   int *piVar6;
   int *piVar7;
-  uint uVar8;
   
-  iVar4 = *(int *)(param_1 + 0xb8) >> 5;
-  if (-1 < iVar4) {
-    puVar1 = param_3 + (iVar4 + 1);
+  uVar4 = *(int *)(param_1 + 0xb8) >> 5;
+  piVar6 = (int *)(ulong)uVar4;
+  if (-1 < (int)uVar4) {
+    puVar1 = param_3 + (int)(uVar4 + 1);
     piVar6 = (int *)(*(long *)(param_1 + 0xb0) + 0x30);
     do {
       piVar7 = piVar6;
-      for (uVar8 = *param_3; uVar8 != 0; uVar8 = uVar8 >> 4) {
-        if ((uVar8 & 0xf) != 0) {
-          if ((((uVar8 & 1) != 0) &&
+      for (uVar4 = *param_3; uVar4 != 0; uVar4 = uVar4 >> 4) {
+        if ((uVar4 & 0xf) != 0) {
+          if ((((uVar4 & 1) != 0) &&
               (((param_4[1] - piVar7[-0xc] | piVar7[-0xb] - *param_4) & 0x80008000U) == 0)) &&
              (uVar2 = *(ulong *)(piVar7 + -8), (uVar2 & 1) == 0)) {
             if (param_5 == 1) {
@@ -43,7 +43,7 @@ void FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,in
               (**(code **)(*param_8 + 0x10))(param_8,uVar2,0);
             }
           }
-          if ((((uVar8 & 2) != 0) &&
+          if ((((uVar4 & 2) != 0) &&
               (((param_4[1] - piVar7[-6] | piVar7[-5] - *param_4) & 0x80008000U) == 0)) &&
              (uVar2 = *(ulong *)(piVar7 + -2), (uVar2 & 1) == 0)) {
             if (param_5 == 1) {
@@ -65,7 +65,7 @@ void FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,in
               (**(code **)(*param_8 + 0x10))(param_8,uVar2,0);
             }
           }
-          if ((((uVar8 & 4) != 0) &&
+          if ((((uVar4 & 4) != 0) &&
               (((param_4[1] - *piVar7 | piVar7[1] - *param_4) & 0x80008000U) == 0)) &&
              (uVar2 = *(ulong *)(piVar7 + 4), (uVar2 & 1) == 0)) {
             if (param_5 == 1) {
@@ -87,7 +87,7 @@ void FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,in
               (**(code **)(*param_8 + 0x10))(param_8,uVar2,0);
             }
           }
-          if ((((uVar8 & 8) != 0) &&
+          if ((((uVar4 & 8) != 0) &&
               (((param_4[1] - piVar7[6] | piVar7[7] - *param_4) & 0x80008000U) == 0)) &&
              (uVar2 = *(ulong *)(piVar7 + 10), (uVar2 & 1) == 0)) {
             if (param_5 == 1) {
@@ -116,6 +116,6 @@ void FUN_1008746b0(long param_1,undefined8 param_2,uint *param_3,int *param_4,in
       piVar6 = piVar6 + 0xc0;
     } while (param_3 < puVar1);
   }
-  return;
+  return piVar6;
 }
 

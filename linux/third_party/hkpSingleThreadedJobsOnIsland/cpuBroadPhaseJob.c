@@ -22,8 +22,11 @@ hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob
   long *plVar12;
   long lVar13;
   int *piVar14;
+  hkpContactImpulseLimitBreachedListenerInfo *extraout_RAX;
   hkpContactImpulseLimitBreachedListenerInfo *phVar15;
   long lVar16;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_00;
+  hkpTypedBroadPhaseHandlePair *extraout_RAX_01;
   hkpCollidableCollidableFilter *phVar17;
   undefined8 *puVar18;
   hkpContactImpulseLimitBreachedListenerInfo *phVar19;
@@ -96,8 +99,8 @@ hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob
     local_168 = *(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x18);
     if ((*(int *)(phVar6 + 0x10) < (int)uVar26) ||
        (*(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x20) < local_168 + (int)uVar26)) {
-      local_168 = (hkpTypedBroadPhaseHandlePair *)
-                  hkLifoAllocator::allocateFromNewSlab(phVar6,uVar26);
+      hkLifoAllocator::allocateFromNewSlab(phVar6,uVar26);
+      local_168 = extraout_RAX_00;
     }
     else {
       *(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x18) = local_168 + (int)uVar26;
@@ -119,9 +122,9 @@ hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob
       local_148 = *(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x18);
       if ((*(int *)(phVar6 + 0x10) < (int)uVar26) ||
          (*(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x20) < local_148 + (int)uVar26)) {
-        local_148 = (hkpTypedBroadPhaseHandlePair *)
-                    hkLifoAllocator::allocateFromNewSlab(phVar6,uVar26);
+        hkLifoAllocator::allocateFromNewSlab(phVar6,uVar26);
         lVar24 = *(long *)(param_3 + 0x18);
+        local_148 = extraout_RAX_01;
       }
       else {
         *(hkpTypedBroadPhaseHandlePair **)(phVar6 + 0x18) = local_148 + (int)uVar26;
@@ -176,8 +179,8 @@ LAB_0128952b:
       if ((*(int *)(phVar6 + 0x10) < (int)uVar23) ||
          (*(hkpContactImpulseLimitBreachedListenerInfo **)(phVar6 + 0x20) < local_1c8 + (int)uVar23)
          ) {
-        local_1c8 = (hkpContactImpulseLimitBreachedListenerInfo *)
-                    hkLifoAllocator::allocateFromNewSlab(phVar6,uVar23);
+        hkLifoAllocator::allocateFromNewSlab(phVar6,uVar23);
+        local_1c8 = extraout_RAX;
       }
       else {
         *(hkpContactImpulseLimitBreachedListenerInfo **)(phVar6 + 0x18) = local_1c8 + (int)uVar23;

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Network_manager.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md)
 
-共 108 个函数，其中 18 个在 macOS 版、94 个在 Windows 版中找到对应。
+共 108 个函数，其中 19 个在 macOS 版、94 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -37,7 +37,7 @@
 | `get_create_new_player_event(MPL_event&, int const&, rglString const&, unsigned int const&, int const&, unsigned long long const*, int const&, int const&, unsigned long long const&)` | [`0x1018870`](../../linux/game/Network_manager/get_create_new_player_event.c) 774 | [`0x1008eba74`](../../mac/game/Network_manager/get_create_new_player_event.c) 637 | [`0x47fcd0`](../../windows/game/Network_manager/get_create_new_player_event.c) 381 |
 | `get_damage_done_event(MPL_event&)` | [`0x101c430`](../../linux/game/Network_manager/get_damage_done_event.c) 10 |  |  |
 | `get_delete_agent_event(MPL_event&, int const&)` | [`0x10194e0`](../../linux/game/Network_manager/get_delete_agent_event.c) 226 |  | [`0x4804f0`](../../windows/game/Network_manager/get_delete_agent_event.c) 149 |
-| `get_delete_mission_object_event(MPL_event&, int const&)` | [`0x10193e0`](../../linux/game/Network_manager/get_delete_mission_object_event.c) 223 |  | [`0x480450`](../../windows/game/Network_manager/get_delete_mission_object_event.c) 149 |
+| `get_delete_mission_object_event(MPL_event&, int const&)` | [`0x10193e0`](../../linux/game/Network_manager/get_delete_mission_object_event.c) 223 | [`0x100943f4c`](../../mac/game/Network_manager/get_delete_mission_object_event.c) 158 ? | [`0x480450`](../../windows/game/Network_manager/get_delete_mission_object_event.c) 149 |
 | `get_drop_item_event(MPL_event&)` | [`0x101e6c0`](../../linux/game/Network_manager/get_drop_item_event.c) 10 |  |  |
 | `get_horse_retreat_event(MPL_event&, int const&)` | [`0x10195e0`](../../linux/game/Network_manager/get_horse_retreat_event.c) 226 |  |  |
 | `get_item_use_approve_event(MPL_event&, int const&)` | [`0x101c680`](../../linux/game/Network_manager/get_item_use_approve_event.c) 223 |  | [`0x482190`](../../windows/game/Network_manager/get_item_use_approve_event.c) 149 |
@@ -67,7 +67,7 @@
 | `get_module_server_string(MPL_event&, unsigned int const&, rglString const&)` | [`0x101b6c0`](../../linux/game/Network_manager/get_module_server_string.c) 239 |  | [`0x481bc0`](../../windows/game/Network_manager/get_module_server_string.c) 183 |
 | `get_new_session_id() const` | [`0x1021870`](../../linux/game/Network_manager/get_new_session_id.c) 55 |  |  |
 | `get_notify_change_team_event(MPL_event&, int const&, int const&)` | [`0x10190f0`](../../linux/game/Network_manager/get_notify_change_team_event.c) 227 |  | [`0x480230`](../../windows/game/Network_manager/get_notify_change_team_event.c) 178 |
-| `get_notify_change_troop_event(MPL_event&, int const&, int const&)` | [`0x10191f0`](../../linux/game/Network_manager/get_notify_change_troop_event.c) 237 | [`0x1008ecfb2`](../../mac/game/Network_manager/get_notify_change_troop_event.c) 655 ? | [`0x4802f0`](../../windows/game/Network_manager/get_notify_change_troop_event.c) 188 |
+| `get_notify_change_troop_event(MPL_event&, int const&, int const&)` | [`0x10191f0`](../../linux/game/Network_manager/get_notify_change_troop_event.c) 237 | [`0x1008ecfb2`](../../mac/game/Network_manager/get_notify_change_troop_event.c) 655 | [`0x4802f0`](../../windows/game/Network_manager/get_notify_change_troop_event.c) 188 |
 | `get_order_hold_position(MPL_event&, rglVec3 const&)` | [`0x101f290`](../../linux/game/Network_manager/get_order_hold_position.c) 202 |  | [`0x483d40`](../../windows/game/Network_manager/get_order_hold_position.c) 154 |
 | `get_particle_system_burst_event(MPL_event&, int const&, rglMatrix_frame const&, float const&)` | [`0x101ca90`](../../linux/game/Network_manager/get_particle_system_burst_event.c) 311 |  | [`0x482470`](../../windows/game/Network_manager/get_particle_system_burst_event.c) 253 |
 | `get_pick_up_item_event(MPL_event&, int const&)` | [`0x101e4a0`](../../linux/game/Network_manager/get_pick_up_item_event.c) 223 |  |  |

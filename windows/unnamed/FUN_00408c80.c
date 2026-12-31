@@ -82,7 +82,7 @@ void __thiscall FUN_00408c80(int param_1,undefined4 *param_2,int *param_3)
   iVar2 = *(int *)(param_1 + 4);
   if (*(int **)(iVar2 + 8) == param_3) {
     if (*(char *)((int)piVar6 + 0x2d) == '\0') {
-      uVar4 = FUN_00405fa0(piVar6);
+      uVar4 = FUN_00405fa0((int)piVar6);
       *(undefined4 *)(iVar2 + 8) = uVar4;
     }
     else {

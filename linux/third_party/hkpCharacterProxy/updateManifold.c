@@ -23,12 +23,13 @@ hkpCharacterProxy::updateManifold
   hkpRootCdPoint *phVar11;
   float *pfVar12;
   undefined8 *puVar13;
-  hkpRootCdPoint *phVar14;
+  hkpRootCdPoint *extraout_RAX;
+  long lVar14;
   long lVar15;
-  long lVar16;
+  int iVar16;
   int iVar17;
-  int iVar18;
-  long *plVar19;
+  long *plVar18;
+  hkpRootCdPoint *phVar19;
   hkpRootCdPoint *phVar20;
   int iVar21;
   long lVar22;
@@ -75,47 +76,48 @@ hkpCharacterProxy::updateManifold
   iVar21 = *(int *)(param_1 + 0x18);
   fVar28 = (float)0x7f7fffee;
   if (iVar21 == 0) {
-    phVar14 = (hkpRootCdPoint *)0x0;
+    phVar20 = (hkpRootCdPoint *)0x0;
     local_58 = 0;
   }
   else {
     phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
     local_58 = iVar21 * 0x40 + 0x7fU & 0xffffff80;
-    phVar14 = *(hkpRootCdPoint **)(phVar6 + 0x18);
+    phVar20 = *(hkpRootCdPoint **)(phVar6 + 0x18);
     if ((*(int *)(phVar6 + 0x10) < (int)local_58) ||
-       (*(hkpRootCdPoint **)(phVar6 + 0x20) < phVar14 + (int)local_58)) {
-      phVar14 = (hkpRootCdPoint *)hkLifoAllocator::allocateFromNewSlab(phVar6,local_58);
+       (*(hkpRootCdPoint **)(phVar6 + 0x20) < phVar20 + (int)local_58)) {
+      hkLifoAllocator::allocateFromNewSlab(phVar6,local_58);
+      phVar20 = extraout_RAX;
     }
     else {
-      *(hkpRootCdPoint **)(phVar6 + 0x18) = phVar14 + (int)local_58;
+      *(hkpRootCdPoint **)(phVar6 + 0x18) = phVar20 + (int)local_58;
     }
     fVar28 = (float)0x7f7fffee;
     if (0 < iVar21) {
-      phVar25 = phVar14;
+      phVar25 = phVar20;
       fVar32 = fVar28;
       do {
-        phVar20 = phVar25 + (*(long *)(param_1 + 0x10) - (long)phVar14);
-        uVar9 = *(undefined8 *)(phVar20 + 8);
-        *(undefined8 *)phVar25 = *(undefined8 *)phVar20;
+        phVar19 = phVar25 + (*(long *)(param_1 + 0x10) - (long)phVar20);
+        uVar9 = *(undefined8 *)(phVar19 + 8);
+        *(undefined8 *)phVar25 = *(undefined8 *)phVar19;
         *(undefined8 *)(phVar25 + 8) = uVar9;
-        uVar7 = *(undefined4 *)(phVar20 + 0x14);
-        uVar8 = *(undefined4 *)(phVar20 + 0x18);
-        fVar28 = *(float *)(phVar20 + 0x1c);
-        phVar11 = phVar14 + (long)(phVar25 + (0x10 - (long)phVar14));
-        *(undefined4 *)phVar11 = *(undefined4 *)(phVar20 + 0x10);
+        uVar7 = *(undefined4 *)(phVar19 + 0x14);
+        uVar8 = *(undefined4 *)(phVar19 + 0x18);
+        fVar28 = *(float *)(phVar19 + 0x1c);
+        phVar11 = phVar20 + (long)(phVar25 + (0x10 - (long)phVar20));
+        *(undefined4 *)phVar11 = *(undefined4 *)(phVar19 + 0x10);
         *(undefined4 *)(phVar11 + 4) = uVar7;
         *(undefined4 *)(phVar11 + 8) = uVar8;
         *(float *)(phVar11 + 0xc) = fVar28;
-        *(undefined8 *)(phVar25 + 0x20) = *(undefined8 *)(phVar20 + 0x20);
-        *(float *)(phVar25 + 0x28) = *(float *)(phVar20 + 0x28);
-        *(undefined8 *)(phVar25 + 0x30) = *(undefined8 *)(phVar20 + 0x30);
-        *(float *)(phVar25 + 0x38) = *(float *)(phVar20 + 0x38);
+        *(undefined8 *)(phVar25 + 0x20) = *(undefined8 *)(phVar19 + 0x20);
+        *(float *)(phVar25 + 0x28) = *(float *)(phVar19 + 0x28);
+        *(undefined8 *)(phVar25 + 0x30) = *(undefined8 *)(phVar19 + 0x30);
+        *(float *)(phVar25 + 0x38) = *(float *)(phVar19 + 0x38);
         if (fVar32 <= fVar28) {
           fVar28 = fVar32;
         }
         phVar25 = phVar25 + 0x40;
         fVar32 = fVar28;
-      } while (phVar25 != phVar14 + (ulong)(iVar21 - 1) * 0x40 + 0x40);
+      } while (phVar25 != phVar20 + (ulong)(iVar21 - 1) * 0x40 + 0x40);
     }
   }
   iVar23 = *(int *)(param_3 + 8) + -1;
@@ -126,10 +128,10 @@ hkpCharacterProxy::updateManifold
       if (iVar21 < 1) {
 LAB_0131cc20:
         fireContactRemoved(this,phVar25);
-        iVar18 = *(int *)(param_3 + 8) + -1;
-        *(int *)(param_3 + 8) = iVar18;
-        if (iVar23 != iVar18) {
-          puVar26 = (undefined8 *)((long)iVar18 * 0x40 + *(long *)param_3);
+        iVar17 = *(int *)(param_3 + 8) + -1;
+        *(int *)(param_3 + 8) = iVar17;
+        if (iVar23 != iVar17) {
+          puVar26 = (undefined8 *)((long)iVar17 * 0x40 + *(long *)param_3);
           puVar13 = (undefined8 *)(*(long *)param_3 + lVar22);
           *puVar13 = *puVar26;
           puVar13[1] = puVar26[1];
@@ -142,42 +144,42 @@ LAB_0131cc20:
         }
       }
       else {
-        iVar17 = 0;
+        iVar16 = 0;
         lVar24 = *(long *)(phVar25 + 0x30);
-        iVar18 = -1;
+        iVar17 = -1;
         fVar32 = 1.1;
-        phVar11 = phVar14;
+        phVar11 = phVar20;
         do {
-          lVar15 = *(long *)(phVar11 + 0x30);
+          lVar14 = *(long *)(phVar11 + 0x30);
           fVar27 = 0.0;
           fVar29 = 0.0;
           fVar30 = 0.0;
-          if (*(char *)(lVar15 + 0x28) == '\x01') {
-            lVar15 = lVar15 + *(char *)(lVar15 + 0x20);
-            fVar30 = *(float *)phVar11 - *(float *)(lVar15 + 0x1c0);
-            fVar31 = *(float *)(phVar11 + 4) - *(float *)(lVar15 + 0x1c4);
-            fVar29 = *(float *)(phVar11 + 8) - *(float *)(lVar15 + 0x1c8);
-            fVar27 = (fVar29 * *(float *)(lVar15 + 0x244) - *(float *)(lVar15 + 0x248) * fVar31) +
-                     *(float *)(lVar15 + 0x230);
-            fVar29 = (fVar30 * *(float *)(lVar15 + 0x248) - *(float *)(lVar15 + 0x240) * fVar29) +
-                     *(float *)(lVar15 + 0x234);
-            fVar30 = (fVar31 * *(float *)(lVar15 + 0x240) - *(float *)(lVar15 + 0x244) * fVar30) +
-                     *(float *)(lVar15 + 0x238);
+          if (*(char *)(lVar14 + 0x28) == '\x01') {
+            lVar14 = lVar14 + *(char *)(lVar14 + 0x20);
+            fVar30 = *(float *)phVar11 - *(float *)(lVar14 + 0x1c0);
+            fVar31 = *(float *)(phVar11 + 4) - *(float *)(lVar14 + 0x1c4);
+            fVar29 = *(float *)(phVar11 + 8) - *(float *)(lVar14 + 0x1c8);
+            fVar27 = (fVar29 * *(float *)(lVar14 + 0x244) - *(float *)(lVar14 + 0x248) * fVar31) +
+                     *(float *)(lVar14 + 0x230);
+            fVar29 = (fVar30 * *(float *)(lVar14 + 0x248) - *(float *)(lVar14 + 0x240) * fVar29) +
+                     *(float *)(lVar14 + 0x234);
+            fVar30 = (fVar31 * *(float *)(lVar14 + 0x240) - *(float *)(lVar14 + 0x244) * fVar30) +
+                     *(float *)(lVar14 + 0x238);
           }
           fVar33 = 0.0;
           fVar35 = 0.0;
           fVar31 = 0.0;
           if (*(char *)(lVar24 + 0x28) == '\x01') {
-            lVar15 = *(char *)(lVar24 + 0x20) + lVar24;
-            fVar33 = *(float *)phVar25 - *(float *)(lVar15 + 0x1c0);
-            fVar34 = *(float *)(phVar25 + 4) - *(float *)(lVar15 + 0x1c4);
-            fVar35 = *(float *)(phVar25 + 8) - *(float *)(lVar15 + 0x1c8);
-            fVar31 = (fVar35 * *(float *)(lVar15 + 0x244) - *(float *)(lVar15 + 0x248) * fVar34) +
-                     *(float *)(lVar15 + 0x230);
-            fVar35 = (fVar33 * *(float *)(lVar15 + 0x248) - *(float *)(lVar15 + 0x240) * fVar35) +
-                     *(float *)(lVar15 + 0x234);
-            fVar33 = (fVar34 * *(float *)(lVar15 + 0x240) - *(float *)(lVar15 + 0x244) * fVar33) +
-                     *(float *)(lVar15 + 0x238);
+            lVar14 = *(char *)(lVar24 + 0x20) + lVar24;
+            fVar33 = *(float *)phVar25 - *(float *)(lVar14 + 0x1c0);
+            fVar34 = *(float *)(phVar25 + 4) - *(float *)(lVar14 + 0x1c4);
+            fVar35 = *(float *)(phVar25 + 8) - *(float *)(lVar14 + 0x1c8);
+            fVar31 = (fVar35 * *(float *)(lVar14 + 0x244) - *(float *)(lVar14 + 0x248) * fVar34) +
+                     *(float *)(lVar14 + 0x230);
+            fVar35 = (fVar33 * *(float *)(lVar14 + 0x248) - *(float *)(lVar14 + 0x240) * fVar35) +
+                     *(float *)(lVar14 + 0x234);
+            fVar33 = (fVar34 * *(float *)(lVar14 + 0x240) - *(float *)(lVar14 + 0x244) * fVar33) +
+                     *(float *)(lVar14 + 0x238);
           }
           fVar27 = ((float)0x3f800000 -
                    (*(float *)(phVar11 + 0x18) * *(float *)(phVar25 + 0x18) +
@@ -190,13 +192,13 @@ LAB_0131cc20:
                          (*(float *)(phVar11 + 0x1c) - *(float *)(phVar25 + 0x1c));
           if (fVar27 < fVar32) {
             fVar32 = fVar27;
-            iVar18 = iVar17;
+            iVar17 = iVar16;
           }
-          iVar17 = iVar17 + 1;
+          iVar16 = iVar16 + 1;
           phVar11 = phVar11 + 0x40;
-        } while (iVar17 != iVar21);
-        if (iVar18 == -1) goto LAB_0131cc20;
-        phVar11 = phVar14 + (long)iVar18 * 0x40;
+        } while (iVar16 != iVar21);
+        if (iVar17 == -1) goto LAB_0131cc20;
+        phVar11 = phVar20 + (long)iVar17 * 0x40;
         if (*(long *)(phVar11 + 0x30) != lVar24) {
           fireContactRemoved(this,phVar25);
           fireContactAdded(this,phVar11);
@@ -212,8 +214,8 @@ LAB_0131cc20:
         *(undefined4 *)(phVar25 + 0x28) = *(undefined4 *)(phVar11 + 0x28);
         *(undefined8 *)(phVar25 + 0x30) = *(undefined8 *)(phVar11 + 0x30);
         *(undefined4 *)(phVar25 + 0x38) = *(undefined4 *)(phVar11 + 0x38);
-        if (iVar18 != iVar21) {
-          phVar25 = phVar14 + (long)iVar21 * 0x40;
+        if (iVar17 != iVar21) {
+          phVar25 = phVar20 + (long)iVar21 * 0x40;
           *(undefined8 *)phVar11 = *(undefined8 *)phVar25;
           *(undefined8 *)(phVar11 + 8) = *(undefined8 *)(phVar25 + 8);
           *(undefined8 *)(phVar11 + 0x10) = *(undefined8 *)(phVar25 + 0x10);
@@ -229,10 +231,10 @@ LAB_0131cc20:
     } while (iVar23 != -1);
   }
   if (0 < iVar21) {
-    phVar25 = phVar14;
+    phVar25 = phVar20;
 LAB_0131c965:
     do {
-      if (*(float *)(phVar14 + (long)(phVar25 + (0x1c - (long)phVar14))) == fVar28) {
+      if (*(float *)(phVar20 + (long)(phVar25 + (0x1c - (long)phVar20))) == fVar28) {
         iVar23 = findSurface(this,phVar25,param_3);
         if (-1 < iVar23) {
           phVar11 = (hkpRootCdPoint *)((long)iVar23 * 0x40 + *(long *)param_3);
@@ -243,17 +245,17 @@ LAB_0131c965:
           uVar9 = *(undefined8 *)(phVar25 + 8);
           *(undefined8 *)phVar11 = *(undefined8 *)phVar25;
           *(undefined8 *)(phVar11 + 8) = uVar9;
-          uVar9 = *(undefined8 *)(phVar14 + (long)(phVar25 + (0x10 - (long)phVar14)) + 8);
+          uVar9 = *(undefined8 *)(phVar20 + (long)(phVar25 + (0x10 - (long)phVar20)) + 8);
           *(undefined8 *)(phVar11 + 0x10) =
-               *(undefined8 *)(phVar14 + (long)(phVar25 + (0x10 - (long)phVar14)));
+               *(undefined8 *)(phVar20 + (long)(phVar25 + (0x10 - (long)phVar20)));
           *(undefined8 *)(phVar11 + 0x18) = uVar9;
           *(undefined8 *)(phVar11 + 0x20) = *(undefined8 *)(phVar25 + 0x20);
           *(undefined4 *)(phVar11 + 0x28) = *(undefined4 *)(phVar25 + 0x28);
           *(undefined8 *)(phVar11 + 0x30) = *(undefined8 *)(phVar25 + 0x30);
-          phVar20 = phVar25 + 0x38;
+          phVar19 = phVar25 + 0x38;
           phVar25 = phVar25 + 0x40;
-          *(undefined4 *)(phVar11 + 0x38) = *(undefined4 *)phVar20;
-          if (phVar25 == phVar14 + (ulong)(iVar21 - 1) * 0x40 + 0x40) break;
+          *(undefined4 *)(phVar11 + 0x38) = *(undefined4 *)phVar19;
+          if (phVar25 == phVar20 + (ulong)(iVar21 - 1) * 0x40 + 0x40) break;
           goto LAB_0131c965;
         }
         uVar4 = *(uint *)(param_3 + 8);
@@ -275,7 +277,7 @@ LAB_0131c965:
         fireContactAdded(this,phVar25);
       }
       phVar25 = phVar25 + 0x40;
-    } while (phVar25 != phVar14 + (ulong)(iVar21 - 1) * 0x40 + 0x40);
+    } while (phVar25 != phVar20 + (ulong)(iVar21 - 1) * 0x40 + 0x40);
   }
   if (0 < *(int *)(param_2 + 0x18)) {
     phVar25 = *(hkpRootCdPoint **)(param_2 + 0x10);
@@ -306,50 +308,50 @@ LAB_0131c965:
     lVar24 = (long)iVar21 * 0x40;
     do {
       lVar22 = lVar22 + 0x40;
-      lVar15 = *(long *)param_3;
+      lVar14 = *(long *)param_3;
       iVar23 = iVar21 + -1;
-      phVar25 = (hkpRootCdPoint *)(lVar15 + lVar24);
+      phVar25 = (hkpRootCdPoint *)(lVar14 + lVar24);
       lVar5 = *(long *)(phVar25 + 0x30);
-      pfVar1 = (float *)(lVar15 + lVar24 + -0x40);
+      pfVar1 = (float *)(lVar14 + lVar24 + -0x40);
       pfVar12 = pfVar1;
-      iVar18 = iVar23;
+      iVar17 = iVar23;
       do {
-        pfVar2 = (float *)((long)pfVar1 + (long)pfVar12 + (lVar22 - lVar15) + 0x10);
+        pfVar2 = (float *)((long)pfVar1 + (long)pfVar12 + (lVar22 - lVar14) + 0x10);
         fVar28 = 0.0;
         fVar32 = 0.0;
         fVar27 = 0.0;
         if (*(char *)(lVar5 + 0x28) == '\x01') {
-          lVar16 = *(char *)(lVar5 + 0x20) + lVar5;
-          fVar27 = *(float *)phVar25 - *(float *)(lVar16 + 0x1c0);
-          fVar29 = *(float *)(phVar25 + 4) - *(float *)(lVar16 + 0x1c4);
-          fVar32 = *(float *)(phVar25 + 8) - *(float *)(lVar16 + 0x1c8);
-          fVar28 = (fVar32 * *(float *)(lVar16 + 0x244) - *(float *)(lVar16 + 0x248) * fVar29) +
-                   *(float *)(lVar16 + 0x230);
-          fVar32 = (fVar27 * *(float *)(lVar16 + 0x248) - *(float *)(lVar16 + 0x240) * fVar32) +
-                   *(float *)(lVar16 + 0x234);
-          fVar27 = (fVar29 * *(float *)(lVar16 + 0x240) - *(float *)(lVar16 + 0x244) * fVar27) +
-                   *(float *)(lVar16 + 0x238);
-          lVar16 = *(long *)(pfVar12 + 0xc);
-          cVar3 = *(char *)(lVar16 + 0x28);
+          lVar15 = *(char *)(lVar5 + 0x20) + lVar5;
+          fVar27 = *(float *)phVar25 - *(float *)(lVar15 + 0x1c0);
+          fVar29 = *(float *)(phVar25 + 4) - *(float *)(lVar15 + 0x1c4);
+          fVar32 = *(float *)(phVar25 + 8) - *(float *)(lVar15 + 0x1c8);
+          fVar28 = (fVar32 * *(float *)(lVar15 + 0x244) - *(float *)(lVar15 + 0x248) * fVar29) +
+                   *(float *)(lVar15 + 0x230);
+          fVar32 = (fVar27 * *(float *)(lVar15 + 0x248) - *(float *)(lVar15 + 0x240) * fVar32) +
+                   *(float *)(lVar15 + 0x234);
+          fVar27 = (fVar29 * *(float *)(lVar15 + 0x240) - *(float *)(lVar15 + 0x244) * fVar27) +
+                   *(float *)(lVar15 + 0x238);
+          lVar15 = *(long *)(pfVar12 + 0xc);
+          cVar3 = *(char *)(lVar15 + 0x28);
         }
         else {
-          lVar16 = *(long *)(pfVar12 + 0xc);
-          cVar3 = *(char *)(lVar16 + 0x28);
+          lVar15 = *(long *)(pfVar12 + 0xc);
+          cVar3 = *(char *)(lVar15 + 0x28);
         }
         fVar31 = 0.0;
         fVar30 = 0.0;
         fVar29 = 0.0;
         if (cVar3 == '\x01') {
-          lVar16 = lVar16 + *(char *)(lVar16 + 0x20);
-          fVar31 = *pfVar12 - *(float *)(lVar16 + 0x1c0);
-          fVar35 = pfVar12[1] - *(float *)(lVar16 + 0x1c4);
-          fVar30 = pfVar12[2] - *(float *)(lVar16 + 0x1c8);
-          fVar29 = (fVar30 * *(float *)(lVar16 + 0x244) - *(float *)(lVar16 + 0x248) * fVar35) +
-                   *(float *)(lVar16 + 0x230);
-          fVar30 = (fVar31 * *(float *)(lVar16 + 0x248) - *(float *)(lVar16 + 0x240) * fVar30) +
-                   *(float *)(lVar16 + 0x234);
-          fVar31 = (fVar35 * *(float *)(lVar16 + 0x240) - *(float *)(lVar16 + 0x244) * fVar31) +
-                   *(float *)(lVar16 + 0x238);
+          lVar15 = lVar15 + *(char *)(lVar15 + 0x20);
+          fVar31 = *pfVar12 - *(float *)(lVar15 + 0x1c0);
+          fVar35 = pfVar12[1] - *(float *)(lVar15 + 0x1c4);
+          fVar30 = pfVar12[2] - *(float *)(lVar15 + 0x1c8);
+          fVar29 = (fVar30 * *(float *)(lVar15 + 0x244) - *(float *)(lVar15 + 0x248) * fVar35) +
+                   *(float *)(lVar15 + 0x230);
+          fVar30 = (fVar31 * *(float *)(lVar15 + 0x248) - *(float *)(lVar15 + 0x240) * fVar30) +
+                   *(float *)(lVar15 + 0x234);
+          fVar31 = (fVar35 * *(float *)(lVar15 + 0x240) - *(float *)(lVar15 + 0x244) * fVar31) +
+                   *(float *)(lVar15 + 0x238);
         }
         if (((float)0x3f800000 -
             (*(float *)(phVar25 + 0x18) * pfVar2[2] +
@@ -360,10 +362,10 @@ LAB_0131c965:
             (*(float *)(phVar25 + 0x1c) - pfVar2[3]) * (*(float *)(phVar25 + 0x1c) - pfVar2[3]) <
             0.1) {
           fireContactRemoved(this,phVar25);
-          iVar18 = *(int *)(param_3 + 8) + -1;
-          *(int *)(param_3 + 8) = iVar18;
-          if (iVar21 != iVar18) {
-            puVar13 = (undefined8 *)((long)iVar18 * 0x40 + *(long *)param_3);
+          iVar17 = *(int *)(param_3 + 8) + -1;
+          *(int *)(param_3 + 8) = iVar17;
+          if (iVar21 != iVar17) {
+            puVar13 = (undefined8 *)((long)iVar17 * 0x40 + *(long *)param_3);
             puVar26 = (undefined8 *)(lVar24 + *(long *)param_3);
             *puVar26 = *puVar13;
             puVar26[1] = puVar13[1];
@@ -376,9 +378,9 @@ LAB_0131c965:
           }
           break;
         }
-        iVar18 = iVar18 + -1;
+        iVar17 = iVar17 + -1;
         pfVar12 = pfVar12 + -0x10;
-      } while (iVar18 != -1);
+      } while (iVar17 != -1);
       iVar21 = iVar23;
       lVar24 = lVar24 + -0x40;
     } while (iVar23 != 0);
@@ -406,14 +408,14 @@ LAB_0131cf21:
             hkpPhantom::addPhantomListener(this_01,(hkpPhantomListener *)(this + 0x18));
           }
           else {
-            plVar19 = (long *)*param_5;
-            if (this_01 != (hkpPhantom *)*plVar19) {
+            plVar18 = (long *)*param_5;
+            if (this_01 != (hkpPhantom *)*plVar18) {
               uVar10 = 0;
               do {
-                plVar19 = plVar19 + 1;
+                plVar18 = plVar18 + 1;
                 uVar10 = uVar10 + 1;
                 if (uVar10 == uVar4) goto LAB_0131cf21;
-              } while (this_01 != (hkpPhantom *)*plVar19);
+              } while (this_01 != (hkpPhantom *)*plVar18);
               if (uVar10 == 0xffffffff) goto LAB_0131cf21;
             }
           }
@@ -426,14 +428,14 @@ LAB_0131cde1:
       uVar4 = *(uint *)(param_4 + 1);
       this_00 = (hkpEntity *)(*(char *)(lVar24 + 0x20) + lVar24);
       if (0 < (int)uVar4) {
-        plVar19 = (long *)*param_4;
-        if (this_00 != (hkpEntity *)*plVar19) {
+        plVar18 = (long *)*param_4;
+        if (this_00 != (hkpEntity *)*plVar18) {
           uVar10 = 0;
           do {
-            plVar19 = plVar19 + 1;
+            plVar18 = plVar18 + 1;
             uVar10 = uVar10 + 1;
             if (uVar10 == uVar4) goto LAB_0131ce3d;
-          } while (this_00 != (hkpEntity *)*plVar19);
+          } while (this_00 != (hkpEntity *)*plVar18);
           if (uVar10 == 0xffffffff) goto LAB_0131ce3d;
         }
         goto LAB_0131cde1;
@@ -454,12 +456,12 @@ LAB_0131ce3d:
 LAB_0131ce7f:
   phVar6 = *(hkLifoAllocator **)*in_FS_OFFSET;
   if (((*(int *)(phVar6 + 0x10) < (int)local_58) ||
-      (*(hkpRootCdPoint **)(phVar6 + 0x18) != phVar14 + (int)local_58)) ||
-     (phVar14 == *(hkpRootCdPoint **)(phVar6 + 0x28))) {
-    hkLifoAllocator::slowBlockFree(phVar6,phVar14,local_58);
+      (*(hkpRootCdPoint **)(phVar6 + 0x18) != phVar20 + (int)local_58)) ||
+     (phVar20 == *(hkpRootCdPoint **)(phVar6 + 0x28))) {
+    hkLifoAllocator::slowBlockFree(phVar6,phVar20,local_58);
     return;
   }
-  *(hkpRootCdPoint **)(phVar6 + 0x18) = phVar14;
+  *(hkpRootCdPoint **)(phVar6 + 0x18) = phVar20;
   return;
 }
 

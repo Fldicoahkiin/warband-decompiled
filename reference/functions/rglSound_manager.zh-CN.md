@@ -30,7 +30,7 @@
 | `set_listener_frame(rglMatrix_frame const&)` | [`0xe22fb0`](../../linux/engine/rglSound_manager/set_listener_frame.c) 17 |  |  |
 | `set_mood(int)` | [`0xe234c0`](../../linux/engine/rglSound_manager/set_mood.c) 4 |  | [`0x450920`](../../windows/engine/rglSound_manager/set_mood.c) 10 ? |
 | `sound_get_defaults(int const&, float*, float*, float*, int*)` | [`0xe24020`](../../linux/engine/rglSound_manager/sound_get_defaults.c) 34 |  | [`0x451080`](../../windows/engine/rglSound_manager/sound_get_defaults.c) 24 |
-| `sound_get_length(int const&)` | [`0xe24070`](../../linux/engine/rglSound_manager/sound_get_length.c) 79 |  | [`0x4510e0`](../../windows/engine/rglSound_manager/sound_get_length.c) 35 ? |
+| `sound_get_length(int const&)` | [`0xe24070`](../../linux/engine/rglSound_manager/sound_get_length.c) 79 |  | [`0x4510e0`](../../windows/engine/rglSound_manager/sound_get_length.c) 35 |
 | `sound_set_defaults(int const&, float, float, float, int)` | [`0xe24050`](../../linux/engine/rglSound_manager/sound_set_defaults.c) 21 |  | [`0x4510a0`](../../windows/engine/rglSound_manager/sound_set_defaults.c) 55 |
 | `start_track(int, int const&)` | [`0xe234d0`](../../linux/engine/rglSound_manager/start_track.c) 204 | [`0x100aad73a`](../../mac/engine/rglSound_manager/start_track.c) 186 | [`0x450fb0`](../../windows/engine/rglSound_manager/start_track.c) 195 |
 | `stop_all_music()` | [`0xe23fa0`](../../linux/engine/rglSound_manager/stop_all_music.c) 98 |  | [`0x450940`](../../windows/engine/rglSound_manager/stop_all_music.c) 85 |

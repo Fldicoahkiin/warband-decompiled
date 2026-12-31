@@ -27,15 +27,15 @@ void __thiscall Mission::create_agent(Mission *this,Agent *param_1)
   rglSkeleton_model *prVar19;
   uint *puVar20;
   long *plVar21;
-  long lVar22;
-  int iVar23;
-  undefined8 uVar24;
-  Troop *this_01;
+  undefined4 uVar22;
+  long lVar23;
+  int iVar24;
   undefined8 uVar25;
-  int iVar26;
+  Troop *this_01;
+  undefined8 uVar26;
+  int iVar27;
   long in_FS_OFFSET;
-  uint uVar27;
-  undefined4 uVar28;
+  uint uVar28;
   float fVar29;
   float fVar30;
   float fVar31;
@@ -64,24 +64,24 @@ void __thiscall Mission::create_agent(Mission *this,Agent *param_1)
     *(undefined4 *)(param_1 + 0x838) = 7;
     if ((*(byte *)((long)*(int *)(param_1 + 0x2d0) * 0x1070 + *(long *)(lVar10 + 0x141a8) + 0x268) &
         0x10) != 0) {
-      iVar26 = 1;
+      iVar27 = 1;
       while( true ) {
         lVar10 = rglHash_vector<Party>::operator[]
                            ((rglHash_vector<Party> *)(lVar10 + 0x870),*(uint *)(lVar10 + 0x738));
-        iVar23 = *(int *)(lVar10 + 0x278);
-        if ((iVar23 < 1) || ((*(byte *)(*(long *)(lVar10 + 0x260) + 8) & 1) != 0)) break;
+        iVar24 = *(int *)(lVar10 + 0x278);
+        if ((iVar24 < 1) || ((*(byte *)(*(long *)(lVar10 + 0x260) + 8) & 1) != 0)) break;
         puVar20 = (uint *)(*(long *)(lVar10 + 0x260) + 0x28);
         iVar9 = 0;
         do {
           iVar9 = iVar9 + 1;
-          if (iVar9 == iVar23) goto LAB_00f1d3f4;
-          uVar27 = *puVar20;
+          if (iVar9 == iVar24) goto LAB_00f1d3f4;
+          uVar28 = *puVar20;
           puVar20 = puVar20 + 8;
-        } while ((uVar27 & 1) == 0);
-        iVar23 = iVar9;
+        } while ((uVar28 & 1) == 0);
+        iVar24 = iVar9;
 LAB_00f1d3f4:
-        if (iVar23 <= iVar26) break;
-        iVar26 = iVar26 + 1;
+        if (iVar24 <= iVar27) break;
+        iVar27 = iVar27 + 1;
         rglHash_vector<Party>::operator[]
                   ((rglHash_vector<Party> *)(cur_game + 0x870),*(uint *)(cur_game + 0x738));
         lVar10 = cur_game;
@@ -106,40 +106,40 @@ LAB_00f1d3f4:
   Agent::set_action_channel(param_1,(int *)&local_108,(int *)&local_f8);
   if (basic_game._32304_4_ - 2 < 2) {
     pAVar17 = param_1 + 0x7fc;
-    iVar26 = *(int *)pAVar17;
-    iVar23 = 1;
+    iVar27 = *(int *)pAVar17;
+    iVar24 = 1;
     do {
-      uVar27 = (uint)((ulong)local_108 >> 0x20);
-      uVar28 = (undefined4)((ulong)local_f8 >> 0x20);
-      if (iVar26 < 0) {
-        iVar26 = (-iVar26 & 0xfffU) * -2;
+      uVar28 = (uint)((ulong)local_108 >> 0x20);
+      uVar22 = (undefined4)((ulong)local_f8 >> 0x20);
+      if (iVar27 < 0) {
+        iVar27 = (-iVar27 & 0xfffU) * -2;
       }
-      local_110 = (rglParticle_system *)CONCAT44((int)((ulong)local_110 >> 0x20),iVar26);
+      local_110 = (rglParticle_system *)CONCAT44((int)((ulong)local_110 >> 0x20),iVar27);
       local_118 = (rglParticle_system *)((ulong)local_118 & 0xffffffffffffff00);
-      if (iVar23 == 1) {
-        local_f8 = (rglParticle_system *)CONCAT44(uVar28,4);
-        local_108 = (rglParticle_system *)((ulong)uVar27 << 0x20);
+      if (iVar24 == 1) {
+        local_f8 = (rglParticle_system *)CONCAT44(uVar22,4);
+        local_108 = (rglParticle_system *)((ulong)uVar28 << 0x20);
         Multiplayer_data::set_server_value
                   ((Multiplayer_data *)&multiplayer_data,(int *)&local_108,(int *)(param_1 + 0xc),
                    (int *)&local_f8,(int *)&local_110,(bool *)&local_118);
       }
       else {
-        local_f8 = (rglParticle_system *)CONCAT44(uVar28,5);
-        local_108 = (rglParticle_system *)((ulong)uVar27 << 0x20);
+        local_f8 = (rglParticle_system *)CONCAT44(uVar22,5);
+        local_108 = (rglParticle_system *)((ulong)uVar28 << 0x20);
         Multiplayer_data::set_server_value
                   ((Multiplayer_data *)&multiplayer_data,(int *)&local_108,(int *)(param_1 + 0xc),
                    (int *)&local_f8,(int *)&local_110,(bool *)&local_118);
-        if (iVar23 == 2) break;
+        if (iVar24 == 2) break;
       }
       pAVar17 = pAVar17 + 0x30;
-      iVar26 = *(int *)pAVar17;
-      iVar23 = iVar23 + 1;
+      iVar27 = *(int *)pAVar17;
+      iVar24 = iVar24 + 1;
     } while( true );
   }
   prVar11 = (rglStrategic_entity *)rglScene::add_entity(*(rglScene **)this,9);
-  uVar28 = *(undefined4 *)(param_1 + 0xc);
+  uVar22 = *(undefined4 *)(param_1 + 0xc);
   *(undefined4 *)(prVar11 + 0x18) = 0xb;
-  *(undefined4 *)(prVar11 + 0x14) = uVar28;
+  *(undefined4 *)(prVar11 + 0x14) = uVar22;
   *(rglStrategic_entity **)(param_1 + 0xa38) = prVar11;
   piVar12 = ::operator_new(0xc0);
   piVar12[6] = 0;
@@ -222,29 +222,29 @@ LAB_00f1e6cf:
     __cxa_throw_bad_array_new_length();
   }
   lVar10 = 0;
-  iVar26 = 0;
+  iVar27 = 0;
   pvVar15 = operator_new__((long)piVar12[0x1e] * 4);
   *(void **)(piVar12 + 0x20) = pvVar15;
   if (0 < piVar12[0x1e]) {
     do {
-      iVar23 = *piVar12;
-      lVar22 = *(long *)(piVar12 + 0x1c);
-      if (iVar23 == 0) {
-        *(undefined8 *)(lVar10 + lVar22 + 0x68) = 0;
+      iVar24 = *piVar12;
+      lVar23 = *(long *)(piVar12 + 0x1c);
+      if (iVar24 == 0) {
+        *(undefined8 *)(lVar10 + lVar23 + 0x68) = 0;
       }
       else {
-        if (0x7f0000000000000 < (ulong)(long)iVar23) goto LAB_00f1e6cf;
-        pvVar15 = operator_new__((long)iVar23 << 4);
-        *(void **)(lVar10 + lVar22 + 0x68) = pvVar15;
+        if (0x7f0000000000000 < (ulong)(long)iVar24) goto LAB_00f1e6cf;
+        pvVar15 = operator_new__((long)iVar24 << 4);
+        *(void **)(lVar10 + lVar23 + 0x68) = pvVar15;
       }
-      iVar26 = iVar26 + 1;
+      iVar27 = iVar27 + 1;
       lVar10 = lVar10 + 0xe0;
-    } while (iVar26 < piVar12[0x1e]);
+    } while (iVar27 < piVar12[0x1e]);
   }
   this_00 = *(rglSkeleton **)(prVar11 + 0x338);
-  iVar26 = *(int *)(param_1 + 0x2c);
+  iVar27 = *(int *)(param_1 + 0x2c);
   *(undefined4 *)(this_00 + 0x9c) = 0;
-  if (iVar26 == 0) {
+  if (iVar27 == 0) {
     prVar19 = (rglSkeleton_model *)0x0;
     if (*(uint *)(param_1 + 0x30) < DAT_0215a6b0) {
       prVar19 = *(rglSkeleton_model **)
@@ -266,14 +266,14 @@ LAB_00f1e6cf:
       fVar31 = 1.0;
     }
     *(float *)(param_1 + 0x2c0) = fVar31;
-    uVar24 = CONCAT44(fVar29,fVar30);
-    uVar25 = CONCAT44(fVar30,fVar30);
+    uVar25 = CONCAT44(fVar29,fVar30);
+    uVar26 = CONCAT44(fVar30,fVar30);
     puVar16 = ::operator_new(0x98);
     fVar31 = 0.3;
 LAB_00f1d851:
     fVar30 = *(float *)(param_1 + 0x2c0);
     puVar16[0xf] = (ulong)(uint)fVar33;
-    puVar16[0xe] = uVar24;
+    puVar16[0xe] = uVar25;
     puVar16[0x11] = (ulong)(uint)fVar32;
     *(undefined4 *)((long)puVar16 + 0x14) = 100000000;
     *(undefined4 *)(puVar16 + 3) = 100000000;
@@ -290,83 +290,83 @@ LAB_00f1d851:
     *(undefined4 *)(puVar16 + 8) = 0;
     *(undefined4 *)((long)puVar16 + 0x44) = 0;
     *(undefined4 *)(puVar16 + 9) = 0;
-    iVar26 = *(int *)(param_1 + 0x2c);
-    puVar16[0x10] = uVar25;
+    iVar27 = *(int *)(param_1 + 0x2c);
+    puVar16[0x10] = uVar26;
     puVar16[10] = puVar16[0xe];
     puVar16[0xd] = puVar16[0x11];
     puVar16[5] = 0;
     *puVar16 = &PTR__rglCapsule_01419a20;
     puVar16[0xc] = puVar16[0x10];
     *(undefined8 **)(prVar11 + 0xa8) = puVar16;
-    if (iVar26 == 0) {
-      iVar26 = *(int *)(param_1 + 0x9294);
-      if (0 < iVar26) {
+    if (iVar27 == 0) {
+      iVar27 = *(int *)(param_1 + 0x9294);
+      if (0 < iVar27) {
         lVar10 = 0;
         do {
           (&local_d8)[lVar10] = *(uint *)(param_1 + lVar10 * 4 + 0x926c);
           lVar10 = lVar10 + 1;
-        } while ((ulong)(iVar26 - 1) + 1 != lVar10);
+        } while ((ulong)(iVar27 - 1) + 1 != lVar10);
       }
       local_148 = param_1 + 0x9a4;
       lVar10 = 0;
       do {
-        uVar27 = *(uint *)(param_1 + 0x9268);
+        uVar28 = *(uint *)(param_1 + 0x9268);
         uVar3 = (&_rgl_two_to_the_power_table)[lVar10];
         local_120 = (int)lVar10;
-        iVar23 = *(int *)(param_1 + 0x2d0);
+        iVar24 = *(int *)(param_1 + 0x2d0);
         param_1[lVar10 + 0x9f4] = (Agent)0x0;
-        if ((uVar27 & (uint)uVar3) == 0) {
-          if (((uVar27 & 0x200) == 0) || ((uVar3 & 0x10) == 0)) {
-            lVar22 = (long)iVar23 * 0x1070 + *(long *)(cur_game + 0x141a8);
+        if ((uVar28 & (uint)uVar3) == 0) {
+          if (((uVar28 & 0x200) == 0) || ((uVar3 & 0x10) == 0)) {
+            lVar23 = (long)iVar24 * 0x1070 + *(long *)(cur_game + 0x141a8);
           }
           else {
-            lVar22 = (long)iVar23 * 0x1070 + *(long *)(cur_game + 0x141a8);
-            iVar9 = *(int *)(lVar22 + 0x1008 + (long)local_120 * 8);
+            lVar23 = (long)iVar24 * 0x1070 + *(long *)(cur_game + 0x141a8);
+            iVar9 = *(int *)(lVar23 + 0x1008 + (long)local_120 * 8);
             if ((-1 < iVar9) && ((*(byte *)((long)iVar9 * 0xd28 + item_kinds + 0xcb3) & 0x80) != 0))
             goto LAB_00f1d9ef;
           }
-          prVar18 = *(rglParticle_system **)(lVar22 + 0x1008 + (long)local_120 * 8);
+          prVar18 = *(rglParticle_system **)(lVar23 + 0x1008 + (long)local_120 * 8);
           param_1[lVar10 + 0x9f4] = (Agent)0x1;
-          uVar28 = (undefined4)((ulong)prVar18 >> 0x20);
+          uVar22 = (undefined4)((ulong)prVar18 >> 0x20);
           local_108 = prVar18;
         }
         else {
 LAB_00f1d9ef:
           local_108 = (rglParticle_system *)0xffffffff;
-          if (iVar26 < 1) {
-            uVar28 = 0;
+          if (iVar27 < 1) {
+            uVar22 = 0;
             prVar18 = (rglParticle_system *)0xffffffff;
           }
           else {
-            lVar22 = 0;
+            lVar23 = 0;
             do {
-              uVar27 = (&local_d8)[lVar22];
-              local_f8 = (rglParticle_system *)(ulong)uVar27;
-              if ((-1 < (int)uVar27) &&
+              uVar28 = (&local_d8)[lVar23];
+              local_f8 = (rglParticle_system *)(ulong)uVar28;
+              if ((-1 < (int)uVar28) &&
                  (cVar8 = Troop::can_put_item_into_equipment_slot
-                                    ((Troop *)((long)iVar23 * 0x1070 + *(long *)(cur_game + 0x141a8)
+                                    ((Troop *)((long)iVar24 * 0x1070 + *(long *)(cur_game + 0x141a8)
                                               ),(Item *)&local_f8,&local_120), cVar8 != '\0')) {
-                local_108 = (rglParticle_system *)(ulong)uVar27;
+                local_108 = (rglParticle_system *)(ulong)uVar28;
                 Item::refill((Item *)&local_108,0);
-                (&local_d8)[lVar22] = 0xffffffff;
+                (&local_d8)[lVar23] = 0xffffffff;
               }
-              iVar9 = (int)lVar22;
+              iVar9 = (int)lVar23;
               prVar18 = (rglParticle_system *)((ulong)local_108 & 0xffffffff);
-              lVar22 = lVar22 + 1;
-            } while (iVar9 + 1 < iVar26 && (int)local_108 == -1);
-            uVar28 = local_108._4_4_;
+              lVar23 = lVar23 + 1;
+            } while (iVar9 + 1 < iVar27 && (int)local_108 == -1);
+            uVar22 = local_108._4_4_;
           }
         }
         *(int *)local_148 = (int)prVar18;
-        *(undefined4 *)(local_148 + 4) = uVar28;
+        *(undefined4 *)(local_148 + 4) = uVar22;
         local_148 = local_148 + 8;
         if (lVar10 == 9) goto LAB_00f1daf7;
-        iVar26 = *(int *)(param_1 + 0x9294);
+        iVar27 = *(int *)(param_1 + 0x9294);
         lVar10 = lVar10 + 1;
       } while( true );
     }
   }
-  else if (iVar26 == 1) {
+  else if (iVar27 == 1) {
     rglString::rglString((rglString *)&local_d8,"skel_horse");
                     /* try { // try from 00f1e519 to 00f1e531 has its CatchHandler @ 00f1e70f */
     prVar19 = (rglSkeleton_model *)
@@ -374,8 +374,8 @@ LAB_00f1d9ef:
                         ((rglResource_manager *)rgl_rm,(rglString *)&local_d8);
     rglSkeleton::create_from_model(*(rglSkeleton **)(prVar11 + 0x338),prVar19);
     rglString::~rglString((rglString *)&local_d8);
-    iVar26 = *(int *)((long)*(int *)(param_1 + 0x2d4) * 0xd28 + item_kinds + 0xcf0);
-    if (iVar26 == 0) {
+    iVar27 = *(int *)((long)*(int *)(param_1 + 0x2d4) * 0xd28 + item_kinds + 0xcf0);
+    if (iVar27 == 0) {
       fVar30 = 0.0;
       fVar29 = -0.3;
       fVar33 = 0.7;
@@ -383,15 +383,15 @@ LAB_00f1d9ef:
       fVar31 = 1.0;
     }
     else {
-      fVar31 = (float)iVar26 * 0.01;
+      fVar31 = (float)iVar27 * 0.01;
       fVar32 = fVar31 * 0.8;
       fVar33 = fVar31 * 0.7;
       fVar29 = fVar31 * -0.3;
       fVar30 = fVar31 * 0.0;
     }
     *(float *)(param_1 + 0x2c0) = fVar31;
-    uVar24 = CONCAT44(fVar29,fVar30);
-    uVar25 = CONCAT44(fVar32,fVar30);
+    uVar25 = CONCAT44(fVar29,fVar30);
+    uVar26 = CONCAT44(fVar32,fVar30);
     puVar16 = ::operator_new(0x98);
     fVar31 = 0.4;
     goto LAB_00f1d851;
@@ -412,24 +412,24 @@ LAB_00f1daf7:
              (rglMeta_mesh **)(param_1 + 0x870),(uint *)(param_1 + 0x864),local_138,
              *(int *)(param_1 + 0xc));
   if (*(int *)(param_1 + 0x2c) == 0) {
-    uVar28 = Agent::calculate_encumberance(param_1);
+    fVar32 = Agent::calculate_encumberance(param_1);
     lVar10 = *(long *)(param_1 + 0x920);
-    *(undefined4 *)(param_1 + 0xa30) = uVar28;
+    *(float *)(param_1 + 0xa30) = fVar32;
     if (lVar10 == 0) {
       lVar10 = *(long *)(param_1 + 0x928);
       if (lVar10 != 0) {
         if (rgl_HLSL_mode == 0) goto LAB_00f1e3b7;
 LAB_00f1e1bb:
-        iVar26 = *(int *)(lVar10 + 0xc0);
-        if (0 < iVar26) {
+        iVar27 = *(int *)(lVar10 + 0xc0);
+        if (0 < iVar27) {
           puVar16 = (undefined8 *)(lVar10 + 0x48);
           do {
             plVar4 = (long *)puVar16[1];
             for (plVar21 = (long *)*puVar16; plVar21 < plVar4; plVar21 = plVar21 + 1) {
-              lVar22 = *(long *)(*plVar21 + 0xb0);
-              if (lVar22 != 0) {
-                cVar8 = *(char *)(lVar22 + 0x231);
-                lVar7 = lVar22;
+              lVar23 = *(long *)(*plVar21 + 0xb0);
+              if (lVar23 != 0) {
+                cVar8 = *(char *)(lVar23 + 0x231);
+                lVar7 = lVar23;
                 while (cVar8 == '\0') {
                   lVar7 = *(long *)(lVar7 + 0xb0);
                   cVar8 = *(char *)(lVar7 + 0x231);
@@ -437,27 +437,27 @@ LAB_00f1e1bb:
                 if (0 < *(int *)(lVar7 + 0x270)) {
                   fVar32 = (float)*(int *)(*(long *)(lVar7 + 0x268) + -4 +
                                           (long)*(int *)(lVar7 + 0x270) * 4);
-                  uVar27 = -(uint)(fVar32 < 20.0);
-                  *(uint *)(lVar22 + 0x25c) = (uint)fVar32 & uVar27 | ~uVar27 & 0x41a00000;
+                  uVar28 = -(uint)(fVar32 < 20.0);
+                  *(uint *)(lVar23 + 0x25c) = (uint)fVar32 & uVar28 | ~uVar28 & 0x41a00000;
                 }
               }
             }
             puVar16 = puVar16 + 3;
-          } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar26 - 1) * 0x18));
+          } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar27 - 1) * 0x18));
         }
       }
     }
     else if (rgl_HLSL_mode == 0) {
-      iVar26 = *(int *)(lVar10 + 0xc0);
+      iVar27 = *(int *)(lVar10 + 0xc0);
       *(undefined4 *)(lVar10 + 0xc) = 0;
-      if (0 < iVar26) {
+      if (0 < iVar27) {
         puVar16 = (undefined8 *)(lVar10 + 0x48);
         do {
           plVar4 = (long *)puVar16[1];
           for (plVar21 = (long *)*puVar16; plVar21 < plVar4; plVar21 = plVar21 + 1) {
-            lVar22 = *plVar21;
-            cVar8 = *(char *)(lVar22 + 0x231);
-            lVar7 = lVar22;
+            lVar23 = *plVar21;
+            cVar8 = *(char *)(lVar23 + 0x231);
+            lVar7 = lVar23;
             while (cVar8 == '\0') {
               lVar7 = *(long *)(lVar7 + 0xb0);
               cVar8 = *(char *)(lVar7 + 0x231);
@@ -465,26 +465,26 @@ LAB_00f1e1bb:
             if (0 < *(int *)(lVar7 + 0x270)) {
               fVar32 = (float)*(int *)(*(long *)(lVar7 + 0x268) + -4 +
                                       (long)*(int *)(lVar7 + 0x270) * 4);
-              uVar27 = -(uint)(fVar32 < 20.0);
-              *(uint *)(lVar22 + 0x25c) = (uint)fVar32 & uVar27 | ~uVar27 & 0x41a00000;
+              uVar28 = -(uint)(fVar32 < 20.0);
+              *(uint *)(lVar23 + 0x25c) = (uint)fVar32 & uVar28 | ~uVar28 & 0x41a00000;
             }
           }
           puVar16 = puVar16 + 3;
-        } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar26 - 1) * 0x18));
+        } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar27 - 1) * 0x18));
       }
       lVar10 = *(long *)(param_1 + 0x928);
       if (lVar10 != 0) {
 LAB_00f1e3b7:
-        iVar26 = *(int *)(lVar10 + 0xc0);
+        iVar27 = *(int *)(lVar10 + 0xc0);
         *(undefined4 *)(lVar10 + 0xc) = 0;
-        if (0 < iVar26) {
+        if (0 < iVar27) {
           puVar16 = (undefined8 *)(lVar10 + 0x48);
           do {
             plVar4 = (long *)puVar16[1];
             for (plVar21 = (long *)*puVar16; plVar21 < plVar4; plVar21 = plVar21 + 1) {
-              lVar22 = *plVar21;
-              cVar8 = *(char *)(lVar22 + 0x231);
-              lVar7 = lVar22;
+              lVar23 = *plVar21;
+              cVar8 = *(char *)(lVar23 + 0x231);
+              lVar7 = lVar23;
               while (cVar8 == '\0') {
                 lVar7 = *(long *)(lVar7 + 0xb0);
                 cVar8 = *(char *)(lVar7 + 0x231);
@@ -492,26 +492,26 @@ LAB_00f1e3b7:
               if (0 < *(int *)(lVar7 + 0x270)) {
                 fVar32 = (float)*(int *)(*(long *)(lVar7 + 0x268) + -4 +
                                         (long)*(int *)(lVar7 + 0x270) * 4);
-                uVar27 = -(uint)(fVar32 < 20.0);
-                *(uint *)(lVar22 + 0x25c) = (uint)fVar32 & uVar27 | ~uVar27 & 0x41a00000;
+                uVar28 = -(uint)(fVar32 < 20.0);
+                *(uint *)(lVar23 + 0x25c) = (uint)fVar32 & uVar28 | ~uVar28 & 0x41a00000;
               }
             }
             puVar16 = puVar16 + 3;
-          } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar26 - 1) * 0x18));
+          } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar27 - 1) * 0x18));
         }
       }
     }
     else {
-      iVar26 = *(int *)(lVar10 + 0xc0);
-      if (0 < iVar26) {
+      iVar27 = *(int *)(lVar10 + 0xc0);
+      if (0 < iVar27) {
         puVar16 = (undefined8 *)(lVar10 + 0x48);
         do {
           plVar4 = (long *)puVar16[1];
           for (plVar21 = (long *)*puVar16; plVar21 < plVar4; plVar21 = plVar21 + 1) {
-            lVar22 = *(long *)(*plVar21 + 0xb0);
-            if (lVar22 != 0) {
-              cVar8 = *(char *)(lVar22 + 0x231);
-              lVar7 = lVar22;
+            lVar23 = *(long *)(*plVar21 + 0xb0);
+            if (lVar23 != 0) {
+              cVar8 = *(char *)(lVar23 + 0x231);
+              lVar7 = lVar23;
               while (cVar8 == '\0') {
                 lVar7 = *(long *)(lVar7 + 0xb0);
                 cVar8 = *(char *)(lVar7 + 0x231);
@@ -519,13 +519,13 @@ LAB_00f1e3b7:
               if (0 < *(int *)(lVar7 + 0x270)) {
                 fVar32 = (float)*(int *)(*(long *)(lVar7 + 0x268) + -4 +
                                         (long)*(int *)(lVar7 + 0x270) * 4);
-                uVar27 = -(uint)(fVar32 < 20.0);
-                *(uint *)(lVar22 + 0x25c) = (uint)fVar32 & uVar27 | ~uVar27 & 0x41a00000;
+                uVar28 = -(uint)(fVar32 < 20.0);
+                *(uint *)(lVar23 + 0x25c) = (uint)fVar32 & uVar28 | ~uVar28 & 0x41a00000;
               }
             }
           }
           puVar16 = puVar16 + 3;
-        } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar26 - 1) * 0x18));
+        } while (puVar16 != (undefined8 *)(lVar10 + 0x60 + (ulong)(iVar27 - 1) * 0x18));
       }
       lVar10 = *(long *)(param_1 + 0x928);
       if (lVar10 != 0) goto LAB_00f1e1bb;

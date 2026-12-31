@@ -2,14 +2,12 @@
 
 /* hkgpMesh::getBoundingBox() const */
 
-void hkgpMesh::getBoundingBox(void)
+void hkgpMesh::getBoundingBox(void *result,hkgpMesh *this)
 
 {
   undefined1 auVar1 [16];
   undefined1 auVar2 [16];
   long *plVar3;
-  long in_RSI;
-  undefined1 (*in_RDI) [16];
   undefined4 uVar4;
   undefined4 uVar5;
   undefined4 uVar6;
@@ -17,7 +15,7 @@ void hkgpMesh::getBoundingBox(void)
   undefined1 auVar8 [16];
   undefined1 auVar9 [16];
   
-  plVar3 = *(long **)(in_RSI + 0x18);
+  plVar3 = *(long **)(this + 0x18);
   auVar8 = *(undefined1 (*) [16])(plVar3 + 4);
   uVar4 = auVar8._0_4_;
   uVar5 = auVar8._4_4_;
@@ -42,8 +40,8 @@ void hkgpMesh::getBoundingBox(void)
     uVar6 = *(undefined4 *)(plVar3 + 5);
     uVar7 = *(undefined4 *)((long)plVar3 + 0x2c);
   }
-  *in_RDI = auVar8;
-  in_RDI[1] = auVar9;
+  *(undefined1 (*) [16])result = auVar8;
+  *(undefined1 (*) [16])((long)result + 0x10) = auVar9;
   return;
 }
 

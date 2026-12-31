@@ -2,22 +2,21 @@
 
 /* hkpTreeBroadPhase32::getNumObjects() const */
 
-ulong hkpTreeBroadPhase32::getNumObjects(void)
+ulong hkpTreeBroadPhase32::getNumObjects(void *result,hkpTreeBroadPhase32 *this)
 
 {
   long *plVar1;
   ulong uVar2;
-  undefined8 in_RSI;
-  long in_RDI;
   
-  plVar1 = *(long **)(in_RDI + 400);
+  plVar1 = *(long **)((long)result + 400);
   if (plVar1 == (long *)0x0) {
-    return (ulong)(uint)(*(int *)(in_RDI + 0x44) + *(int *)(in_RDI + 0x6c) + *(int *)(in_RDI + 0x94)
-                         + *(int *)(in_RDI + 0xbc) + *(int *)(in_RDI + 0xe4));
+    return (ulong)(uint)(*(int *)((long)result + 0x44) + *(int *)((long)result + 0x6c) +
+                         *(int *)((long)result + 0x94) + *(int *)((long)result + 0xbc) +
+                        *(int *)((long)result + 0xe4));
   }
                     /* WARNING: Could not recover jumptable at 0x012ff466. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)(*plVar1 + 0x60))(plVar1,in_RSI,*(code **)(*plVar1 + 0x60));
+  uVar2 = (**(code **)(*plVar1 + 0x60))(plVar1,this,*(code **)(*plVar1 + 0x60));
   return uVar2;
 }
 

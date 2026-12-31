@@ -2,7 +2,7 @@
 
 /* rglScene::add_entity(int) */
 
-void __thiscall rglScene::add_entity(rglScene *this,int param_1)
+rglEntity * __thiscall rglScene::add_entity(rglScene *this,int param_1)
 
 {
   int iVar1;
@@ -39,6 +39,6 @@ void __thiscall rglScene::add_entity(rglScene *this,int param_1)
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return;
+  return local_28;
 }
 

@@ -9,10 +9,8 @@ int FUN_006efdf0(undefined4 *param_1,undefined4 param_2,int param_3,undefined4 p
   LPVOID pvVar3;
   int *piVar4;
   uint uVar5;
-  int iVar6;
-  undefined4 uVar7;
-  undefined1 local_250 [64];
-  undefined1 local_210 [524];
+  undefined4 uVar6;
+  int local_250 [147];
   
   pvVar3 = TlsGetValue(DAT_02dad244);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -32,8 +30,8 @@ int FUN_006efdf0(undefined4 *param_1,undefined4 param_2,int param_3,undefined4 p
     piVar4[8] = uVar5 + 0x4010;
   }
   FUN_00644ed0(param_1 + 8);
-  iVar6 = FUN_006ef340(*param_1,param_1[1],local_250,param_1 + 0x1c,param_1[3],0,uVar5,0x1000);
-  uVar7 = FUN_006ef2b0(param_1[1],local_210);
+  FUN_006ef340(*param_1,param_1[1],local_250,param_1 + 0x1c,param_1[3],0,uVar5,0x1000);
+  uVar6 = FUN_006ef2b0((undefined4 *)param_1[1]);
   pvVar3 = TlsGetValue(DAT_02dad244);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
   if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
@@ -42,7 +40,8 @@ int FUN_006efdf0(undefined4 *param_1,undefined4 param_2,int param_3,undefined4 p
     puVar1[1] = (int)uVar2;
     *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
-  FUN_006fe0b0(param_3,param_1[0x19] + param_3,param_1,uVar7,(iVar6 < 0) - 1 & uVar5,param_5);
+  FUN_006fe0b0(param_3,param_1[0x19] + param_3,param_1,uVar6,(local_250[0] < 0) - 1 & uVar5,param_5)
+  ;
   pvVar3 = TlsGetValue(DAT_02dad244);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
   if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {

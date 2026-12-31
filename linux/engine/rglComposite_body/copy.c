@@ -2,7 +2,7 @@
 
 /* rglComposite_body::copy() const */
 
-long * rglComposite_body::copy(void)
+long * __thiscall rglComposite_body::copy(rglComposite_body *this)
 
 {
   long lVar1;
@@ -10,13 +10,12 @@ long * rglComposite_body::copy(void)
   void *pvVar3;
   undefined8 uVar4;
   undefined8 *puVar5;
-  long in_RDI;
   long lVar6;
   int iVar7;
   long in_XMM1_Qa;
   
   plVar2 = ::operator_new(0x60);
-  iVar7 = *(int *)(in_RDI + 0x58);
+  iVar7 = *(int *)(this + 0x58);
   *(undefined4 *)(plVar2 + 1) = 0xffffffff;
   *(undefined4 *)((long)plVar2 + 0xc) = 8;
   *(undefined4 *)(plVar2 + 2) = 0xffffffff;
@@ -45,7 +44,7 @@ long * rglComposite_body::copy(void)
     iVar7 = 0;
     while( true ) {
       puVar5 = (undefined8 *)((long)pvVar3 + lVar6);
-      uVar4 = (**(code **)(**(long **)(*(long *)(in_RDI + 0x50) + lVar6) + 0x30))();
+      uVar4 = (**(code **)(**(long **)(*(long *)(this + 0x50) + lVar6) + 0x30))();
       iVar7 = iVar7 + 1;
       lVar6 = lVar6 + 8;
       lVar1 = plVar2[0xb];
@@ -54,8 +53,8 @@ long * rglComposite_body::copy(void)
       pvVar3 = (void *)plVar2[10];
     }
   }
-  *(undefined4 *)(plVar2 + 1) = *(undefined4 *)(in_RDI + 8);
-  *(undefined4 *)((long)plVar2 + 0xc) = *(undefined4 *)(in_RDI + 0xc);
+  *(undefined4 *)(plVar2 + 1) = *(undefined4 *)(this + 8);
+  *(undefined4 *)((long)plVar2 + 0xc) = *(undefined4 *)(this + 0xc);
   lVar6 = (**(code **)(*plVar2 + 0x68))(plVar2);
   plVar2[6] = lVar6;
   plVar2[7] = in_XMM1_Qa;

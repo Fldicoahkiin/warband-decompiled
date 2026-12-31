@@ -3,13 +3,16 @@
 void FUN_007b6450(void)
 
 {
-  int iVar1;
+  undefined4 *puVar1;
+  int iVar2;
   
-  iVar1 = 10;
+  puVar1 = (undefined4 *)&DAT_02d54098;
+  iVar2 = 10;
   do {
-    FUN_00452e40();
-    iVar1 = iVar1 + -1;
-  } while (-1 < iVar1);
+    FUN_00452e40(puVar1);
+    puVar1 = puVar1 + 0x2c;
+    iVar2 = iVar2 + -1;
+  } while (-1 < iVar2);
   _atexit(FUN_007bd6f0);
   return;
 }

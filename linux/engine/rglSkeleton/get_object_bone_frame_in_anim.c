@@ -2,7 +2,8 @@
 
 /* rglSkeleton::get_object_bone_frame_in_anim(rglAnim_spec const*, int const&, float const&) */
 
-void rglSkeleton::get_object_bone_frame_in_anim(rglAnim_spec *param_1,int *param_2,float *param_3)
+void rglSkeleton::get_object_bone_frame_in_anim
+               (void *result,rglSkeleton *this,rglAnim_spec *param_3,int *param_4,float *param_5)
 
 {
   long lVar1;
@@ -11,7 +12,6 @@ void rglSkeleton::get_object_bone_frame_in_anim(rglAnim_spec *param_1,int *param
   long lVar4;
   int *piVar5;
   long lVar6;
-  int *in_RCX;
   int iVar7;
   float *pfVar8;
   ulong unaff_RBX;
@@ -20,7 +20,6 @@ void rglSkeleton::get_object_bone_frame_in_anim(rglAnim_spec *param_1,int *param
   long lVar11;
   float *pfVar12;
   long lVar13;
-  float *in_R8;
   long *plVar14;
   int iVar15;
   ulong in_R10;
@@ -65,23 +64,23 @@ void rglSkeleton::get_object_bone_frame_in_anim(rglAnim_spec *param_1,int *param
   undefined8 local_60;
   undefined8 local_50;
   
-  iVar16 = *in_RCX;
-  fVar18 = param_3[5];
+  iVar16 = *param_4;
+  iVar9 = *(int *)(param_3 + 0x14);
   lVar1 = *(long *)(in_FS_OFFSET + 0x28);
-  fVar34 = param_3[4];
-  *(undefined4 *)param_1 = 0x3f800000;
-  *(undefined4 *)(param_1 + 4) = 0;
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  *(undefined4 *)(param_1 + 0x34) = 0;
-  *(undefined4 *)(param_1 + 0x38) = 0;
-  fVar18 = (float)((int)fVar18 - (int)fVar34) * *in_R8 + (float)(int)fVar34;
+  iVar7 = *(int *)(param_3 + 0x10);
+  *(undefined4 *)result = 0x3f800000;
+  *(undefined4 *)((long)result + 4) = 0;
+  *(undefined4 *)((long)result + 8) = 0;
+  *(undefined4 *)((long)result + 0x10) = 0;
+  *(undefined4 *)((long)result + 0x14) = 0x3f800000;
+  *(undefined4 *)((long)result + 0x18) = 0;
+  *(undefined4 *)((long)result + 0x20) = 0;
+  *(undefined4 *)((long)result + 0x24) = 0;
+  *(undefined4 *)((long)result + 0x28) = 0x3f800000;
+  *(undefined4 *)((long)result + 0x30) = 0;
+  *(undefined4 *)((long)result + 0x34) = 0;
+  *(undefined4 *)((long)result + 0x38) = 0;
+  fVar18 = (float)(iVar9 - iVar7) * *param_5 + (float)iVar7;
   if (iVar16 == -1) {
 LAB_00e20a0d:
     if (lVar1 != *(long *)(in_FS_OFFSET + 0x28)) {
@@ -90,14 +89,14 @@ LAB_00e20a0d:
     }
     return;
   }
-  lVar2 = *(long *)(param_3 + 2);
+  lVar2 = *(long *)(param_3 + 8);
   fVar35 = 0.0;
   local_138 = 0.0;
   local_144 = 0.0;
   fVar33 = 1.0;
   local_15c = 0.0;
   local_150 = 0.0;
-  lVar3 = *(long *)(param_2 + 2);
+  lVar3 = *(long *)(this + 8);
   fVar34 = 0.0;
   local_160 = 1.0;
   local_148 = 0.0;
@@ -216,7 +215,7 @@ LAB_00e20200:
       }
       pfVar8 = (float *)(lVar11 + *(long *)(lVar2 + 0xd0));
       pfVar12 = (float *)(lVar13 + *(long *)(lVar2 + 0xd0));
-      lVar11 = *(long *)(*(long *)(param_2 + 4) + 0xb8);
+      lVar11 = *(long *)(*(long *)(this + 0x10) + 0xb8);
       fVar30 = pfVar12[2] * fVar29 + pfVar8[2] * fVar21 + *(float *)(lVar11 + 0x44);
       fVar26 = pfVar8[1] * fVar21 + pfVar12[1] * fVar29 + *(float *)(lVar11 + 0x40);
       fVar21 = fVar21 * *pfVar8 + *pfVar12 * fVar29 + *(float *)(lVar11 + 0x3c);
@@ -237,39 +236,39 @@ LAB_00e20200:
     uStack_8c = (undefined4)(in_R10 >> 0x20);
     local_80 = CONCAT44(uStack_ac,fVar23 * local_14c + fVar22 * local_158 + fVar20 * local_154);
     local_70 = CONCAT44(uStack_9c,local_160 * fVar22 + local_148 * fVar23 + local_15c * fVar20);
-    *(ulong *)param_1 =
+    *(ulong *)result =
          CONCAT44(fVar27 * local_14c + fVar24 * local_158 + fVar19 * local_154,
                   fVar28 * local_14c + fVar32 * local_158 + fVar25 * local_154);
     local_60 = CONCAT44(uStack_8c,local_138 * fVar22 + local_144 * fVar23 + fVar20 * fVar33);
-    *(undefined8 *)(param_1 + 8) = local_80;
+    *(undefined8 *)((long)result + 8) = local_80;
     local_50 = CONCAT44((int)(local_140 >> 0x20),
                         local_150 * fVar23 + fVar22 * fVar34 + fVar20 * fVar35 + fVar30);
-    *(ulong *)(param_1 + 0x10) =
+    *(ulong *)((long)result + 0x10) =
          CONCAT44(local_160 * fVar24 + local_148 * fVar27 + local_15c * fVar19,
                   local_15c * fVar25 + local_148 * fVar28 + local_160 * fVar32);
     iVar16 = *(int *)(lVar11 + 0x220);
-    *(undefined8 *)(param_1 + 0x18) = local_70;
-    *(ulong *)(param_1 + 0x20) =
+    *(undefined8 *)((long)result + 0x18) = local_70;
+    *(ulong *)((long)result + 0x20) =
          CONCAT44(local_144 * fVar27 + local_138 * fVar24 + fVar19 * fVar33,
                   local_144 * fVar28 + fVar32 * local_138 + fVar25 * fVar33);
-    *(undefined8 *)(param_1 + 0x28) = local_60;
-    *(ulong *)(param_1 + 0x30) =
+    *(undefined8 *)((long)result + 0x28) = local_60;
+    *(ulong *)((long)result + 0x30) =
          CONCAT44(local_150 * fVar27 + fVar24 * fVar34 + fVar19 * fVar35 + fVar26,
                   fVar34 * fVar32 + fVar28 * local_150 + fVar35 * fVar25 + fVar21);
-    *(undefined8 *)(param_1 + 0x38) = local_50;
+    *(undefined8 *)((long)result + 0x38) = local_50;
     if (iVar16 == -1) goto LAB_00e20a0d;
-    local_150 = *(float *)(param_1 + 0x30);
-    local_14c = *(float *)param_1;
-    local_158 = *(float *)(param_1 + 4);
-    local_154 = *(float *)(param_1 + 8);
-    local_148 = *(float *)(param_1 + 0x10);
-    local_160 = *(float *)(param_1 + 0x14);
-    local_15c = *(float *)(param_1 + 0x18);
-    local_144 = *(float *)(param_1 + 0x20);
-    local_138 = *(float *)(param_1 + 0x24);
-    fVar34 = *(float *)(param_1 + 0x34);
-    fVar35 = *(float *)(param_1 + 0x38);
-    fVar33 = *(float *)(param_1 + 0x28);
+    local_150 = *(float *)((long)result + 0x30);
+    local_14c = *(float *)result;
+    local_158 = *(float *)((long)result + 4);
+    local_154 = *(float *)((long)result + 8);
+    local_148 = *(float *)((long)result + 0x10);
+    local_160 = *(float *)((long)result + 0x14);
+    local_15c = *(float *)((long)result + 0x18);
+    local_144 = *(float *)((long)result + 0x20);
+    local_138 = *(float *)((long)result + 0x24);
+    fVar34 = *(float *)((long)result + 0x34);
+    fVar35 = *(float *)((long)result + 0x38);
+    fVar33 = *(float *)((long)result + 0x28);
   } while( true );
 }
 

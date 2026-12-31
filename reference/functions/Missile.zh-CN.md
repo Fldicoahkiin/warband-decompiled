@@ -2,7 +2,7 @@
 
 **简体中文** · [English](Missile.md) · [全部类](README.zh-CN.md) · [参考手册](../README.zh-CN.md) · [这个类的数据](../classes/Missile.zh-CN.md)
 
-共 19 个函数，其中 10 个在 macOS 版、17 个在 Windows 版中找到对应。
+共 19 个函数，其中 10 个在 macOS 版、16 个在 Windows 版中找到对应。
 
 每格是地址和字节数，地址链接到代码。`?` 表示配对只有一种依据。空格表示在该平台上没有找到对应的函数，多数情况是编译器把它直接写进了调用它的函数。
 
@@ -11,7 +11,7 @@
 | `_rgl_construct_obj()` | [`0x1002c90`](../../linux/game/Missile/rgl_construct_obj.c) 56 | [`0x100a377c8`](../../mac/game/Missile/rgl_construct_obj.c) 52 | [`0x5032f0`](../../windows/game/Missile/rgl_construct_obj.c) 41 |
 | `create_missile_meta_mesh() const` | [`0xeb79d0`](../../linux/game/Missile/create_missile_meta_mesh.c) 4,807 | [`0x100a1742a`](../../mac/game/Missile/create_missile_meta_mesh.c) 898 | [`0x4d95a0`](../../windows/game/Missile/create_missile_meta_mesh.c) 491 |
 | `get_missile_rotation_frame() const` | [`0xeaf370`](../../linux/game/Missile/get_missile_rotation_frame.c) 747 | [`0x100a17102`](../../mac/game/Missile/get_missile_rotation_frame.c) 493 | [`0x4e3310`](../../windows/game/Missile/get_missile_rotation_frame.c) 242 |
-| `get_movement_dir() const` | [`0xeaf230`](../../linux/game/Missile/get_movement_dir.c) 306 | [`0x100a17060`](../../mac/game/Missile/get_movement_dir.c) 161 | [`0x4e2bb0`](../../windows/game/Missile/get_movement_dir.c) 52 ? |
+| `get_movement_dir() const` | [`0xeaf230`](../../linux/game/Missile/get_movement_dir.c) 306 | [`0x100a17060`](../../mac/game/Missile/get_movement_dir.c) 161 |  |
 | `get_trajectory_capsule(rglCapsule&, rglVec3 const&)` | [`0xeae7d0`](../../linux/game/Missile/get_trajectory_capsule.c) 256 |  | [`0x4e3410`](../../windows/game/Missile/get_trajectory_capsule.c) 216 |
 | `get_velocity_vec() const` | [`0xeaf180`](../../linux/game/Missile/get_velocity_vec.c) 166 |  | [`0x4e3280`](../../windows/game/Missile/get_velocity_vec.c) 102 |
 | `missile_collides_world(rglCapsule&, rglVec3 const&, float&)` | [`0xeb18c0`](../../linux/game/Missile/missile_collides_world.c) 2,238 |  | [`0x4e48c0`](../../windows/game/Missile/missile_collides_world.c) 792 |

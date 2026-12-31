@@ -29,7 +29,7 @@ void FUN_1008e0521(void)
   local_d0 = local_c0;
   if (DAT_1038398b8 < DAT_1038398c0) {
     *DAT_1038398b8 = 0x17;
-    FUN_100ab1754(puVar1 + 2,local_d8);
+    FUN_100ab1754(puVar1 + 2,(long)local_d8);
     puVar1[0x2c] = local_30;
     *(undefined8 *)(puVar1 + 0x2a) = local_38;
     *(undefined8 *)(puVar1 + 0x28) = local_40;

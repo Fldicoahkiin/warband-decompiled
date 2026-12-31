@@ -26,7 +26,7 @@ void __thiscall Game::update_opacities(Game *this,float param_1)
   uVar9 = *(uint *)(this + 0x738);
   *(undefined4 *)(lVar3 + 0x210) = 1;
   pPVar4 = (Party *)rglHash_vector<Party>::operator[](this_00,uVar9);
-  fVar12 = (float)Party::seeing_range(pPVar4);
+  fVar12 = Party::seeing_range(pPVar4);
   uVar2 = rglHash_vector<Party>::first(this_00);
   uVar9 = *(uint *)(this + 0x14160);
   uVar6 = (ulong)uVar2;

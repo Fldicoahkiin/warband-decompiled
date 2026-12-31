@@ -19,16 +19,16 @@ void __fastcall FUN_0043c150(int param_1)
         uVar3 = FUN_00452f30(0,0,0,local_8,local_4);
         iVar4 = D3DXAssembleShaderFromFileA(uVar3);
         if (iVar4 < 0) {
-          uVar3 = FUN_00452f30();
-          FUN_00455da0("Failed to assemble shader %s from file",uVar3);
+          cVar2 = FUN_00452f30();
+          FUN_00455da0("Failed to assemble shader %s from file",cVar2);
         }
         piVar1 = DAT_00a6ed00;
         iVar4 = *DAT_00a6ed00;
         uVar3 = (**(code **)(*piVar5 + 0xc))(piVar5,param_1 + 0x344);
         iVar4 = (**(code **)(iVar4 + 0x1a8))(piVar1,uVar3);
         if (iVar4 < 0) {
-          uVar3 = FUN_00452f30();
-          FUN_00455da0("Failed to create pixel shader %s",uVar3);
+          cVar2 = FUN_00452f30();
+          FUN_00455da0("Failed to create pixel shader %s",cVar2);
         }
       }
     }

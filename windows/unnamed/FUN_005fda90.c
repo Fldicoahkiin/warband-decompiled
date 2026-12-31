@@ -126,7 +126,7 @@ void __fastcall FUN_005fda90(int param_1)
     }
     if (iStack_2ec != 0) {
       uVar2 = FUN_004d93f0(0);
-      FUN_004e34f0(uVar2);
+      FUN_004e34f0(*(void **)(DAT_008b829c + 0xc678),uVar2);
     }
     iVar5 = local_2f4;
     *(undefined4 *)(DAT_008b82a0 + 0x193bc) = *(undefined4 *)(DAT_008b82a0 + 0x193b4);
@@ -168,7 +168,7 @@ void __fastcall FUN_005fda90(int param_1)
     fStack_2c8 = fStack_308;
     fStack_2c4 = fStack_304;
     fStack_2c0 = fStack_300;
-    FUN_0040f340();
+    FUN_0040f340(local_2d8);
     local_318 = fStack_2b4 * local_2d8[2] - fStack_2b0 * local_2d8[1];
     fStack_2c8 = local_318;
     uStack_2bc = uStack_30c;
@@ -187,7 +187,7 @@ void __fastcall FUN_005fda90(int param_1)
       DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;
       fStack_320 = ((float)((DAT_0085f3a0 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0) * 3.1415927;
       fStack_320 = fStack_320 + fStack_320;
-      FUN_00423f10(&fStack_320);
+      FUN_00423f10((void *)(*(int *)(DAT_008b829c + 0xc678) + 0x58),&fStack_320);
     }
     if (*(int *)(DAT_008b82a0 + 0x193b4) == 4) {
       iVar4 = *(int *)(DAT_008b82a0 + 0x193b8) * 0xa8;
@@ -358,7 +358,7 @@ LAB_005fe3f9:
           DAT_0085f3a0 = DAT_0085f3a0 * 0x343fd + 0x269ec3;
           fStack_320 = ((float)((DAT_0085f3a0 >> 0x10 & 0x7fff) % 0x3dc9) / 15817.0) * 3.1415927;
           fStack_320 = fStack_320 + fStack_320;
-          FUN_00423f10(&fStack_320);
+          FUN_00423f10((void *)(*(int *)(DAT_008b829c + 0xc678) + 0x58),&fStack_320);
         }
         if (*(int *)(DAT_008b82a0 + 0x193b4) == 4) {
           iVar4 = *(int *)(DAT_008b82a0 + 0x193b8) * 0xa8;

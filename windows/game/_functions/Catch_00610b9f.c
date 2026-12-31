@@ -19,6 +19,6 @@ void Catch_00610b9f(void)
   }
   FUN_00624159(iVar3);
                     /* WARNING: Subroutine does not return */
-  __CxxThrowException_8(0,0);
+  __CxxThrowException_8(0,(byte *)0x0);
 }
 

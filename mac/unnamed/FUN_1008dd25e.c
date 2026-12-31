@@ -1,30 +1,30 @@
 // FUN_1008dd25e  macOS 0x1008dd25e
 
-undefined8 FUN_1008dd25e(undefined8 param_1,long param_2,byte param_3)
+undefined4 * FUN_1008dd25e(undefined4 *param_1,long param_2,byte param_3)
 
 {
-  ulong uVar1;
-  ulong uVar2;
+  int iVar1;
+  long lVar2;
   ulong *puVar3;
   
   if (0 < (long)*(int *)(param_2 + 0x22c)) {
     puVar3 = (ulong *)(param_2 + 0x348);
-    uVar1 = 0xffffffff;
-    uVar2 = 0;
+    iVar1 = -1;
+    lVar2 = 0;
     do {
       if (*puVar3 >> 0x3c == 0) {
-        if ((int)uVar1 == -1) {
-          uVar1 = uVar2 & 0xffffffff;
+        if (iVar1 == -1) {
+          iVar1 = (int)lVar2;
         }
         if ((*puVar3 & 1L << (param_3 & 0x3f)) != 0) {
-          uVar1 = uVar2 & 0xffffffff;
+          iVar1 = (int)lVar2;
         }
       }
-      uVar2 = uVar2 + 1;
+      lVar2 = lVar2 + 1;
       puVar3 = puVar3 + 0x14;
-    } while ((long)*(int *)(param_2 + 0x22c) != uVar2);
-    if (-1 < (int)uVar1) {
-      param_2 = param_2 + 0x2b0 + (long)(int)uVar1 * 0xa0;
+    } while (*(int *)(param_2 + 0x22c) != lVar2);
+    if (-1 < iVar1) {
+      param_2 = param_2 + 0x2b0 + (long)iVar1 * 0xa0;
       goto LAB_1008dd2d4;
     }
   }

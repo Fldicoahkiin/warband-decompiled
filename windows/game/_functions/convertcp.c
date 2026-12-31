@@ -6,7 +6,8 @@
    
    Library: Visual Studio 2008 Release */
 
-void ___convertcp(UINT param_1,UINT param_2,char *param_3,uint *param_4,LPSTR param_5,int param_6)
+undefined4
+___convertcp(UINT param_1,UINT param_2,char *param_3,uint *param_4,LPSTR param_5,int param_6)
 
 {
   uint _Size;
@@ -17,8 +18,9 @@ void ___convertcp(UINT param_1,UINT param_2,char *param_3,uint *param_4,LPSTR pa
   undefined4 *puVar4;
   int iVar5;
   LPSTR lpMultiByteStr;
-  uint uVar6;
-  bool bVar7;
+  undefined4 uVar6;
+  uint uVar7;
+  bool bVar8;
   undefined1 uStack00000000;
   WCHAR WStack_36;
   undefined4 local_34 [5];
@@ -33,24 +35,24 @@ void ___convertcp(UINT param_1,UINT param_2,char *param_3,uint *param_4,LPSTR pa
   BVar2 = GetCPInfo(param_1,&local_1c);
   if ((((BVar2 == 0) || (local_1c.MaxCharSize != 1)) ||
       (BVar2 = GetCPInfo(param_2,&local_1c), BVar2 == 0)) || (local_1c.MaxCharSize != 1)) {
-    uVar6 = MultiByteToWideChar(param_1,1,param_3,cbMultiByte,(LPWSTR)0x0,0);
-    bVar7 = false;
-    if (uVar6 == 0) goto LAB_006409e4;
+    uVar7 = MultiByteToWideChar(param_1,1,param_3,cbMultiByte,(LPWSTR)0x0,0);
+    bVar8 = false;
+    if (uVar7 == 0) goto LAB_006409e4;
   }
   else {
     bVar1 = true;
-    uVar6 = cbMultiByte;
+    uVar7 = cbMultiByte;
     if (cbMultiByte == 0xffffffff) {
       sVar3 = _strlen(param_3);
-      uVar6 = sVar3 + 1;
+      uVar7 = sVar3 + 1;
     }
-    bVar7 = uVar6 == 0;
+    bVar8 = uVar7 == 0;
   }
-  if ((bVar7 || (int)uVar6 < 0) || (0x7ffffff0 < uVar6)) {
+  if ((bVar8 || (int)uVar7 < 0) || (0x7ffffff0 < uVar7)) {
     local_20 = (LPWSTR)0x0;
   }
   else {
-    _Size = uVar6 * 2 + 8;
+    _Size = uVar7 * 2 + 8;
     if (_Size < 0x401) {
       local_20 = (LPWSTR)(local_34 + -4);
       puVar4 = local_34 + -4;
@@ -67,32 +69,32 @@ LAB_00640924:
     }
   }
   if (local_20 != (LPWSTR)0x0) {
-    _memset(local_20,0,uVar6 * 2);
-    iVar5 = MultiByteToWideChar(param_1,1,param_3,cbMultiByte,local_20,uVar6);
+    _memset(local_20,0,uVar7 * 2);
+    iVar5 = MultiByteToWideChar(param_1,1,param_3,cbMultiByte,local_20,uVar7);
     if (iVar5 != 0) {
       if (param_5 == (LPSTR)0x0) {
         if (((bVar1) ||
-            (uVar6 = WideCharToMultiByte(param_2,0,local_20,uVar6,(LPSTR)0x0,0,(LPCSTR)0x0,
-                                         (LPBOOL)0x0), uVar6 != 0)) &&
-           (lpMultiByteStr = __calloc_crt(1,uVar6), lpMultiByteStr != (LPSTR)0x0)) {
-          uVar6 = WideCharToMultiByte(param_2,0,local_20,uVar6,lpMultiByteStr,uVar6,(LPCSTR)0x0,
+            (uVar7 = WideCharToMultiByte(param_2,0,local_20,uVar7,(LPSTR)0x0,0,(LPCSTR)0x0,
+                                         (LPBOOL)0x0), uVar7 != 0)) &&
+           (lpMultiByteStr = __calloc_crt(1,uVar7), lpMultiByteStr != (LPSTR)0x0)) {
+          uVar7 = WideCharToMultiByte(param_2,0,local_20,uVar7,lpMultiByteStr,uVar7,(LPCSTR)0x0,
                                       (LPBOOL)0x0);
-          if (uVar6 == 0) {
+          if (uVar7 == 0) {
             _free(lpMultiByteStr);
           }
           else if (cbMultiByte != 0xffffffff) {
-            *param_4 = uVar6;
+            *param_4 = uVar7;
           }
         }
       }
       else {
-        WideCharToMultiByte(param_2,0,local_20,uVar6,param_5,param_6,(LPCSTR)0x0,(LPBOOL)0x0);
+        WideCharToMultiByte(param_2,0,local_20,uVar7,param_5,param_6,(LPCSTR)0x0,(LPBOOL)0x0);
       }
     }
     __freea(local_20);
   }
 LAB_006409e4:
-  __security_check_cookie(local_8 ^ (uint)(&local_1c)[1].DefaultChar);
-  return;
+  uVar6 = __security_check_cookie(local_8 ^ (uint)(&local_1c)[1].DefaultChar);
+  return uVar6;
 }
 

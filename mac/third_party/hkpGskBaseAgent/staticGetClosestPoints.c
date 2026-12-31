@@ -23,7 +23,7 @@ void FUN_1008cd630(undefined8 *param_1,long *param_2,undefined8 param_3,long *pa
   undefined8 *local_f8;
   long *local_f0;
   undefined1 local_e8 [16];
-  undefined1 local_d8 [64];
+  float local_d8 [16];
   undefined1 local_98 [32];
   undefined4 local_78;
   float local_68;
@@ -48,7 +48,7 @@ void FUN_1008cd630(undefined8 *param_1,long *param_2,undefined8 param_3,long *pa
   }
   uVar4 = *param_1;
   lVar2 = *param_2;
-  FUN_100804800(local_d8,param_1[2],param_2[2]);
+  FUN_100804800(local_d8,(float *)param_1[2],(float *)param_2[2]);
   if (*(char *)(lVar2 + 0xc) == '\x02') {
     FUN_100768e20();
   }

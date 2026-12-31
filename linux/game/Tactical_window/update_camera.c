@@ -173,7 +173,7 @@ void __thiscall Tactical_window::update_camera(Tactical_window *this,float param
     uStack_10048 = (rglBody_part *)
                    CONCAT44(uStack_100f8._4_4_ - *(float *)(lVar15 + 0x1971c),
                             (float)uStack_100f8 - *(float *)(lVar15 + 0x19718));
-    fVar42 = (float)rglVec3::normalize((rglVec3 *)&uStack_10048);
+    fVar42 = rglVec3::normalize((rglVec3 *)&uStack_10048);
     fVar42 = (1.0 - fStack_10210) * fVar42;
     fVar43 = (float)uStack_10040 * fVar42;
     fVar45 = fVar42 * (float)uStack_10048;
@@ -339,7 +339,7 @@ LAB_00faf2f5:
   fStack_10208 = 0.5;
   if ((*(int *)(lVar15 + 0x19634) == 0) && (*(int *)(this + 0x4b4) != 0)) {
     if (*(int *)(cur_mission + 0xdae4) != 0) {
-      Mission::tick_mission_cam((float *)&prStack_101d8);
+      Mission::tick_mission_cam(&prStack_101d8,cur_mission,&fStack_10198);
       *(rglBody_part **)(this + 0x43c) = prStack_101d8;
       *(undefined8 *)(this + 0x444) = uStack_101d0;
       *(undefined8 *)(this + 0x44c) = uStack_101c8;
@@ -680,7 +680,9 @@ LAB_00fb133b:
         if (this_00[0x8c] == (rglSkeleton)0x0) {
           rglSkeleton::setup_frames(this_00);
         }
-        rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&prStack_101d8);
+        rglMatrix_frame::transform_to_parent
+                  (&prStack_101d8,(rglMatrix_frame *)(lVar15 + 0x68),
+                   (rglMatrix_frame *)(*(long *)(this_00 + 8) + 0x1510));
         *(rglBody_part **)(this + 0x43c) = prStack_101d8;
         *(undefined8 *)(this + 0x444) = uStack_101d0;
         *(undefined8 *)(this + 0x44c) = uStack_101c8;
@@ -1053,7 +1055,12 @@ LAB_00fb0115:
         fVar45 = *(float *)(lVar15 + 0x9c) + uStack_10018._4_4_;
       }
       else {
-        rglMatrix_frame::transform_to_parent((rglMatrix_frame *)&prStack_101d8);
+        rglMatrix_frame::transform_to_parent
+                  (&prStack_101d8,
+                   (rglMatrix_frame *)
+                   (*(long *)((ulong)(uVar12 & 0xf) * 0x94c0 +
+                              *(long *)(*(long *)(pMVar19 + 0x28) + (ulong)(uVar12 >> 4) * 8) +
+                             0xa38) + 0x68),(rglMatrix_frame *)&uStack_10048);
         uStack_10048 = prStack_101d8;
         uStack_10040 = uStack_101d0;
         uStack_10038 = uStack_101c8;

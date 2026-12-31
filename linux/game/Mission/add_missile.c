@@ -75,7 +75,7 @@ Mission::add_missile
                        (fVar5 - (float)local_280 * fVar4) * 0.1 + (float)local_280 * fVar4);
   local_278 = local_288;
   local_270 = local_280;
-  fVar5 = (float)rglVec3::normalize((rglVec3 *)&local_278);
+  fVar5 = rglVec3::normalize((rglVec3 *)&local_278);
   uVar2 = add_missile_aux((bool *)this,(rglVec3 *)param_1,param_2,(rglVec3 *)&local_278,
                           (Item *)param_3,param_4,(int)param_5,fVar5,param_6);
   local_28c = (uint)uVar2;

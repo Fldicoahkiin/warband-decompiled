@@ -31,7 +31,7 @@ void __thiscall Presentation_window::activate(Presentation_window *this)
     *(int *)(this + 0x170) = *(int *)(this + 8);
     rglString::rglString(local_c8,"_presentation");
                     /* try { // try from 00fa3a80 to 00fa3a84 has its CatchHandler @ 00fa3d13 */
-    rglString::operator+(arStack_168,(rglString *)(plVar1 + 99));
+    rglString::operator+(arStack_168,(rglString *)(plVar1 + 99),local_c8);
                     /* try { // try from 00fa3a8a to 00fa3a8e has its CatchHandler @ 00fa3d15 */
     this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00fa3a95 to 00fa3a99 has its CatchHandler @ 00fa3d1f */

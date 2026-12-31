@@ -22,7 +22,7 @@ void __thiscall FUN_004bce80(int param_1,float *param_2)
   float fStack_a0;
   float fStack_9c;
   float fStack_98;
-  undefined1 auStack_90 [16];
+  float afStack_90 [4];
   int aiStack_80 [16];
   int aiStack_40 [16];
   
@@ -38,8 +38,8 @@ void __thiscall FUN_004bce80(int param_1,float *param_2)
         (cVar4 = (**(code **)(*piVar5 + 0x44))(), cVar4 != '\0')) && (0.0 < *param_2)) {
       if ((((float)piVar5[0x50] == 1.0) && ((float)piVar5[0x51] == 1.0)) &&
          ((float)piVar5[0x52] == 1.0)) {
-        FUN_00410d10(&fStack_a0,param_1 + 0x40);
-        pfVar6 = (float *)FUN_0040f400(auStack_90,&fStack_a0);
+        FUN_00410d10(piVar5 + 6,&fStack_a0,(float *)(param_1 + 0x40));
+        pfVar6 = (float *)FUN_0040f400(piVar5 + 0x16,afStack_90,&fStack_a0);
         local_c0 = *pfVar6;
         local_bc = pfVar6[1];
         local_b8 = pfVar6[2];
@@ -56,7 +56,7 @@ void __thiscall FUN_004bce80(int param_1,float *param_2)
         }
         fStack_9c = 1.0 / (float)piVar5[0x51];
         fStack_98 = 1.0 / (float)piVar5[0x52];
-        FUN_00446cc0(&fStack_a0);
+        FUN_00446cc0(aiStack_80,&fStack_a0);
         piVar5 = piVar5 + 0x16;
         piVar8 = aiStack_40;
         for (iVar7 = 0x10; iVar7 != 0; iVar7 = iVar7 + -1) {
@@ -64,9 +64,9 @@ void __thiscall FUN_004bce80(int param_1,float *param_2)
           piVar5 = piVar5 + 1;
           piVar8 = piVar8 + 1;
         }
-        FUN_00446cc0(&fStack_a0);
-        FUN_00410d10(&fStack_a0,param_1 + 0x40);
-        pfVar6 = (float *)FUN_0040f400(auStack_90,&fStack_a0);
+        FUN_00446cc0(aiStack_40,&fStack_a0);
+        FUN_00410d10(aiStack_80,&fStack_a0,(float *)(param_1 + 0x40));
+        pfVar6 = (float *)FUN_0040f400(aiStack_40,afStack_90,&fStack_a0);
         local_c0 = *pfVar6;
         local_bc = pfVar6[1];
         local_b8 = pfVar6[2];

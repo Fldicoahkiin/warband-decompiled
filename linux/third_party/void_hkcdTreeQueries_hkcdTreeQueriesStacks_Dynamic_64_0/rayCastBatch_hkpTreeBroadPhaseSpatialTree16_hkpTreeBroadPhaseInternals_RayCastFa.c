@@ -15,6 +15,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
   undefined8 uVar2;
   int iVar3;
   undefined4 uVar4;
+  void *extraout_RAX;
   void *pvVar5;
   long lVar6;
   hkcdRay *phVar7;
@@ -79,7 +80,8 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::
       local_54 = iVar9;
       local_4f = local_50;
       if ((*(int *)(phVar1 + 0x10) < 0x80) || (*(ulong *)(phVar1 + 0x20) < (long)pvVar5 + 0x80U)) {
-        pvVar5 = (void *)hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+        hkLifoAllocator::allocateFromNewSlab(phVar1,0x80);
+        pvVar5 = extraout_RAX;
       }
       else {
         *(ulong *)(phVar1 + 0x18) = (long)pvVar5 + 0x80U;

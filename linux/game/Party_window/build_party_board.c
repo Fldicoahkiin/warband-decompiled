@@ -18,6 +18,7 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
   rglWidget_base *prVar10;
   long lVar11;
   long in_FS_OFFSET;
+  int local_3ec;
   undefined8 local_3e8;
   rglWidget_base *local_3e0;
   rglString local_3d8 [160];
@@ -30,32 +31,33 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
   long local_20;
   
   local_20 = *(long *)(in_FS_OFFSET + 0x28);
+  local_3ec = param_1;
   rglString::rglString(local_1f8,"_party");
                     /* try { // try from 00f32de5 to 00f32de9 has its CatchHandler @ 00f33d10 */
-  rglString::operator+(local_158,(rglString *)(*(long *)(this + 0x150) + 0x318));
+  rglString::operator+(local_158,(rglString *)(*(long *)(this + 0x150) + 0x318),local_1f8);
                     /* try { // try from 00f32dff to 00f32e03 has its CatchHandler @ 00f33fa7 */
-  rglString::operator+((rglString *)&local_b8,(int *)local_158);
+  rglString::operator+(&local_b8,local_158,&local_3ec);
                     /* try { // try from 00f32e09 to 00f32e0d has its CatchHandler @ 00f33fa2 */
   this_00 = ::operator_new(0x3d0);
                     /* try { // try from 00f32e1c to 00f32e20 has its CatchHandler @ 00f33f9d */
   rglContainer_widget::rglContainer_widget(this_00,(rglString *)&local_b8);
   *(undefined ***)this_00 = &PTR__rglBoard_widget_0142f190;
-  *(rglContainer_widget **)(this + (long)param_1 * 8 + 0x240) = this_00;
+  *(rglContainer_widget **)(this + (long)local_3ec * 8 + 0x240) = this_00;
   rglString::~rglString((rglString *)&local_b8);
   rglString::~rglString(local_158);
   rglString::~rglString(local_1f8);
-  if (param_1 == 0) {
+  if (local_3ec == 0) {
     rglString::rglString((rglString *)&local_b8,"party_bo_party1");
                     /* try { // try from 00f32e90 to 00f32e94 has its CatchHandler @ 00f33f98 */
-    FUN_00ebb570(*(undefined8 *)(this + 0x240),&local_b8);
+    FUN_00ebb570(*(undefined8 *)(this + (long)local_3ec * 8 + 0x240),&local_b8);
   }
   else {
     rglString::rglString((rglString *)&local_b8,"party_bo_party2");
                     /* try { // try from 00f338a0 to 00f338a4 has its CatchHandler @ 00f33dfa */
-    FUN_00ebb570(*(undefined8 *)(this + (long)param_1 * 8 + 0x240),&local_b8);
+    FUN_00ebb570(*(undefined8 *)(this + (long)local_3ec * 8 + 0x240),&local_b8);
   }
   rglString::~rglString((rglString *)&local_b8);
-  if (param_1 == 0) {
+  if (local_3ec == 0) {
     local_3e0 = (rglWidget_base *)CONCAT44(local_3e0._4_4_,2);
     iVar4 = Game::troop_get_skill_level(cur_game,(int *)(cur_game + 0x74c),(int *)&local_3e0,true);
     if (iVar4 == 0) {
@@ -74,8 +76,8 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
                         ((Language_Manager *)&language_manager,(rglString *)&local_b8);
       (*pcVar3)(*(undefined8 *)(this + 400),uVar8);
       rglString::~rglString((rglString *)&local_b8);
-      (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-                (*(long **)(this + 0x240),*(undefined8 *)(this + 400));
+      (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+                (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 400));
     }
   }
   local_3e8 = (rglWidget_base *)((ulong)local_3e8._4_4_ << 0x20);
@@ -84,13 +86,13 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
                     /* try { // try from 00f32edc to 00f32ee0 has its CatchHandler @ 00f33f93 */
     rglString::rglString(local_3d8,"_members");
                     /* try { // try from 00f32efc to 00f32f00 has its CatchHandler @ 00f33f8b */
-    rglString::operator+(local_338,(rglString *)(*(long *)(this + 0x150) + 0x318));
+    rglString::operator+(local_338,(rglString *)(*(long *)(this + 0x150) + 0x318),local_3d8);
                     /* try { // try from 00f32f16 to 00f32f1a has its CatchHandler @ 00f33f83 */
-    rglString::operator+(local_298,(int *)local_338);
+    rglString::operator+(local_298,local_338,&local_3ec);
                     /* try { // try from 00f32f33 to 00f32f37 has its CatchHandler @ 00f33f7b */
-    rglString::operator+(local_158,local_298);
+    rglString::operator+(local_158,local_298,local_1f8);
                     /* try { // try from 00f32f4d to 00f32f51 has its CatchHandler @ 00f33f73 */
-    rglString::operator+((rglString *)&local_b8,(int *)local_158);
+    rglString::operator+(&local_b8,local_158,(int *)&local_3e8);
                     /* try { // try from 00f32f57 to 00f32f5b has its CatchHandler @ 00f33f6b */
     puVar5 = ::operator_new(0x3d0);
     *puVar5 = &PTR__rglWidget_base_01417f40;
@@ -183,7 +185,7 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
                     /* try { // try from 00f33243 to 00f33247 has its CatchHandler @ 00f33f41 */
     rglString::operator=((rglString *)(puVar5 + 99),(rglString *)&local_b8);
     *(undefined4 *)(puVar5 + 0x79) = 0;
-    *(undefined8 **)(this + ((long)(int)local_3e8 + 0x50 + (long)param_1 * 2) * 8) = puVar5;
+    *(undefined8 **)(this + ((long)(int)local_3e8 + 0x50 + (long)local_3ec * 2) * 8) = puVar5;
     rglString::~rglString((rglString *)&local_b8);
     rglString::~rglString(local_158);
     rglString::~rglString(local_298);
@@ -192,18 +194,18 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
     rglString::~rglString(local_1f8);
     rglString::rglString((rglString *)&local_b8,"party_bo_members_base");
                     /* try { // try from 00f332df to 00f332e3 has its CatchHandler @ 00f33f3c */
-    FUN_00ebb570(*(undefined8 *)(this + ((long)(int)local_3e8 + 0x50 + (long)param_1 * 2) * 8),
+    FUN_00ebb570(*(undefined8 *)(this + ((long)(int)local_3e8 + 0x50 + (long)local_3ec * 2) * 8),
                  &local_b8);
     rglString::~rglString((rglString *)&local_b8);
     if ((int)local_3e8 == 0) {
       rglString::rglString((rglString *)&local_b8,"party_s_members1");
                     /* try { // try from 00f33324 to 00f33328 has its CatchHandler @ 00f33f37 */
       prVar7 = (rglScrollbar_widget *)
-               create_scrollbar(*(rglContainer_widget **)(this + (long)param_1 * 8 + 0x240),
+               create_scrollbar(*(rglContainer_widget **)(this + (long)local_3ec * 8 + 0x240),
                                 (rglString *)&local_b8);
       rglString::~rglString((rglString *)&local_b8);
       rglString::rglString((rglString *)&local_b8,"party_sc_members1");
-      pPVar9 = this + ((long)(int)local_3e8 + (long)param_1 * 2) * 8;
+      pPVar9 = this + ((long)(int)local_3e8 + (long)local_3ec * 2) * 8;
                     /* try { // try from 00f33370 to 00f33374 has its CatchHandler @ 00f33f32 */
       uVar8 = create_scrollable_widget
                         (*(rglContainer_widget **)(pPVar9 + 0x280),(rglString *)&local_b8,prVar7);
@@ -212,19 +214,19 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
       rglString::rglString((rglString *)&local_b8,"party_s_members2");
                     /* try { // try from 00f3370f to 00f33713 has its CatchHandler @ 00f33e13 */
       prVar7 = (rglScrollbar_widget *)
-               create_scrollbar(*(rglContainer_widget **)(this + (long)param_1 * 8 + 0x240),
+               create_scrollbar(*(rglContainer_widget **)(this + (long)local_3ec * 8 + 0x240),
                                 (rglString *)&local_b8);
       rglString::~rglString((rglString *)&local_b8);
       rglString::rglString((rglString *)&local_b8,"party_sc_members2");
-      pPVar9 = this + ((long)(int)local_3e8 + (long)param_1 * 2) * 8;
+      pPVar9 = this + ((long)(int)local_3e8 + (long)local_3ec * 2) * 8;
                     /* try { // try from 00f3375b to 00f3375f has its CatchHandler @ 00f33e0e */
       uVar8 = create_scrollable_widget
                         (*(rglContainer_widget **)(pPVar9 + 0x280),(rglString *)&local_b8,prVar7);
     }
     *(undefined8 *)(pPVar9 + 0x260) = uVar8;
     rglString::~rglString((rglString *)&local_b8);
-    plVar1 = *(long **)(this + (long)param_1 * 8 + 0x240);
-    prVar10 = *(rglWidget_base **)(this + ((long)(int)local_3e8 + 0x4c + (long)param_1 * 2) * 8);
+    plVar1 = *(long **)(this + (long)local_3ec * 8 + 0x240);
+    prVar10 = *(rglWidget_base **)(this + ((long)(int)local_3e8 + 0x4c + (long)local_3ec * 2) * 8);
     lVar6 = *plVar1;
     if (*(code **)(lVar6 + 0x1e8) == rglContainer_widget::add_child) {
       plVar2 = (long *)plVar1[0x77];
@@ -251,7 +253,7 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
     else {
       (**(code **)(lVar6 + 0x1e8))(plVar1);
     }
-    lVar6 = ((long)(int)local_3e8 + (long)param_1 * 2) * 0x1000;
+    lVar6 = ((long)(int)local_3e8 + (long)local_3ec * 2) * 0x1000;
     pPVar9 = this + lVar6 + 0x2a0;
     do {
       *(undefined8 *)pPVar9 = 0;
@@ -260,170 +262,183 @@ void __thiscall Party_window::build_party_board(Party_window *this,int param_1)
     iVar4 = (int)local_3e8 + 1;
     local_3e8 = (rglWidget_base *)CONCAT44(local_3e8._4_4_,iVar4);
   } while (iVar4 < 2);
-  local_3e8 = *(rglWidget_base **)(this + (long)param_1 * 8 + 0x240);
+  local_3e8 = *(rglWidget_base **)(this + (long)local_3ec * 8 + 0x240);
   std::vector<rglWidget_base*,std::allocator<rglWidget_base*>>::emplace_back<rglWidget_base*>
             ((vector<rglWidget_base*,std::allocator<rglWidget_base*>> *)
              (*(long *)(this + 0x150) + 0x3b0),(rglWidget_base **)&local_3e8);
-  if (param_1 == 0) {
+  if (local_3ec == 0) {
     prVar10 = ::operator_new(0x318);
                     /* try { // try from 00f33940 to 00f33944 has its CatchHandler @ 00f33de6 */
     rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x1d0) = prVar10;
+    *(rglWidget_base **)(this + (long)local_3ec * 8 + 0x1d0) = prVar10;
     rglString::rglString((rglString *)&local_b8,"party_t_gold");
                     /* try { // try from 00f33979 to 00f3397d has its CatchHandler @ 00f33de1 */
-    FUN_00ebb570(*(undefined8 *)(this + 0x1d0),&local_b8);
+    FUN_00ebb570(*(undefined8 *)(this + (long)local_3ec * 8 + 0x1d0),&local_b8);
     rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x1d0);
-    local_b4 = *(float *)(prVar10 + 0x1a8) - *(float *)(*(long *)(this + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) - *(float *)(*(long *)(this + 0x240) + 0x1a4);
+    prVar10 = *(rglWidget_base **)(this + (long)local_3ec * 8 + 0x1d0);
+    local_b4 = *(float *)(prVar10 + 0x1a8) -
+               *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+    local_b8 = *(float *)(prVar10 + 0x1a4) -
+               *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
     rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-              (*(long **)(this + 0x240),*(undefined8 *)(this + 0x1d0));
-    prVar10 = ::operator_new(0x318);
+    (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+              (*(long **)(this + (long)local_3ec * 8 + 0x240),
+               *(undefined8 *)(this + (long)local_3ec * 8 + 0x1d0));
+    if (local_3ec == 0) {
+      prVar10 = ::operator_new(0x318);
                     /* try { // try from 00f33a1f to 00f33a23 has its CatchHandler @ 00f33ddc */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x1e0) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_weekly_cost");
+      rglWidget_base::rglWidget_base(prVar10);
+      *(rglWidget_base **)(this + 0x1e0) = prVar10;
+      rglString::rglString((rglString *)&local_b8,"party_t_weekly_cost");
                     /* try { // try from 00f33a4c to 00f33a50 has its CatchHandler @ 00f33dd7 */
-    FUN_00ebb570(*(undefined8 *)(this + 0x1e0),&local_b8);
-    rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x1e0);
-    local_b4 = *(float *)(prVar10 + 0x1a8) - *(float *)(*(long *)(this + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) - *(float *)(*(long *)(this + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-              (*(long **)(this + 0x240),*(undefined8 *)(this + 0x1e0));
-    prVar10 = ::operator_new(0x318);
+      FUN_00ebb570(*(undefined8 *)(this + 0x1e0),&local_b8);
+      rglString::~rglString((rglString *)&local_b8);
+      prVar10 = *(rglWidget_base **)(this + 0x1e0);
+      local_b4 = *(float *)(prVar10 + 0x1a8) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+      local_b8 = *(float *)(prVar10 + 0x1a4) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+      rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+      (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+                (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x1e0));
+      prVar10 = ::operator_new(0x318);
                     /* try { // try from 00f33ade to 00f33ae2 has its CatchHandler @ 00f33dd2 */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x1e8) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_max_companions");
+      rglWidget_base::rglWidget_base(prVar10);
+      *(rglWidget_base **)(this + 0x1e8) = prVar10;
+      rglString::rglString((rglString *)&local_b8,"party_t_max_companions");
                     /* try { // try from 00f33b0b to 00f33b0f has its CatchHandler @ 00f33dcd */
-    FUN_00ebb570(*(undefined8 *)(this + 0x1e8),&local_b8);
-    rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x1e8);
-    local_b4 = *(float *)(prVar10 + 0x1a8) - *(float *)(*(long *)(this + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) - *(float *)(*(long *)(this + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-              (*(long **)(this + 0x240),*(undefined8 *)(this + 0x1e8));
-    prVar10 = ::operator_new(0x318);
+      FUN_00ebb570(*(undefined8 *)(this + 0x1e8),&local_b8);
+      rglString::~rglString((rglString *)&local_b8);
+      prVar10 = *(rglWidget_base **)(this + 0x1e8);
+      local_b4 = *(float *)(prVar10 + 0x1a8) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+      local_b8 = *(float *)(prVar10 + 0x1a4) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+      rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+      (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+                (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x1e8));
+      prVar10 = ::operator_new(0x318);
                     /* try { // try from 00f33b9d to 00f33ba1 has its CatchHandler @ 00f33db3 */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x1f0) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_max_prisoners");
+      rglWidget_base::rglWidget_base(prVar10);
+      *(rglWidget_base **)(this + 0x1f0) = prVar10;
+      rglString::rglString((rglString *)&local_b8,"party_t_max_prisoners");
                     /* try { // try from 00f33bca to 00f33bce has its CatchHandler @ 00f33d1d */
-    FUN_00ebb570(*(undefined8 *)(this + 0x1f0),&local_b8);
-    rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x1f0);
-    local_b4 = *(float *)(prVar10 + 0x1a8) - *(float *)(*(long *)(this + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) - *(float *)(*(long *)(this + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-              (*(long **)(this + 0x240),*(undefined8 *)(this + 0x1f0));
-    prVar10 = ::operator_new(0x318);
+      FUN_00ebb570(*(undefined8 *)(this + 0x1f0),&local_b8);
+      rglString::~rglString((rglString *)&local_b8);
+      prVar10 = *(rglWidget_base **)(this + 0x1f0);
+      local_b4 = *(float *)(prVar10 + 0x1a8) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+      local_b8 = *(float *)(prVar10 + 0x1a4) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+      rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+      (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+                (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x1f0));
+      prVar10 = ::operator_new(0x318);
                     /* try { // try from 00f33c5c to 00f33c60 has its CatchHandler @ 00f33d1f */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x230) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_morale");
+      rglWidget_base::rglWidget_base(prVar10);
+      *(rglWidget_base **)(this + 0x230) = prVar10;
+      rglString::rglString((rglString *)&local_b8,"party_t_morale");
                     /* try { // try from 00f33c89 to 00f33c8d has its CatchHandler @ 00f33d15 */
-    FUN_00ebb570(*(undefined8 *)(this + 0x230),&local_b8);
+      FUN_00ebb570(*(undefined8 *)(this + 0x230),&local_b8);
+      rglString::~rglString((rglString *)&local_b8);
+      prVar10 = *(rglWidget_base **)(this + 0x230);
+      local_b4 = *(float *)(prVar10 + 0x1a8) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+      local_b8 = *(float *)(prVar10 + 0x1a4) -
+                 *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+      rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+      (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+                (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x230));
+      goto LAB_00f336c5;
+    }
+  }
+  prVar10 = ::operator_new(0x318);
+                    /* try { // try from 00f33491 to 00f33495 has its CatchHandler @ 00f33f2d */
+  rglWidget_base::rglWidget_base(prVar10);
+  *(rglWidget_base **)(this + 0x1f8) = prVar10;
+  rglString::rglString((rglString *)&local_b8,"party_t_choose_companions");
+                    /* try { // try from 00f334be to 00f334c2 has its CatchHandler @ 00f33f28 */
+  FUN_00ebb570(*(undefined8 *)(this + 0x1f8),&local_b8);
+  rglString::~rglString((rglString *)&local_b8);
+  prVar10 = *(rglWidget_base **)(this + 0x1f8);
+  local_b4 = *(float *)(prVar10 + 0x1a8) -
+             *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+  local_b8 = *(float *)(prVar10 + 0x1a4) -
+             *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+  rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+  (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+            (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x1f8));
+  prVar10 = ::operator_new(0x318);
+                    /* try { // try from 00f33550 to 00f33554 has its CatchHandler @ 00f33f23 */
+  rglWidget_base::rglWidget_base(prVar10);
+  *(rglWidget_base **)(this + 0x200) = prVar10;
+  rglString::rglString((rglString *)&local_b8,"party_t_choose_prisoners");
+                    /* try { // try from 00f3357d to 00f33581 has its CatchHandler @ 00f33f0a */
+  FUN_00ebb570(*(undefined8 *)(this + 0x200),&local_b8);
+  rglString::~rglString((rglString *)&local_b8);
+  prVar10 = *(rglWidget_base **)(this + 0x200);
+  local_b4 = *(float *)(prVar10 + 0x1a8) -
+             *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a8);
+  local_b8 = *(float *)(prVar10 + 0x1a4) -
+             *(float *)(*(long *)(this + (long)local_3ec * 8 + 0x240) + 0x1a4);
+  rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
+  (**(code **)(**(long **)(this + (long)local_3ec * 8 + 0x240) + 0x1e8))
+            (*(long **)(this + (long)local_3ec * 8 + 0x240),*(undefined8 *)(this + 0x200));
+  iVar4 = *(int *)(this + 8);
+  if ((iVar4 - 6U < 2) || (iVar4 == 1)) {
+    pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
+    lVar11 = rglHash_vector<Party>::operator[]
+                       ((rglHash_vector<Party> *)(cur_game + 0x870),*(uint *)(this + 0x14));
+    lVar6 = lVar11 + 0xb0;
+    if (module_ini_options[0x1ec] == '\0') {
+      lVar6 = FUN_00ebc300(lVar11);
+    }
+    (*pcVar3)(*(undefined8 *)(this + 0x1f8),lVar6);
+    pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
+    rglString::rglString((rglString *)&local_b8,"");
+                    /* try { // try from 00f33926 to 00f33927 has its CatchHandler @ 00f33deb */
+    (*pcVar3)(*(undefined8 *)(this + 0x200),&local_b8);
+  }
+  else if (iVar4 == 3) {
+    pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
+    rglString::rglString((rglString *)&local_b8,"");
+                    /* try { // try from 00f33ec2 to 00f33ec3 has its CatchHandler @ 00f33f14 */
+    (*pcVar3)(*(undefined8 *)(this + 0x1f8),&local_b8);
     rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x230);
-    local_b4 = *(float *)(prVar10 + 0x1a8) - *(float *)(*(long *)(this + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) - *(float *)(*(long *)(this + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + 0x240) + 0x1e8))
-              (*(long **)(this + 0x240),*(undefined8 *)(this + 0x230));
+    pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
+    rglString::rglString((rglString *)&local_b8,"");
+                    /* try { // try from 00f33f03 to 00f33f04 has its CatchHandler @ 00f33f0f */
+    (*pcVar3)(*(undefined8 *)(this + 0x200),&local_b8);
   }
   else {
-    prVar10 = ::operator_new(0x318);
-                    /* try { // try from 00f33491 to 00f33495 has its CatchHandler @ 00f33f2d */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x1f8) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_choose_companions");
-                    /* try { // try from 00f334be to 00f334c2 has its CatchHandler @ 00f33f28 */
-    FUN_00ebb570(*(undefined8 *)(this + 0x1f8),&local_b8);
-    rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x1f8);
-    local_b4 = *(float *)(prVar10 + 0x1a8) -
-               *(float *)(*(long *)(this + (long)param_1 * 8 + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) -
-               *(float *)(*(long *)(this + (long)param_1 * 8 + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + (long)param_1 * 8 + 0x240) + 0x1e8))
-              (*(long **)(this + (long)param_1 * 8 + 0x240),*(undefined8 *)(this + 0x1f8));
-    prVar10 = ::operator_new(0x318);
-                    /* try { // try from 00f33550 to 00f33554 has its CatchHandler @ 00f33f23 */
-    rglWidget_base::rglWidget_base(prVar10);
-    *(rglWidget_base **)(this + 0x200) = prVar10;
-    rglString::rglString((rglString *)&local_b8,"party_t_choose_prisoners");
-                    /* try { // try from 00f3357d to 00f33581 has its CatchHandler @ 00f33f0a */
-    FUN_00ebb570(*(undefined8 *)(this + 0x200),&local_b8);
-    rglString::~rglString((rglString *)&local_b8);
-    prVar10 = *(rglWidget_base **)(this + 0x200);
-    local_b4 = *(float *)(prVar10 + 0x1a8) -
-               *(float *)(*(long *)(this + (long)param_1 * 8 + 0x240) + 0x1a8);
-    local_b8 = *(float *)(prVar10 + 0x1a4) -
-               *(float *)(*(long *)(this + (long)param_1 * 8 + 0x240) + 0x1a4);
-    rglWidget_base::set_position(prVar10,(rglVec2 *)&local_b8);
-    (**(code **)(**(long **)(this + (long)param_1 * 8 + 0x240) + 0x1e8))
-              (*(long **)(this + (long)param_1 * 8 + 0x240),*(undefined8 *)(this + 0x200));
-    iVar4 = *(int *)(this + 8);
-    if ((iVar4 - 6U < 2) || (iVar4 == 1)) {
-      pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
-      lVar11 = rglHash_vector<Party>::operator[]
-                         ((rglHash_vector<Party> *)(cur_game + 0x870),*(uint *)(this + 0x14));
-      lVar6 = lVar11 + 0xb0;
-      if (module_ini_options[0x1ec] == '\0') {
-        lVar6 = FUN_00ebc300(lVar11);
-      }
-      (*pcVar3)(*(undefined8 *)(this + 0x1f8),lVar6);
-      pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
+    pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
+    if (iVar4 == 2) {
       rglString::rglString((rglString *)&local_b8,"");
-                    /* try { // try from 00f33926 to 00f33927 has its CatchHandler @ 00f33deb */
-      (*pcVar3)(*(undefined8 *)(this + 0x200),&local_b8);
-    }
-    else if (iVar4 == 3) {
-      pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
-      rglString::rglString((rglString *)&local_b8,"");
-                    /* try { // try from 00f33ec2 to 00f33ec3 has its CatchHandler @ 00f33f14 */
+                    /* try { // try from 00f33e48 to 00f33e49 has its CatchHandler @ 00f33f1e */
       (*pcVar3)(*(undefined8 *)(this + 0x1f8),&local_b8);
       rglString::~rglString((rglString *)&local_b8);
       pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
       rglString::rglString((rglString *)&local_b8,"");
-                    /* try { // try from 00f33f03 to 00f33f04 has its CatchHandler @ 00f33f0f */
+                    /* try { // try from 00f33e89 to 00f33e8a has its CatchHandler @ 00f33f19 */
       (*pcVar3)(*(undefined8 *)(this + 0x200),&local_b8);
     }
     else {
-      pcVar3 = *(code **)(**(long **)(this + 0x1f8) + 0x198);
-      if (iVar4 == 2) {
-        rglString::rglString((rglString *)&local_b8,"");
-                    /* try { // try from 00f33e48 to 00f33e49 has its CatchHandler @ 00f33f1e */
-        (*pcVar3)(*(undefined8 *)(this + 0x1f8),&local_b8);
-        rglString::~rglString((rglString *)&local_b8);
-        pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
-        rglString::rglString((rglString *)&local_b8,"");
-                    /* try { // try from 00f33e89 to 00f33e8a has its CatchHandler @ 00f33f19 */
-        (*pcVar3)(*(undefined8 *)(this + 0x200),&local_b8);
-      }
-      else {
-        rglString::rglString((rglString *)&local_b8,"ui_rescued_prisoners");
+      rglString::rglString((rglString *)&local_b8,"ui_rescued_prisoners");
                     /* try { // try from 00f33659 to 00f33669 has its CatchHandler @ 00f33e22 */
-        uVar8 = Language_Manager::get_text
-                          ((Language_Manager *)&language_manager,(rglString *)&local_b8);
-        (*pcVar3)(*(undefined8 *)(this + 0x1f8),uVar8);
-        rglString::~rglString((rglString *)&local_b8);
-        pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
-        rglString::rglString((rglString *)&local_b8,"ui_captured_enemies");
+      uVar8 = Language_Manager::get_text
+                        ((Language_Manager *)&language_manager,(rglString *)&local_b8);
+      (*pcVar3)(*(undefined8 *)(this + 0x1f8),uVar8);
+      rglString::~rglString((rglString *)&local_b8);
+      pcVar3 = *(code **)(**(long **)(this + 0x200) + 0x198);
+      rglString::rglString((rglString *)&local_b8,"ui_captured_enemies");
                     /* try { // try from 00f336a7 to 00f336b7 has its CatchHandler @ 00f33e1d */
-        uVar8 = Language_Manager::get_text
-                          ((Language_Manager *)&language_manager,(rglString *)&local_b8);
-        (*pcVar3)(*(undefined8 *)(this + 0x200),uVar8);
-      }
+      uVar8 = Language_Manager::get_text
+                        ((Language_Manager *)&language_manager,(rglString *)&local_b8);
+      (*pcVar3)(*(undefined8 *)(this + 0x200),uVar8);
     }
-    rglString::~rglString((rglString *)&local_b8);
   }
+  rglString::~rglString((rglString *)&local_b8);
+LAB_00f336c5:
   if (local_20 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();

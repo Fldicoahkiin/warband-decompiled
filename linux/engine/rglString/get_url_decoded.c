@@ -2,7 +2,7 @@
 
 /* rglString::get_url_decoded() const */
 
-void rglString::get_url_decoded(void)
+void * rglString::get_url_decoded(void *result,rglString *this)
 
 {
   char *pcVar1;
@@ -12,13 +12,11 @@ void rglString::get_url_decoded(void)
   char *pcVar6;
   char *pcVar5;
   char *pcVar7;
-  long in_RSI;
-  rglString *in_RDI;
   char *pcVar8;
   
-  pcVar7 = *(char **)(in_RSI + 8);
-  pcVar1 = pcVar7 + *(int *)(in_RSI + 0x14);
-  pcVar3 = operator_new__((long)*(int *)(in_RSI + 0x14));
+  pcVar7 = *(char **)(this + 8);
+  pcVar1 = pcVar7 + *(int *)(this + 0x14);
+  pcVar3 = operator_new__((long)*(int *)(this + 0x14));
   pcVar4 = pcVar1 + -2;
   pcVar6 = pcVar3 + 1;
   if (pcVar7 < pcVar4) {
@@ -52,8 +50,8 @@ LAB_00dedb90:
     pcVar8 = pcVar8 + ((long)pcVar1 - (long)pcVar7);
   }
   *pcVar8 = '\0';
-  rglString(in_RDI,pcVar3);
+  rglString(result,pcVar3);
   operator_delete__(pcVar3);
-  return;
+  return result;
 }
 

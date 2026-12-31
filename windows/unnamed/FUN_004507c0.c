@@ -5,6 +5,9 @@ void __thiscall FUN_004507c0(int param_1,undefined4 *param_2)
 {
   int iVar1;
   undefined4 *puVar2;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
   float local_18;
   float local_14;
   float local_10;
@@ -25,9 +28,12 @@ void __thiscall FUN_004507c0(int param_1,undefined4 *param_2)
     local_18 = -*(float *)(param_1 + 0x102c);
     local_14 = -*(float *)(param_1 + 0x1030);
     local_10 = -*(float *)(param_1 + 0x1034);
+    local_24 = *(undefined4 *)(param_1 + 0x101c);
+    local_20 = *(undefined4 *)(param_1 + 0x1020);
+    local_1c = *(undefined4 *)(param_1 + 0x1024);
     FMOD::System::set3DListenerAttributes
-              (*(int *)(param_1 + 0xe58),(FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_c,
-               (FMOD_VECTOR *)0x0,(FMOD_VECTOR *)&local_18);
+              (*(void **)(param_1 + 0xe58),0,(FMOD_VECTOR *)&local_c,(FMOD_VECTOR *)0x0,
+               (FMOD_VECTOR *)&local_18,(FMOD_VECTOR *)&local_24);
   }
   return;
 }

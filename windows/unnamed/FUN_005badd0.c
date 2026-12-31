@@ -19,7 +19,7 @@ undefined4 __thiscall FUN_005badd0(int param_1,int *param_2)
   int local_54;
   int local_50;
   int local_4c;
-  int local_48;
+  int *local_48;
   float local_44;
   float local_40;
   float local_3c;
@@ -49,17 +49,17 @@ undefined4 __thiscall FUN_005badd0(int param_1,int *param_2)
       iVar12 = *(int *)(local_50 + 0x44);
       local_54 = 0;
       if (0 < iVar12) {
-        local_48 = param_2[1];
+        local_48 = (int *)param_2[1];
         piVar9 = (int *)(local_50 + 0x34);
         do {
-          iVar11 = *piVar9;
-          if (iVar11 == *param_2) {
+          piVar1 = (int *)*piVar9;
+          if (piVar1 == (int *)*param_2) {
             local_54 = local_54 + 1;
           }
-          if (iVar11 == local_48) {
+          if (piVar1 == local_48) {
             local_54 = local_54 + 1;
           }
-          if (iVar11 == param_2[2]) {
+          if (piVar1 == (int *)param_2[2]) {
             local_54 = local_54 + 1;
           }
           piVar9 = piVar9 + 1;
@@ -134,7 +134,7 @@ LAB_005bb182:
   local_40 = local_40 / local_44;
   local_3c = local_3c / local_44;
   local_38 = local_38 / local_44;
-  FUN_0040f340();
+  FUN_0040f340(&local_40);
   iVar3 = local_4c;
   iVar11 = *param_2;
   iVar12 = param_2[2];
@@ -153,7 +153,7 @@ LAB_005bb182:
     param_2[2] = iVar11;
   }
   piVar10 = *(int **)(local_4c + 0x3c);
-  local_48 = local_4c + 0x3c;
+  local_48 = (int *)(local_4c + 0x3c);
   local_1c[0] = 0;
   local_1c[1] = 0;
   local_1c[2] = 0;
@@ -201,7 +201,7 @@ LAB_005bb182:
     piVar1 = (int *)((int)fVar8 + (int)piVar9);
     piVar9[0xd] = *(int *)((int)piVar1 + local_4c);
     if (iVar11 == 0) {
-      iVar11 = FUN_004107d0();
+      iVar11 = FUN_004107d0(local_48);
       *(undefined4 *)(iVar11 + 4) = *(undefined4 *)((int)piVar1 + local_4c);
       *piVar1 = iVar11;
       *(int *)(iVar11 + 8) = param_2[(iVar12 + 1) % 3];

@@ -2,10 +2,12 @@
 
 /* hkpConstraintDataUtils::getPivotB(hkpConstraintData const*) */
 
-void hkpConstraintDataUtils::getPivotB(hkpConstraintData *param_1)
+undefined8 hkpConstraintDataUtils::getPivotB(hkpConstraintData *param_1)
 
 {
-  getPivot(param_1,1);
-  return;
+  undefined8 uVar1;
+  
+  uVar1 = getPivot(param_1,1);
+  return uVar1;
 }
 

@@ -41,7 +41,7 @@ _M_emplace_hint_unique<std::piecewise_construct_t_const&,std::tuple<std::__cxx11
   *plVar1 = (long)(plVar1 + 2);
   plVar1[1] = 0;
   *(undefined1 *)(plVar1 + 2) = 0;
-  auVar6 = _M_get_insert_hint_unique_pos(param_1,param_2,(string *)(p_Var3 + 0x20));
+  auVar6 = _M_get_insert_hint_unique_pos(param_1,param_2,p_Var3 + 0x20);
   p_Var4 = auVar6._8_8_;
   if (p_Var4 == (_Rb_tree_node_base *)0x0) {
     if (*(_Rb_tree_node_base **)(p_Var3 + 0x20) != p_Var3 + 0x30) {
@@ -52,7 +52,7 @@ _M_emplace_hint_unique<std::piecewise_construct_t_const&,std::tuple<std::__cxx11
   }
   if ((auVar6._0_8_ == (_Rb_tree_node_base *)0x0) && ((_Rb_tree_node_base *)(param_1 + 8) != p_Var4)
      ) {
-    std::__cxx11::string::compare((string *)(p_Var3 + 0x20));
+    std::__cxx11::string::compare(p_Var3 + 0x20,(string *)(p_Var4 + 0x20));
     bVar5 = (bool)(extraout_var >> 7);
   }
   else {

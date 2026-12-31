@@ -23,8 +23,8 @@ void FUN_005c0af0(void)
   
   DAT_0085f3a0 = timeGetTime();
   FUN_005aaf10();
-  FUN_00452fb0(&DAT_02dab540);
-  FUN_00452fb0(&DAT_0086c134);
+  FUN_00452fb0(&DAT_0086c134,(undefined4 *)&DAT_02dab540);
+  FUN_00452fb0(&DAT_0086c1c4,(undefined4 *)&DAT_0086c134);
   DAT_0086c254 = DAT_008619a4 != 0;
   local_404[0] = "core_shaders";
   local_404[1] = "core_textures";

@@ -857,7 +857,7 @@ LAB_007a1b98:
       *local_e1c = fVar2 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e0e,local_e20 + 6);
+      pcVar14 = (char *)FUN_007a7d10(&local_e0e,(undefined1 *)(local_e20 + 6));
       local_e20 = local_e20 + 0xc;
       param_4 = param_4 + 0xc;
       pfVar18 = param_4;
@@ -921,7 +921,7 @@ LAB_007a1b98:
       *local_e1c = (float)local_e20 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e06,local_e18 + 6);
+      pcVar14 = (char *)FUN_007a7d10(&local_e06,(undefined1 *)(local_e18 + 6));
       local_e18 = local_e18 + 0xc;
       param_4 = param_4 + 0xc;
       pfVar18 = param_4;
@@ -1025,7 +1025,7 @@ LAB_007a1b98:
       *local_e1c = fVar2 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e10,local_e20 + 10);
+      pcVar14 = (char *)FUN_007a7d10(&local_e10,(undefined1 *)(local_e20 + 10));
       local_e20 = local_e20 + 0x10;
       param_4 = param_4 + 0x10;
       pfVar18 = param_4;
@@ -1122,7 +1122,7 @@ LAB_007a1b98:
       }
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e0a,local_e20 + 10);
+      pcVar14 = (char *)FUN_007a7d10(&local_e0a,(undefined1 *)(local_e20 + 10));
       local_e20 = local_e20 + 0x10;
       param_4 = param_4 + 0x10;
       pfVar18 = param_4;
@@ -1186,7 +1186,7 @@ LAB_007a1b98:
       *local_e1c = (float)local_e20 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e08,local_e18 + 10);
+      pcVar14 = (char *)FUN_007a7d10(&local_e08,(undefined1 *)(local_e18 + 10));
       local_e18 = local_e18 + 0x10;
       param_4 = param_4 + 0x10;
       pfVar18 = param_4;
@@ -1306,7 +1306,7 @@ LAB_007a1b98:
       *local_e1c = (float)local_e18 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e0f,local_e14 + 7);
+      pcVar14 = (char *)FUN_007a7d10(&local_e0f,(undefined1 *)(local_e14 + 7));
       local_e14 = local_e14 + 0x14;
       param_4 = param_4 + 0x14;
       pfVar18 = param_4;
@@ -1393,7 +1393,7 @@ LAB_007a1b98:
       *local_e1c = fVar4 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e07,local_e20 + 2);
+      pcVar14 = (char *)FUN_007a7d10(&local_e07,(undefined1 *)(local_e20 + 2));
       local_e20 = local_e20 + 8;
       param_4 = param_4 + 8;
       pfVar18 = param_4;
@@ -1479,7 +1479,7 @@ LAB_007a1b98:
       }
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e0b,local_e20 + 6);
+      pcVar14 = (char *)FUN_007a7d10(&local_e0b,(undefined1 *)(local_e20 + 6));
       local_e20 = local_e20 + 0xc;
       param_4 = param_4 + 0xc;
       pfVar18 = param_4;
@@ -1520,7 +1520,7 @@ LAB_007a1b98:
       *local_e1c = (float)local_e20 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e0d,local_e14 + 6);
+      pcVar14 = (char *)FUN_007a7d10(&local_e0d,(undefined1 *)(local_e14 + 6));
       local_e14 = local_e14 + 0xc;
       param_4 = param_4 + 0xc;
       pfVar18 = param_4;
@@ -1600,7 +1600,7 @@ LAB_007a1b98:
       *local_e1c = (float)local_e14 + fVar5;
       iVar13 = FUN_007a7d20(param_4);
       local_e1c = local_e1c + iVar13;
-      pcVar14 = (char *)FUN_007a7d10(&local_e09,local_e18 + 7);
+      pcVar14 = (char *)FUN_007a7d10(&local_e09,(undefined1 *)(local_e18 + 7));
       local_e18 = local_e18 + 0x10;
       param_4 = param_4 + 0x10;
       pfVar18 = param_4;
@@ -2190,7 +2190,7 @@ switchD_007a1ba4_caseD_16:
     *(float *)(uVar20 + 0x24) = local_c5c + *(float *)(uVar20 + 0x24);
     *(float *)(uVar20 + 0x28) = local_c58 + *(float *)(uVar20 + 0x28);
     local_e1c[1] = (float)local_e18 + fVar5;
-    pcVar14 = (char *)FUN_007a7d10(&local_e05,param_4 + 0x1c);
+    pcVar14 = (char *)FUN_007a7d10(&local_e05,(undefined1 *)(param_4 + 0x1c));
     cVar11 = *pcVar14;
     param_4 = param_4 + 0x1c;
     local_e1c = local_e1c + 3;
@@ -2237,7 +2237,7 @@ switchD_007a1ba4_caseD_16:
     iVar13 = FUN_007a7d20(param_4);
     local_e1c = local_e1c + iVar13;
     param_4 = param_4 + 0x14;
-    pcVar14 = (char *)FUN_007a7d10(&local_e0c,param_4);
+    pcVar14 = (char *)FUN_007a7d10(&local_e0c,(undefined1 *)param_4);
     if (*pcVar14 != '\x17') {
       pfVar18 = param_4;
       pfVar17 = local_e1c;

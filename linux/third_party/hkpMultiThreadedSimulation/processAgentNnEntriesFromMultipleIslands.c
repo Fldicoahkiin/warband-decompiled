@@ -18,6 +18,7 @@ hkpMultiThreadedSimulation::processAgentNnEntriesFromMultipleIslands
   hkLifoAllocator *phVar6;
   undefined8 *puVar7;
   uint uVar8;
+  JobQueueEntry *extraout_RAX;
   JobQueueEntry *pJVar9;
   undefined8 *in_FS_OFFSET;
   JobQueueEntry *local_1b8;
@@ -88,7 +89,8 @@ hkpMultiThreadedSimulation::processAgentNnEntriesFromMultipleIslands
     local_1b8 = *(JobQueueEntry **)(phVar6 + 0x18);
     if ((*(int *)(phVar6 + 0x10) < (int)uVar8) ||
        (*(JobQueueEntry **)(phVar6 + 0x20) < local_1b8 + (int)uVar8)) {
-      local_1b8 = (JobQueueEntry *)hkLifoAllocator::allocateFromNewSlab(phVar6,uVar8);
+      hkLifoAllocator::allocateFromNewSlab(phVar6,uVar8);
+      local_1b8 = extraout_RAX;
     }
     else {
       *(JobQueueEntry **)(phVar6 + 0x18) = local_1b8 + (int)uVar8;

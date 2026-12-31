@@ -37,7 +37,8 @@ int __fastcall FUN_005abd60(int param_1)
           iVar8 = 0;
           do {
             if (*(int *)(iVar3 + 0xa0) <= (int)local_10) break;
-            FUN_00452fb0(*(int *)(iVar7 + 0x94) + iVar6);
+            FUN_00452fb0((void *)(iVar8 + 0x8c + *(int *)(iVar3 + 0xa8)),
+                         (undefined4 *)(*(int *)(iVar7 + 0x94) + iVar6));
             FUN_00599780(*(int *)(iVar7 + 0x94) + 0xdc + iVar6);
             FUN_005aad60();
             *(undefined4 *)(iVar8 + 0x120 + *(int *)(iVar3 + 0xa8)) =

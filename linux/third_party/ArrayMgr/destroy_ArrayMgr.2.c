@@ -7,6 +7,7 @@ void __thiscall hkcdPlanarSolid::ArrayMgr::~ArrayMgr(ArrayMgr *this)
 {
   hkLifoAllocator *phVar1;
   uint uVar2;
+  undefined4 *extraout_RAX;
   int iVar3;
   short sVar4;
   undefined4 *puVar5;
@@ -38,7 +39,8 @@ void __thiscall hkcdPlanarSolid::ArrayMgr::~ArrayMgr(ArrayMgr *this)
     local_48 = *(undefined4 **)(phVar1 + 0x18);
     if ((*(int *)(phVar1 + 0x10) < (int)uVar6) ||
        (*(ulong *)(phVar1 + 0x20) < (ulong)((long)(int)uVar6 + (long)local_48))) {
-      local_48 = (undefined4 *)hkLifoAllocator::allocateFromNewSlab(phVar1,uVar6);
+      hkLifoAllocator::allocateFromNewSlab(phVar1,uVar6);
+      local_48 = extraout_RAX;
     }
     else {
       *(long *)(phVar1 + 0x18) = (long)(int)uVar6 + (long)local_48;

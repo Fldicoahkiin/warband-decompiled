@@ -2,7 +2,7 @@
 
 /* Agent::get_ai_eye(rglVec3&, rglVec3&) const */
 
-void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
+void __thiscall Agent::get_ai_eye(Agent *this,rglVec3 *param_1,rglVec3 *param_2)
 
 {
   long lVar1;
@@ -26,10 +26,9 @@ void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
   float fVar19;
   float fVar20;
   long lVar21;
-  rglSkeleton *this;
+  rglSkeleton *this_00;
   long lVar22;
   float *pfVar23;
-  float *in_RDX;
   int iVar24;
   long lVar25;
   ulong in_R8;
@@ -51,20 +50,20 @@ void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
   undefined8 local_40;
   
   lVar21 = *(long *)(in_FS_OFFSET + 0x28);
-  lVar22 = *(long *)(param_1 + 0xa38);
-  this = *(rglSkeleton **)(lVar22 + 0x338);
-  if (this[0x8c] == (rglSkeleton)0x0) {
-    if (*(int *)(this + 0xa4) == 0) {
-      rglSkeleton::setup_frames_dynamic(this);
-      lVar22 = *(long *)(param_1 + 0xa38);
-      lVar25 = *(long *)(this + 8);
+  lVar22 = *(long *)(this + 0xa38);
+  this_00 = *(rglSkeleton **)(lVar22 + 0x338);
+  if (this_00[0x8c] == (rglSkeleton)0x0) {
+    if (*(int *)(this_00 + 0xa4) == 0) {
+      rglSkeleton::setup_frames_dynamic(this_00);
+      lVar22 = *(long *)(this + 0xa38);
+      lVar25 = *(long *)(this_00 + 8);
     }
     else {
-      if (*(int *)this < 1) {
-        lVar25 = *(long *)(this + 8);
+      if (*(int *)this_00 < 1) {
+        lVar25 = *(long *)(this_00 + 8);
       }
       else {
-        lVar25 = *(long *)(this + 8);
+        lVar25 = *(long *)(this_00 + 8);
         iVar24 = 0;
         pfVar23 = (float *)(lVar25 + 0x48);
         do {
@@ -135,14 +134,14 @@ void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
           }
           iVar24 = iVar24 + 1;
           pfVar23 = pfVar23 + 0x92;
-        } while (iVar24 < *(int *)this);
+        } while (iVar24 < *(int *)this_00);
       }
-      *(undefined4 *)(this + 0x90) = 0;
-      this[0x8c] = (rglSkeleton)0x1;
+      *(undefined4 *)(this_00 + 0x90) = 0;
+      this_00[0x8c] = (rglSkeleton)0x1;
     }
   }
   else {
-    lVar25 = *(long *)(this + 8);
+    lVar25 = *(long *)(this_00 + 8);
   }
   fVar27 = *(float *)(lVar22 + 0x6c);
   fVar26 = *(float *)(lVar25 + 0x1528) * 0.2 + *(float *)(lVar25 + 0x1548);
@@ -155,10 +154,10 @@ void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
   fVar5 = *(float *)(lVar22 + 0x88);
   fVar6 = *(float *)(lVar22 + 0x9c);
   fVar7 = *(float *)(lVar22 + 0x98);
-  *(ulong *)(param_2 + 8) =
+  *(ulong *)(param_1 + 8) =
        (ulong)(uint)(*(float *)(lVar22 + 0x70) * fVar28 + *(float *)(lVar22 + 0x80) * fVar30 +
                      *(float *)(lVar22 + 0x90) * fVar26 + *(float *)(lVar22 + 0xa0));
-  *(ulong *)param_2 =
+  *(ulong *)param_1 =
        CONCAT44(fVar2 * fVar30 + fVar27 * fVar28 + fVar4 * fVar26 + fVar6,
                 fVar26 * fVar5 + fVar28 * fVar29 + fVar30 * fVar3 + fVar7);
   fVar27 = *(float *)(lVar25 + 0x1530);
@@ -167,27 +166,29 @@ void Agent::get_ai_eye(rglVec3 *param_1,rglVec3 *param_2)
   fVar3 = *(float *)(lVar22 + 0x80);
   fVar4 = *(float *)(lVar25 + 0x1538);
   fVar5 = *(float *)(lVar22 + 0x90);
-  *(ulong *)in_RDX =
+  *(ulong *)param_2 =
        CONCAT44(*(float *)(lVar22 + 0x6c) * fVar27 + *(float *)(lVar22 + 0x7c) * fVar2 +
                 *(float *)(lVar22 + 0x8c) * fVar4,
                 fVar4 * *(float *)(lVar22 + 0x88) +
                 fVar2 * *(float *)(lVar22 + 0x78) + fVar27 * *(float *)(lVar22 + 0x68));
-  *(ulong *)(in_RDX + 2) = (ulong)(uint)(fVar5 * fVar4 + fVar29 * fVar27 + fVar3 * fVar2);
-  fVar29 = in_RDX[2] * in_RDX[2] + in_RDX[1] * in_RDX[1] + *in_RDX * *in_RDX;
+  *(ulong *)(param_2 + 8) = (ulong)(uint)(fVar5 * fVar4 + fVar29 * fVar27 + fVar3 * fVar2);
+  fVar29 = *(float *)(param_2 + 8) * *(float *)(param_2 + 8) +
+           *(float *)(param_2 + 4) * *(float *)(param_2 + 4) + *(float *)param_2 * *(float *)param_2
+  ;
   fVar27 = SQRT(fVar29);
   if (NAN(fVar27)) {
     fVar27 = sqrtf(fVar29);
   }
   if (1e-10 < fVar27) {
     fVar27 = 1.0 / fVar27;
-    *in_RDX = fVar27 * *in_RDX;
-    in_RDX[1] = in_RDX[1] * fVar27;
-    in_RDX[2] = fVar27 * in_RDX[2];
+    *(float *)param_2 = fVar27 * *(float *)param_2;
+    *(float *)(param_2 + 4) = *(float *)(param_2 + 4) * fVar27;
+    *(float *)(param_2 + 8) = fVar27 * *(float *)(param_2 + 8);
   }
   else {
-    *in_RDX = 0.0;
-    in_RDX[1] = 1.0;
-    in_RDX[2] = 0.0;
+    *(undefined4 *)param_2 = 0;
+    *(undefined4 *)(param_2 + 4) = 0x3f800000;
+    *(undefined4 *)(param_2 + 8) = 0;
   }
   if (lVar21 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */

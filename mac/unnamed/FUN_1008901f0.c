@@ -29,7 +29,7 @@ void FUN_1008901f0(undefined8 param_1,undefined8 *param_2,undefined8 *param_3,lo
   float fStack_3c;
   
   pfVar4 = (float *)param_3[2];
-  FUN_100804800(&local_a8,pfVar4,param_2[2]);
+  FUN_100804800((float *)&local_a8,pfVar4,(float *)param_2[2]);
   (**(code **)(*(long *)*param_2 + 0x30))
             (*(undefined4 *)(param_4 + 0x10),(long *)*param_2,&local_a8);
   fVar1 = *(float *)(param_4 + 0x60);

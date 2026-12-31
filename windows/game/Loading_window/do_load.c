@@ -9,9 +9,9 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
   undefined4 uVar4;
   int iVar5;
   uint uVar6;
+  char unaff_DI;
   char *pcVar7;
-  undefined1 local_90 [2];
-  undefined1 auStack_8e [142];
+  undefined4 local_90;
   
   FUN_00453000(&DAT_007c0dd8);
   iVar5 = *param_2;
@@ -30,7 +30,7 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
       uVar4 = FUN_00452f30();
       cVar2 = (**(code **)(iVar5 + 0x78))(uVar4);
       if (cVar2 == '\0') {
-        FUN_00455da0("Unable to open found savegame!!!");
+        FUN_00455da0("Unable to open found savegame!!!",unaff_DI);
       }
       FUN_0057cbc0(*(undefined4 *)(param_1 + 0x158));
       DAT_008b8538 = *(undefined4 *)(param_1 + 0x314);
@@ -63,9 +63,10 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
     FUN_006189a0(DAT_00dd9be0);
     if (*(int *)(param_1 + 4) == 1) {
       FUN_004536e0(param_1 + 0x27c);
-      FUN_00452fb0(local_90);
+      FUN_00452fb0((void *)(*(int *)(DAT_008b82a0 + 0x6e0) * 0xfc8 + 4 +
+                           *(int *)(DAT_008b82a0 + 0x140f0)),&local_90);
       FUN_00452ed0();
-      FUN_00452fb0(param_1 + 0x1ec);
+      FUN_00452fb0((void *)(DAT_008b82a0 + 8),(undefined4 *)(param_1 + 0x1ec));
     }
     *param_2 = *param_2 + 1;
     FUN_00452e60("ui_loading_savegame_file");
@@ -96,7 +97,7 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
           iVar5 = *(int *)(param_1 + 4);
           if (((iVar5 == 2) || (iVar5 == 3)) || (iVar5 == 4)) {
             FUN_00452e60("ui_player");
-            uVar4 = FUN_0045b0b0(local_90);
+            uVar4 = FUN_0045b0b0(&local_90);
             FUN_004536e0(uVar4);
             FUN_0057ca90();
             FUN_00452ed0();
@@ -110,7 +111,7 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
         (**(code **)(PTR_vftable_008617a0 + 0x28))("load_map_data complete.\n");
         *param_2 = *param_2 + 1;
         FUN_00452e60("ui_initializing_map");
-        FUN_0045b0b0(local_90 + -4);
+        FUN_0045b0b0((int)register0x00000010 + -0x94);
         uVar4 = FUN_00452f30();
         FUN_00453000(uVar4);
         uVar6 = FUN_00452ed0();
@@ -123,7 +124,7 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
         }
         *param_2 = *param_2 + 1;
         FUN_00452e60("ui_launching_game");
-        FUN_0045b0b0(local_90);
+        FUN_0045b0b0(&local_90);
         uVar4 = FUN_00452f30();
         FUN_00453000(uVar4);
         FUN_00452ed0();
@@ -146,7 +147,7 @@ uint __thiscall FUN_00619a50(int param_1,int *param_2)
     }
     FUN_00452e60(pcVar7);
   }
-  FUN_0045b0b0(local_90);
+  FUN_0045b0b0(&local_90);
   uVar4 = FUN_00452f30();
   FUN_00453000(uVar4);
   uVar6 = FUN_00452ed0();

@@ -17,7 +17,6 @@ void __fastcall FUN_0041e760(int param_1)
   undefined2 local_1c [2];
   float local_18;
   float local_14;
-  undefined1 local_10 [16];
   
   *(undefined4 *)(param_1 + 0xc84) = 0;
   *(undefined4 *)(param_1 + 0xc88) = 0;
@@ -27,7 +26,7 @@ void __fastcall FUN_0041e760(int param_1)
   *(undefined4 *)(param_1 + 0xc74) = *(undefined4 *)(param_1 + 0xc68);
   *(undefined4 *)(param_1 + 0xc78) = *(undefined4 *)(param_1 + 0xc6c);
   *(undefined4 *)(param_1 + 0xc7c) = *(undefined4 *)(param_1 + 0xc70);
-  iVar3 = FUN_0040f1b0(local_10);
+  iVar3 = FUN_0040f1b0(*(undefined4 **)(param_1 + 0xc64));
   *(undefined4 *)(param_1 + 0xc68) = *(undefined4 *)(iVar3 + 4);
   *(undefined4 *)(param_1 + 0xc6c) = *(undefined4 *)(iVar3 + 8);
   *(undefined4 *)(param_1 + 0xc70) = *(undefined4 *)(iVar3 + 0xc);
@@ -41,7 +40,7 @@ void __fastcall FUN_0041e760(int param_1)
     local_29 = 0;
   }
   else {
-    iVar3 = FUN_0040f1b0(local_10);
+    iVar3 = FUN_0040f1b0(*(undefined4 **)(param_1 + 0xc64));
     bVar6 = *(byte *)(iVar3 + 6);
     if (bVar6 < 0x80) {
       bVar6 = 0;
@@ -54,7 +53,7 @@ void __fastcall FUN_0041e760(int param_1)
     bVar5 = local_29;
   }
   else {
-    iVar3 = FUN_0040f1b0(local_10);
+    iVar3 = FUN_0040f1b0(*(undefined4 **)(param_1 + 0xc64));
     bVar5 = *(byte *)(iVar3 + 7);
     if (bVar5 < 0x80) {
       bVar5 = 0;

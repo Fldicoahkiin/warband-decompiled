@@ -13,7 +13,7 @@ void FUN_100ae58b6(long param_1,int param_2,long param_3,int param_4,undefined4 
   undefined8 local_358;
   undefined8 local_350;
   undefined8 local_348;
-  undefined1 local_2d0 [8];
+  undefined4 local_2d0 [2];
   undefined8 ***local_2c8 [2];
   undefined8 **local_2b8 [16];
   undefined1 local_238 [520];

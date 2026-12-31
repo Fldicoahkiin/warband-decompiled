@@ -6,7 +6,7 @@
    hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex, 32, hkContainerHeapAllocator>
    >::allocate() */
 
-void __thiscall
+undefined8 * __thiscall
 hkgpAbstractMeshDefinitions::
 List<hkgpMeshBase::Vertex,hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Vertex,hkgpMeshBase::BaseVertex,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>>::Item,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>>
 ::allocate(List<hkgpMeshBase::Vertex,hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Vertex,hkgpMeshBase::BaseVertex,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>>::Item,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator>>
@@ -40,6 +40,6 @@ LAB_013f0b1d:
   }
   *(int *)(this + 0x10) = *(int *)(this + 0x10) + 1;
   *(undefined8 **)(this + 8) = puVar2;
-  return;
+  return puVar2;
 }
 

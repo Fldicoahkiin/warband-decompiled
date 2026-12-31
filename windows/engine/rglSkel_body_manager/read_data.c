@@ -101,25 +101,25 @@ void __fastcall FUN_005b5e60(int param_1)
   fVar3 = (float10)FUN_00623ff0();
   if ((float)fVar3 < 0.01) {
     local_68 = 0;
-    *(undefined4 *)(param_1 + 0xac) = 0;
+    *(float *)(param_1 + 0xac) = 0.0;
     uStack_64 = 0x3f800000;
     *(undefined4 *)(param_1 + 0xb0) = 0x3f800000;
     local_60 = 0;
     *(undefined4 *)(param_1 + 0xb4) = 0;
     *(undefined4 *)(param_1 + 0xb8) = local_5c;
   }
-  FUN_0040f340();
+  FUN_0040f340((float *)(param_1 + 0xac));
   fVar3 = (float10)FUN_00623ff0();
   if ((float)fVar3 < 0.01) {
     local_68 = 0x3f800000;
     uStack_64 = 0;
-    *(undefined4 *)(param_1 + 0xbc) = 0x3f800000;
+    *(float *)(param_1 + 0xbc) = 1.0;
     local_60 = 0;
     *(undefined4 *)(param_1 + 0xc0) = 0;
     *(undefined4 *)(param_1 + 0xc4) = 0;
     *(undefined4 *)(param_1 + 200) = local_5c;
   }
-  FUN_0040f340();
+  FUN_0040f340((float *)(param_1 + 0xbc));
   if (*(float *)(param_1 + 0xd8) == -1.0) {
     *(undefined4 *)(param_1 + 0xd8) = *(undefined4 *)(param_1 + 0xd4);
     *(float *)(param_1 + 0xd4) = -*(float *)(param_1 + 0xd4);

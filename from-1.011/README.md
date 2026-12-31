@@ -29,7 +29,7 @@ All script operations are also available as a spreadsheet: [operations.csv](oper
 ## 2 The most important changes
 
 - **Scripts.** 452 operations were added and none removed. Three numbers changed meaning (713, 715, 716), game keys were renumbered from 8 upwards, and global variables grew from 32 to 64 bits. A module has to be compiled again: [operations](operations.md#moved).
-- **Party size.** A party holds as many kinds of troops as needed, and the party screen shows 512 rows of soldiers and of prisoners, instead of 32 each.
+- **Party size.** A party holds up to 512 rows of men, soldiers and prisoners together, instead of 32 each.
 - **Scenes.** 128 entry points instead of 64, and each can take a queue of different visitors.
 - **Command.** Nine divisions instead of three classes, each with a leader and orders of its own, and 27 orders instead of 14.
 - **Merchandise.** Shops fill free slots with items weighted by abundance; 1.011 drew at random and overwrote slots.

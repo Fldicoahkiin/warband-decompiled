@@ -421,7 +421,7 @@ Bytes in the 32-bit programs. "In both" counts the fields found in both versions
 | `animate_duration` | `0x16c` | `0x16c` | Length of the movement, in hundredths of a second. | certain |
 | `animate_timer` | `0x170` | `0x170` | Start of the movement. | certain |
 | `animate_progress` | `0x180` | `0x180` | How far the movement has come, 0 to 1. | certain |
-| `meta_type` | `0x188` | `0x1ac` | Kind of object: 0 scene prop, 1 entry point, 2 item, 3 temporary item, 4 plant, 5 passage, 6 spawned item, 7 spawned missile. | certain |
+| `meta_type` | `0x188` | `0x1ac` | Kind of object: 0 scene prop, 1 entry point, 2 item, 3 temporary item, 4 plant, 5 passage, 6 spawned item, 7 spawned missile, 8 item left by the dead, 9 broken shield, 10 scene prop created by a script (`spawn_scene_prop`). | certain |
 | `sub_kind_no` | `0x18c` | `0x1b0` | Number inside that kind: the scene prop kind, the item kind and so on. | certain |
 | `id` | `0x190` | `0x1b4` | Name written in the scene file. | certain |
 | `variation_no_1` | `0x1a0` | `0x244` | First variation number from the scene editor (`prop_instance_get_variation_id`). | likely |
@@ -618,7 +618,7 @@ Bytes in the 32-bit programs. "In both" counts the fields found in both versions
 | `ready_animation_no` | `0x55ec` | `0x5dfc` | Action of drawing back the weapon for the current attack. | certain |
 | `release_animation_no` | `0x55f0` | `0x5e00` | Action of striking for the current attack. | certain |
 | `attack_action_direction` | `0x55f8` | `0x5dd8` | Direction of the attack in progress or chosen next: 0 thrust or overhead by weapon, 1 right swing, 2 left swing, 3 overhead; −1 none. | certain |
-| `attack_action` | `0x560c` | `0x5e04` | Stage of the attack: 0 none, 1 drawing back, 2 ready and holding, 3 released, 4 after a hit, 5 being blocked, 6 reloading, 7 cancelled. | certain |
+| `attack_action` | `0x560c` | `0x5e04` | Stage of the attack: 0 none, 1 drawing back or holding, 2 striking or shooting, 3 after a hit, 4 blocked, 5 reloading, 6 after a shot. 7, cancelling, is named in the module system; no function was found that sets it. | certain |
 | `defend_action` | `0x5610` | `0x5e08` | Stage of the defence: 0 none, 1 raising, 2 in place. | certain |
 | `defend_animation_no` | `0x5614` | `0x5e24` | Action of the current defence. | certain |
 | `keep_animation_no` | `0x5618` | `0x5e28` | Action of holding that defence. | certain |
@@ -758,7 +758,7 @@ Bytes in the 32-bit programs. "In both" counts the fields found in both versions
 | `couch_parried_timer` | — | `0x60c0` | Time at which a couched attack was last stopped. | certain |
 | `horse_turn_timer` | — | `0x60d0` | Time of the last change of `horse_turn_direction`. | certain |
 | `horse_turn_direction` | — | `0x60e0` | Turn requested by the rider, −2 to 2. | certain |
-| `exit_status` | — | `0x60e4` | Stage of dying: 0 alive, 2 falling, 3 lying, 4 finished. | certain |
+| `exit_status` | — | `0x60e4` | Stage of leaving the scene: 2 present, which is the value a new agent gets, 3 fallen or on the way out, 4 finished. | certain |
 | `has_corpse` | — | `0x60e8` | Whether the body stays on the scene. | certain |
 | `horse_agent_before_death_no` | — | `0x60ec` | Horse the agent was riding when it died, or −1. | certain |
 | `horse_agent_before_death_body` | — | `0x60f0` | Physics body made for that horse so that the falling rider does not pass through it. | certain |

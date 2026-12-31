@@ -61,6 +61,6 @@ Linux 与 macOS 版每项 8 字节，Windows 版每项 4 字节；调用时按�
 | 偏移 | 函数 | Linux | macOS | Windows | 与基类 |
 |---|---|---|---|---|---|
 | `0x0` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.c) | `0xf23530` | — | — | 重写 |
-| `0x8` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.2.c) | `0xf23670` | — | `0x46c590` | 重写 |
+| `0x8` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.2.c) | `0xf23670` | — | — | 重写 |
 | `0x10` | [`rglSimple_game_object::_rgl_construct_obj()`](../../linux/engine/rglSimple_game_object/rgl_construct_obj.c) | `0xe690d0` | — | — | 相同 |
 | `0x18` | [`rglSimple_game_object::destruct_obj()`](../../linux/engine/rglSimple_game_object/destruct_obj.c) | `0xe690e0` | `0x10091a244` | — | 相同 |

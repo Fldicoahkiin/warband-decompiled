@@ -13,7 +13,7 @@
 |---|---|
 | 1.011 处理的操作（不含流程控制） | 591 |
 | 1.174 处理的操作（不含流程控制） | 1043 |
-| 两代都有：没有变 | 454 |
+| 两代都有：没有变；其中 104 项只比较到入口，见[第 14 节](#unchecked) | 454 |
 | 两代都有：编号相同，操作不同 | 3 |
 | 两代都有：做法变了 | 83 |
 | 两代都有：参数或取值增加 | 19 |
@@ -133,17 +133,17 @@
 | <a id="op-1634"></a>1634 | `party_get_free_prisoners_capacity` | 32 个俘虏行已满时为 0。 | 上限减去现有人数；超过上限时为负数。 | 已读 · [L3969](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3969) `0x1044e38` |
 | <a id="op-1639"></a>1639 | `party_set_ai_initiative` | **与说明不符**：写入的是部队编号（0 至 100，再除以 100），而不是第二个参数。 | 写入第二个参数，范围 0 至 100，再除以 100。 | 已读 · [L3983](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3983) `0x1044310` |
 | <a id="op-1711"></a>1711 | `agent_set_position` | 移动单位，朝向不变。 | 同时使单位转向该位置的朝向。 | 读到入口 · [L4355](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4355) `0x103cf50` |
-| <a id="op-1771"></a>1771 | `agent_set_team` | 接受任意数值。队伍尚无队长时，由该单位担任。 | 只接受 -1 至 7。单人游戏中，该单位的小组同时改为同一编号；此后该队各兵团都听从其队长。 | 读到入口 · [L4555](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4555) `0x103bb10` |
+| <a id="op-1771"></a>1771 | `agent_set_team` | 接受任意数值。队伍尚无队长时，由该单位担任。 | 只接受 -1 至 7。单人游戏中，该单位的小组同时改为同一编号。随后按 [1793](#op-1793) 的规则，看该单位能否成为新队伍各兵团的队长。 | 已读 · [L4555](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4555) `0x103bb10` |
 | <a id="op-1775"></a>1775 | `class_is_listening_order` | 兵团编号 0 至 2。该队的命令当前发给此兵团时为真。 | 兵团编号 0 至 8。单人游戏中读取的始终是**玩家**所在的队伍，与传入的队伍无关；该兵团听从玩家时为真。 | 已读 · [L4575](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4575) `0x103b838` |
-| <a id="op-1784"></a>1784 | `team_get_hold_fire_order` | 三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。 | 九个兵团，编号 0 至 8，各自保存命令。 | 读到入口 · [L4608](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4608) `0x103c0e0` |
-| <a id="op-1785"></a>1785 | `team_get_movement_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 读到入口 · [L4584](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4584) `0x103c068` |
-| <a id="op-1786"></a>1786 | `team_get_riding_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 读到入口 · [L4592](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4592) `0x103bff0` |
-| <a id="op-1787"></a>1787 | `team_get_weapon_usage_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 读到入口 · [L4600](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4600) `0x103bf78` |
-| <a id="op-1791"></a>1791 | `team_set_order_position` | 兵团 0 至 2，其他数值表示全体。位置必须在场景范围内。 | 兵团 0 至 8，其他数值表示全体。距边界不足 15 米的位置会移到距边界 15 米处。 | 读到入口 · [L4632](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4632) `0x103c340` |
+| <a id="op-1784"></a>1784 | `team_get_hold_fire_order` | 三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。 | 九个兵团，编号 0 至 8，各自保存命令。其他数值查询兵团 0。 | 已读 · [L4608](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4608) `0x103c0e0` |
+| <a id="op-1785"></a>1785 | `team_get_movement_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 已读 · [L4584](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4584) `0x103c068` |
+| <a id="op-1786"></a>1786 | `team_get_riding_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 已读 · [L4592](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4592) `0x103bff0` |
+| <a id="op-1787"></a>1787 | `team_get_weapon_usage_order` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 已读 · [L4600](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4600) `0x103bf78` |
+| <a id="op-1791"></a>1791 | `team_set_order_position` | 兵团 0 至 2，其他数值表示全体。位置必须在场景范围内。 | 兵团 0 至 8，大于等于 9 表示全体。负数不检查，会写到表外。距边界不足 15 米的位置会移到距边界 15 米处。 | 读到入口 · [L4632](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4632) `0x103c340` |
 | <a id="op-1792"></a>1792 | `team_get_leader` | 该队的队长，没有时为 -1。 | 每个兵团各有队长。返回第一个在场的队长，没有时为 -1。 | 已读 · [L4650](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4650) `0x103c290` |
-| <a id="op-1793"></a>1793 | `team_set_leader` | 设定该队的队长。 | 使该单位成为该队全部九个兵团的队长。 | 读到入口 · [L4654](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4654) `0x10307f8` |
-| <a id="op-1794"></a>1794 | `team_get_order_position` | 同 [1784](#op-1784) | 同 [1784](#op-1784) | 已读 · [L4658](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4658) `0x1030760` |
-| <a id="op-1795"></a>1795 | `team_set_order_listener` | 对任意队伍有效。兵团 0 至 2，其他数值选定全体。 | 单人游戏中只对玩家所在的队伍有效。可选的第三个参数：1 表示在已听令的兵团之外追加。 | 读到入口 · [L4669](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4669) `0x103c708` |
+| <a id="op-1793"></a>1793 | `team_set_leader` | 设定该队的队长。 | 让该单位竞争全部九个兵团的队长（联机时为前三个）。兵团的队长不在场或已倒下，或资格比该单位低 10 以上（不含 10）时，由该单位接任。资格为等级，英雄加 50，玩家加 1,000。联机时比较击杀数，须高出 5 以上（不含 5）。 | 已读 · [L4654](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4654) `0x10307f8` |
+| <a id="op-1794"></a>1794 | `team_get_order_position` | 三个兵团：0 步兵、1 弓手、2 骑兵。其他数值表示三者一起查询。 | 九个兵团，编号 0 至 8，各自保存位置。大于等于 9 时查询兵团 0。负数不检查，会读到表外。 | 已读 · [L4658](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4658) `0x1030760` |
+| <a id="op-1795"></a>1795 | `team_set_order_listener` | 对任意队伍有效。兵团 0 至 2，其他数值选定全体。 | 单人游戏中只对玩家所在的队伍有效。兵团 0 至 8；大于等于 9 选定全体，负数表示没有兵团听令。第三个参数：1 表示在已听令的兵团之外追加。 | 已读 · [L4669](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4669) `0x103c708` |
 | <a id="op-1798"></a>1798 | `set_fog_distance` | 只作用于当前场景。 | 距离和颜色同时保存在游戏中；给出颜色时还会写入当前使用的天空条目，之后使用同一天空的场景沿用该颜色。 | 已读 · [L4691](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4691) `0x10375e0` |
 | <a id="op-1850"></a>1850 | `prop_instance_get_position` | 场景物件被设定的位置。 | 对由物理引擎驱动的物件，返回它此刻的实际位置。 | 已读 · [L4735](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4735) `0x1038220` |
 | <a id="op-1911"></a>1911 | `set_jump_mission` | 设定下一个场景使用的任务模板。 | 同时把该模板所有入口点的装备替换标志和替换物品恢复为模组文件中的内容。 | 已读 · [L4789](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4789) `0x102ea80` |
@@ -190,9 +190,9 @@
 | <a id="op-1727"></a>1727 | `agent_get_ammo` | 全部栏位剩余的弹药。 | 可选的第三个参数：1 只计当前武器使用的弹药。 | 已读 · [L4464](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4464) `0x1039308` |
 | <a id="op-1730"></a>1730 | `agent_set_scripted_destination` | 单位总是立即重新决策。 | 可选的第四个参数：1 表示不打断单位原有的决策间隔。 | 读到入口 · [L4481](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4481) `0x1039150` |
 | <a id="op-1740"></a>1740 | `agent_set_animation` | 在下半身通道播放，不检查动作编号。 | 可选的第三个参数：通道 0（下半身）或 1（上半身）。检查动作编号；-1 停止动作。 | 读到入口 · [L4524](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4524) `0x103abb0` |
-| <a id="op-1790"></a>1790 | `team_give_order` | 命令 0 至 13。兵团 0 至 2；大于等于 3 表示全体，负数表示上次选定的兵团。 | 命令 0 至 26，见[命令](#orders)。兵团 0 至 8；其他数值（包括负数）表示全部九个。 | 读到入口 · [L4622](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4622) `0x103c550` |
+| <a id="op-1790"></a>1790 | `team_give_order` | 命令 0 至 13。兵团 0 至 2；大于等于 3 表示全体，负数表示上次选定的兵团。 | 命令 0 至 26，见[命令](#orders)。兵团 0 至 8；大于等于 9 表示全部九个。负数不检查，会写到表外。 | 读到入口 · [L4622](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4622) `0x103c550` |
 | <a id="op-1855"></a>1855 | `prop_instance_set_position` | 移动物件。 | 在服务器上同时通知客户端；可选的第三个参数为 1 时只在本机移动。 | 读到入口 · [L4756](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4756) `0x1037db8` |
-| <a id="op-1890"></a>1890 | `replace_scene_props` | 只能在 `ti_before_mission_start` 中使用。 | 在 `ti_after_mission_start` 中也可以使用。 | 读到入口 · [L4770](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4770) `0x102f120` |
+| <a id="op-1890"></a>1890 | `replace_scene_props` | 只能在 `ti_before_mission_start` 中使用。 | 在 `ti_after_mission_start` 中也可以使用。 | 已读 · [L4770](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4770) `0x102f120` |
 | <a id="op-1969"></a>1969 | `particle_system_burst` | 只在本机播放。 | 服务器还会让（强度 ÷ 2 + 20）米以内的客户端显示。 | 读到入口 · [L4928](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4928) `0x102dd80` |
 | <a id="op-1971"></a>1971 | `spawn_item` | 物品保留到任务结束。 | 可选的第三个参数：多少秒后消失，0 表示不消失。负数时不生成物品。 | 读到入口 · [L4941](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4941) `0x102dcc0` |
 | <a id="op-1982"></a>1982 | `cur_scene_prop_set_tableau_material` | 只对单一网格的物件有效。 | 对由多个网格组成的物件也有效。 | 读到入口 · [L5005](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L5005) `0x102d990` |
@@ -220,8 +220,8 @@
 | <a id="op-1610"></a>1610 | `party_add_members` | 同 [1203](#op-1203) | 同 [1203](#op-1203) | 已读 · [L3826](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3826) `0x1043590` |
 | <a id="op-1611"></a>1611 | `party_add_prisoners` | 同 [1203](#op-1203) | 同 [1203](#op-1203) | 已读 · [L3831](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3831) `0x1043528` |
 | <a id="op-1612"></a>1612 | `party_add_leader` | 部队共 64 行，已满时最后一行被挤掉。 | 最多 512 行。 | 已读 · [L3843](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3843) `0x1043318` |
-| <a id="op-1613"></a>1613 | `party_force_add_members` | 同 [1203](#op-1203) | 同 [1203](#op-1203) | 读到入口 · [L3835](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3835) `0x1043298` |
-| <a id="op-1614"></a>1614 | `party_force_add_prisoners` | 同 [1203](#op-1203) | 同 [1203](#op-1203) | 读到入口 · [L3839](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3839) `0x10431a0` |
+| <a id="op-1613"></a>1613 | `party_force_add_members` | 部队里已有该兵种的一行时不做任何事。同伴和俘虏各最多 32 行；已满时，英雄会顶替最后一行普通士兵，其他兵种不加入。 | 相同，但同伴和俘虏各最多 256 行。 | 已读 · [L3835](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3835) `0x1043298` |
+| <a id="op-1614"></a>1614 | `party_force_add_prisoners` | 部队里已有该兵种的一行时不做任何事。同伴和俘虏各最多 32 行；已满时，英雄会顶替最后一行普通士兵，其他兵种不加入。 | 相同，但同伴和俘虏各最多 256 行。 | 已读 · [L3839](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3839) `0x10431a0` |
 | <a id="op-1652"></a>1652 | `party_stack_get_troop_id` | 行号 0 至 63。超过部队实际行数时，返回残留的旧内容。 | 部队实际拥有的任意一行。超过最后一行时不写入目标。 | 已读 · [L4039](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4039) `0x1044380` |
 | <a id="op-1653"></a>1653 | `party_stack_get_size` | 同 [1652](#op-1652) | 同 [1652](#op-1652) | 已读 · [L4043](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4043) `0x1044720` |
 | <a id="op-1654"></a>1654 | `party_stack_get_num_wounded` | 同 [1652](#op-1652) | 同 [1652](#op-1652) | 已读 · [L4047](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4047) `0x102c740` |
@@ -629,7 +629,7 @@
 | 1781 | `entry_point_set_position` | `<entry_no>, <position_no>` | 移动入口点。 | 已读 · `0x103c200` |
 | 1782 | `entry_point_is_auto_generated` | `<entry_no>` | 条件：该入口点由游戏自动生成。 | 已读 · `0x103c1c8` |
 | 1800 | `scene_prop_enable_after_time` | `<scene_prop_id>, <value>` | 可使用的物件在一段时间后才可用（数值 ÷ 100 秒）。 | 已读 · `0x10373d0` |
-| 1801 | `scene_prop_has_agent_on_it` | `<scene_prop_id>, <agent_id>` | 条件：单位站在该物件上。 | 读到入口 · `0x10377c8` |
+| 1801 | `scene_prop_has_agent_on_it` | `<scene_prop_id>, <agent_id>` | 条件：单位站在该物件上。 | 已读 · `0x10377c8` |
 | 1805 | `ai_mesh_face_group_show_hide` | `<group_no>, <value>` | 开关一组 AI 网格面。 | 已读 · `0x10379a0` |
 | 1812 | `scene_prop_get_visibility` | `<destination>, <scene_prop_id>` | 读取物件是否可见。 | 已读 · `0x10370e0` |
 | 1813 | `scene_prop_set_visibility` | `<scene_prop_id>, <value>` | 显示或隐藏物件。 | 已读 · `0x1037070` |
@@ -645,7 +645,7 @@
 | 1829 | `add_missile` | `<agent_id>, <starting_position>, <starting_speed_fixed_point>, <weapon_item_id>, <weapon_item_modifier>, <missile_item_id>, <missile_item_modifier>` | 从指定位置发射投射物，可指定武器和弹药。 | 读到入口 · `0x10363a0` |
 | 1830 | `scene_item_get_num_instances` | `<destination>, <item_id>` | 读取场景中摆放的某物品的数量。 | 读到入口 · `0x1036358` |
 | 1831 | `scene_item_get_instance` | `<destination>, <item_id>, <instance_no>` | 读取其中第 n 个；没有时失败。 | 读到入口 · `0x1038c40` |
-| 1832 | `scene_spawned_item_get_num_instances` | `<destination>, <item_id>` | 读取掉落或生成的某物品的数量。 | 读到入口 · `0x1038bf8` |
+| 1832 | `scene_spawned_item_get_num_instances` | `<destination>, <item_id>` | 读取掉落或生成的某物品的数量。 | 已读 · `0x1038bf8` |
 | 1833 | `scene_spawned_item_get_instance` | `<destination>, <item_id>, <instance_no>` | 读取其中第 n 个；没有时失败。 | 读到入口 · `0x1038ba0` |
 | 1834 | `scene_allows_mounted_units` | — | 条件：该场景允许骑马。 | 已读 · `0x1038b50` |
 | 1838 | `prop_instance_is_valid` | `<scene_prop_id>` | 条件：物件实例存在。不会报错。 | 已读 · `0x1038c98` |
@@ -708,7 +708,7 @@
 | 1746 | `agent_set_defend_action` | `<agent_id>, <value>, <duration-in-1/1000-seconds>` | 使单位以指定方向格挡一段时间。 | 已读 · `0x103b158` |
 | 1747 | `agent_set_wielded_item` | `<agent_id>, <item_id>` | 使单位换用随身的某件武器；-1 收起武器。 | 读到入口 · `0x103aa88` |
 | 1748 | `agent_set_scripted_destination_no_attack` | `<agent_id>, <position_no>, <auto_set_z_to_ground_level>` | 使单位前往某位置，途中不作战。 | 读到入口 · `0x103a9d8` |
-| 1749 | `agent_fade_out` | `<agent_id>` | 使阵亡或离场的单位淡出。 | 读到入口 · `0x103a938` |
+| 1749 | `agent_fade_out` | `<agent_id>` | 使在场的单位（不论死活）淡出并离开场景。 | 读到入口 · `0x103a938` |
 | 1751 | `agent_start_running_away` | `<agent_id>, [position_no]` | 使单位逃跑，可指定目的地。 | 读到入口 · `0x103a810` |
 | 1752 | `agent_stop_running_away` | `<agent_id>` | 停止逃跑。 | 读到入口 · `0x103a7b8` |
 | 1753 | `agent_ai_set_aggressiveness` | `<agent_id>, <value>` | 设定 AI 单位的战斗积极程度；数值除以 1000 后保存。 | 已读 · `0x103a730` |
@@ -719,7 +719,7 @@
 | 1758 | `agent_set_attached_scene_prop_x` | `<agent_id>, <value>` | 设定附着物件的 x 偏移。 | 已读 · `0x103a480` |
 | 1759 | `agent_set_attached_scene_prop_z` | `<agent_id>, <value>` | 设定附着物件的 z 偏移。 | 已读 · `0x103a418` |
 | 1760 | `agent_get_time_elapsed_since_removed` | `<destination>, <agent_id>` | 读取单位倒下后经过的秒数。 | 已读 · `0x103a348` |
-| 1761 | `agent_get_number_of_enemies_following` | `<destination>, <agent_id>` | 读取追赶该单位的敌人数。 | 读到入口 · `0x103a2d0` |
+| 1761 | `agent_get_number_of_enemies_following` | `<destination>, <agent_id>` | 读取追赶该单位的敌人数，骑马的算两个。 | 已读 · `0x103a2d0` |
 | 1762 | `agent_set_no_dynamics` | `<agent_id>, <value>` | 设定单位是否参与物理模拟。 | 已读 · `0x103a270` |
 | 1763 | `agent_get_attack_action` | `<destination>, <agent_id>` | 读取攻击状态，0 至 7：空闲、举起、击出、命中后、被格挡、装填、击出后、取消。 | 已读 · `0x103a200` |
 | 1764 | `agent_get_defend_action` | `<destination>, <agent_id>` | 读取防御状态：0 空闲，1 格挡，2 举盾。 | 已读 · `0x103a18d` |
@@ -1409,7 +1409,6 @@
 | `Game::remove_items_from_troop` | 1531, 1536 |
 | `Troop::equip_slots` | 1533 |
 | `Party::setup_party_icon` | 1603, 1676, 1677 |
-| `Party::force_add_member` | 1613, 1614 |
 | `Party::start_up` | 1623, 1626 |
 | `Game::count_troops_in_party` | 1630, 1631, 1632, 2160, 2161 |
 | `Game::get_instance_no_by_party_id` | 1655, 1658 |
@@ -1439,21 +1438,14 @@
 | `Agent::refill_ammo` | 1728 |
 | `Agent::set_action_channel` | 1740 |
 | `Agent::make_voice_sound` | 1750 |
-| `Agent_group::listen_all` | 1771 |
 | `Agent::get_default_class` | 1772 |
-| `Mission::get_hold_fire_order_from_group_class` | 1784 |
-| `Mission::get_order_from_group_class` | 1785 |
-| `Mission::get_riding_order_from_group_class` | 1786 |
-| `Mission::get_use_only_blunt_weapons_order_from_group_class` | 1787 |
 | `Agent::clear_agent_special_classes_with_leader` | 1790 |
 | `Mission::display_order_message` | 1790 |
 | `rglScene::get_nearest_ai_mesh_face_for_position` | 1791 |
-| `Agent_group::filter_class` | 1793, 1795 |
 | `Mission::get_num_instances_of_scene_prop` | 1810 |
 | `Mission::get_instance_of_scene_prop` | 1811 |
 | `Mission_object::set_mob_position` | 1855 |
 | `Mission_object::setup_animation` | 1860 |
-| `Mission::replace_scene_props` | 1890 |
 | `Mission::get_agent_id_of_troop` | 1920 |
 | `Mission::add_reinforcements` | 1930 |
 | `0x9de690` | 1960 |

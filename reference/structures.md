@@ -118,9 +118,9 @@ Numbers that refer to other things (`troop_no`, `agent_no`) are indices into the
 
 The offsets come from the machine code of the Linux version: pointers were followed through every function, each memory access was recorded with place, width and kind of number, and the record was compared with the field tables.
 
-**macOS.** The program uses the same 64-bit layout. Only `std::deque` has another size, which moves fields in `Agent`, `Agent_ai`, `Site` and `Site_visitor_entry`; the pages of these classes say by how much, and [structures.csv](csv/structures.csv) has a column for macOS. For 597 fields the function that uses them has a partner on macOS: 521 turn up there at the expected offset.
+**macOS.** The program uses the same 64-bit layout. Only `std::deque` has another size, which moves fields in `Agent`, `Agent_ai`, `Site` and `Site_visitor_entry`; the pages of these classes say by how much, and [structures.csv](csv/structures.csv) has a column for macOS. For 607 fields the function that uses them has a partner on macOS: 529 turn up there at the expected offset.
 
-**Windows.** The offsets follow from the order and the types of the fields and were then compared with the code. The size of every array element agrees with the steps the program takes through its arrays. For 821 fields a function that uses them has a partner on Windows: 737 turn up there at the expected offset. In the script operations, 110 fields were read directly from the Windows code and all agree. The remaining offsets are calculated only.
+**Windows.** The offsets follow from the order and the types of the fields and were then compared with the code. The size of every array element agrees with the steps the program takes through its arrays. For 839 fields a function that uses them has a partner on Windows: 748 turn up there at the expected offset. In the script operations, 110 fields were read directly from the Windows code and all agree. The remaining offsets are calculated only.
 
 In the Windows program a `std::vector` begins with 4 bytes of its own, so its first pointer is 4 bytes after the offset in the table.
 

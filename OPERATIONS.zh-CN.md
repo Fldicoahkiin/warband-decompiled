@@ -541,8 +541,8 @@
 | 1610 | `party_add_members` | 在容量允许的范围内增加部队成员，实际增加的数量存入 reg0。 | 相同 | `0x1043590` | `0x100acb70e` | `0x5298ec` |
 | 1611 | `party_add_prisoners` | 在容量允许的范围内增加俘虏，实际增加的数量存入 reg0。 | 相同 | `0x1043528` | `0x100ac786b` | `0x52995c` |
 | 1612 | `party_add_leader` | 把兵种加到部队的首位。 | 相同 | `0x1043318` | `0x100acc5ff` | `0x529a67` |
-| 1613 | `party_force_add_members` | 增加部队成员，不受容量限制。 | 相同 | `0x1043298` | `0x100abd63b` | `0x5299a7` |
-| 1614 | `party_force_add_prisoners` | 增加俘虏，不受容量限制。 | 相同 | `0x10431a0` | `0x100ac3729` | `0x529a1a` |
+| 1613 | `party_force_add_members` | 增加部队成员，不受容量限制。部队中已有该兵种时不增加。 | 相同 | `0x1043298` | `0x100abd63b` | `0x5299a7` |
+| 1614 | `party_force_add_prisoners` | 增加俘虏，不受容量限制。俘虏中已有该兵种时不增加。 | 相同 | `0x10431a0` | `0x100ac3729` | `0x529a1a` |
 | 1615 | `party_remove_members` | 移除部队成员，实际移除的数量存入 reg0。 | 相同 | `0x1043130` | `0x100ac564f` | `0x529c09` |
 | 1616 | `party_remove_prisoners` | 移除俘虏，实际移除的数量存入 reg0。 | 相同 | `0x1043220` | `0x100ac8ec5` | `0x529c86` |
 | 1617 | `party_clear` | 清空部队的全部成员和俘虏。 | 相同 | `0x1043083` | `0x100aceed3` | `0x529cdf` |
@@ -663,7 +663,7 @@
 | 1746 | `agent_set_defend_action` | 使单位以指定方向格挡一段时间。 | 相同 | `0x103b158` | `0x100ad1f38` | `0x52cfa5` |
 | 1747 | `agent_set_wielded_item` | 使单位换用随身的某件武器；-1 收起武器。 | 相同 | `0x103aa88` | `0x100aca58e` | `0x52d06f` |
 | 1748 | `agent_set_scripted_destination_no_attack` | 使单位前往某位置，途中不作战。 | 相同 | `0x103a9d8` | `0x100ac4cc3` | `0x52d2aa` |
-| 1749 | `agent_fade_out` | 使阵亡或离场的单位淡出。 | 相同 | `0x103a938` | `0x100abc919` | `0x52d3c2` |
+| 1749 | `agent_fade_out` | 使在场的单位（不论死活）淡出并离开场景。 | 相同 | `0x103a938` | `0x100abc919` | `0x52d3c2` |
 | 1750 | `agent_play_sound` | 在单位处播放声音。 | 相同 | `0x103a8a0` | `0x100abbf35` | `0x52d42b` |
 | 1751 | `agent_start_running_away` | 使单位逃跑，可指定目的地。 | 相同 | `0x103a810` | `0x100acf425` | `0x52d49d` |
 | 1752 | `agent_stop_running_away` | 停止逃跑。 | 相同 | `0x103a7b8` | `0x100abba3d` | `0x52d518` |
@@ -675,7 +675,7 @@
 | 1758 | `agent_set_attached_scene_prop_x` | 设定附着物件的 x 偏移。 | 相同 | `0x103a480` | `0x100ac2500` | `0x52d835` |
 | 1759 | `agent_set_attached_scene_prop_z` | 设定附着物件的 z 偏移。 | 相同 | `0x103a418` | `0x100ac35be` | `0x52d874` |
 | 1760 | `agent_get_time_elapsed_since_removed` | 读取单位倒下后经过的秒数。 | 相同 | `0x103a348` | `0x100ac7ff9` | `0x52d8b3` |
-| 1761 | `agent_get_number_of_enemies_following` | 读取追赶该单位的敌人数。 | 相同 | `0x103a2d0` | `0x100abf1e9` | `0x52d8fe` |
+| 1761 | `agent_get_number_of_enemies_following` | 读取追赶该单位的敌人数，骑马的算两个。 | 相同 | `0x103a2d0` | `0x100abf1e9` | `0x52d8fe` |
 | 1762 | `agent_set_no_dynamics` | 设定单位是否参与物理模拟。 | 相同 | `0x103a270` | `0x100abf557` | `0x52d932` |
 | 1763 | `agent_get_attack_action` | 读取攻击状态，0 至 7：空闲、举起、击出、命中后、被格挡、装填、击出后、取消。 | 相同 | `0x103a200` | `0x100abddd1` | `0x52d975` |
 | 1764 | `agent_get_defend_action` | 读取防御状态：0 空闲，1 格挡，2 举盾。 | 相同 | `0x103a18d` | `0x100aca139` | `0x52d9a8` |

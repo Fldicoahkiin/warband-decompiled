@@ -115,7 +115,7 @@ Agent,defend_action_timer,0x9080,0x9060,0x5de0,16,16,rglTimer,,Start of the acti
 Agent,num_agents_looking_at,0x9090,0x9070,0x5df0,4,4,int,,Number of enemies that currently aim at this agent.,当前以本单位为目标的敌人数量。,likely 推断,0x107ed30 0x1080060 0xfbbe60 0xfbe3c0
 Agent,ready_animation_no,0x9094,0x9074,0x5df4,4,4,int,,Action of drawing back the weapon for the current attack.,当前攻击抬起武器的动作。,certain 确定,0x1089060 0xf14920 0xfbbe60 0xfbe3c0
 Agent,release_animation_no,0x9098,0x9078,0x5df8,4,4,int,,Action of striking for the current attack.,当前攻击挥出的动作。,certain 确定,0x1099f40 0x10afb40 0xfbbe60 0xfbe3c0
-Agent,attack_action,0x909c,0x907c,0x5dfc,4,4,int,,"Stage of the attack: 0 none, 1 drawing back, 2 ready and holding, 3 released, 4 after a hit, 5 being blocked, 6 reloading, 7 cancelled.",攻击所处的阶段：0 无，1 抬起，2 蓄力，3 挥出，4 命中之后，5 被挡下，6 装填，7 取消。,certain 确定,0xef4650 0xf14920 0xfbbe60 0xfbe3c0
+Agent,attack_action,0x909c,0x907c,0x5dfc,4,4,int,,"Stage of the attack: 0 none, 1 drawing back or holding, 2 striking or shooting, 3 after a hit, 4 blocked, 5 reloading, 6 after a shot. 7, cancelling, is named in the module system; no function was found that sets it.",攻击所处的阶段：0 无，1 抬起或蓄力，2 挥出或射出，3 命中之后，4 被挡下，5 装填，6 射出之后。模块系统另有 7（取消），没有找到设置它的函数。,certain 确定,0xef4650 0xf14920 0xfbbe60 0xfbe3c0
 Agent,defend_action,0x90a0,0x9080,0x5e00,4,4,int,,"Stage of the defence: 0 none, 1 raising, 2 in place.",格挡所处的阶段：0 无，1 举起，2 到位。,certain 确定,0x102b050 0xfbbe60 0xfbe3c0 0xfe5680
 Agent,initiate_defend_action,0x90a4,0x9084,0x5e04,4,4,int,,1 when a defence is to begin as soon as the current action allows it.,当前动作允许时立即开始格挡，则为 1。,certain 确定,0x109e8a0 0xfbbe60 0xfbe3c0
 Agent,attack_ready_timer,0x90a8,0x9088,0x5e08,16,16,rglTimer,,Time at which the weapon was fully drawn back.,武器完全抬起的时间。,certain 确定,0x1099f40
@@ -191,7 +191,7 @@ Agent,horse_charged_horse_timer,0x9350,0x9330,0x60a8,16,16,rglTimer,,Time of the
 Agent,couch_parried_timer,0x9360,0x9340,0x60b8,16,16,rglTimer,,Time at which a couched attack was last stopped.,上一次夹枪冲刺被挡下的时间。,certain 确定,0x10c6750
 Agent,horse_turn_timer,0x9370,0x9350,0x60c8,16,16,rglTimer,,Time of the last change of `horse_turn_direction`.,上一次改变 `horse_turn_direction` 的时间。,certain 确定,0x1099f40
 Agent,horse_turn_direction,0x9380,0x9360,0x60d8,4,4,int,,"Turn requested by the rider, −2 to 2.",骑手要求的转向，−2 到 2。,certain 确定,0x10acfb0 0xfbbe60 0xfbe3c0
-Agent,exit_status,0x9384,0x9364,0x60dc,4,4,int,,"Stage of dying: 0 alive, 2 falling, 3 lying, 4 finished.",死亡过程的阶段：0 存活，2 正在倒下，3 倒地，4 结束。,certain 确定,0xefce90 0xfbbe60 0xfbe3c0 0xff8370
+Agent,exit_status,0x9384,0x9364,0x60dc,4,4,int,,"Stage of leaving the scene: 2 present, which is the value a new agent gets, 3 fallen or on the way out, 4 finished.",离场的阶段：2 在场，新单位即为此值；3 已倒下或正在离场，4 已结束。,certain 确定,0xefce90 0xfbbe60 0xfbe3c0 0xff8370
 Agent,has_corpse,0x9388,0x9368,0x60e0,1,1,bool,,Whether the body stays on the scene.,身体是否留在场景中。,certain 确定,0x10b7680 0x10cddc0 0xfbbe60 0xfbe3c0
 Agent,horse_agent_before_death_no,0x938c,0x936c,0x60e4,4,4,int,,"Horse the agent was riding when it died, or −1.",死亡时所骑马匹的单位编号，没有时为 −1。,certain 确定,0x10cddc0 0x10d0200 0xfbbe60 0xfbe3c0
 Agent,horse_agent_before_death_body,0x9390,0x9370,0x60e8,8,4,hkpRigidBody*,,Physics body made for that horse so that the falling rider does not pass through it.,为该马匹建立的物理体，避免倒下的骑手穿过马身。,certain 确定,0x10cddc0 0x10d0200 0xfbbe60 0xfbe3c0
@@ -327,7 +327,7 @@ Agent_ai_tracked_agent,dist_sqr,0x18,0x18,0x18,4,4,float,,"Square of the distanc
 Agent_ai_tracked_agent,diff,0x1c,0x1c,0x1c,16,16,rglVec3,,"Vector from this agent to the enemy, in metres.",从本单位到敌人的向量，米。,certain 确定,0x107f760 0x10b9220 0x10babb0
 Agent_ai_tracked_agent,body_part,0x30,0x30,0x2c,8,4,rglBody_part*,,Body part of the enemy used as an obstacle test.,用于遮挡检测的敌人身体部位。,likely 推断,0x1089060 0x10c09c0 0xfbbe60 0xfbe3c0
 Agent_ai_tracker,tracked_agents,0x0,0x0,0x0,896,768,Agent_ai_tracked_agent,16,The enemies.,各个敌人。,certain 确定,0x107f760 0x10b9220 0x10babb0
-Agent_ai_tracker,num_tracked_agents,0x380,0x380,0x300,4,4,int,,"How many entries are filled, 0 to 15.",已填写的数量，0 到 15。,certain 确定,0x102b050 0x107e670 0xfbbe60 0xfbe3c0
+Agent_ai_tracker,num_tracked_agents,0x380,0x380,0x300,4,4,int,,"How many entries are filled, 0 to 16.",已填写的数量，0 到 16。,certain 确定,0x102b050 0x107e670 0xfbbe60 0xfbe3c0
 Agent_ai_tracker,unknown_0x384,0x384,0x384,,4,,float,,Not seen in use.,未发现使用。,unknown 未知,
 Agent_cd_point_collector,early_out_distance,0x8,0x8,0x4,4,4,float,,Havok: contacts further away than this are ignored.,Havok：距离超过该值的接触点被忽略。,certain 确定,0x10c9c20
 Agent_cd_point_collector,hits_data,0x10,0x10,0x8,8,4,hkpRootCdPoint*,,Havok: the contacts gathered.,Havok：已收集的接触点。,certain 确定,0xe69310 0xe693f0
@@ -1034,7 +1034,7 @@ Mission_object,total_rotation,0x198,0x198,0x190,4,4,float,,"Angle it has been tu
 Mission_object,cur_rotation,0x19c,0x19c,0x194,4,4,float,,"Value of `total_rotation` when the movement began, in degrees.",该移动开始时 `total_rotation` 的值，度。,certain 确定,0xe93bc0 0xe99970 0xeb8f30
 Mission_object,enable_timer,0x1a0,0x1a0,0x198,16,16,rglTimer,,Time from which the object can be used again.,物件可再次使用的时间。,certain 确定,0xea1180 0xefce90 0xf26d40 0xffc750
 Mission_object,use_duration,0x1b0,0x1b0,0x1a8,4,4,float,,"Time needed to use it, in seconds.",使用所需的时间，秒。,likely 推断,0xf26160 0xf26d40 0xffc750
-Mission_object,meta_type,0x1b4,0x1b4,0x1ac,4,4,int,,"Kind of object: 0 scene prop, 1 entry point, 2 item, 3 temporary item, 4 plant, 5 passage, 6 spawned item, 7 spawned missile.",物件的种类：0 场景物件，1 出生点，2 物品，3 临时物品，4 植物，5 通道，6 生成的物品，7 掉落的投射物。,certain 确定,0xea3c70 0xeb8f30 0xf26d40
+Mission_object,meta_type,0x1b4,0x1b4,0x1ac,4,4,int,,"Kind of object: 0 scene prop, 1 entry point, 2 item, 3 temporary item, 4 plant, 5 passage, 6 spawned item, 7 spawned missile, 8 item left by the dead, 9 broken shield, 10 scene prop created by a script (`spawn_scene_prop`).",物件的种类：0 场景物件，1 出生点，2 物品，3 临时物品，4 植物，5 通道，6 生成的物品，7 掉落的投射物，8 阵亡者留下的物品，9 打碎的盾牌，10 脚本生成的场景物件（`spawn_scene_prop`）。,certain 确定,0xea3c70 0xeb8f30 0xf26d40
 Mission_object,sub_kind_no,0x1b8,0x1b8,0x1b0,4,4,int,,"Number inside that kind: the scene prop kind, the item kind and so on.",种类内的编号：场景物件种类、物品种类等。,certain 确定,0xe0c470 0xe93bc0 0xeb8f30 0xf26d40
 Mission_object,id,0x1c0,0x1c0,0x1b4,152,144,rglString,,Name written in the scene file.,场景文件中的名称。,certain 确定,0x10df450 0xf06340
 Mission_object,variation_no_1,0x258,0x258,0x244,4,4,int,,First variation number from the scene editor (`prop_instance_get_variation_id`).,场景编辑器中的第一个变化编号（`prop_instance_get_variation_id`）。,certain 确定,0xea3c70 0xeb8f30 0xf26d40

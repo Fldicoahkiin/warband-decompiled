@@ -44,7 +44,7 @@
 | 部队的速度 | `2.6 × (0.8 × 平均 + 0.2 × 最慢) × (1 + 0.03 × 向导) × 士气 × 饥饿 ÷ 载重 ÷ ln(16 + 人数)` | 没有变 | 1.011 [party_map.cpp:1988](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L1988); 1.174 `0xe700b0` | 确定 |
 | 每个人的速度 | `6.9 × (1 + 0.04 × 跑动)`；骑马 `1.2 + 0.04 × 骑术`；英雄再加 0.05 | 没有变 | 1.011 [party_map.cpp:491](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L491); 1.174 `0xe74450` | 确定 |
 | 树林、夜晚 | × 0.7, × 0.6 | 没有变 | 1.011 [party_map.cpp:453](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L453); 1.174 `0xe6b6d0` | 确定 |
-| 船 | 15 | 没有变 | 1.011 [party_map.cpp:453](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L453); 1.174 `0xe6b6d0` | 确定 |
+| 船 | 15 | 没有变 | 1.011 [party_map.cpp:453](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L453); 1.174 `0xe6caf0`, `0xe6b6d0` | 确定 |
 | 找路 | 逐个三角形，分数 `g × (1 + b ÷ a)`；`g` 已走的路，`a` 离起点的距离，`b` 离终点的距离。超过 10,000（主队 1,000,000）放弃 | `g × (1 + w × b ÷ a)`，`w` 主队为 0.2，其他为 0.75：主队找到的路更短 | 1.011 [party_map.cpp:2344](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L2344); 1.174 `0xe7a1f0` | 确定 |
 | 相遇 | 两支部队距离小于 0.3 时 | 没有变 | 1.011 [party_map.cpp:2870](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L2870); 1.174 `0xe74d30` | 确定 |
 | 足迹 | 每 `0.5 + 0.7 × (r() + r())` 留一个；`track_spotting_multiplier × (1 + 0.125 × 跟踪)` 以内可见，夜晚 × 0.3；保留 `(8 + 跟踪) × (16 + n) ÷ 32` 小时，`n` 为 0 至 15 | 没有变 | 1.011 [party_tracks.cpp:67](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/party_tracks.cpp#L67); 1.174 `0xfba850`, `0xe74d30` | 确定 |
@@ -55,7 +55,7 @@
 | 规则 | 1.011 | 1.174 | 依据 | 把握 |
 |---|---|---|---|---|
 | 多远 | `seeing_range × (1 + 0.1 × 侦察)`，夜晚 × 0.5；没有这一项时为 6.5 | 没有变 | 1.011 [party_map.cpp:670](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L670); 1.174 `0xe6ce90` | 确定 |
-| 部队有多显眼 | `0.4 + 0.02 × (步兵 + 3 × 骑兵与英雄)`，最多 1 | 没有变 | 1.011 [party_map.cpp:424](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L424); 1.174 `0xe6c960` | 确定 |
+| 部队有多显眼 | `0.4 + 0.02 × (步兵 + 3 × 骑兵与英雄)`，最多 1 | 没有变 | 1.011 [party_map.cpp:424](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L424); 1.174 `0xe6c960`, `0xe6b1f0` | 确定 |
 | 出现与消失 | 每小时 30 与 5 | 没有变 | 1.011 [game_tick.cpp:379](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/game_tick.cpp#L379); 1.174 `0xf0f410` | 确定 |
 
 <a id="decisions"></a>
@@ -124,7 +124,7 @@
 | 受伤的士兵 | 每人以 `0.04 × h` 的机会康复 | `0.02 × h × (1 − 0.75 × 伤兵比例)`；主队按战役 AI 设置再 × 0.75 至 1.25 | 1.011 [party_map.cpp:863](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L863); 1.174 `0xe6d130` | 确定 |
 | 跛脚的马 | 机会 `0.001 × 疗伤`，未休息时 × 1.5 | 没有变 | 1.011 [party_map.cpp:863](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L863); 1.174 `0xe6d130` | 确定 |
 | 主角食物格中的食物 | 按人数消耗；饥饿使部队变慢、士气下降。`disable_food_slot` 可关闭 | 没有变 | 1.011 [party_map.cpp:863](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L863); 1.174 `0xe6d130` | 确定 |
-| 人数超过统御上限 | **每天 18 至 23 点之间一次：每名士兵以 `(1 − 上限 ÷ 人数) ÷ 2` 的机会逃走** | 程序不处理，由脚本负责 | 1.011 [game_tick.cpp:559](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/game_tick.cpp#L559); 1.174 `0xfba850` | 确定 |
+| 人数超过统御上限 | **每晚 18 至 22 点的某个整点一次：每名士兵以 `(1 − 上限 ÷ 人数) ÷ 2` 的机会逃走** | 程序不处理，由脚本负责 | 1.011 [game_tick.cpp:559](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/game_tick.cpp#L559); 1.174 `0xfba850` | 确定 |
 | 俘虏超过上限 | 俘虏同样逃走 | 程序不处理 | 1.011 [game_tick.cpp:559](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/game_tick.cpp#L559); 1.174 `0xfba850` | 确定 |
 | 士气过低 | 低于 20 时：机会为 `(0.3 − 士气 ÷ 100) ÷ 5`；上述超员的机会更大时，改为它的五分之一 | 程序不处理 | 1.011 [game_tick.cpp:559](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/campaign/game_tick.cpp#L559); 1.174 `0xfba850` | 确定 |
 
@@ -190,7 +190,7 @@
 
 | 内容 | 1.011 | 1.174 | 依据 | 把握 |
 |---|---|---|---|---|
-| 一支部队的人员行数 | 士兵 32 行，俘虏 32 行 | 按需要增加；部队界面各显示 512 行 | 1.011 [party.h:95](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party.h#L95), [party_map.cpp:563](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L563); 1.174 `0x105e8f0`, `0xfc3070` | 确定 |
+| 一支部队的人员行数 | 士兵 32 行，俘虏 32 行 | 合计 512 行；部队界面各可显示 512 行 | 1.011 [party.h:95](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party.h#L95), [party_map.cpp:563](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L563); 1.174 `0xee1600`, `0xfc3070` | 确定 |
 | 战斗一方的部队数 | 128 | 没有变 | 1.011 [party_map.cpp:2130](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L2130); 1.174 `0xe70be0` | 确定 |
 | 一支部队同时考虑的部队数 | 32 | 没有变 | 1.011 [party_map.cpp:1759](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L1759); 1.174 `0xe6daf0` | 确定 |
 | 一条路的三角形数 | 1,024 | 没有变 | 1.011 [party_map.cpp:2344](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/party/party_map.cpp#L2344); 1.174 `0xe7a1f0` | 确定 |

@@ -78,7 +78,7 @@ Linux 与 macOS 版每项 8 字节，Windows 版每项 4 字节；调用时按�
 | `0x28` | [`Game_window::reactivate()`](../../linux/game/Game_window/reactivate.c) | `0xece7e0` | `0x100928c52` | — |
 | `0x30` | [`Map_window::check(float)`](../../linux/game/Map_window/check.c) | `0xfc8950` | `0x1009f48ac` | `0x609b60` |
 | `0x38` | [`Game_window::reset()`](../../linux/game/Game_window/reset.c) | `0xece800` | `0x100928c5e` | — |
-| `0x40` | [`Map_window::save_state(rglIO_Stream&) const`](../../linux/game/Map_window/save_state.c) | `0xed3f80` | `0x1009fb160` | `0x5893b0` |
+| `0x40` | [`Map_window::save_state(rglIO_Stream&) const`](../../linux/game/Map_window/save_state.c) | `0xed3f80` | — | `0x5893b0` |
 | `0x48` | [`Map_window::load_state(rglIO_Stream&)`](../../linux/game/Map_window/load_state.c) | `0xed40f0` | — | `0x589450` |
 | `0x50` | [`Map_window::full_screen()`](../../linux/game/Map_window/full_screen.c) | `0xece8a0` | `0x1009fb2c4` | — |
-| `0x58` | [`Map_window::mouse_visible()`](../../linux/game/Map_window/mouse_visible.c) | `0xed1cd0` | `0x1009fb2cc` | `0x58a1c0` |
+| `0x58` | [`Map_window::mouse_visible()`](../../linux/game/Map_window/mouse_visible.c) | `0xed1cd0` | — | `0x58a1c0` |

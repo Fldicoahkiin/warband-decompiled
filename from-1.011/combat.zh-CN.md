@@ -247,16 +247,16 @@ damage  = raw − stopped
 | 冲刺 | — | 向前跑且无其他动作满 2 秒后，在一秒内增至 × 1.2 | 1.174 `0x10862a0` | 确定 |
 | 后退 | × 0.56 | × 0.75 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084c20` | 确定 |
 | 横向 | × 0.95 | × 0.81 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084c20` | 确定 |
-| 走路（Shift） | × 0.6 | × 0.6，最多 2.25 米每秒 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084c20` | 确定 |
+| 走路（Shift） | × 0.6 | × 0.6，最多 2.25 米每秒 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084c20`, `0x10862a0` | 确定 |
 | 加速度 | `10 × 70/(W + 70) × (1 + 25/(W + 25) × (0.2·ath + agi/15))` | `5 × 70/(W + 70) × (1 + 40/(W + 40) × (ath/6 + (agi + 2)/15))` | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10acfb0` | 确定 |
-| 上坡 | `1 − 0.5 × 坡度` | `1 − 0.8 × 坡度`；过陡的地形走不上去 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084fb0` | 确定 |
-| 下坡 | 无影响 | 坡度低于 −0.3 时变慢 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x1084fb0` | 确定 |
+| 上坡 | `1 − 0.5 × 坡度` | `1 − 0.8 × 坡度`；过陡的地形走不上去 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10862a0` | 确定 |
+| 下坡 | 无影响 | 坡度低于 −0.3 时变慢 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10862a0` | 确定 |
 | 雨和水 | 雨 × 0.9；水中 `max(0.4, 1 − 0.5 × 深度)` | 没有变 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10862a0` | 确定 |
 | 瞄准、拉弓、装填 | 不影响速度 | 部分情况下变慢 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10862a0` | 确定 |
 | 跳跃 | 向上 5.0 米每秒；2 秒后才能再跳 | 向上 4.5 米每秒，沿移动方向最多加 0.6 米每秒；2 秒后才能再跳 | 1.011 [agent_logic.cpp:8827](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L8827); 1.174 `0x10acfb0` | 确定 |
 | 摔落伤害 | 落地快于 13 米每秒：打击力 `2 × 速度`，钝伤，计腿部护甲 | 快于 10.5 米每秒：`0.35 × (速度 − 6) × (速度 − 7) × 2 × fall_damage_multiplier`，护甲无效 | 1.011 [agent_logic.cpp:11183](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L11183); 1.174 `0x109f400` | 较有把握 |
 | 转身 | 每秒 `(5 × 余弦 + 6)`，AI 以 3 代替 6 | 没有变 | 1.011 [agent_queries.cpp:611](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_queries.cpp#L611); 1.174 `0x108f0b0` | 确定 |
-| 人与人之间的半径 | 0.37 | 没有变 | 1.011 [agent_queries.cpp:571](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_queries.cpp#L571); 1.174 `0x10a0bf0` | 确定 |
+| 人与人之间的半径 | 0.37 | 没有变 | 1.011 [agent_queries.cpp:571](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_queries.cpp#L571); 1.174 `0x1082ac0` | 确定 |
 | 台阶与落差 | 最多上 1.5 米；AI 遇到 2.5 米的落差停下 | 没有变 | 1.011 [agent_logic.cpp:11183](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L11183); 1.174 `0x109f400` | 较有把握 |
 | 下蹲 | — | 设定 `can_crouch` 时 | 1.174 `0x10acfb0` | 确定 |
 
@@ -302,7 +302,7 @@ damage  = raw − stopped
 
 | 规则 | 1.011 | 1.174 | 依据 | 把握 |
 |---|---|---|---|---|
-| 与玩家的距离 | 1.1，固定 | 1.3；设定 `can_adjust_camera_distance` 时可用小键盘在 0.7 至 1.6 间调整 | 1.011 [mission_item_records.cpp:73](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/data/mission_item_records.cpp#L73); 1.174 `0xfaf060` | 确定 |
+| 与玩家的距离 | 1.1，固定 | 1.3；设定 `can_adjust_camera_distance` 时可用小键盘在 0.7 至 1.6 间调整 | 1.011 [mission_item_records.cpp:73](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/data/mission_item_records.cpp#L73); 1.174 `0xf45a40`, `0xf14920`, `0xfaf060` | 确定 |
 | 步行与骑马时的高度 | 1.65, 2.4 | `1.6 × 体型`、`1.35 × 马的体型 + 1.0`，下蹲时更低 | 1.011 [agent_hud.cpp:671](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/ui/hud/agent_hud.cpp#L671); 1.174 `0xfaf060` | 确定 |
 | 俯仰范围 | ±54.5° | 上 72°，下 78.3° | 1.011 [mission_hud_and_orders.cpp:135](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/mission/mission_hud_and_orders.cpp#L135); 1.174 `0xf14920` | 确定 |
 | 视野 | 横向约 97°，放大时 37°；第一人称 90° | 纵向 75°，放大时 37°；宽屏两侧看到更多 | 1.011 [mission_hud_and_orders.cpp:212](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/mission/mission_hud_and_orders.cpp#L212), [agent_hud.cpp:792](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/ui/hud/agent_hud.cpp#L792); 1.174 `0xfaf060` | 较有把握 |
@@ -320,7 +320,7 @@ damage  = raw − stopped
 |---|---|---|---|---|
 | 选择行动 | 按状态每 2 至 10 秒：近战 8、射击 10、冲锋 9、绕开 2、其他 5，× (0.75 + 0.5·r()) | 没有变 | 1.011 [agent_logic.cpp:3971](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L3971); 1.174 `0x10b9220` | 确定 |
 | 选择去处 | 每 0.5 至 1.5 秒 | 每 1 至 2 秒 | 1.011 [agent_logic.cpp:6463](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L6463); 1.174 `0x10c6200` | 确定 |
-| 行动 | 每 `0.05 + 0.03·r() + 0.2/(等级 + 10) + 0.02 × 设置` 秒 | 没有变 | 1.011 [agent_logic.cpp:6463](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L6463); 1.174 `0x109cdf0` | 确定 |
+| 行动 | 每 `0.05 + 0.03·r() + 0.2/(等级 + 10) + 0.02 × 设置` 秒 | 没有变 | 1.011 [agent_logic.cpp:6463](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L6463); 1.174 `0x10c6200` | 确定 |
 | 反应时间 | `(0.1 + 0.1·r() + 0.1 × 设置) × 40/(等级 + 30)` 秒 | 没有变 | 1.011 [agent_logic.cpp:6463](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/agent/agent_logic.cpp#L6463); 1.174 `0x10b3820` | 确定 |
 
 <a id="ai-choice"></a>

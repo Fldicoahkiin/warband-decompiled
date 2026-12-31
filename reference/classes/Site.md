@@ -61,6 +61,6 @@ Entries take 8 bytes on Linux and macOS and 4 on Windows. A call takes the addre
 | Offset | Function | Linux | macOS | Windows | Against the base class |
 |---|---|---|---|---|---|
 | `0x0` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.c) | `0xf23530` | — | — | overridden |
-| `0x8` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.2.c) | `0xf23670` | — | `0x46c590` | overridden |
+| `0x8` | [`Site::~Site()`](../../linux/game/Site/destroy_Site.2.c) | `0xf23670` | — | — | overridden |
 | `0x10` | [`rglSimple_game_object::_rgl_construct_obj()`](../../linux/engine/rglSimple_game_object/rgl_construct_obj.c) | `0xe690d0` | — | — | same |
 | `0x18` | [`rglSimple_game_object::destruct_obj()`](../../linux/engine/rglSimple_game_object/destruct_obj.c) | `0xe690e0` | `0x10091a244` | — | same |

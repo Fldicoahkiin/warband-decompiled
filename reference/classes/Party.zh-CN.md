@@ -121,7 +121,7 @@ Linux 与 macOS 版每项 8 字节，Windows 版每项 4 字节；调用时按�
 
 | 偏移 | 函数 | Linux | macOS | Windows |
 |---|---|---|---|---|
-| `0x0` | [`Party::~Party()`](../../linux/game/Party/destroy_Party.c) | `0xe766b0` | `0x100912714` | — |
-| `0x8` | [`Party::~Party()`](../../linux/game/Party/destroy_Party.2.c) | `0xe76c20` | — | `0x46c600` |
+| `0x0` | [`Party::~Party()`](../../linux/game/Party/destroy_Party.c) | `0xe766b0` | — | `0x46c340` |
+| `0x8` | [`Party::~Party()`](../../linux/game/Party/destroy_Party.2.c) | `0xe76c20` | — | — |
 | `0x10` | [`Party::_rgl_construct_obj()`](../../linux/game/Party/rgl_construct_obj.c) | `0xe76860` | — | — |
 | `0x18` | [`rglGame_object::destruct_obj()`](../../linux/engine/rglGame_object/destruct_obj.c) | `0xe76660` | — | — |

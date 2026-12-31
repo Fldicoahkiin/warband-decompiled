@@ -19,8 +19,8 @@ Models, animations, skeletons, collision bodies, materials, textures and shaders
 | [`rglComposite_body::read(rglIO_Stream&)`](../../linux/engine/rglComposite_body/read.c) | `0xe56870` | `0x100aaadee` | `0x440660` | Reads one collision body. |
 | [`rglSphere::read(rglIO_Stream&)`](../../linux/engine/rglSphere/read.c) | `0xdf3930` | — | `0x410ff0` | Reads a sphere. |
 | [`rglCapsule::read(rglIO_Stream&)`](../../linux/engine/rglCapsule/read.c) | `0xdf3ec0` | — | `0x4113e0` | Reads a capsule. |
-| [`rglQuad::read(rglIO_Stream&)`](../../linux/engine/rglQuad/read.c) | `0xdf4870` | — | — | Reads a flat polygon. |
-| [`rglManifold_body::read(rglIO_Stream&)`](../../linux/engine/rglManifold_body/read.c) | `0xe47640` | — | — | Reads a body made of faces. |
+| [`rglQuad::read(rglIO_Stream&)`](../../linux/engine/rglQuad/read.c) | `0xdf4870` | — | `0x411980` | Reads a flat polygon. |
+| [`rglManifold_body::read(rglIO_Stream&)`](../../linux/engine/rglManifold_body/read.c) | `0xe47640` | — | `0x416180` | Reads a body made of faces. |
 | [`rglResource_manager::export_recent_resources_to_stream(rglIO_Stream&)`](../../linux/engine/rglResource_manager/export_recent_resources_to_stream.c) | `0xe36600` | `0x100a55960` | `0x43d370` | Writes a file. |
 
 <a id="fields"></a>

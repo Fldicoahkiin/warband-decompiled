@@ -19,8 +19,8 @@
 | [`rglComposite_body::read(rglIO_Stream&)`](../../linux/engine/rglComposite_body/read.c) | `0xe56870` | `0x100aaadee` | `0x440660` | 读一个碰撞体。 |
 | [`rglSphere::read(rglIO_Stream&)`](../../linux/engine/rglSphere/read.c) | `0xdf3930` | — | `0x410ff0` | 读球。 |
 | [`rglCapsule::read(rglIO_Stream&)`](../../linux/engine/rglCapsule/read.c) | `0xdf3ec0` | — | `0x4113e0` | 读胶囊。 |
-| [`rglQuad::read(rglIO_Stream&)`](../../linux/engine/rglQuad/read.c) | `0xdf4870` | — | — | 读平面多边形。 |
-| [`rglManifold_body::read(rglIO_Stream&)`](../../linux/engine/rglManifold_body/read.c) | `0xe47640` | — | — | 读由面组成的碰撞体。 |
+| [`rglQuad::read(rglIO_Stream&)`](../../linux/engine/rglQuad/read.c) | `0xdf4870` | — | `0x411980` | 读平面多边形。 |
+| [`rglManifold_body::read(rglIO_Stream&)`](../../linux/engine/rglManifold_body/read.c) | `0xe47640` | — | `0x416180` | 读由面组成的碰撞体。 |
 | [`rglResource_manager::export_recent_resources_to_stream(rglIO_Stream&)`](../../linux/engine/rglResource_manager/export_recent_resources_to_stream.c) | `0xe36600` | `0x100a55960` | `0x43d370` | 写出文件。 |
 
 <a id="fields"></a>

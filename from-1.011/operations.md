@@ -13,7 +13,7 @@ This document compares every script operation of *Mount & Blade* 1.011 with *War
 |---|---|
 | Handled by 1.011, control flow excluded | 591 |
 | Handled by 1.174, control flow excluded | 1043 |
-| In both: unchanged | 454 |
+| In both: unchanged; 104 of them compared at the entry only, see [Section 14](#unchecked) | 454 |
 | In both: same number, other operation | 3 |
 | In both: behaves differently | 83 |
 | In both: takes more parameters or values | 19 |
@@ -133,17 +133,17 @@ Scripts that rely on the old behaviour have to be changed.
 | <a id="op-1634"></a>1634 | `party_get_free_prisoners_capacity` | 0 when the 32 prisoner rows are full. | The limit minus the number present; negative when the party is above its limit. | read · [L3969](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3969) `0x1044e38` |
 | <a id="op-1639"></a>1639 | `party_set_ai_initiative` | **Does not work as described**: the value stored is the party number (0 to 100, ÷ 100), not the second parameter. | Stores the second parameter, 0 to 100, ÷ 100. | read · [L3983](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3983) `0x1044310` |
 | <a id="op-1711"></a>1711 | `agent_set_position` | Moves the agent; its direction stays. | Also turns the agent to the direction the position faces. | handler · [L4355](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4355) `0x103cf50` |
-| <a id="op-1771"></a>1771 | `agent_set_team` | Accepts any number. A team without a leader takes this agent as its leader. | Accepts -1 to 7. In single player the agent's group changes to the same number. Every division of the team then listens to its leader. | handler · [L4555](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4555) `0x103bb10` |
+| <a id="op-1771"></a>1771 | `agent_set_team` | Accepts any number. A team without a leader takes this agent as its leader. | Accepts -1 to 7. In single player the agent's group changes to the same number. The agent is then offered to the divisions of the new team as their leader, by the rule of [1793](#op-1793). | read · [L4555](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4555) `0x103bb10` |
 | <a id="op-1775"></a>1775 | `class_is_listening_order` | Classes 0 to 2. True when the team's order is set to reach this class. | Classes 0 to 8. In single player it reads the **player's** team, whatever team is given, and is true when the class listens to the player. | read · [L4575](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4575) `0x103b838` |
-| <a id="op-1784"></a>1784 | `team_get_hold_fire_order` | Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three. | Nine divisions, 0 to 8, each with orders of its own. | handler · [L4608](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4608) `0x103c0e0` |
-| <a id="op-1785"></a>1785 | `team_get_movement_order` | as [1784](#op-1784) | as [1784](#op-1784) | handler · [L4584](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4584) `0x103c068` |
-| <a id="op-1786"></a>1786 | `team_get_riding_order` | as [1784](#op-1784) | as [1784](#op-1784) | handler · [L4592](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4592) `0x103bff0` |
-| <a id="op-1787"></a>1787 | `team_get_weapon_usage_order` | as [1784](#op-1784) | as [1784](#op-1784) | handler · [L4600](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4600) `0x103bf78` |
-| <a id="op-1791"></a>1791 | `team_set_order_position` | Classes 0 to 2; any other number means all. The position must lie inside the scene. | Divisions 0 to 8; any other number means all. A position closer than 15 m to the border is moved to 15 m from it. | handler · [L4632](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4632) `0x103c340` |
+| <a id="op-1784"></a>1784 | `team_get_hold_fire_order` | Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three. | Nine divisions, 0 to 8, each with orders of its own. Any other number asks about division 0. | read · [L4608](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4608) `0x103c0e0` |
+| <a id="op-1785"></a>1785 | `team_get_movement_order` | as [1784](#op-1784) | as [1784](#op-1784) | read · [L4584](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4584) `0x103c068` |
+| <a id="op-1786"></a>1786 | `team_get_riding_order` | as [1784](#op-1784) | as [1784](#op-1784) | read · [L4592](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4592) `0x103bff0` |
+| <a id="op-1787"></a>1787 | `team_get_weapon_usage_order` | as [1784](#op-1784) | as [1784](#op-1784) | read · [L4600](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4600) `0x103bf78` |
+| <a id="op-1791"></a>1791 | `team_set_order_position` | Classes 0 to 2; any other number means all. The position must lie inside the scene. | Divisions 0 to 8; 9 or more means all. A negative number is not checked and writes outside the table. A position closer than 15 m to the border is moved to 15 m from it. | handler · [L4632](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4632) `0x103c340` |
 | <a id="op-1792"></a>1792 | `team_get_leader` | The team's leader, or -1. | Each division has a leader of its own. Returns the first one present, or -1. | read · [L4650](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4650) `0x103c290` |
-| <a id="op-1793"></a>1793 | `team_set_leader` | Sets the team's leader. | Makes the agent the leader of all nine divisions of the team. | handler · [L4654](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4654) `0x10307f8` |
-| <a id="op-1794"></a>1794 | `team_get_order_position` | as [1784](#op-1784) | as [1784](#op-1784) | read · [L4658](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4658) `0x1030760` |
-| <a id="op-1795"></a>1795 | `team_set_order_listener` | Works for any team. Classes 0 to 2; any other number selects all. | In single player it works only for the player's team. Optional third parameter: 1 adds the division to those already listening. | handler · [L4669](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4669) `0x103c708` |
+| <a id="op-1793"></a>1793 | `team_set_leader` | Sets the team's leader. | Offers the agent to each of the nine divisions as its leader (the first three in multiplayer). It takes over a division whose leader is absent or not alive, or ranks lower by more than 10. Rank is the level, plus 50 for a hero, plus 1,000 for the player. In multiplayer the number of kills decides, and the lead has to be more than 5. | read · [L4654](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4654) `0x10307f8` |
+| <a id="op-1794"></a>1794 | `team_get_order_position` | Three classes: 0 infantry, 1 archers, 2 cavalry. Any other number asks about all three. | Nine divisions, 0 to 8, each with a position of its own. 9 or more asks about division 0. A negative number is not checked and reads outside the table. | read · [L4658](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4658) `0x1030760` |
+| <a id="op-1795"></a>1795 | `team_set_order_listener` | Works for any team. Classes 0 to 2; any other number selects all. | In single player it works only for the player's team. Divisions 0 to 8; 9 or more selects all, and a negative number leaves none listening. Third parameter: 1 adds the division to those already listening. | read · [L4669](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4669) `0x103c708` |
 | <a id="op-1798"></a>1798 | `set_fog_distance` | Applies to the current scene. | The distance and colour are also kept in the game, and a colour is written into the sky entry in use, so later scenes with the same sky keep it. | read · [L4691](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4691) `0x10375e0` |
 | <a id="op-1850"></a>1850 | `prop_instance_get_position` | The position the prop was given. | For a prop moved by the physics engine, its actual position at that moment. | read · [L4735](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4735) `0x1038220` |
 | <a id="op-1911"></a>1911 | `set_jump_mission` | Sets the mission template for the next scene. | Also puts the override flags and override items of all its entry points back to those in the module file. | read · [L4789](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4789) `0x102ea80` |
@@ -190,9 +190,9 @@ Calls written for 1.011 keep their meaning, apart from the differences given in 
 | <a id="op-1727"></a>1727 | `agent_get_ammo` | The ammunition left in all slots. | Optional third parameter: 1 counts only the ammunition for the wielded weapon. | read · [L4464](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4464) `0x1039308` |
 | <a id="op-1730"></a>1730 | `agent_set_scripted_destination` | Always makes the agent decide anew at once. | Optional fourth parameter: 1 leaves the agent's next decision at its usual time. | handler · [L4481](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4481) `0x1039150` |
 | <a id="op-1740"></a>1740 | `agent_set_animation` | Plays on the lower-body channel and does not check the animation number. | Optional third parameter: channel 0 (lower body) or 1 (upper body). The animation number is checked; -1 stops the animation. | handler · [L4524](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4524) `0x103abb0` |
-| <a id="op-1790"></a>1790 | `team_give_order` | Orders 0 to 13. Classes 0 to 2; 3 or more means all, and a negative class means the classes chosen last. | Orders 0 to 26, see [Orders](#orders). Divisions 0 to 8; any other number, negative ones included, means all nine. | handler · [L4622](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4622) `0x103c550` |
+| <a id="op-1790"></a>1790 | `team_give_order` | Orders 0 to 13. Classes 0 to 2; 3 or more means all, and a negative class means the classes chosen last. | Orders 0 to 26, see [Orders](#orders). Divisions 0 to 8; 9 or more means all nine. A negative number is not checked and writes outside the table. | handler · [L4622](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4622) `0x103c550` |
 | <a id="op-1855"></a>1855 | `prop_instance_set_position` | Moves the prop. | On a server the clients are told as well; optional third parameter 1 keeps it local. | handler · [L4756](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4756) `0x1037db8` |
-| <a id="op-1890"></a>1890 | `replace_scene_props` | Only inside `ti_before_mission_start`. | Also inside `ti_after_mission_start`. | handler · [L4770](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4770) `0x102f120` |
+| <a id="op-1890"></a>1890 | `replace_scene_props` | Only inside `ti_before_mission_start`. | Also inside `ti_after_mission_start`. | read · [L4770](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4770) `0x102f120` |
 | <a id="op-1969"></a>1969 | `particle_system_burst` | Local only. | A server also shows it to the clients within (strength ÷ 2 + 20) m. | handler · [L4928](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4928) `0x102dd80` |
 | <a id="op-1971"></a>1971 | `spawn_item` | The item stays until the mission ends. | Optional third parameter: seconds until it disappears, 0 for never. A negative number spawns nothing. | handler · [L4941](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4941) `0x102dcc0` |
 | <a id="op-1982"></a>1982 | `cur_scene_prop_set_tableau_material` | Works for props made of one mesh. | Works for props with several meshes as well. | handler · [L5005](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L5005) `0x102d990` |
@@ -220,8 +220,8 @@ Calls written for 1.011 keep their meaning, apart from the differences given in 
 | <a id="op-1610"></a>1610 | `party_add_members` | as [1203](#op-1203) | as [1203](#op-1203) | read · [L3826](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3826) `0x1043590` |
 | <a id="op-1611"></a>1611 | `party_add_prisoners` | as [1203](#op-1203) | as [1203](#op-1203) | read · [L3831](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3831) `0x1043528` |
 | <a id="op-1612"></a>1612 | `party_add_leader` | A party has 64 rows. With 64 in use, the last row is lost. | Up to 512 rows. | read · [L3843](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3843) `0x1043318` |
-| <a id="op-1613"></a>1613 | `party_force_add_members` | as [1203](#op-1203) | as [1203](#op-1203) | handler · [L3835](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3835) `0x1043298` |
-| <a id="op-1614"></a>1614 | `party_force_add_prisoners` | as [1203](#op-1203) | as [1203](#op-1203) | handler · [L3839](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3839) `0x10431a0` |
+| <a id="op-1613"></a>1613 | `party_force_add_members` | Does nothing when the party already has a row of this troop. At most 32 rows of companions and 32 of prisoners; when they are full, a hero takes the place of the last row of ordinary troops and any other troop is not added. | The same, with 256 rows of companions and 256 of prisoners. | read · [L3835](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3835) `0x1043298` |
+| <a id="op-1614"></a>1614 | `party_force_add_prisoners` | Does nothing when the party already has a row of this troop. At most 32 rows of companions and 32 of prisoners; when they are full, a hero takes the place of the last row of ordinary troops and any other troop is not added. | The same, with 256 rows of companions and 256 of prisoners. | read · [L3839](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L3839) `0x10431a0` |
 | <a id="op-1652"></a>1652 | `party_stack_get_troop_id` | Rows 0 to 63. A row beyond the party's last one returns old contents. | Any row the party has. Beyond the last one the destination is not written. | read · [L4039](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4039) `0x1044380` |
 | <a id="op-1653"></a>1653 | `party_stack_get_size` | as [1652](#op-1652) | as [1652](#op-1652) | read · [L4043](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4043) `0x1044720` |
 | <a id="op-1654"></a>1654 | `party_stack_get_num_wounded` | as [1652](#op-1652) | as [1652](#op-1652) | read · [L4047](https://github.com/NoahBPeterson/mountandblade-decomp/blob/1e6227aae005b10efcdec2bd506e325608c1c583/src/game/script/operation_execute.cpp#L4047) `0x102c740` |
@@ -629,7 +629,7 @@ The names of 53, 2180 and 2749 come from the community's header by Lav. 2180 sto
 | 1781 | `entry_point_set_position` | `<entry_no>, <position_no>` | Moves an entry point. | read · `0x103c200` |
 | 1782 | `entry_point_is_auto_generated` | `<entry_no>` | Condition: the entry point was generated by the game. | read · `0x103c1c8` |
 | 1800 | `scene_prop_enable_after_time` | `<scene_prop_id>, <value>` | A usable prop becomes usable after a time (value ÷ 100 seconds). | read · `0x10373d0` |
-| 1801 | `scene_prop_has_agent_on_it` | `<scene_prop_id>, <agent_id>` | Condition: the agent stands on the prop. | handler · `0x10377c8` |
+| 1801 | `scene_prop_has_agent_on_it` | `<scene_prop_id>, <agent_id>` | Condition: the agent stands on the prop. | read · `0x10377c8` |
 | 1805 | `ai_mesh_face_group_show_hide` | `<group_no>, <value>` | Turns a group of AI mesh faces on or off. | read · `0x10379a0` |
 | 1812 | `scene_prop_get_visibility` | `<destination>, <scene_prop_id>` | Stores whether the prop is visible. | read · `0x10370e0` |
 | 1813 | `scene_prop_set_visibility` | `<scene_prop_id>, <value>` | Shows or hides the prop. | read · `0x1037070` |
@@ -645,7 +645,7 @@ The names of 53, 2180 and 2749 come from the community's header by Lav. 2180 sto
 | 1829 | `add_missile` | `<agent_id>, <starting_position>, <starting_speed_fixed_point>, <weapon_item_id>, <weapon_item_modifier>, <missile_item_id>, <missile_item_modifier>` | Launches a missile from a position, with weapon and missile items. | handler · `0x10363a0` |
 | 1830 | `scene_item_get_num_instances` | `<destination>, <item_id>` | Stores how many of an item were placed in the scene. | handler · `0x1036358` |
 | 1831 | `scene_item_get_instance` | `<destination>, <item_id>, <instance_no>` | Stores the n-th of them; fails if there is none. | handler · `0x1038c40` |
-| 1832 | `scene_spawned_item_get_num_instances` | `<destination>, <item_id>` | Stores how many of an item were dropped or spawned. | handler · `0x1038bf8` |
+| 1832 | `scene_spawned_item_get_num_instances` | `<destination>, <item_id>` | Stores how many of an item were dropped or spawned. | read · `0x1038bf8` |
 | 1833 | `scene_spawned_item_get_instance` | `<destination>, <item_id>, <instance_no>` | Stores the n-th of them; fails if there is none. | handler · `0x1038ba0` |
 | 1834 | `scene_allows_mounted_units` | — | Condition: horses are allowed in the scene. | read · `0x1038b50` |
 | 1838 | `prop_instance_is_valid` | `<scene_prop_id>` | Condition: the prop instance exists. Raises no error. | read · `0x1038c98` |
@@ -708,7 +708,7 @@ The names of 53, 2180 and 2749 come from the community's header by Lav. 2180 sto
 | 1746 | `agent_set_defend_action` | `<agent_id>, <value>, <duration-in-1/1000-seconds>` | Makes the agent block in a direction for a time. | read · `0x103b158` |
 | 1747 | `agent_set_wielded_item` | `<agent_id>, <item_id>` | Makes the agent hold one of its weapons; -1 puts them away. | handler · `0x103aa88` |
 | 1748 | `agent_set_scripted_destination_no_attack` | `<agent_id>, <position_no>, <auto_set_z_to_ground_level>` | Sends the agent to a position without fighting on the way. | handler · `0x103a9d8` |
-| 1749 | `agent_fade_out` | `<agent_id>` | Makes a dead or leaving agent fade out. | handler · `0x103a938` |
+| 1749 | `agent_fade_out` | `<agent_id>` | Takes an agent that is present, alive or not, out of the scene by fading it out. | handler · `0x103a938` |
 | 1751 | `agent_start_running_away` | `<agent_id>, [position_no]` | Makes the agent flee, to a position if one is given. | handler · `0x103a810` |
 | 1752 | `agent_stop_running_away` | `<agent_id>` | Ends the flight. | handler · `0x103a7b8` |
 | 1753 | `agent_ai_set_aggressiveness` | `<agent_id>, <value>` | Sets how boldly an AI agent fights; the value is divided by 1000. | read · `0x103a730` |
@@ -719,7 +719,7 @@ The names of 53, 2180 and 2749 come from the community's header by Lav. 2180 sto
 | 1758 | `agent_set_attached_scene_prop_x` | `<agent_id>, <value>` | Sets the x offset of the attached prop. | read · `0x103a480` |
 | 1759 | `agent_set_attached_scene_prop_z` | `<agent_id>, <value>` | Sets the z offset of the attached prop. | read · `0x103a418` |
 | 1760 | `agent_get_time_elapsed_since_removed` | `<destination>, <agent_id>` | Stores the seconds since the agent fell. | read · `0x103a348` |
-| 1761 | `agent_get_number_of_enemies_following` | `<destination>, <agent_id>` | Stores how many enemies pursue the agent. | handler · `0x103a2d0` |
+| 1761 | `agent_get_number_of_enemies_following` | `<destination>, <agent_id>` | Stores how many enemies pursue the agent. A mounted enemy counts as two. | read · `0x103a2d0` |
 | 1762 | `agent_set_no_dynamics` | `<agent_id>, <value>` | Sets whether the agent takes part in physics. | read · `0x103a270` |
 | 1763 | `agent_get_attack_action` | `<destination>, <agent_id>` | Stores the attack state, 0 to 7: free, readying, releasing, after a hit, parried, reloading, after release, cancelling. | read · `0x103a200` |
 | 1764 | `agent_get_defend_action` | `<destination>, <agent_id>` | Stores the defence state: 0 free, 1 parrying, 2 blocking. | read · `0x103a18d` |
@@ -1409,7 +1409,6 @@ These functions decide the result of a shared operation, but were compared by na
 | `Game::remove_items_from_troop` | 1531, 1536 |
 | `Troop::equip_slots` | 1533 |
 | `Party::setup_party_icon` | 1603, 1676, 1677 |
-| `Party::force_add_member` | 1613, 1614 |
 | `Party::start_up` | 1623, 1626 |
 | `Game::count_troops_in_party` | 1630, 1631, 1632, 2160, 2161 |
 | `Game::get_instance_no_by_party_id` | 1655, 1658 |
@@ -1439,21 +1438,14 @@ These functions decide the result of a shared operation, but were compared by na
 | `Agent::refill_ammo` | 1728 |
 | `Agent::set_action_channel` | 1740 |
 | `Agent::make_voice_sound` | 1750 |
-| `Agent_group::listen_all` | 1771 |
 | `Agent::get_default_class` | 1772 |
-| `Mission::get_hold_fire_order_from_group_class` | 1784 |
-| `Mission::get_order_from_group_class` | 1785 |
-| `Mission::get_riding_order_from_group_class` | 1786 |
-| `Mission::get_use_only_blunt_weapons_order_from_group_class` | 1787 |
 | `Agent::clear_agent_special_classes_with_leader` | 1790 |
 | `Mission::display_order_message` | 1790 |
 | `rglScene::get_nearest_ai_mesh_face_for_position` | 1791 |
-| `Agent_group::filter_class` | 1793, 1795 |
 | `Mission::get_num_instances_of_scene_prop` | 1810 |
 | `Mission::get_instance_of_scene_prop` | 1811 |
 | `Mission_object::set_mob_position` | 1855 |
 | `Mission_object::setup_animation` | 1860 |
-| `Mission::replace_scene_props` | 1890 |
 | `Mission::get_agent_id_of_troop` | 1920 |
 | `Mission::add_reinforcements` | 1930 |
 | `0x9de690` | 1960 |

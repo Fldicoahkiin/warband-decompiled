@@ -541,8 +541,8 @@ The last three columns are the addresses at which each program handles the opera
 | 1610 | `party_add_members` | Adds members to the party as far as there is room, and stores the number added in reg0. | same | `0x1043590` | `0x100acb70e` | `0x5298ec` |
 | 1611 | `party_add_prisoners` | Adds prisoners to the party as far as there is room, and stores the number added in reg0. | same | `0x1043528` | `0x100ac786b` | `0x52995c` |
 | 1612 | `party_add_leader` | Adds a troop at the head of the party. | same | `0x1043318` | `0x100acc5ff` | `0x529a67` |
-| 1613 | `party_force_add_members` | Adds members to the party even if there is no room. | same | `0x1043298` | `0x100abd63b` | `0x5299a7` |
-| 1614 | `party_force_add_prisoners` | Adds prisoners to the party even if there is no room. | same | `0x10431a0` | `0x100ac3729` | `0x529a1a` |
+| 1613 | `party_force_add_members` | Adds members to the party even if there is no room. Does nothing when the party already has that troop. | same | `0x1043298` | `0x100abd63b` | `0x5299a7` |
+| 1614 | `party_force_add_prisoners` | Adds prisoners to the party even if there is no room. Does nothing when the party already has that troop as a prisoner. | same | `0x10431a0` | `0x100ac3729` | `0x529a1a` |
 | 1615 | `party_remove_members` | Removes members from the party and stores the number removed in reg0. | same | `0x1043130` | `0x100ac564f` | `0x529c09` |
 | 1616 | `party_remove_prisoners` | Removes prisoners from the party and stores the number removed in reg0. | same | `0x1043220` | `0x100ac8ec5` | `0x529c86` |
 | 1617 | `party_clear` | Removes all members and prisoners of the party. | same | `0x1043083` | `0x100aceed3` | `0x529cdf` |
@@ -663,7 +663,7 @@ The last three columns are the addresses at which each program handles the opera
 | 1746 | `agent_set_defend_action` | Makes the agent block in a direction for a time. | same | `0x103b158` | `0x100ad1f38` | `0x52cfa5` |
 | 1747 | `agent_set_wielded_item` | Makes the agent hold one of its weapons; -1 puts them away. | same | `0x103aa88` | `0x100aca58e` | `0x52d06f` |
 | 1748 | `agent_set_scripted_destination_no_attack` | Sends the agent to a position without fighting on the way. | same | `0x103a9d8` | `0x100ac4cc3` | `0x52d2aa` |
-| 1749 | `agent_fade_out` | Makes a dead or leaving agent fade out. | same | `0x103a938` | `0x100abc919` | `0x52d3c2` |
+| 1749 | `agent_fade_out` | Takes an agent that is present, alive or not, out of the scene by fading it out. | same | `0x103a938` | `0x100abc919` | `0x52d3c2` |
 | 1750 | `agent_play_sound` | Plays a sound at the agent. | same | `0x103a8a0` | `0x100abbf35` | `0x52d42b` |
 | 1751 | `agent_start_running_away` | Makes the agent flee, to a position if one is given. | same | `0x103a810` | `0x100acf425` | `0x52d49d` |
 | 1752 | `agent_stop_running_away` | Ends the flight. | same | `0x103a7b8` | `0x100abba3d` | `0x52d518` |
@@ -675,7 +675,7 @@ The last three columns are the addresses at which each program handles the opera
 | 1758 | `agent_set_attached_scene_prop_x` | Sets the x offset of the attached prop. | same | `0x103a480` | `0x100ac2500` | `0x52d835` |
 | 1759 | `agent_set_attached_scene_prop_z` | Sets the z offset of the attached prop. | same | `0x103a418` | `0x100ac35be` | `0x52d874` |
 | 1760 | `agent_get_time_elapsed_since_removed` | Stores the seconds since the agent fell. | same | `0x103a348` | `0x100ac7ff9` | `0x52d8b3` |
-| 1761 | `agent_get_number_of_enemies_following` | Stores how many enemies pursue the agent. | same | `0x103a2d0` | `0x100abf1e9` | `0x52d8fe` |
+| 1761 | `agent_get_number_of_enemies_following` | Stores how many enemies pursue the agent. A mounted enemy counts as two. | same | `0x103a2d0` | `0x100abf1e9` | `0x52d8fe` |
 | 1762 | `agent_set_no_dynamics` | Sets whether the agent takes part in physics. | same | `0x103a270` | `0x100abf557` | `0x52d932` |
 | 1763 | `agent_get_attack_action` | Stores the attack state, 0 to 7: free, readying, releasing, after a hit, parried, reloading, after release, cancelling. | same | `0x103a200` | `0x100abddd1` | `0x52d975` |
 | 1764 | `agent_get_defend_action` | Stores the defence state: 0 free, 1 parrying, 2 blocking. | same | `0x103a18d` | `0x100aca139` | `0x52d9a8` |

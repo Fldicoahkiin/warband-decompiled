@@ -17,10 +17,10 @@ This directory holds the decompiled main program of Mount & Blade: Warband 1.174
 |---|---|---|
 | [DIFFERENCES.md](DIFFERENCES.md) | Functional differences between the platforms, their causes and technical details, in 16 sections | Complete |
 | [OPERATIONS.md](OPERATIONS.md) | The purpose of the 1,043 script operations and their comparison on the three platforms, one by one | Complete |
-| [reference/](reference/README.md) | Reference manual: data structures with every field, functions with their addresses on all platforms, file formats, settings, built-in tables | In preparation |
+| [reference/](reference/README.md) | Reference manual: 66 main classes and structures (1,424 fields), file formats of the game, settings, triggers, scripts called by the engine, multiplayer messages, tables of values | Complete; fields whose meaning is not settled are marked unknown or likely |
 | [Functions by class](reference/functions/README.md) | 2,919 functions of 234 classes: parameters, address and size on the three platforms, links to the code | Complete |
 | [DISCLAIMER.md](DISCLAIMER.md) | Ownership, restrictions, warranty | Complete |
-| [from-1.011/](from-1.011/README.md) | What changed from Mount & Blade 1.011 to Warband 1.174: operations, rules, structures, formats, engine | Overview and operations complete, the rest in preparation |
+| [from-1.011/](from-1.011/README.md) | What changed from Mount & Blade 1.011 to Warband 1.174, in seven parts: script operations, triggers and scripts, combat, campaign, data structures, file formats, engine | Complete |
 | [compare/index.html](compare/index.html) | One function on three platforms, side by side; open with a double click | Complete |
 
 <a id="binaries"></a>
@@ -124,16 +124,17 @@ Paths are relative to `linux/`.
 
 | Platform | `game` | `engine` | `third_party` | `unnamed` | `startup` | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Windows | 2,127 | 712 | 1,936 | 7,481 | 660 | 12,916 |
-| macOS | 1,313 | 564 | 2,273 | 5,964 | 522 | 10,636 |
+| Windows | 2,120 | 703 | 1,936 | 7,497 | 660 | 12,916 |
+| macOS | 1,305 | 560 | 2,273 | 5,976 | 522 | 10,636 |
 | Linux | 1,702 | 1,217 | 9,989 | 1,784 | 596 | 15,288 |
 
 - All functions in `game`, `engine` and `third_party` have names. On Windows and macOS the names come from pairing; `functions.csv` gives the basis and the confidence of each.
 - Most functions in `unnamed` on Windows and macOS are internal functions of Havok and other libraries. The Linux program names them, and there they are in `third_party`, so the numbers by group cannot be compared directly.
 - Functions in `startup` have no names and are named by address.
-- **No function is missing.** The Linux and macOS programs carry tables of where functions begin (15,282 entries in `.eh_frame`, 10,433 in `LC_FUNCTION_STARTS`), and all of these functions are here. The Windows program has no such table, so its machine code was laid out: beyond what the decompiler went through there are only jump tables and other data, bytes that fill gaps, and the code named in the next point.
+- **Coverage.** Every record in the tables of function starts of the Linux and macOS programs is covered (15,282 in `.eh_frame`, 10,433 in `LC_FUNCTION_STARTS`). The Windows program has no such table; its executable code was checked for coverage: beyond what the decompiler went through there are only jump tables and other data, bytes that fill gaps, and the code named under “Exception handling is left out”. The check tells whether a function is included. It does not guarantee that every boundary and every statement is right.
+- **Results and parameters.** The decompiler leaves out calculations it takes for useless. Where it misjudges what a function returns, the statements that make the result go missing. Results were checked against the machine code: functions whose callers read a result, and functions that leave one at every exit, have their return type set. Functions reached only through virtual tables, and functions that return several numbers at once, may still be incomplete.
 - **Exception handling is left out.** Code that destroys objects after an error or catches an exception does not appear in the pseudo-code; that is a limit of the decompiler. It stands at the end of functions and makes up about 1% of the machine code on Linux.
-- 17 Havok functions on Linux are beyond the decompiler and were made from the machine code, in the notation of the [script operations](linux/game/Operation/run/README.md). All other functions are output of the decompiler.
+- 17 Havok functions on Linux are beyond the decompiler and were made from the machine code, in the notation of the [script operations](linux/game/Operation/run/README.md). All other functions are output of the decompiler. 3 functions on macOS and 2 on Windows failed in the automatic analysis and were decompiled separately.
 - 54 long start-up functions on macOS (30,000 to 330,000 bytes) have no branches, and decompiling one as a whole needs memory by the square of its length. They were decompiled in parts that end behind calls, and the parts follow each other in their order. 32 of them can also be decompiled as a whole, and all 92,753 statements are the same both ways; for the others the number of calls agrees with the machine code.
 
 <!-- open -->

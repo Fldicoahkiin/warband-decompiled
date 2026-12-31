@@ -5,7 +5,7 @@
 <a id="classes-and-structures"></a>
 ## Classes and structures
 
-The data of 66 classes and structures of the program: offset, type, meaning and basis of 1,424 fields, and the virtual tables.
+66 main classes and structures: offset, type, meaning and basis of 1,424 fields, and the virtual tables. Most classes of windows, widgets and rendering are not included, nor are those of outside libraries.
 
 - [All classes and structures](structures.md): how to read the pages, the list of classes, the three platforms
 

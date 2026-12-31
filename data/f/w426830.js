@@ -1,1 +1,1 @@
-FN("w426830",{"w": "undefined4 FUN_00426830(undefined4 param_1)\n\n{\n  FUN_004146c0(param_1);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w426830",{"w": "undefined4 * FUN_00426830(undefined4 *param_1)\n\n{\n  FUN_004146c0(param_1);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

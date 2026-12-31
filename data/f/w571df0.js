@@ -1,1 +1,1 @@
-FN("w571df0",{"w": "undefined4 __fastcall FUN_00571df0(undefined4 param_1)\n\n{\n  rglString::rglString();\n  rglString::rglString();\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w571df0",{"w": "undefined4 * __fastcall FUN_00571df0(undefined4 *param_1)\n\n{\n  rglString::rglString(param_1);\n  rglString::rglString(param_1 + 0x28);\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

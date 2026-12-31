@@ -1,1 +1,1 @@
-FN("dcba50",{"l": "/* WARNING: Removing unreachable block (ram,0x00dcba65) */\n/* WARNING: Removing unreachable block (ram,0x00dcba6f) */\n\nvoid FUN_00dcba50(void)\n\n{\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [14, 0, 0]})
+FN("dcba50",{"l": "/* WARNING: Removing unreachable block (ram,0x00dcba65) */\n/* WARNING: Removing unreachable block (ram,0x00dcba6f) */\n\nundefined4 FUN_00dcba50(void)\n\n{\n  return 7;\n}"},{"d": {}, "mk": [], "wk": [], "n": [14, 0, 0]})

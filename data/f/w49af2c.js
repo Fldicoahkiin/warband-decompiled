@@ -1,1 +1,1 @@
-FN("w49af2c",{"w": "void FUN_0049af2c(void)\n\n{\n  int unaff_EBP;\n  uint *unaff_EDI;\n  \n  *unaff_EDI = ~*unaff_EDI;\n  ExceptionList = *(void **)(unaff_EBP + -0xc);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})
+FN("w49af2c",{"w": "undefined4 FUN_0049af2c(void)\n\n{\n  undefined4 unaff_EBX;\n  int unaff_EBP;\n  uint *unaff_EDI;\n  \n  *unaff_EDI = ~*unaff_EDI;\n  ExceptionList = *(void **)(unaff_EBP + -0xc);\n  return unaff_EBX;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 12]})

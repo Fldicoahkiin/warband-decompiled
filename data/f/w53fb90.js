@@ -1,1 +1,1 @@
-FN("w53fb90",{"w": "void FUN_0053fb90(void)\n\n{\n  rglString::operator=();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})
+FN("w53fb90",{"w": "void __thiscall FUN_0053fb90(int param_1,undefined4 *param_2)\n\n{\n  rglString::operator=((void *)(param_1 + 0x154),param_2);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

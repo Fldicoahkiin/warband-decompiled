@@ -1,1 +1,0 @@
-FN("w4132c0",{"w": "undefined4 __fastcall FUN_004132c0(undefined4 param_1)\n\n{\n  int iVar1;\n  undefined4 uVar2;\n  \n  iVar1 = FUN_00624936(0x88);\n  if (iVar1 == 0) {\n    return 0;\n  }\n  uVar2 = rglCapsule::rglCapsule(param_1);\n  return uVar2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

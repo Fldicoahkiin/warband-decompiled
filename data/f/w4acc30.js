@@ -1,1 +1,0 @@
-FN("w4acc30",{"w": "void __thiscall FUN_004acc30(int param_1,undefined4 param_2)\n\n{\n  int iVar1;\n  \n  iVar1 = 0;\n  *(undefined4 *)(param_1 + 0xc) = 0;\n  if (0 < *(int *)(param_1 + 0x98)) {\n    do {\n      FUN_004acb40(param_2);\n      iVar1 = iVar1 + 1;\n    } while (iVar1 < *(int *)(param_1 + 0x98));\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 24]})

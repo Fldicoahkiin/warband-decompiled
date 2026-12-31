@@ -1,1 +1,1 @@
-FN("w43abc0",{"w": "void __fastcall FUN_0043abc0(undefined4 *param_1)\n\n{\n  *param_1 = rglIO_Input_text_file_stream::vftable;\n  rglString::~rglString();\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w43abc0",{"w": "undefined4 __fastcall FUN_0043abc0(undefined4 *param_1)\n\n{\n  undefined4 uVar1;\n  \n  *param_1 = rglIO_Input_text_file_stream::vftable;\n  rglString::~rglString();\n  uVar1 = rglString::~rglString();\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

@@ -1,1 +1,0 @@
-FN("w559910",{"w": "void __fastcall FUN_00559910(int param_1)\n\n{\n  *(undefined4 *)(param_1 + 0x5354) = 0;\n  *(undefined4 *)(param_1 + 0x533c) = 0;\n  *(undefined4 *)(param_1 + 0x5344) = 0;\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

@@ -1,1 +1,1 @@
-FN("w4066b0",{"w": "void FUN_004066b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  FUN_00406490(param_1,param_2,param_3,0,0,0);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})
+FN("w4066b0",{"w": "void FUN_004066b0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)\n\n{\n  FUN_00406490(param_1,param_2,param_3);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 17]})

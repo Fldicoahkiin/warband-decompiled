@@ -1,1 +1,1 @@
-FN("125f1b0",{"l": "void FUN_0125f1b0(void)\n\n{\n  hkpRigidBody::hkpRigidBody();\n  return;\n}", "m": "void hkpRigidBody::hkpRigidBody(void)\n\n{\n  hkpRigidBody::hkpRigidBody();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("125f1b0",{"l": "void FUN_0125f1b0(void)\n\n{\n  hkpRigidBody::hkpRigidBody();\n  return;\n}", "m": "void hkpRigidBody::hkpRigidBody(undefined8 *param_1)\n\n{\n  hkpRigidBody::hkpRigidBody(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

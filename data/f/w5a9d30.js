@@ -1,1 +1,1 @@
-FN("w5a9d30",{"w": "void FUN_005a9d30(int param_1,undefined4 param_2)\n\n{\n  if (param_1 != 0) {\n    FUN_00599bb0(param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})
+FN("w5a9d30",{"w": "void FUN_005a9d30(int param_1,int param_2)\n\n{\n  if (param_1 != 0) {\n    FUN_00599bb0(param_1,param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

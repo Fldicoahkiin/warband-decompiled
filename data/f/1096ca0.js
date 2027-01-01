@@ -1,1 +1,1 @@
-FN("1096ca0",{"l": "/* Agent::get_class() const */\n\nint __thiscall Agent::get_class(Agent *this)\n\n{\n  undefined4 uVar1;\n  \n  if (*(int *)(this + 0x988) < 0) {\n    uVar1 = FUN_0107d3a0();\n    return uVar1;\n  }\n  return *(int *)(this + 0x988);\n}"},{"d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})
+FN("1096ca0",{"l": "/* Agent::get_class() const */\n\nvoid __thiscall Agent::get_class(Agent *this)\n\n{\n  if (*(int *)(this + 0x988) < 0) {\n    FUN_0107d3a0((long)this);\n    return;\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [5, 0, 0]})

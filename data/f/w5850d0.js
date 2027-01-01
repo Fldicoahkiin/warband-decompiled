@@ -1,1 +1,1 @@
-FN("w5850d0",{"w": "undefined4 * __fastcall FUN_005850d0(undefined4 *param_1)\n\n{\n  rglWidget_base::rglWidget_base();\n  param_1[0xb4] = 0;\n  param_1[0xb5] = 0;\n  *param_1 = rglTable_uint64_cell::vftable;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})
+FN("w5850d0",{"w": "undefined4 * __fastcall FUN_005850d0(undefined4 *param_1)\n\n{\n  rglWidget_base::rglWidget_base(param_1);\n  param_1[0xb4] = 0;\n  param_1[0xb5] = 0;\n  *param_1 = rglTable_uint64_cell::vftable;\n  return param_1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

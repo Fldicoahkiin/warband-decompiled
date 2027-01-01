@@ -1,1 +1,1 @@
-FN("w4a1510",{"w": "undefined4 FUN_004a1510(void)\n\n{\n  undefined4 uVar1;\n  \n  uVar1 = FUN_00624870();\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})
+FN("w4a1510",{"w": "undefined4 __cdecl FUN_004a1510(void)\n\n{\n  int iVar1;\n  int in_ECX;\n  ulonglong uVar2;\n  \n  iVar1 = *(int *)(in_ECX + 0x2c8) + 10;\n  uVar2 = FUN_00624870((float10)(iVar1 * iVar1) * (float10)0.10000000149011612);\n  return (int)uVar2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

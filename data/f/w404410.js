@@ -1,1 +1,1 @@
-FN("w404410",{"w": "void __fastcall FUN_00404410(int param_1)\n\n{\n  FUN_0046b630(*(undefined1 *)(param_1 + 4));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})
+FN("w404410",{"w": "void __fastcall FUN_00404410(int param_1)\n\n{\n  FUN_0046b630(*(LPCRITICAL_SECTION *)param_1,*(char *)(param_1 + 4));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

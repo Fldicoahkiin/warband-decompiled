@@ -1,1 +1,1 @@
-FN("w407540",{"w": "void FUN_00407540(int param_1,int param_2)\n\n{\n  for (; param_1 != param_2; param_1 = param_1 + 0xa0) {\n    rglString::~rglString();\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})
+FN("w407540",{"w": "void FUN_00407540(int param_1,int param_2)\n\n{\n  for (; param_1 != param_2; param_1 = param_1 + 0xa0) {\n    rglString::~rglString(param_1 + 4);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 15]})

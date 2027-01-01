@@ -1,1 +1,1 @@
-FN("w51a760",{"w": "float10 FUN_0051a760(void)\n\n{\n  float10 fVar1;\n  \n  fVar1 = (float10)FUN_006271c0();\n  return (float10)(float)fVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})
+FN("w51a760",{"w": "float10 * __cdecl FUN_0051a760(float10 *__return_storage_ptr__)\n\n{\n  float10 *extraout_EAX;\n  float in_stack_00000008;\n  \n  FUN_006271c0((float10)in_stack_00000008,(float10)(float)__return_storage_ptr__);\n  return extraout_EAX;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 6]})

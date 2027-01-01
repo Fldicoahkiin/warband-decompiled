@@ -1,1 +1,1 @@
-FN("w42aa3d",{"w": "void Catch_0042aa3d(void)\n\n{\n  FUN_0042a880();\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})
+FN("w42aa3d",{"w": "void Catch_0042aa3d(void)\n\n{\n  int unaff_EBP;\n  \n  FUN_0042a880(*(int *)(unaff_EBP + -0x14));\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,(byte *)0x0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

@@ -1,1 +1,1 @@
-FN("w53f900",{"w": "void FUN_0053f900(undefined4 param_1,undefined4 param_2,undefined4 param_3)\n\n{\n  Item::assign_item_kind(param_1);\n  Item::set_modifier(param_3);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})
+FN("w53f900",{"w": "void FUN_0053f900(int param_1,int param_2,uint param_3)\n\n{\n  int *piVar1;\n  int in_ECX;\n  \n  piVar1 = (int *)(in_ECX + 0x2d0 + param_2 * 8);\n  Item::assign_item_kind(piVar1,param_1);\n  Item::set_modifier(piVar1,param_3);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 13]})

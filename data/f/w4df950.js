@@ -1,1 +1,1 @@
-FN("w4df950",{"w": "undefined4 __thiscall FUN_004df950(int param_1,undefined4 param_2,int param_3)\n\n{\n  FUN_004536e0(param_3 * 0x9c + 0x34 + param_1);\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})
+FN("w4df950",{"w": "undefined4 * __thiscall FUN_004df950(int param_1,undefined4 *param_2,int param_3)\n\n{\n  FUN_004536e0(param_2,param_3 * 0x9c + 0x34 + param_1);\n  return param_2;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

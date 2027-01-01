@@ -1,1 +1,1 @@
-FN("11ed0f0",{"l": "void FUN_011ed0f0(void)\n\n{\n  hkpBoxShape::hkpBoxShape();\n  return;\n}", "m": "void hkpBoxShape::hkpBoxShape(void)\n\n{\n  hkpBoxShape::hkpBoxShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("11ed0f0",{"l": "void FUN_011ed0f0(void)\n\n{\n  hkpBoxShape::hkpBoxShape();\n  return;\n}", "m": "void hkpBoxShape::hkpBoxShape(undefined8 *param_1)\n\n{\n  hkpBoxShape::hkpBoxShape(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

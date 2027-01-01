@@ -1,1 +1,1 @@
-FN("1256780",{"l": "void FUN_01256780(void)\n\n{\n  hkpEntity::hkpEntity();\n  return;\n}", "m": "void thunk_FUN_1007c2630(void)\n\n{\n  FUN_1007c2630();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 1, 0]})
+FN("1256780",{"l": "void FUN_01256780(void)\n\n{\n  hkpEntity::hkpEntity();\n  return;\n}", "m": "void thunk_FUN_1007c2630(undefined8 *param_1,int param_2)\n\n{\n  FUN_1007c2630(param_1,param_2);\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 1, 0]})

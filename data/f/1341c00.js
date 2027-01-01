@@ -1,1 +1,1 @@
-FN("1341c00",{"l": "void FUN_01341c00(void)\n\n{\n  hkxMesh::hkxMesh();\n  return;\n}", "m": "void hkxMesh::hkxMesh(void)\n\n{\n  hkxMesh::hkxMesh();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("1341c00",{"l": "void FUN_01341c00(void)\n\n{\n  hkxMesh *in_RDI;\n  \n  hkxMesh::hkxMesh(in_RDI);\n  return;\n}", "m": "void hkxMesh::hkxMesh(undefined8 *param_1)\n\n{\n  hkxMesh::hkxMesh(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

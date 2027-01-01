@@ -1,1 +1,1 @@
-FN("11cc6c0",{"l": "void FUN_011cc6c0(void)\n\n{\n  hkSkinBinding::hkSkinBinding();\n  return;\n}", "m": "void hkSkinBinding::hkSkinBinding(void)\n\n{\n  hkSkinBinding::hkSkinBinding();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("11cc6c0",{"l": "void FUN_011cc6c0(void)\n\n{\n  hkSkinBinding::hkSkinBinding();\n  return;\n}", "m": "void hkSkinBinding::hkSkinBinding(undefined8 *param_1)\n\n{\n  hkSkinBinding::hkSkinBinding(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

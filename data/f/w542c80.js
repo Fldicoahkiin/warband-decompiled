@@ -1,1 +1,1 @@
-FN("w542c80",{"w": "void FUN_00542c80(uint param_1,int param_2)\n\n{\n  int iVar1;\n  \n  if (param_1 < 0x2a) {\n    iVar1 = FUN_0048b460(param_1);\n    Troop::set_skill_level(param_1,iVar1 + param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 16]})
+FN("w542c80",{"w": "void __thiscall FUN_00542c80(int param_1,uint param_2,int param_3)\n\n{\n  int iVar1;\n  \n  if (param_2 < 0x2a) {\n    iVar1 = FUN_0048b460(param_2);\n    Troop::set_skill_level(param_1,param_2,iVar1 + param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 16]})

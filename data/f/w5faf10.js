@@ -1,1 +1,1 @@
-FN("w5faf10",{"w": "void FUN_005faf10(void)\n\n{\n  FUN_005bd780();\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w5faf10",{"w": "void FUN_005faf10(int param_1)\n\n{\n  FUN_005bd780(param_1 + 0x90);\n  rglString::~rglString(param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})

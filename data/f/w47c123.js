@@ -1,1 +1,1 @@
-FN("w47c123",{"w": "void Catch_0047c123(void)\n\n{\n  FUN_0047b5a0();\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})
+FN("w47c123",{"w": "void Catch_0047c123(void)\n\n{\n  int unaff_EBP;\n  \n  FUN_0047b5a0(*(int *)(unaff_EBP + -0x14));\n                    /* WARNING: Subroutine does not return */\n  __CxxThrowException_8(0,(byte *)0x0);\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 5]})

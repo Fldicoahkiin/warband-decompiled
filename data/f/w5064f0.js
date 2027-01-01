@@ -1,1 +1,1 @@
-FN("w5064f0",{"w": "void FUN_005064f0(int param_1,undefined4 param_2)\n\n{\n  if (param_1 != 0) {\n    void std::vector<Missile, std::allocator<Missile>>::_M_emplace_back_aux<Missile const&>(param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})
+FN("w5064f0",{"w": "void FUN_005064f0(int param_1,int param_2)\n\n{\n  if (param_1 != 0) {\n    void std::vector<Missile, std::allocator<Missile>>::_M_emplace_back_aux<Missile const&>((undefined4 *)param_1,param_2);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 7]})

@@ -1,1 +1,1 @@
-FN("123dc00",{"l": "void FUN_0123dc00(void)\n\n{\n  return;\n}", "m": "void hkpRagdollConstraintData::Atoms::Atoms(void)\n\n{\n  hkpRagdollConstraintData::Atoms::Atoms();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})
+FN("123dc00",{"l": "void FUN_0123dc00(void)\n\n{\n  return;\n}", "m": "void hkpRagdollConstraintData::Atoms::Atoms(long param_1,int param_2)\n\n{\n  hkpRagdollConstraintData::Atoms::Atoms(param_1,param_2);\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})

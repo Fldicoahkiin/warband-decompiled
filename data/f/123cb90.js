@@ -1,1 +1,1 @@
-FN("123cb90",{"l": "void FUN_0123cb90(void)\n\n{\n  return;\n}", "m": "void thunk_FUN_1008360b0(void)\n\n{\n  FUN_1008360b0();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})
+FN("123cb90",{"l": "void FUN_0123cb90(void)\n\n{\n  return;\n}", "m": "void thunk_FUN_1008360b0(long param_1,int param_2)\n\n{\n  FUN_1008360b0(param_1,param_2);\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [1, 1, 0]})

@@ -21,7 +21,7 @@ button{background:var(--panel);border:1px solid var(--line);border-radius:6px;pa
 button:hover{border-color:var(--accent)}
 button[aria-pressed=true]{background:var(--sel);border-color:var(--accent);color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+aside:first-of-type{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
 .filters{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
 .filters input,.filters select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -67,6 +67,27 @@ h1{font:600 16px/1.4 var(--mono);margin:0;overflow-wrap:anywhere}
 .code .h{background:var(--diffline)}
 .code .fold{color:var(--dim);cursor:pointer}.code .fold:hover{color:var(--accent)}
 .code .flash{outline:2px solid var(--accent);outline-offset:-2px}
+body.md .chips,body.md #cls,body.md #facts,body.md #delta,body.md #which,body.md #sync,body.md #decl{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:0;background:none;padding:9px;color:var(--dim);border-bottom:2px solid transparent}.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+#rows .row.grp{height:40px;padding:16px 12px 0;font:600 12px/18px var(--ui);color:var(--dim);cursor:default}#rows .row.grp:hover{background:none}.row.doc b{font-family:var(--ui);line-height:20px;padding-top:0}.row.doc span{padding-left:0}
+#page{flex:1;overflow:auto;padding:26px 40px 90px;font-size:14.5px;line-height:1.65}#page>*{max-width:1080px}
+.mk h1{font:600 24px/1.35 var(--ui);margin:0 0 14px}.mk h2{font-size:19px;line-height:1.4;margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--line)}.mk h3{font-size:16px;margin:26px 0 8px}.mk h4{font-size:14.5px;margin:20px 0 6px}
+.mk p,.mk ul,.mk ol{margin:9px 0}.mk ul,.mk ol{padding-left:24px}.mk li{margin:3px 0}.mk a{color:var(--accent)}.mk code{font:.88em var(--mono);background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
+.mk pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow:auto;font:12.5px/1.55 var(--mono)}.mk pre code{background:none;padding:0;font:inherit}.mk blockquote{margin:12px 0;padding:2px 16px;border-left:3px solid var(--line);color:var(--dim)}
+.mk .tw{overflow-x:auto;margin:12px 0;max-width:none}.mk table{border-collapse:collapse;font-size:13.5px}.mk th,.mk td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}.mk th{background:var(--panel);font-weight:600;position:sticky;top:0}.mk th{white-space:nowrap}.mk td{max-width:62ch}.mk td code{overflow-wrap:normal}
+.mk .hit{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+#docs .toc{display:block;width:100%;border:0;background:none;padding:4px 0;text-align:left;border-radius:0;color:var(--dim)}#docs .toc:hover,#docs .toc[aria-current=true]{color:var(--accent)}#docs .toc.l3{padding-left:14px;font-size:12.5px}
+#docs{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:4px 16px 40px;font-size:13px;min-width:0}
+body:not(.home).docs{grid-template-columns:minmax(230px,290px) minmax(0,1fr) minmax(280px,340px)}body.home #docs,body:not(.docs) #docs,body.home #doc{display:none}
+#docs h3{font-size:12.5px;font-weight:600;color:var(--dim);margin:18px 0 6px}
+#docs p{margin:3px 0;white-space:pre-line;overflow-wrap:anywhere}#docs .it{padding:8px 0;border-top:1px solid var(--line)}#docs h3+.it{border-top:0;padding-top:0}
+#docs b{font-weight:600}#docs code{font:12px var(--mono)}#docs a{color:var(--accent)}#docs .src{color:var(--dim);font-size:12px}
+#docs .fl{display:block;width:100%;border:0;background:none;padding:5px 0;text-align:left;border-radius:0;border-top:1px solid var(--line)}#docs h3+.fl{border-top:0}#docs .fl:hover code{color:var(--accent)}
+#docs .fl small{float:right;font:11.5px var(--mono);color:var(--dim)}#docs .fl span{display:block;color:var(--dim)}
+#docs .cut{max-height:260px;overflow:hidden;mask-image:linear-gradient(#000 78%,transparent)}#docs .li{padding-left:1.2em;text-indent:-1.2em}#docs .tw{overflow-x:auto;margin:6px 0}#docs table{border-collapse:collapse;font-size:12px}#docs th,#docs td{border:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top}#docs th{font-weight:600;min-width:5em}#docs td code{white-space:normal;overflow-wrap:anywhere}
+#docs pre{margin:6px 0;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-x:auto;font:12px/1.5 var(--mono)}
+#docs summary{cursor:pointer;color:var(--accent);padding:6px 0}
+.fd{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .s{color:var(--str)}.n{color:var(--num)}.k{color:var(--key)}.c{color:var(--com)}.f{color:var(--fn)}
 mark{background:var(--diff);color:inherit;border-radius:2px}
 .empty{padding:28px 20px;color:var(--dim);max-width:46ch}
@@ -103,6 +124,7 @@ body.home #which,body.home #sync,body.home #decl,body.home #about,body.home #nam
 </head>
 <body>
 <aside>
+<div class="tabs" role="tablist"><button id="tabfn" role="tab"></button><button id="tabmd" role="tab"></button></div>
  <div class="filters">
   <input id="q" type="search" autocomplete="off" spellcheck="false">
   <select id="cls"></select>
@@ -114,68 +136,136 @@ body.home #which,body.home #sync,body.home #decl,body.home #about,body.home #nam
 <main>
  <header>
   <div class="top"><h1 id="name"></h1>
-   <div class="tools"><span id="which"></span><button id="sync" aria-pressed="true"></button><button id="decl"></button><button id="lang"></button><button id="theme"></button><button id="about"></button></div></div>
+   <div class="tools"><span id="which"></span><button id="sync" aria-pressed="true"></button><button id="decl"></button><button id="doc"></button><button id="lang"></button><button id="theme"></button><button id="about"></button></div></div>
   <div id="facts"></div><div id="delta"></div>
  </header>
  <div id="intro"></div>
  <div id="panes" hidden></div>
+ <article id="page" class="mk" hidden></article>
 </main>
+<aside id="docs"></aside>
+<script src="lib/marked.js"></script>
 <script>
 const T={zh:{title:'《战团》1.174 三平台函数对照',q:'搜索名称、操作编号或地址',all:'全部类别',ops:'脚本操作',free:'不属于任何类',
- same:'三边一致',same2:'两边一致',diff:'内容有差别',form:'写法有出入',only:'确认独有',in:'并入别的函数',none:'没找到对应',tip:{same:'三个平台或其中两个平台都有，内容一致。',diff:'对上了，但用到的文字或系统接口不同。脚本操作标这个时，行为确实不同。',form:'对上了，只有常数或内部调用不同，多半是编译器的写法不同。',only:'有证据表明另外两个平台没有它。',in:'另外两边没有单独的一份，内容在别的函数里。',none:'没有找到，不等于没有；多半是被编译器并进了别的函数。'},sync:'同步滚动',decl:'变量声明',raw:'机器码',fold:n=>`▸ ${n} 行变量声明`,unfold:'▾ 收起变量声明',theme:'深色／浅色',about:'概览',l:'Linux',m:'macOS',w:'Windows',
+ same:'三边一致',same2:'两边一致',diff:'内容有差别',form:'写法有出入',only:'确认独有',in:'并入别的函数',none:'没找到对应',tip:{same:'三个平台或其中两个平台都有，内容一致。',diff:'对上了，但用到的文字或系统接口不同。脚本操作标这个时，行为确实不同。',form:'对上了，只有常数或内部调用不同，多半是编译器的写法不同。',only:'有证据表明另外两个平台没有它。',in:'另外两边没有单独的一份，内容在别的函数里。',none:'没有找到，不等于没有；多半是被编译器并进了别的函数。'},sync:'同步滚动',decl:'变量声明',doc:'文档',tab:['函数','文档'],qm:'搜索全部文档',toc:'本页目录',side:'目录',hits:(n,w)=>`${n} 份文档里有“${w}”`,D:{none:'文档里没有专门讲这个函数的内容。',what:'作用',arg:'参数',old:'与 1.011 比较',rule:'规则',table:'相关数值和标志',by:'由这些脚本操作叫到',to:'它叫到的函数',fields:'用到的字段',more:n=>`其余 ${n} 项`,l:'推断',u:'含义未知',see:'查看文档',all:'展开全文'},raw:'机器码',fold:n=>`▸ ${n} 行变量声明`,unfold:'▾ 收起变量声明',theme:'深色／浅色',about:'概览',l:'Linux',m:'macOS',w:'Windows',
  count:n=>`${n.toLocaleString()} 个`,sure:{c:'确定',l:'可能'},basis:'配对依据',insn:'条指令',onlyIn:p=>`只在 ${p} 里`,and:'、',colon:'：',trunc:'反编译不完整，后面缺一截；缺少的部分不能当作差别',
  nomatch:p=>`在 ${p} 版里没找到对应的函数，多半是被编译器并进了别的函数。`,into:(p,c)=>[`${p} 版没有单独的这个函数，它并入了 `,`，${c?`那里有它 ${c}% 的文字、常数和调用`:'内容直接写在那里'}。`],unused:p=>`在 ${p} 版里没找到对应的函数。Linux 版里也没有任何代码叫到它，属于留下来没有用的函数。`,no:{gl:'Windows 版没有这个类：效果文件由系统的 d3dx9_42.dll 处理，程序没有调用 OpenGL。',d3dx:'Windows 版没有这个函数：同样的工作由系统的 d3dx9_42.dll 完成。',case:'Windows 版没有这个函数：Windows 的文件名不区分大小写，程序直接打开文件。',steam:'macOS 版没有这个函数：主程序没有调用 Steam。',lib:'这是第三方库 Havok 的函数，对照页不收录另外两个平台的 Havok。'},nofile:p=>`${p} 版已经对上，但没有这个函数的反编译代码。`,gone:p=>`${p} 版没有这个函数，依据见上方。`,asm:p=>`${p} 版的这个函数工具推不出代码，这一栏是带名字的指令。`,run:['这个函数执行全部脚本操作，已按编号拆成 1,043 个。','查看脚本操作'],onlystr:'只在这个平台有的文字或系统接口',note:'结论',load:'正在载入…',fail:'载入失败：data 文件夹应与本页放在一起。',miss:'缺少它的：',pseudo:'Linux 版整理成的短伪代码',shared:'P0、P1 等是操作的参数，OUT 写回结果，END 转到下一条操作，chk_ 检查编号是否有效',sharedRaw:'取参数、写结果、跳到下一条这类许多操作共用的段落没有列出',empty:'这个平台上没有自己的指令，直接跳到下一条。',short:'太短，无法区分',
  kind:{strings:'字符串',constants:'常数',globals:'全局变量','field offsets':'字段位置','system calls':'系统接口',callees:'它叫到的函数',callers:'叫到它的函数',vtable:'虚函数表','other pair agrees':'macOS 与 Windows 单独配对的结果相同','read by hand':'人工核对',code:'代码结构','script operations':'同一批脚本操作都叫到它','too short to tell apart':'太短，无法区分'}},
 en:{title:'Warband 1.174: functions on three platforms',q:'Search a name, operation number or address',all:'All classes',ops:'Script operations',free:'Free functions',
- same:'Same on all three',same2:'Same on two',diff:'Different content',form:'Different form',only:'Confirmed unique',in:'Merged into another',none:'No counterpart found',tip:{same:'Present on two or three platforms with the same content.',diff:'Matched, but the text or the system interfaces differ. Script operations with this mark do behave differently.',form:'Matched; only constants or internal calls differ, most likely because of how the compiler writes them.',only:'There is evidence that the other two platforms do not have it.',in:'The others have no separate copy; its content is inside another function.',none:'Not found, which does not mean absent; most likely the compiler merged it into another function.'},sync:'Scroll together',decl:'Declarations',raw:'Machine code',fold:n=>`▸ ${n} declarations`,unfold:'▾ Hide declarations',theme:'Dark / light',about:'Overview',l:'Linux',m:'macOS',w:'Windows',
+ same:'Same on all three',same2:'Same on two',diff:'Different content',form:'Different form',only:'Confirmed unique',in:'Merged into another',none:'No counterpart found',tip:{same:'Present on two or three platforms with the same content.',diff:'Matched, but the text or the system interfaces differ. Script operations with this mark do behave differently.',form:'Matched; only constants or internal calls differ, most likely because of how the compiler writes them.',only:'There is evidence that the other two platforms do not have it.',in:'The others have no separate copy; its content is inside another function.',none:'Not found, which does not mean absent; most likely the compiler merged it into another function.'},sync:'Scroll together',decl:'Declarations',doc:'Documents',tab:['Functions','Documents'],qm:'Search all documents',toc:'On this page',side:'Contents',hits:(n,w)=>`${n} documents contain “${w}”`,D:{none:'The documents do not deal with this function by itself.',what:'What it does',arg:'Parameters',old:'Compared with 1.011',rule:'Rules',table:'Related values and flags',by:'Called by these script operations',to:'Functions it calls',fields:'Fields it uses',more:n=>`${n} more`,l:'inferred',u:'meaning unknown',see:'Open the document',all:'Show all'},raw:'Machine code',fold:n=>`▸ ${n} declarations`,unfold:'▾ Hide declarations',theme:'Dark / light',about:'Overview',l:'Linux',m:'macOS',w:'Windows',
  count:n=>`${n.toLocaleString()} entries`,sure:{c:'certain',l:'likely'},basis:'matched by',insn:'instructions',onlyIn:p=>`Only in ${p}`,and:', ',colon:': ',trunc:'decompilation incomplete, the end is missing; what is missing is not a difference',
  nomatch:p=>`No counterpart was found in the ${p} program. Most likely the compiler merged it into another function.`,into:(p,c)=>[`${p} has no separate copy; the function is merged into `,`, ${c?`which contains ${c}% of its text, constants and calls`:'which contains its code'}.`],unused:p=>`No counterpart was found in the ${p} program. Nothing calls this function on Linux either; it is a leftover.`,no:{gl:'Windows does not have this class: effect files are handled by d3dx9_42.dll, and the program does not call OpenGL.',d3dx:'Windows does not have this function: d3dx9_42.dll does the same work.',case:'Windows does not have this function: file names there do not depend on case, and the program opens files directly.',steam:'macOS does not have this function: the main program does not call Steam.',lib:'This function belongs to the Havok library; Havok on the other two platforms is not included here.'},nofile:p=>`Matched on ${p}, but there is no decompiled code for this function.`,gone:p=>`${p} does not have this function; the evidence is given above.`,asm:p=>`The tool cannot derive code for this function on ${p}; that column shows instructions with names.`,run:['This function runs all script operations. It is split into 1,043 parts by number.','Show the script operations'],onlystr:'Text or system interfaces found only in this program',note:'Finding',load:'Loading…',fail:'Could not load. The data folder must sit next to this page.',miss:'Missing in: ',pseudo:'Short pseudo-code, from the Linux version',shared:'P0, P1 and so on are the arguments, OUT stores the result, END goes on to the next operation, and chk_ checks that a number is valid',sharedRaw:'Blocks shared by many operations (reading arguments, storing the result, going to the next statement) are left out',empty:'No instructions of its own on this platform; goes straight to the next statement.',short:'too short to tell apart',
  kind:{}}};
 let lang='zh',A=[],META={},view=[],cur=null,show={l:1,m:1,w:1},sync=true,decl=false,raw=false,st=new Set,DATA=null;
 try{lang=localStorage.wbLang||'zh';const t=localStorage.wbTheme;if(t)document.documentElement.dataset.theme=t}catch{}
+let mode='fn',PG=[],GR=[],MT={},doc_=null,want='';
+function PAGES([a,g]){PG=a;GR=g;if(mode==='md')filter()}
+function MD(l,o){MT[l]=o;if(mode==='md'){filter();if(doc_)openDoc(doc_[0],doc_[1],false)}}
 const $=i=>document.getElementById(i),t=()=>T[lang],P={l:3,m:4,w:5},Q=['l','m','w'];
 const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=z=>z[0]==='n'?'n'+(+Math.abs(parseFloat(z.slice(1))).toPrecision(5)):z;
 function IDX(a,m){const g=r=>/^(thunk_)?FUN_/.test(r[1])?3:r[2]==='#'?2:r[2]===''?1:0,f=r=>r[1].split('(')[0].split('::').pop();
- A=a.sort((x,y)=>g(x)-g(y)||(g(x)===2?x[0].slice(2)-y[0].slice(2):x[2].localeCompare(y[2])||f(x).localeCompare(f(y))));META=m;labels();filter();const h=decodeURIComponent(location.hash.slice(1));if(h)open(h)}
+ A=a.sort((x,y)=>g(x)-g(y)||(g(x)===2?x[0].slice(2)-y[0].slice(2):x[2].localeCompare(y[2])||f(x).localeCompare(f(y))));META=m;labels();filter();route()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('md/')){const[a,b]=h.slice(3).split('#');openDoc(a,b||'',false)}else if(h)open(h,false);else if(cur||doc_)leave()}
+function go(h){try{if(location.hash!==h)history.pushState(null,'',h||'#')}catch{}}
+function setMode(m){if(mode===m)return;mode=m;want='';$('q').value='';document.body.classList.toggle('md',m==='md');if(m==='md'&&!MT[lang])load();labels();filter()}
+function load(){const s=el('script');s.src=`data/md.${lang}.js`;document.head.append(s)}
 function FN(k,code,meta){if(cur&&cur[0]===k){DATA={code,meta};draw()}}
+let DOC=null,docs=true;try{docs=localStorage.wbDocs!=='0'}catch{}
+function DOCS(d){DOC=d;if(DATA)draw()}
+// 代码里“对象 + 偏移”对应的字段：对象的类由函数所属的类、声明的类型和三个全局对象得出
+const GL={cur_mission:'Mission',cur_game:'Game',cur_meta_mission:'Meta_mission'};
+function fieldsOf(text,k,own){
+ const m=new Map;if(!DOC||!text)return m;const at=Q.indexOf(k),of={...GL};if(own&&DOC.fields[own])of[k==='l'?'this':'param_1']=own;
+ for(const[,c,v]of text.matchAll(/\b(\w+) \*(\w+)\b/g))if(DOC.fields[c])of[v]=c;
+ for(const[,v,o]of text.matchAll(/\b(\w+) \+ (0x[0-9a-f]+|\d+)\b/g)){const c=of[v];if(!c||m.has(v+' + '+o))continue;const f=DOC.fields[c].find(f=>f[at]===Number(o));if(f)m.set(v+' + '+o,[c,f])}
+ return m}
+// 文档里的文字：段落、列表、表格和行内代码
+function prose(s){
+ const B=el('div','md'),inl=(e,x)=>{x.split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(y=>e.append(y[0]==='`'&&y.length>2?el('code','',y.slice(1,-1)):y.startsWith('**')?el('b','',y.slice(2,-2)):y));return e};
+ const L=s.split('\n');for(let i=0;i<L.length;i++){const y=L[i];
+  if(y.startsWith('```')){const C=[];for(i++;i<L.length&&!L[i].startsWith('```');i++)C.push(L[i]);B.append(el('pre','',C.join('\n')));continue}
+  if(y.startsWith('|')){const T=el('table');let n=0;for(;i<L.length&&L[i].startsWith('|');i++){if(/^\|[-:| ]+\|$/.test(L[i]))continue;const R=el('tr');for(const c of L[i].slice(1,-1).split(/(?<!\\)\|/))R.append(inl(el(n?'td':'th'),c.trim().replace(/\\\|/g,'|')));T.append(R);n++}i--;const w=el('div','tw');w.append(T);B.append(w)}
+  else if(/^\s*([-*]|\d+\.) /.test(y))B.append(inl(el('p','li'),y.replace(/^(\s*)[-*] /,'$1• ')));else if(y.trim())B.append(inl(el('p'),y))}
+ if(s.length>700){B.classList.add('cut');const b=el('button','lnk',t().D.all);b.onclick=()=>{B.classList.remove('cut');b.remove()};const w=el('div');w.append(B,b);return w}
+ return B}
+function doc(){
+ const B=$('docs'),x=t(),d=x.D,r=cur,z=lang==='zh';B.replaceChildren();if(!DOC||!r)return;
+ const h=n=>B.append(el('h3','',n)),op=r[2]==='#',fn=a=>{const q=A.find(q=>q[3]===a),b=el('button','lnk',q?q[1].split('(')[0]:'0x'+a);b.onclick=()=>open(a);return b};
+ const list=(L,make,most=8)=>{L.slice(0,most).forEach(i=>B.append(make(i)));if(L.length>most){const e=el('details');e.append(el('summary','',d.more(L.length-most)));L.slice(most).forEach(i=>e.append(make(i)));B.append(e)}};
+ if(op){const n=+r[0].slice(2),o=DOC.ops[n];if(!o)return;h(d.what);B.append(el('p','',o[z?3:2]));
+  if(o[1]){h(d.arg);const p=el('p');p.append(el('code','',o[1]));B.append(p)}
+  if(o.length>4){h(d.old);B.append(el('p','','1.011'+x.colon+(o[z?6:4]||'—')),el('p','','1.174'+x.colon+(o[z?7:5]||'—')))}
+  const c=Object.keys(DOC.calls).filter(a=>DOC.calls[a].includes(n));if(c.length){h(d.to);list(c,a=>{const p=el('p');p.append(fn(a));return p},20)}return}
+ const I=(DOC.by[r[3]]||[]).map(i=>DOC.items[i]).filter(i=>i[z?4:3]);
+ for(const kind of['rule','old','table']){const L=I.filter(i=>i[0]===kind);if(!L.length)continue;h(d[kind]);
+  list(L,i=>{const e=el('div','it');e.append(el('b','',i[z?2:1]),prose(i[z?4:3]));const u=i[5];if(u){const a=el('button','lnk src',d.see);a.onclick=()=>openDoc(u.replace(/\.md$/,''),'',true,i[z?2:1]);e.append(a)}return e},kind==='table'?6:5)}
+ const c=DOC.calls[r[3]];if(c){h(d.by);list(c,n=>{const p=el('p'),b=el('button','lnk',n+' '+DOC.ops[n][0]);b.onclick=()=>open('op'+n);p.append(b);return p},12)}
+ const F=new Map;for(const k of Q)for(const[w,[c,f]]of fieldsOf(DATA.code[k],k,r[2])){const e=F.get(c+f[3])||[c,f,{}];e[2][k]=w;F.set(c+f[3],e)}
+ if(F.size){h(d.fields);list([...F.values()],([c,f,w])=>{const b=el('button','fl');b.append(el('small','',Q.filter(k=>w[k]).map(k=>w[k].split(' + ')[1])[0]),el('code','',(c===r[2]?'':c+'.')+f[3]),el('span','',(f[7]==='l'?d.l+x.colon:'')+f[z?6:5].replaceAll('`','')));b.onclick=()=>{for(const k in w){const s=document.querySelector(`.code[data-p=${k}] [data-w="${w[k]}"]`);if(!s)continue;lead=s.closest('.code');s.scrollIntoView({block:'center',inline:'nearest'});const v=s.closest('div');v.classList.add('flash');setTimeout(()=>v.classList.remove('flash'),1200)}};return b},40)}
+ if(!B.childElementCount)B.append(el('p','empty',d.none))}
 function labels(){
- const x=t();document.documentElement.lang=lang==='zh'?'zh-Hans':'en';document.title=x.title;$('q').placeholder=x.q;$('q').ariaLabel=x.q;
- for(const i of ['sync','decl','theme','about'])$(i).textContent=x[i];$('decl').ariaPressed=decl;$('lang').textContent=lang==='zh'?'English':'中文';
+ const x=t();document.documentElement.lang=lang==='zh'?'zh-Hans':'en';document.title=x.title;$('q').placeholder=$('q').ariaLabel=mode==='md'?x.qm:x.q;x.tab.forEach((n,i)=>{const b=$(i?'tabmd':'tabfn');b.textContent=n;b.ariaSelected=(mode==='md')===!!i});
+ for(const i of ['sync','decl','doc','theme','about'])$(i).textContent=x[i];$('decl').ariaPressed=decl;$('doc').ariaPressed=docs;document.body.classList.toggle('docs',docs);$('lang').textContent=lang==='zh'?'English':'中文';
  const c={};for(const r of A)c[r[2]]=(c[r[2]]||0)+1;
  const s=$('cls'),v=s.value,o=k=>k==='#'?-2:k===''?-1:0;s.ariaLabel=x.all;s.replaceChildren(new Option(`${x.all} (${A.length.toLocaleString()})`,'*'));
  for(const k of Object.keys(c).sort((a,b)=>o(a)-o(b)||a.localeCompare(b)))s.add(new Option(`${k==='#'?x.ops:k||x.free} (${c[k]})`,k));
  s.value=v||'*';if(s.selectedIndex<0)s.value='*';
  $('chips').replaceChildren(...['same','diff','form','only','in','none'].map(k=>{const b=el('button','',x[k]);b.title=x.tip[k];b.ariaPressed=st.has(k);b.onclick=()=>{st.has(k)?st.delete(k):st.add(k);b.ariaPressed=st.has(k);filter()};return b}));
  $('which').replaceChildren(...Q.map(k=>{const b=el('button','',x[k]);b.ariaPressed=!!show[k];b.onclick=()=>{show[k]=!show[k];if(!Q.some(q=>show[q]))show[k]=1;labels()};return b}));
- intro();if(DATA)draw();else if(!cur)home()}
+ $('doc').textContent=mode==='md'?x.side:x.doc;$('doc').ariaPressed=docs;document.body.classList.toggle('docs',docs);intro();if(doc_)openDoc(doc_[0],doc_[1],false);else if(DATA)draw();else if(!cur)home()}
 function filter(){
+ if(mode==='md'){const q=$('q').value.trim(),w=q.toLowerCase(),z=lang==='zh'?2:1,T=MT[lang]||{};want=w;let L=PG;
+  if(w){const k=p=>{const n=p[z].toLowerCase();return n===w?0:n.includes(w)||p[0].toLowerCase().includes(w)?1:(T[p[0]]||'').toLowerCase().includes(w)?2:9};L=PG.map(p=>[k(p),p]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);view=L}
+  else{view=[];let g=-1;for(const p of PG){if(p[3]!==g){g=p[3];view.push({g:GR[g][lang==='zh'?1:0]})}view.push(p)}}
+  $('count').textContent=w?t().hits(L.length,q):t().count(L.length);$('rows').style.height=view.length*40+'px';$('list').scrollTop=0;paint();return}
  const q=$('q').value.trim().toLowerCase().replace(/^0x/,''),c=$('cls').value;
  view=A.filter(r=>(c==='*'||r[2]===c)&&(!st.size||st.has(r[8])||r[8]==='same2'&&st.has('same'))&&(!q||r[1].toLowerCase().includes(q)||r[0]===q||r[0]==='op'+q||r[3]===q||r[4]===q||r[5]===q));
  if(q){const w=r=>{const n=r[1].toLowerCase().split('(')[0],e=n.split('::').pop();return n===q||e===q||r[0]==='op'+q?0:e.startsWith(q)?1:n.includes(q)?2:3};view.sort((a,b)=>w(a)-w(b))}
  $('count').textContent=t().count(view.length);$('rows').style.height=view.length*40+'px';$('list').scrollTop=0;paint()}
 function paint(){
  const L=$('list'),a=Math.max(0,(L.scrollTop/40|0)-4),b=Math.min(view.length,a+(L.clientHeight/40|0)+10),x=t();
- $('rows').replaceChildren(...view.slice(a,b).map((r,i)=>{const e=el('button','row');e.tabIndex=-1;e.style.top=(a+i)*40+'px';e.ariaCurrent=cur===r;
+ $('rows').replaceChildren(...view.slice(a,b).map((r,i)=>{if(mode==='md'){const e=el(r.g?'div':'button','row '+(r.g?'grp':'doc'));e.style.top=(a+i)*40+'px';if(r.g){e.textContent=r.g;return e}e.tabIndex=-1;e.ariaCurrent=!!doc_&&doc_[0]===r[0];e.append(el('b','',r[lang==='zh'?2:1]),el('span','',r[0]));e.onclick=()=>openDoc(r[0],'');return e}const e=el('button','row');e.tabIndex=-1;e.style.top=(a+i)*40+'px';e.ariaCurrent=cur===r;
   const n=el('b');const f=r[1].split('(')[0],c=r[2]&&r[2]!=='#'?r[2]:'';n.append(el('i','dot '+r[8]),(r[2]==='#'?r[0].slice(2)+'  ':'')+(c&&f.startsWith(c+'::')?f.slice(c.length+2):f));
   const w=el('span','',[c,x[r[8]]].filter(Boolean).join('  ·  ')),b=el('em');for(const k of Q)b.append(r[P[k]]?k.toUpperCase():el('i','',k.toUpperCase()));w.prepend(b);e.append(n,w);e.title=r[1]+'\n'+Q.filter(k=>r[P[k]]).map(k=>x[k]+' 0x'+r[P[k]]).join('\n');e.onclick=()=>open(r[0]);return e}))}
-function open(k){
- const r=A.find(r=>r[0]===k)||A.find(r=>r[3]===k||r[4]===k||r[5]===k);if(!r)return;cur=r;DATA=null;document.body.classList.remove('home');
- try{history.replaceState(null,'','#'+encodeURIComponent(r[0]))}catch{}
+function open(k,push=true){
+ doc_=null;$('page').hidden=true;if(mode!=='fn')setMode('fn');const r=A.find(r=>r[0]===k)||A.find(r=>r[3]===k||r[4]===k||r[5]===k);if(!r)return;cur=r;DATA=null;document.body.classList.remove('home');
+ if(push)go('#'+encodeURIComponent(r[0]));
  $('intro').hidden=true;$('panes').hidden=false;$('name').textContent=r[1];$('facts').textContent=t().load;$('delta').replaceChildren();$('panes').replaceChildren();paint();
  const s=el('script');s.src=`data/f/${r[0]}.js`;s.onload=()=>s.remove();s.onerror=()=>{s.remove();$('facts').textContent=t().fail};document.head.append(s)}
 const TOK=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(0x[0-9a-f]+|\d+(?:\.\d*)?(?:e[-+]?\d+)?f?)\b|\b(if|else|while|for|do|return|switch|case|break|default|goto|float|int|uint|char|bool|void|long|ulong|double|undefined\d?|byte|short|ushort)\b|((?:~?[A-Za-z_]\w*(?:<[^()\n;]*?>)?::)*~?[A-Za-z_]\w*)(?=\s*\()/g;
 const unesc=s=>{try{return JSON.parse(s)}catch{return s.slice(1,-1)}};
-function render(text,hot){
- const pre=el('div','code'),lines=[[]];const put=(x,c,h)=>{x.split('\n').forEach((y,i)=>{if(i)lines.push([]);if(y)lines.at(-1).push([y,c,h])})};let p=0,m;TOK.lastIndex=0;
+function render(text,hot,FM=new Map){
+ const pre=el('div','code'),lines=[[]];const put=(x,c,h,w)=>{x.split('\n').forEach((y,i)=>{if(i)lines.push([]);if(y)lines.at(-1).push([y,c,h,w])})};let p=0,m;TOK.lastIndex=0;
  while(m=TOK.exec(text)){if(m.index>p)put(text.slice(p,m.index));const v=m[0];let c=m[1]?'c':m[2]?'s':m[3]?'n':m[4]?'k':'f',h=0,key='';
   if(c==='s')key='s'+unesc(v);else if(c==='n'){if(/[.e]|f$/.test(v)&&!/^0x/.test(v))key=norm('n'+v)}else if(c==='f')key='c'+v.trim();
-  if(key&&hot.has(key))h=key;put(v,c,h);p=m.index+v.length;if(!v.length)TOK.lastIndex++}
+  if(key&&hot.has(key))h=key;let w='';if(c==='n'&&FM.size){const b=text.slice(Math.max(0,m.index-40),m.index).match(/(\w+) \+ $/);if(b&&FM.has(b[1]+' + '+v))w=b[1]+' + '+v}put(v,c,h,w);p=m.index+v.length;if(!v.length)TOK.lastIndex++}
  put(text.slice(p));
  let nums=lines.map((_,i)=>i+1),from=lines.findIndex(L=>L.length===1&&L[0][0]==='{')+1,end=from;while(end<lines.length&&/^ {2}[\w ]+[ *]\**\w+(?: ?\[\d+\])*;$/.test(lines[end].map(z=>z[0]).join('')))end++;
  const many=from>0&&end-from>3?end-from:0;if(many){if(decl){lines.splice(from,0,many);nums.splice(from,0,'')}else{lines.splice(from,many,many);nums.splice(from,many,'')}}
- for(const[i,L]of lines.entries()){if(typeof L==='number'){const d=el('div','fold','  '+(decl?t().unfold:t().fold(L)));d.dataset.n='';d.onclick=flip;pre.append(d);continue}const d=el('div');d.dataset.n=nums[i];for(const[y,c,h]of L){if(!c&&!h){d.append(y);continue}const s=el(h?'mark':'span',c||'',y);if(h){s.dataset.k=h;d.classList.add('h')}d.append(s)}pre.append(d)}
+ for(const[i,L]of lines.entries()){if(typeof L==='number'){const d=el('div','fold','  '+(decl?t().unfold:t().fold(L)));d.dataset.n='';d.onclick=flip;pre.append(d);continue}const d=el('div');d.dataset.n=nums[i];for(const[y,c,h,w]of L){if(!c&&!h){d.append(y);continue}const s=el(h?'mark':'span',(c||'')+(w?' fd':''),y);if(w){const[k,f]=FM.get(w);s.dataset.w=w;s.title=`${k}.${f[3]}\n${f[lang==='zh'?6:5]}`}if(h){s.dataset.k=h;d.classList.add('h')}d.append(s)}pre.append(d)}
  pre.anchors=lines.map((L,i)=>[i,(L.filter?L:[]).filter(x=>x[1]==='s'||x[1]==='f'||x[1]==='n'&&/[.]/.test(x[0])).map(x=>x[0])]).filter(x=>x[1].length);return pre}
+// 一份文档：md: 链接到别的文档，fn: 链接到函数，file: 链接到文件夹里的文件
+function openDoc(p,anchor='',push=true,find=''){
+ if(!p)return;if(mode!=='md')setMode('md');const i=PG.find(q=>q[0]===p);if(!i)return;const same=doc_&&doc_[0]===p&&$('page').dataset.lang===lang&&$('page').childElementCount;cur=DATA=null;doc_=[p,anchor];
+ document.body.classList.remove('home');$('intro').hidden=$('panes').hidden=true;$('page').hidden=false;$('name').textContent=i[lang==='zh'?2:1];if(push)go('#md/'+encodeURI(p)+(anchor?'#'+encodeURIComponent(anchor):''));
+ const B=$('page'),text=(MT[lang]||{})[p];if(text==null){B.textContent=t().load;return}
+ if(!same){B.dataset.lang=lang;B.innerHTML=marked.parse(text);
+  for(const T of B.querySelectorAll('table')){const w=el('div','tw');T.replaceWith(w);w.append(T)}
+  for(const a of B.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(h.startsWith('file:')){const path=h.slice(5);
+   if(location.protocol==='file:')a.href='../'+path;
+   else if(path==='compare/index.html')a.href='./';
+   else {
+    const kind=/\.[^/]+$/.test(path)?'blob':'tree';
+    a.href='https://github.com/Fldicoahkiin/warband-decompiled/'+kind+'/main/'+path.split('/').map(encodeURIComponent).join('/');
+   }
+   a.target='_blank';a.rel='noopener'}else if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener'}}
+  B.querySelector('h1')?.remove();toc()}
+ paint();const q=(find||want||'').toLowerCase();let e=anchor&&(document.getElementById(anchor)||B.querySelector(`[name="${CSS.escape(anchor)}"]`));
+ if(!e&&q){const f=[...B.querySelectorAll('tr,p,li,h2,h3,h4,pre')];e=f.find(x=>x.tagName==='TR'&&[...x.cells].some(c=>c.textContent.trim().toLowerCase()===q))||f.find(x=>x.textContent.toLowerCase().includes(q))}
+ for(const x of B.querySelectorAll('.hit'))x.classList.remove('hit');if(e){e.scrollIntoView({block:anchor?'start':'center'});if(!anchor)e.classList.add('hit');else if(e.closest('tr'))e.closest('tr').classList.add('hit')}else if(!same)B.scrollTop=0}
+$('page').addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h.startsWith('md:')){e.preventDefault();const[p,m]=h.slice(3).split('#');want='';openDoc(decodeURI(p),decodeURIComponent(m||''))}else if(h.startsWith('fn:')){e.preventDefault();open(h.slice(3))}else if(h[0]==='#'){e.preventDefault();openDoc(doc_[0],decodeURIComponent(h.slice(1)))}});
+function toc(){const B=$('docs'),H=[...$('page').querySelectorAll('h2,h3')];B.replaceChildren();if(H.length<2)return;B.append(el('h3','',t().toc));for(const h of H.slice(0,400)){const b=el('button','toc '+(h.tagName==='H3'?'l3':''),h.textContent);b.onclick=()=>h.scrollIntoView({block:'start'});B.append(b)}}
 function flip(){if(cur&&cur[2]==='#')raw=!raw;else decl=!decl;if(DATA)draw()}
 function draw(){
  const r=cur,{meta}=DATA,x=t(),op=r[2]==='#',code=op&&raw&&meta.raw?meta.raw:DATA.code,ks=Q.filter(k=>show[k]);$('decl').textContent=op?x.raw:x.decl;$('decl').ariaPressed=op?raw:decl;$('name').textContent=(op?r[0].slice(2)+'  ':'')+r[1];
@@ -191,8 +281,8 @@ function draw(){
  for(const k of meta.asm||[])D.append(el('div','',x.asm(x[k])));
  if(r[9])D.append(el('div','',[...r[9]].map(k=>x[k]).join(x.and)+x.colon+x.trunc));
  const ps=ks.map(k=>{const s=el('section','pane'),h=el('h2','',x[k]);h.append(el('span','',r[P[k]]?`0x${r[P[k]]}${meta.n?`  ·  ${meta.n[P[k]-3].toLocaleString()} ${x.insn}`:''}`:''));s.append(h);
-  const c=code[k]?render(code[k],hot[k]):op?el('div','empty',x.empty):code[k]!=null?render(code[k],hot[k]):miss(k,r,meta);c.dataset.p=k;s.append(c);return s});
- $('panes').replaceChildren(...ps);link(ps.map(s=>s.lastChild).filter(c=>c.anchors))}
+  const c=code[k]?render(code[k],hot[k],op?undefined:fieldsOf(code[k],k,r[2])):op?el('div','empty',x.empty):code[k]!=null?render(code[k],hot[k]):miss(k,r,meta);c.dataset.p=k;s.append(c);return s});
+ $('panes').replaceChildren(...ps);doc();link(ps.map(s=>s.lastChild).filter(c=>c.anchors))}
 function jump(k,z){const m=[...document.querySelectorAll(`.code[data-p=${k}] mark`)].find(m=>m.dataset.k===z);if(!m)return;lead=m.closest('.code');m.scrollIntoView({block:'center',inline:'nearest'});const d=m.closest('div');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),1200)}
 // 同步滚动：两栏里次序相同的字符串、常数和调用当作对齐点，中间按比例
 let lead=null,tm;
@@ -240,14 +330,19 @@ function intro(){
 <section><h3>What the code leaves out</h3><p>Code that cleans up after errors and catches exceptions is never shown by the decompiler.</p><p class="legal">The code is the property of TaleWorlds Entertainment and is for private study on this computer.</p></section>`;
  I.append(R)}
 $('q').oninput=filter;$('cls').onchange=filter;$('list').addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);
-$('sync').onclick=e=>{sync=!sync;e.target.ariaPressed=sync};$('decl').onclick=flip;
-$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.wbLang=lang}catch{}labels();paint()};
+$('sync').onclick=e=>{sync=!sync;e.target.ariaPressed=sync};$('doc').onclick=()=>{docs=!docs;try{localStorage.wbDocs=docs?'1':'0'}catch{}labels()};$('decl').onclick=flip;
+$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.wbLang=lang}catch{}if(mode==='md'&&!MT[lang])load();labels();mode==='md'?filter():paint()};
 $('theme').onclick=()=>{const d=document.documentElement,n=(d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.wbTheme=n}catch{}};
-$('about').onclick=()=>{cur=DATA=null;$('panes').hidden=true;$('intro').hidden=false;try{history.replaceState(null,'','#')}catch{}home();paint()};
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&view[0])open(view[0][0])});
-$('list').addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d||!view.length)return;e.preventDefault();const i=Math.min(view.length-1,Math.max(0,view.indexOf(cur)+d));open(view[i][0]);const y=i*40,L=$('list');if(y<L.scrollTop)L.scrollTop=y;else if(y+40>L.scrollTop+L.clientHeight)L.scrollTop=y+40-L.clientHeight});
+$('about').onclick=()=>{go('');leave()};
+function leave(){cur=DATA=doc_=null;$('panes').hidden=$('page').hidden=true;$('intro').hidden=false;if(mode==='md')setMode('fn');home();paint()}
+addEventListener('popstate',route);
+$('tabfn').onclick=()=>{if(mode==='fn')return;go('');leave()};$('tabmd').onclick=()=>{if(mode==='md')return;openDoc('README','')};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&view[0])mode==='md'?openDoc((view.find(v=>!v.g)||[])[0],''):open(view[0][0])});
+$('list').addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d||!view.length||mode==='md')return;e.preventDefault();const i=Math.min(view.length-1,Math.max(0,view.indexOf(cur)+d));open(view[i][0]);const y=i*40,L=$('list');if(y<L.scrollTop)L.scrollTop=y;else if(y+40>L.scrollTop+L.clientHeight)L.scrollTop=y+40-L.clientHeight});
 function miss(k,r,meta){const x=t(),w=(meta.x||{})[k],d=el('div','empty');if(meta.run){const b=el('button','',x.run[1]);b.className='lnk';b.onclick=()=>{$('q').value='';st.clear();$('cls').value='#';labels();filter()};d.append(x.run[0]+' ',b)}else if(r[P[k]])d.textContent=x.nofile(x[k]);else if(w?.no)d.textContent=x.no[w.no];else if(w?.in){const[i,n,c]=w.in,[a,z]=x.into(x[k],c),b=el('button','',n);b.className='lnk';b.onclick=()=>open(i);d.append(a,b,z)}else d.textContent=r[8]==='only'?x.gone(x[k]):w?.un?x.unused(x[k]):x.nomatch(x[k]);return d}
 </script>
+<script src="data/pages.js"></script>
 <script src="data/index.js"></script>
+<script src="data/docs.js" async></script>
 </body>
 </html>

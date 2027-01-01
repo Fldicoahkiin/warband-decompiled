@@ -1,1 +1,1 @@
-FN("w47d2d0",{"w": "void FUN_0047d2d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,\n                 undefined4 param_5)\n\n{\n  Network_buffer::append_vec3(param_2,param_3,param_4,param_5);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})
+FN("w47d2d0",{"w": "void FUN_0047d2d0(undefined4 param_1,int param_2,int *param_3,undefined4 param_4,undefined4 param_5)\n\n{\n  int in_ECX;\n  \n  Network_buffer::append_vec3(in_ECX,param_2,param_3,param_4,param_5);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 10]})

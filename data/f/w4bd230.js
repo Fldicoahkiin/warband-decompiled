@@ -1,1 +1,1 @@
-FN("w4bd230",{"w": "void FUN_004bd230(undefined4 param_1)\n\n{\n  undefined4 local_4;\n  \n  local_4 = 0;\n  Agent::set_next_action_client(&local_4,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})
+FN("w4bd230",{"w": "void FUN_004bd230(float *param_1)\n\n{\n  void *in_ECX;\n  int local_4;\n  \n  local_4 = 0;\n  Agent::set_next_action_client(in_ECX,&local_4,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

@@ -1,1 +1,1 @@
-FN("w46b760",{"w": "void __fastcall FUN_0046b760(int param_1)\n\n{\n  if (*(int *)(param_1 + 4) != 0) {\n    FUN_00625b52(*(int *)(param_1 + 4));\n  }\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})
+FN("w46b760",{"w": "void __fastcall FUN_0046b760(int param_1)\n\n{\n  if (*(int *)(param_1 + 4) != 0) {\n    FUN_00625b52(*(int *)(param_1 + 4));\n  }\n  rglString::~rglString(param_1 + 0x10);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 11]})

@@ -1,1 +1,1 @@
-FN("1124d00",{"l": "void FUN_01124d00(void)\n\n{\n  hkcdShape::hkcdShape();\n  return;\n}", "m": "void hkcdShape::hkcdShape(void)\n\n{\n  hkcdShape::hkcdShape();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("1124d00",{"l": "void FUN_01124d00(void)\n\n{\n  hkcdShape *in_RDI;\n  \n  hkcdShape::hkcdShape(in_RDI);\n  return;\n}", "m": "void hkcdShape::hkcdShape(undefined8 *param_1)\n\n{\n  hkcdShape::hkcdShape(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

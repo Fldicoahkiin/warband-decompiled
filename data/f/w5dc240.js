@@ -1,1 +1,1 @@
-FN("w5dc240",{"w": "void FUN_005dc240(void)\n\n{\n  FUN_005cf4b0();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})
+FN("w5dc240",{"w": "void FUN_005dc240(void)\n\n{\n  HWND in_stack_00000004;\n  uint in_stack_00000008;\n  uint in_stack_0000000c;\n  \n  FUN_005cf4b0(0x2dab810,in_stack_00000004,in_stack_00000008,in_stack_0000000c);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 2]})

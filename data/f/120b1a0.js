@@ -1,1 +1,1 @@
-FN("120b1a0",{"l": "void FUN_0120b1a0(void)\n\n{\n  hkpMeshShape::hkpMeshShape();\n  return;\n}", "m": "void thunk_FUN_100896680(void)\n\n{\n  FUN_100896680();\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 1, 0]})
+FN("120b1a0",{"l": "void FUN_0120b1a0(void)\n\n{\n  hkpMeshShape::hkpMeshShape();\n  return;\n}", "m": "void thunk_FUN_100896680(undefined8 *param_1,int param_2)\n\n{\n  FUN_100896680(param_1,param_2);\n  return;\n}"},{"d": {}, "mk": ["callers"], "wk": [], "n": [4, 1, 0]})

@@ -1,1 +1,1 @@
-FN("11039e0",{"l": "void FUN_011039e0(void)\n\n{\n  hkUuidObject::hkUuidObject();\n  return;\n}", "m": "void hkUuidObject::hkUuidObject(void)\n\n{\n  hkUuidObject::hkUuidObject();\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})
+FN("11039e0",{"l": "void FUN_011039e0(void)\n\n{\n  hkUuidObject::hkUuidObject();\n  return;\n}", "m": "void hkUuidObject::hkUuidObject(undefined8 *param_1)\n\n{\n  hkUuidObject::hkUuidObject(param_1);\n  return;\n}"},{"d": {}, "mk": ["callees", "callers"], "wk": [], "n": [4, 1, 0]})

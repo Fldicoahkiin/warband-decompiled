@@ -1,1 +1,1 @@
-FN("w4a14f0",{"w": "void FUN_004a14f0(void)\n\n{\n  FUN_00624870();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})
+FN("w4a14f0",{"w": "void FUN_004a14f0(void)\n\n{\n  int in_ECX;\n  int in_stack_00000004;\n  \n  FUN_00624870((float10)*(float *)(in_ECX + 0x298 + in_stack_00000004 * 4));\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 4]})

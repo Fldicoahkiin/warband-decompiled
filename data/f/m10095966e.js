@@ -1,1 +1,1 @@
-FN("m10095966e",{"m": "void FUN_10095966e(void)\n\n{\n  FUN_10095af2e();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 4, 0]})
+FN("m10095966e",{"m": "void FUN_10095966e(void)\n\n{\n  undefined8 *in_RDI;\n  \n  FUN_10095af2e(in_RDI);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 4, 0]})

@@ -1,1 +1,1 @@
-FN("w4d51b0",{"w": "void FUN_004d51b0(undefined4 param_1)\n\n{\n  undefined4 local_4;\n  \n  local_4 = 1;\n  Agent::set_item_flags_aux(&local_4,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})
+FN("w4d51b0",{"w": "void FUN_004d51b0(uint *param_1)\n\n{\n  int in_ECX;\n  int local_4;\n  \n  local_4 = 1;\n  Agent::set_item_flags_aux(in_ECX,&local_4,param_1);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

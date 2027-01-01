@@ -1,1 +1,1 @@
-FN("w5cf330",{"w": "void FUN_005cf330(int param_1,int param_2,undefined4 param_3)\n\n{\n  for (; param_1 != param_2; param_1 = param_1 + 0x2fc) {\n    FUN_005bdac0(param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})
+FN("w5cf330",{"w": "void __cdecl FUN_005cf330(int param_1,int param_2,undefined4 *param_3)\n\n{\n  for (; param_1 != param_2; param_1 = param_1 + 0x2fc) {\n    FUN_005bdac0((void *)param_1,param_3);\n  }\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 18]})

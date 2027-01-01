@@ -1,1 +1,1 @@
-FN("w47bf50",{"w": "void FUN_0047bf50(void)\n\n{\n  FUN_0047b5a0();\n  FUN_0047b5a0();\n  rglString::~rglString();\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})
+FN("w47bf50",{"w": "void __cdecl FUN_0047bf50(void)\n\n{\n  int in_ECX;\n  \n  FUN_0047b5a0(in_ECX + 200);\n  FUN_0047b5a0(in_ECX + 0xb8);\n  rglString::~rglString(in_ECX);\n  return;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 9]})

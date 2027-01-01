@@ -1,1 +1,1 @@
-FN("w5be810",{"w": "undefined1 __fastcall FUN_005be810(int param_1)\n\n{\n  undefined1 uVar1;\n  \n  FUN_00578450(*(undefined4 *)(param_1 + 0x5c));\n  uVar1 = FUN_005bd100();\n  return uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
+FN("w5be810",{"w": "undefined1 __fastcall FUN_005be810(int param_1)\n\n{\n  undefined4 uVar1;\n  \n  FUN_00578450(param_1,*(int *)(param_1 + 0x5c));\n  uVar1 = FUN_005bd100(param_1);\n  return (char)uVar1;\n}"},{"d": {}, "mk": [], "wk": [], "n": [0, 0, 8]})
